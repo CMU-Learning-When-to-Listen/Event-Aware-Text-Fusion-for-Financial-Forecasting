@@ -43,3 +43,14 @@ Nineteen focused tests passed before launch. All 29 collected artifacts passed r
 ## Aggregate evidence backup
 
 [Verified Drive ZIP](https://drive.google.com/file/d/1uXg61Ow-S4vAgRZmREi5EdI57Ws4FL7H/view?usp=drivesdk) contains aggregate metrics, curves, protocol and provenance from commit `93909f7cb7ca39209aa700da6aba01af4c8e190d` (353,739 bytes). Local CRC/SHA256 and destination name/MIME/size/parent were verified. Destination checksum was not exposed. [Receipt](backup.json). Weights and per-window predictions remain in the separate private backup.
+# November 27 descriptive follow-up
+
+The [saved-prediction diagnostic](prediction-diagnostics.json), reproduced by
+[diagnose_predictions.py](diagnose_predictions.py), examines the existing selected checkpoints without
+new fitting. At +30m the prediction standard deviation is 0.520075 bp for depth4 and 1.126803 bp for
+depth12, versus 27.607671 bp for realized returns. All 40,548 validation timestamps and targets match
+across depths; recomputed MAEs match the original metrics. These are descriptive statistics on selected
+validation predictions. Small forecast variance alone does not show latent collapse or a pipeline bug:
+a conditional mean/median can vary much less than realized noisy outcomes. The
+[research reset plan](../../docs/NEXT_PHASE_PLAN.md) specifies the required diagnostics.
+The existing Drive ZIP predates this supplementary analysis; its backup receipt remains unchanged.

@@ -1,3 +1,9 @@
+# November 27 research reset — diagnosis before further architecture expansion
+
+The user requests autonomous scientific direction and now authorizes **two concurrent single-GPU jobs**, superseding the earlier one-GPU limit. The [current plan](docs/NEXT_PHASE_PLAN.md) defines 33 tasks with decision gates: information-clock correctness, trainability/optimization, temporal price baselines, text coverage/novelty, joint conditioning, and locked confirmation. Routine verification is delegated to GPT-6.1-Sol; lead-agent effort is reserved for research decisions. New training has not started in this planning session; live scheduler state was not queried.
+
+Read-only inspection identified an inherited five-minute price-information embargo, a normalized SmoothL1 versus raw-bp MAE objective mismatch, and an unvalidated full-batch optimization choice. These are hypotheses/design issues, not established causes of failure. Reanalysis of saved `SPX-PX6-GRID5-v1 val` forecasts finds +30m prediction SD 0.520075 bp for `none+Transformer128x4~none~none` and 1.126803 bp for `none+Transformer128x12~none~none`, versus realized SD 27.607671 bp. This does not prove latent collapse. [Reproducible diagnostic](results/transformer-depth-sweep-v2/prediction-diagnostics.json). No new test access or training is claimed. The prior depth comparison remains completed.
+
 # November 27 Transformer depth comparison — completed
 
 All three `none+Transformer128x4~none~none`, `none+Transformer128x8~none~none`, and `none+Transformer128x12~none~none` fits completed 1,000 full-batch updates on `SPX-PX6-GRID5-v1`. Selected mean validation MAE is 11.689790 / 11.692259 / 11.687593 bp. Depth12 gains only 0.0188% over depth4, with the paired mean-MAE interval spanning zero. Deeper fits lower training loss but show larger late validation deterioration. The concurrent one-H200 job exited 0 in 2h22m10s. No test scored. [Verified result](results/transformer-depth-sweep-v2/summary.md).

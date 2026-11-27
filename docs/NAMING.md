@@ -139,3 +139,24 @@ the completed depth-4 fit and runs depths 8/12 sequentially on one H200.
 [Fixed comparison](../experiments/transformer-depth-sweep-v1/README.md).
 
 `transformer-depth-sweep-v2` supersedes the canceled sequential attempt: depths8/12 run concurrently as two processes sharing one H200, with all scientific settings retained. [Concurrent protocol](../experiments/transformer-depth-sweep-v2/README.md).
+
+## November 27 research reset — planned references and candidates
+
+These names reserve distinct candidates for [NEXT_PHASE_PLAN](NEXT_PHASE_PLAN.md).
+They are not implemented/runnable/completed experiments; exact configs and any new cohort IDs must
+be frozen before submission. Existing IDs and data versions retain their meanings.
+
+| Planned ID | Intended definition |
+|---|---|
+| `TrainMedian` | Per-horizon constant median fitted only on the corresponding training fold. |
+| `CalendarMedian` | Train-fitted conditional median by a predeclared calendar/time-of-day partition, with train-only fallback. |
+| `EventMetadata` | Low-capacity predictor using only known release category and calendar metadata; exact estimator fixed before fit. |
+| `none+GBDT~none~none` | Gradient-boosted tree reference on a predeclared set of past-only price/calendar features. |
+| `none+Chronos2(frozen)~none~none` | One pinned inference-only pretrained forecasting reference; input history and any covariates recorded explicitly. |
+| `TFIDF+none~Pool~Ridge` | Train-fitted sparse document representation and regularized linear text-only endpoint predictor; no price encoder. |
+| `Qwen3-Embedding-0.6B(frozen)+none~Pool~MLP` | Text-only reference with the official embedding interface and a small trained endpoint head. |
+| `Qwen3-Embedding-0.6B(frozen)+Transformer128x4(frozen)~Pool~MLP1-Residual` | Joint MLP over fixed price context and paragraph-aggregated text; same price checkpoint as its paired reference. |
+| `Qwen3-Embedding-0.6B(frozen)+Transformer128x4(frozen)~CrossAttn~QueryResidual` | Six price-conditioned future tokens query projected paragraph embeddings through a small cross-attention residual adapter. |
+
+Top-block adaptation, longer/multiscale histories, changed information cutoffs and distributional
+targets require separately specified variants/cohorts; none is silently included in the definitions above.
