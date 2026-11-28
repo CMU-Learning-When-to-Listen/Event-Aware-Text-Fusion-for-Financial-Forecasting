@@ -1,6 +1,8 @@
 # Train-only representation diagnostics and past-text differences
 
-Owner Nicole. D03/D04 bounded diagnostic, separate from return prediction.
+Owner Nicole. Completed train-only diagnostic / feature preparation;
+[result](../../results/fed-text-semantics-v1/summary.md). Runtime source
+`6616900a1ae16b67839fe99f94b84b4b9972f764`. D03/D04 scope remains separate from return prediction.
 Uses only171 retained training texts and their completed frozen Qwen vectors.
 No validation text, price file or return labels are accepted by this runner.
 The reviewed forecast audit fixes the same four metadata date blocks and confirms
@@ -39,3 +41,8 @@ fixed train-only category probes. Each output directory is new. Save document
 pair IDs, full lexical counts, sparse differences and prediction arrays privately;
 publish only aggregates, input/source hashes and limitations. Do not call textual
 changes monetary surprises unless market expectations are independently observed.
+
+A supplementary `scripts/audit_fed_source_scope.py` compares frozen source/model-text
+fields without mutation. It preserves bare numeric table lines and reports
+normalization-sensitive counts privately plus aggregate scope evidence. Model-text
+token coverage is distinct from coverage of every original PDF appendix.

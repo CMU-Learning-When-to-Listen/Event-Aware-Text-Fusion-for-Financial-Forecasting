@@ -1,0 +1,1140 @@
+{
+  "analysis_policy": "No new fitting: supplemental full-v-prefix/Persistence/event-type analyses from the one saved validation prediction set; event-type groups descriptive and not selected candidates.",
+  "architectures": {
+    "EventMetadata": "EventMetadata",
+    "QwenFirst2048": "Qwen3-Embedding-0.6B(frozen)+none~First2048~Ridge",
+    "QwenFull": "Qwen3-Embedding-0.6B(frozen)+none~TokenWeightedPool~Ridge",
+    "TFIDF": "TFIDF+none~Pool~Ridge",
+    "TrainMedian": "TrainMedian"
+  },
+  "audit": {
+    "alphas": [
+      1.0,
+      100.0,
+      10000.0
+    ],
+    "candidate_names": [
+      "TrainMedian",
+      "EventMetadata",
+      "TFIDF",
+      "QwenFirst2048",
+      "QwenFull"
+    ],
+    "cross_split_shared_price_bars": 0,
+    "endpoint_audit": {
+      "calendar": "XNYS",
+      "cross_split_shared_bars": 0,
+      "exchange_calendars_version": "4.13.3",
+      "input_sha256": {
+        "alignment": "0ab047bf9f918d798bd1c4f4eac8c6d59e0317c8d36fcb25c81a6801cfee0270",
+        "catalog": "56157fe018beeba6f051f765e0f9d6763e839324b9d95ebbf49f15ec47c9d939",
+        "prices": "6a873b1d72d27f9188c6bf12acb756775916be8ed9ff42d9e9dd98028f68de2a"
+      },
+      "splits": {
+        "train": {
+          "dates": 787,
+          "distinct_instants": 929,
+          "eligible_rows": 978,
+          "excluded": {
+            "outside_xnys_session": 35
+          },
+          "main_input_rows": 1013
+        },
+        "val": {
+          "dates": 165,
+          "distinct_instants": 192,
+          "eligible_rows": 207,
+          "excluded": {
+            "outside_xnys_session": 8
+          },
+          "main_input_rows": 215
+        }
+      }
+    },
+    "environment": {
+      "numpy": "1.24.3",
+      "pandas": "2.1.4",
+      "sklearn": "1.8.0"
+    },
+    "folds": {
+      "date_blocks": [
+        [
+          "2008-01-30",
+          "2013-01-30",
+          42
+        ],
+        [
+          "2013-03-20",
+          "2016-11-02",
+          41
+        ],
+        [
+          "2016-12-14",
+          "2018-05-23",
+          41
+        ],
+        [
+          "2018-06-13",
+          "2019-05-20",
+          41
+        ]
+      ],
+      "folds": [
+        {
+          "cross_fold_shared_bars": 0,
+          "development_docs": 42,
+          "development_first_date": "2013-03-20",
+          "development_instants": 41,
+          "development_last_date": "2016-11-02",
+          "fit_docs": 42,
+          "fit_docs_before_purge": 42,
+          "fit_instants": 42,
+          "fit_last_date": "2013-01-30",
+          "fold": 1,
+          "purged_event_ids": []
+        },
+        {
+          "cross_fold_shared_bars": 0,
+          "development_docs": 45,
+          "development_first_date": "2016-12-14",
+          "development_instants": 42,
+          "development_last_date": "2018-05-23",
+          "fit_docs": 84,
+          "fit_docs_before_purge": 84,
+          "fit_instants": 83,
+          "fit_last_date": "2016-11-02",
+          "fold": 2,
+          "purged_event_ids": []
+        },
+        {
+          "cross_fold_shared_bars": 0,
+          "development_docs": 42,
+          "development_first_date": "2018-06-13",
+          "development_instants": 42,
+          "development_last_date": "2019-05-20",
+          "fit_docs": 129,
+          "fit_docs_before_purge": 129,
+          "fit_instants": 125,
+          "fit_last_date": "2018-05-23",
+          "fold": 3,
+          "purged_event_ids": []
+        }
+      ]
+    },
+    "full_pooling": "Token-count-weighted mean of normalized chunk embeddings, then L2 normalize",
+    "horizons_minutes": [
+      20,
+      30
+    ],
+    "inputs": {
+      "alignment_sha256": "0ab047bf9f918d798bd1c4f4eac8c6d59e0317c8d36fcb25c81a6801cfee0270",
+      "catalog_sha256": "56157fe018beeba6f051f765e0f9d6763e839324b9d95ebbf49f15ec47c9d939",
+      "legacy_validation_zip_sha256": "30b959eb9cb40eeae6fd6fa02aba4ed9e3c6bf9635920612b7a161d5cbd22ec4",
+      "prices_sha256": "6a873b1d72d27f9188c6bf12acb756775916be8ed9ff42d9e9dd98028f68de2a",
+      "qwen_npz_sha256": {
+        "train": "58efc8a8667e82f92c721c0ffc307cd8bb4d129136046185cf5d3d709f1cc0c6",
+        "val": "7b19c7a2d8a247954847f31dc3844bd671487907c5353a1e96605a05a1ac96d3"
+      },
+      "text_jsonl_sha256": {
+        "train": "7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc5760",
+        "val": "b2e52208741d3b1a4f32d55e5cd06292b275eaa92028b81b1d4aff8abd0495be"
+      }
+    },
+    "legacy_validation_targets_eventwise_allclose": {
+      "atol_bp": 1e-11,
+      "event_ids_exact": true,
+      "max_absolute_difference_bp": 7.105427357601002e-15,
+      "rtol": 0
+    },
+    "metadata_plan_sha256": "9ba078ff8385c08f60722300f302051b49ec9e78a1c590910605b0dd2604a2f0",
+    "numeric_price_upper_bar_start": "2021-08-18 14:30:00",
+    "numeric_prices_after_bound_parsed": false,
+    "objective": "Weighted squared error with Ridge L2; alpha selected on mean endpoint MAE",
+    "qwen_model": {
+      "aggregate_sha256": "e5a12e1dea066f86db507c936b9bdea489cf64223f2e4865e786c9684de61896",
+      "id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+    },
+    "run_id": "fed-text-information-v1",
+    "selection": "Train-only three expanding date-grouped full-support-purged folds; pooled instant-weighted MAE",
+    "source_sha256": {
+      "scripts/run_fed_text_information.py": "d8c9827f99af715b99ce79251adb41f911e58c75f0260167d533662b26816378"
+    },
+    "splits": {
+      "train": {
+        "dates": 165,
+        "documents": 171,
+        "instants": 167,
+        "target_sha256": "4bbab3b0f564f903687e3eede285d09f9037c5671dfc249ec4dbb2df0467f0b3",
+        "types": {
+          "fed_board_monetary_release": 10,
+          "fed_speech": 46,
+          "fed_testimony": 1,
+          "fomc_minutes": 27,
+          "fomc_statement": 87
+        }
+      },
+      "val": {
+        "dates": 125,
+        "documents": 149,
+        "instants": 139,
+        "target_sha256": "ce4d867823d857019b9b84e4dc52bf045b500bc641c21376f7600f05c3b0153d",
+        "types": {
+          "fed_board_monetary_release": 33,
+          "fed_speech": 76,
+          "fed_testimony": 11,
+          "fomc_minutes": 11,
+          "fomc_statement": 18
+        }
+      }
+    },
+    "test_labels_constructed": false,
+    "validation_role": "Reused exploratory development validation; fixed candidates evaluated once"
+  },
+  "audit_sha256": "f5e3e8cab1b6f0ab506bd06575c7907bde99036fc3d8df0f2faf2bae57c5c003",
+  "code_commit": "5288e66ce5826123e9f3abc754947a17bd4cc99d",
+  "event_type_descriptive": {
+    "fed_board_monetary_release": {
+      "dates": 31,
+      "documents": 33,
+      "instants": 31,
+      "metrics": {
+        "EventMetadata": {
+          "mae_by_horizon_bp": {
+            "20": 18.108319359636216,
+            "30": 27.894216966146555
+          },
+          "mean_mae_bp": 23.001268162891385
+        },
+        "Persistence": {
+          "mae_by_horizon_bp": {
+            "20": 18.13370901115355,
+            "30": 27.888549865329363
+          },
+          "mean_mae_bp": 23.011129438241454
+        },
+        "QwenFirst2048": {
+          "mae_by_horizon_bp": {
+            "20": 17.958154933949185,
+            "30": 27.588430720408184
+          },
+          "mean_mae_bp": 22.773292827178686
+        },
+        "QwenFull": {
+          "mae_by_horizon_bp": {
+            "20": 17.83976275994065,
+            "30": 27.59924916011945
+          },
+          "mean_mae_bp": 22.719505960030048
+        },
+        "TFIDF": {
+          "mae_by_horizon_bp": {
+            "20": 18.10821679098206,
+            "30": 27.898286566746975
+          },
+          "mean_mae_bp": 23.003251678864515
+        },
+        "TrainMedian": {
+          "mae_by_horizon_bp": {
+            "20": 18.126864548933856,
+            "30": 27.903343681553004
+          },
+          "mean_mae_bp": 23.01510411524343
+        }
+      }
+    },
+    "fed_speech": {
+      "dates": 71,
+      "documents": 76,
+      "instants": 75,
+      "metrics": {
+        "EventMetadata": {
+          "mae_by_horizon_bp": {
+            "20": 14.6767265769252,
+            "30": 18.069705044368664
+          },
+          "mean_mae_bp": 16.373215810646933
+        },
+        "Persistence": {
+          "mae_by_horizon_bp": {
+            "20": 14.66496596889322,
+            "30": 18.08665110540514
+          },
+          "mean_mae_bp": 16.37580853714918
+        },
+        "QwenFirst2048": {
+          "mae_by_horizon_bp": {
+            "20": 14.504858512572401,
+            "30": 18.218193472951715
+          },
+          "mean_mae_bp": 16.361525992762058
+        },
+        "QwenFull": {
+          "mae_by_horizon_bp": {
+            "20": 14.553071703585804,
+            "30": 18.399390429621494
+          },
+          "mean_mae_bp": 16.47623106660365
+        },
+        "TFIDF": {
+          "mae_by_horizon_bp": {
+            "20": 14.67658468308525,
+            "30": 18.070415245619202
+          },
+          "mean_mae_bp": 16.373499964352227
+        },
+        "TrainMedian": {
+          "mae_by_horizon_bp": {
+            "20": 14.662136924509083,
+            "30": 18.074000195510628
+          },
+          "mean_mae_bp": 16.368068560009856
+        }
+      }
+    },
+    "fed_testimony": {
+      "dates": 11,
+      "documents": 11,
+      "instants": 11,
+      "metrics": {
+        "EventMetadata": {
+          "mae_by_horizon_bp": {
+            "20": 11.044633051259542,
+            "30": 14.936403513289166
+          },
+          "mean_mae_bp": 12.990518282274355
+        },
+        "Persistence": {
+          "mae_by_horizon_bp": {
+            "20": 11.318369045756235,
+            "30": 15.42461034912242
+          },
+          "mean_mae_bp": 13.371489697439326
+        },
+        "QwenFirst2048": {
+          "mae_by_horizon_bp": {
+            "20": 11.603067313928836,
+            "30": 15.037542545119281
+          },
+          "mean_mae_bp": 13.32030492952406
+        },
+        "QwenFull": {
+          "mae_by_horizon_bp": {
+            "20": 11.357368873746706,
+            "30": 15.476381382582945
+          },
+          "mean_mae_bp": 13.416875128164826
+        },
+        "TFIDF": {
+          "mae_by_horizon_bp": {
+            "20": 11.039898519364103,
+            "30": 14.925617742026514
+          },
+          "mean_mae_bp": 12.98275813069531
+        },
+        "TrainMedian": {
+          "mae_by_horizon_bp": {
+            "20": 11.299080106773447,
+            "30": 14.858239693514351
+          },
+          "mean_mae_bp": 13.078659900143899
+        }
+      }
+    },
+    "fomc_minutes": {
+      "dates": 11,
+      "documents": 11,
+      "instants": 11,
+      "metrics": {
+        "EventMetadata": {
+          "mae_by_horizon_bp": {
+            "20": 23.727431550421105,
+            "30": 22.060356108044456
+          },
+          "mean_mae_bp": 22.89389382923278
+        },
+        "Persistence": {
+          "mae_by_horizon_bp": {
+            "20": 23.81881464958046,
+            "30": 22.157973038986952
+          },
+          "mean_mae_bp": 22.988393844283706
+        },
+        "QwenFirst2048": {
+          "mae_by_horizon_bp": {
+            "20": 24.3968940857883,
+            "30": 22.69234553263198
+          },
+          "mean_mae_bp": 23.54461980921014
+        },
+        "QwenFull": {
+          "mae_by_horizon_bp": {
+            "20": 23.94680323112094,
+            "30": 22.349869293494006
+          },
+          "mean_mae_bp": 23.148336262307474
+        },
+        "TFIDF": {
+          "mae_by_horizon_bp": {
+            "20": 23.726095616897553,
+            "30": 22.058086913711975
+          },
+          "mean_mae_bp": 22.892091265304764
+        },
+        "TrainMedian": {
+          "mae_by_horizon_bp": {
+            "20": 23.812385003252867,
+            "30": 22.04308434967207
+          },
+          "mean_mae_bp": 22.92773467646247
+        }
+      }
+    },
+    "fomc_statement": {
+      "dates": 18,
+      "documents": 18,
+      "instants": 18,
+      "metrics": {
+        "EventMetadata": {
+          "mae_by_horizon_bp": {
+            "20": 15.829681793525825,
+            "30": 19.310405323452468
+          },
+          "mean_mae_bp": 17.570043558489147
+        },
+        "Persistence": {
+          "mae_by_horizon_bp": {
+            "20": 15.902223399223528,
+            "30": 19.185977107569407
+          },
+          "mean_mae_bp": 17.54410025339647
+        },
+        "QwenFirst2048": {
+          "mae_by_horizon_bp": {
+            "20": 15.54351131029182,
+            "30": 20.24687909471332
+          },
+          "mean_mae_bp": 17.89519520250257
+        },
+        "QwenFull": {
+          "mae_by_horizon_bp": {
+            "20": 15.645874293429504,
+            "30": 20.155068259635687
+          },
+          "mean_mae_bp": 17.900471276532596
+        },
+        "TFIDF": {
+          "mae_by_horizon_bp": {
+            "20": 15.82843542312401,
+            "30": 19.308832215120617
+          },
+          "mean_mae_bp": 17.56863381912231
+        },
+        "TrainMedian": {
+          "mae_by_horizon_bp": {
+            "20": 15.894364942600909,
+            "30": 19.326396616732037
+          },
+          "mean_mae_bp": 17.61038077966647
+        }
+      }
+    }
+  },
+  "full_vs_first2048": {
+    "10": {
+      "ci95_bp": [
+        -0.27998684900053583,
+        0.23714429199542122
+      ],
+      "date_block_length": 10,
+      "gain_bp": -0.02015508754055212,
+      "resamples": 2000
+    },
+    "5": {
+      "ci95_bp": [
+        -0.2960816164908829,
+        0.23130711351091912
+      ],
+      "date_block_length": 5,
+      "gain_bp": -0.02015508754055212,
+      "resamples": 2000
+    }
+  },
+  "gains_over_metadata": {
+    "QwenFirst2048": {
+      "10": {
+        "ci95_bp": [
+          -0.5124813370942288,
+          0.3150972912537011
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.0885189328612051,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.5282472491801165,
+          0.33282145875254965
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.0885189328612051,
+        "resamples": 2000
+      }
+    },
+    "QwenFull": {
+      "10": {
+        "ci95_bp": [
+          -0.7079797498256074,
+          0.47584780771738844
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.10867402040175721,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.6967504495382342,
+          0.44592664410338506
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.10867402040175721,
+        "resamples": 2000
+      }
+    },
+    "TFIDF": {
+      "10": {
+        "ci95_bp": [
+          -0.003116929591719429,
+          0.003931372391091397
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.0002646869506254411,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.0032650532120390573,
+          0.003920352347496535
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.0002646869506254411,
+        "resamples": 2000
+      }
+    }
+  },
+  "gains_over_persistence": {
+    "EventMetadata": {
+      "10": {
+        "ci95_bp": [
+          -0.1289079006388745,
+          0.18814561308185493
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.0255368491772103,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.1500493336668093,
+          0.19648037530209395
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.0255368491772103,
+        "resamples": 2000
+      }
+    },
+    "QwenFirst2048": {
+      "10": {
+        "ci95_bp": [
+          -0.4167094965746747,
+          0.277214252358718
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.06298208368399484,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.39987257731458087,
+          0.2843531647102783
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.06298208368399484,
+        "resamples": 2000
+      }
+    },
+    "QwenFull": {
+      "10": {
+        "ci95_bp": [
+          -0.5877665043078045,
+          0.4213605035485928
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.08313717122454692,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.5595395200184045,
+          0.38080771467563873
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.08313717122454692,
+        "resamples": 2000
+      }
+    },
+    "TFIDF": {
+      "10": {
+        "ci95_bp": [
+          -0.13122790583395638,
+          0.19212554342222316
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.025801536127835714,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.1533197700175481,
+          0.19952660272701078
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.025801536127835714,
+        "resamples": 2000
+      }
+    },
+    "TrainMedian": {
+      "10": {
+        "ci95_bp": [
+          -0.08665067531339932,
+          0.12960547823911514
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.01737147831780316,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.09871462542441574,
+          0.1351287810788447
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.01737147831780316,
+        "resamples": 2000
+      }
+    }
+  },
+  "gains_over_train_median": {
+    "EventMetadata": {
+      "10": {
+        "ci95_bp": [
+          -0.04755569469829513,
+          0.06619719154710713
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.008165370859407139,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.05863322490310199,
+          0.07117696970208408
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.008165370859407139,
+        "resamples": 2000
+      }
+    },
+    "QwenFirst2048": {
+      "10": {
+        "ci95_bp": [
+          -0.4879894578305875,
+          0.30150828428113935
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.0803535620017979,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.4837919544385406,
+          0.3191958374686564
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.0803535620017979,
+        "resamples": 2000
+      }
+    },
+    "QwenFull": {
+      "10": {
+        "ci95_bp": [
+          -0.6685688573145029,
+          0.4651391812646659
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.10050864954235006,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.6543786931841776,
+          0.4295442069947584
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.10050864954235006,
+        "resamples": 2000
+      }
+    },
+    "TFIDF": {
+      "10": {
+        "ci95_bp": [
+          -0.04952262125907925,
+          0.06921789146351538
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.008430057810032587,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.061968131331274025,
+          0.07389859038344705
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.008430057810032587,
+        "resamples": 2000
+      }
+    }
+  },
+  "limitations": [
+    "Original validation has been reused; all findings exploratory.",
+    "Squared-error fit differs from MAE selection and does not establish median-optimal performance.",
+    "Small, temporally shifted event-type composition; modern encoder pretraining may contain later knowledge.",
+    "Token chunks are not recovered original paragraphs; weighted pooling loses document order.",
+    "Intervals condition on fixed candidate selection; no multiplicity adjustment.",
+    "Price+metadata and joint models are separate pending comparisons."
+  ],
+  "run_id": "fed-text-information-v1",
+  "selected_alpha": {
+    "EventMetadata": 10000.0,
+    "QwenFirst2048": 10000.0,
+    "QwenFull": 10000.0,
+    "TFIDF": 10000.0,
+    "TrainMedian": 0.0
+  },
+  "selection": {
+    "EventMetadata": [
+      {
+        "alpha": 1.0,
+        "folds": [
+          {
+            "mae_by_horizon_bp": {
+              "20": 27.27396264881483,
+              "30": 26.349700617398124
+            },
+            "mean_mae_bp": 26.81183163310648
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 14.11941397364498,
+              "30": 18.814053234819625
+            },
+            "mean_mae_bp": 16.466733604232303
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 13.681604328652222,
+              "30": 20.16763716716085
+            },
+            "mean_mae_bp": 16.924620747906538
+          }
+        ],
+        "pooled_mean_mae_bp": 20.013775837977576
+      },
+      {
+        "alpha": 100.0,
+        "folds": [
+          {
+            "mae_by_horizon_bp": {
+              "20": 21.64461793036872,
+              "30": 22.716351382118948
+            },
+            "mean_mae_bp": 22.180484656243834
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 11.933294325973524,
+              "30": 10.927437668121996
+            },
+            "mean_mae_bp": 11.43036599704776
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 11.772041305678158,
+              "30": 15.641234915449965
+            },
+            "mean_mae_bp": 13.706638110564061
+          }
+        ],
+        "pooled_mean_mae_bp": 15.721232347405548
+      },
+      {
+        "alpha": 10000.0,
+        "folds": [
+          {
+            "mae_by_horizon_bp": {
+              "20": 21.411191283387154,
+              "30": 22.521761098737183
+            },
+            "mean_mae_bp": 21.96647619106217
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 12.007415807071384,
+              "30": 11.035912152053717
+            },
+            "mean_mae_bp": 11.52166397956255
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 11.808661207839714,
+              "30": 15.04481447746007
+            },
+            "mean_mae_bp": 13.426737842649892
+          }
+        ],
+        "pooled_mean_mae_bp": 15.587667202931772
+      }
+    ],
+    "QwenFirst2048": [
+      {
+        "alpha": 1.0,
+        "folds": [
+          {
+            "mae_by_horizon_bp": {
+              "20": 59.07801047427124,
+              "30": 64.27199404622083
+            },
+            "mean_mae_bp": 61.67500226024603
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 89.65942688772654,
+              "30": 70.93759678502768
+            },
+            "mean_mae_bp": 80.29851183637712
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 66.88063403856634,
+              "30": 68.11021057629864
+            },
+            "mean_mae_bp": 67.49542230743249
+          }
+        ],
+        "pooled_mean_mae_bp": 69.88816261368073
+      },
+      {
+        "alpha": 100.0,
+        "folds": [
+          {
+            "mae_by_horizon_bp": {
+              "20": 37.72819754440776,
+              "30": 44.50742497253255
+            },
+            "mean_mae_bp": 41.117811258470155
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 32.307293622146894,
+              "30": 31.477380154389493
+            },
+            "mean_mae_bp": 31.892336888268193
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 18.64068776468169,
+              "30": 23.841185509230293
+            },
+            "mean_mae_bp": 21.240936636955993
+          }
+        ],
+        "pooled_mean_mae_bp": 31.339421997253535
+      },
+      {
+        "alpha": 10000.0,
+        "folds": [
+          {
+            "mae_by_horizon_bp": {
+              "20": 22.96601896656133,
+              "30": 24.500603673039393
+            },
+            "mean_mae_bp": 23.73331131980036
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 12.278470875426784,
+              "30": 11.424391216440771
+            },
+            "mean_mae_bp": 11.851431045933777
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 11.613073054166742,
+              "30": 16.205153782583462
+            },
+            "mean_mae_bp": 13.909113418375103
+          }
+        ],
+        "pooled_mean_mae_bp": 16.440069052902306
+      }
+    ],
+    "QwenFull": [
+      {
+        "alpha": 1.0,
+        "folds": [
+          {
+            "mae_by_horizon_bp": {
+              "20": 52.54492931380503,
+              "30": 54.4685996584221
+            },
+            "mean_mae_bp": 53.50676448611357
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 79.3297883344628,
+              "30": 64.47322065414932
+            },
+            "mean_mae_bp": 71.90150449430607
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 77.5228171703825,
+              "30": 63.674478414666886
+            },
+            "mean_mae_bp": 70.59864779252469
+          }
+        ],
+        "pooled_mean_mae_bp": 65.43026991982039
+      },
+      {
+        "alpha": 100.0,
+        "folds": [
+          {
+            "mae_by_horizon_bp": {
+              "20": 33.97660232919558,
+              "30": 36.63892878743265
+            },
+            "mean_mae_bp": 35.30776555831412
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 31.327730169026857,
+              "30": 27.873178575364335
+            },
+            "mean_mae_bp": 29.600454372195596
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 21.0595010443183,
+              "30": 25.518541200170386
+            },
+            "mean_mae_bp": 23.289021122244343
+          }
+        ],
+        "pooled_mean_mae_bp": 29.351810869258852
+      },
+      {
+        "alpha": 10000.0,
+        "folds": [
+          {
+            "mae_by_horizon_bp": {
+              "20": 22.874584934711656,
+              "30": 24.51424099597818
+            },
+            "mean_mae_bp": 23.694412965344917
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 12.563979148605938,
+              "30": 12.419017844792014
+            },
+            "mean_mae_bp": 12.491498496698977
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 11.850933427171933,
+              "30": 16.644248629889752
+            },
+            "mean_mae_bp": 14.247591028530842
+          }
+        ],
+        "pooled_mean_mae_bp": 16.756101533110353
+      }
+    ],
+    "TFIDF": [
+      {
+        "alpha": 1.0,
+        "folds": [
+          {
+            "mae_by_horizon_bp": {
+              "20": 22.562524922889345,
+              "30": 25.18019119986253
+            },
+            "mean_mae_bp": 23.871358061375936
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 12.705506902714742,
+              "30": 11.534089059760745
+            },
+            "mean_mae_bp": 12.119797981237744
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 13.094035716631314,
+              "30": 17.803277289301857
+            },
+            "mean_mae_bp": 15.448656502966585
+          }
+        ],
+        "pooled_mean_mae_bp": 17.09280615082396
+      },
+      {
+        "alpha": 100.0,
+        "folds": [
+          {
+            "mae_by_horizon_bp": {
+              "20": 21.452029562806175,
+              "30": 22.610351436698522
+            },
+            "mean_mae_bp": 22.03119049975235
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 11.997283363188151,
+              "30": 10.964838376448721
+            },
+            "mean_mae_bp": 11.481060869818435
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 11.799274924150046,
+              "30": 15.09547527739356
+            },
+            "mean_mae_bp": 13.447375100771803
+          }
+        ],
+        "pooled_mean_mae_bp": 15.602184970037092
+      },
+      {
+        "alpha": 10000.0,
+        "folds": [
+          {
+            "mae_by_horizon_bp": {
+              "20": 21.409073757578962,
+              "30": 22.520781430116028
+            },
+            "mean_mae_bp": 21.964927593847495
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 12.008150760978484,
+              "30": 11.039726172966043
+            },
+            "mean_mae_bp": 11.523938466972265
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 11.810261379724997,
+              "30": 15.038638699714145
+            },
+            "mean_mae_bp": 13.42445003971957
+          }
+        ],
+        "pooled_mean_mae_bp": 15.587154789030436
+      }
+    ],
+    "TrainMedian": [
+      {
+        "alpha": 0.0,
+        "folds": [
+          {
+            "mae_by_horizon_bp": {
+              "20": 22.370657336902305,
+              "30": 23.107435627053057
+            },
+            "mean_mae_bp": 22.73904648197768
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 11.549282253683314,
+              "30": 11.668778980791712
+            },
+            "mean_mae_bp": 11.609030617237513
+          },
+          {
+            "mae_by_horizon_bp": {
+              "20": 12.003790204858225,
+              "30": 14.903172274419546
+            },
+            "mean_mae_bp": 13.453481239638887
+          }
+        ],
+        "pooled_mean_mae_bp": 15.87941122999915
+      }
+    ]
+  },
+  "selection_at_grid_upper_boundary": {
+    "EventMetadata": true,
+    "QwenFirst2048": true,
+    "QwenFull": true,
+    "TFIDF": true
+  },
+  "test_labels_constructed": false,
+  "validation": {
+    "EventMetadata": {
+      "mae_by_horizon_bp": {
+        "20": 16.13377516551907,
+        "30": 20.453995960417974
+      },
+      "mean_mae_bp": 18.29388556296852
+    },
+    "Persistence": {
+      "mae_by_horizon_bp": {
+        "20": 16.154602195499855,
+        "30": 20.48424262879159
+      },
+      "mean_mae_bp": 18.319422412145723
+    },
+    "QwenFirst2048": {
+      "mae_by_horizon_bp": {
+        "20": 16.093164891312917,
+        "30": 20.67164410034651
+      },
+      "mean_mae_bp": 18.38240449582971
+    },
+    "QwenFull": {
+      "mae_by_horizon_bp": {
+        "20": 16.051459189647684,
+        "30": 20.753659977092855
+      },
+      "mean_mae_bp": 18.40255958337027
+    },
+    "TFIDF": {
+      "mae_by_horizon_bp": {
+        "20": 16.133166502622366,
+        "30": 20.45407524941343
+      },
+      "mean_mae_bp": 18.293620876017897
+    },
+    "TrainMedian": {
+      "mae_by_horizon_bp": {
+        "20": 16.15002280710827,
+        "30": 20.4540790605476
+      },
+      "mean_mae_bp": 18.302050933827935
+    }
+  },
+  "validation_evaluations": 1
+}

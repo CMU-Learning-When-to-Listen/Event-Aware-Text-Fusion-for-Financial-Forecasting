@@ -1,7 +1,10 @@
 # Fixed observed-price features and aligned tree loss
 
-Owner Nicole. **Prepared; not trained or scored.** Source runner
-`scripts/run_calendar_price_features.py`; execution awaits internal review.
+Owner Nicole. **Completed November28,2026**, source
+`2d12173bb12eb4014d41bce377178e90e80b544e`, exit0.
+See the [verified result](../../results/calendar-price-features-v1/summary.md).
+Source runner `scripts/run_calendar_price_features.py`; fixed definitions were
+reviewed before training and the single development score pass.
 This is C02's first bounded package. It preserves the35 observed bars and
 the exact DEC cohort `SPX-PX6-CAL-GRID5-DEC-v1`. No new price period, longer
 history, changed anchor or changed target is introduced.
@@ -53,7 +56,8 @@ in basis points. The original140 features are retained as an unchanged prefix.
 
 The feature API accepts only history `[N,4,35]`,35 availability offsets ending
 at0, and anchor times. Future offsets, nonfinite inputs, inconsistent shapes,
-and non-session decisions fail. No target is accepted. StandardScaler is fitted
+and decisions outside weekday regular-hour bounds fail. The upstream strict
+calendar loader enforces actual sessions. No target is accepted. StandardScaler is fitted
 only on fit and reused for select and score, matching the prior GBDT pipeline.
 No evaluation statistics determine transforms or feature thresholds.
 

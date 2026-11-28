@@ -1,6 +1,8 @@
 # Fixed text and metadata references on the existing Fed development cohort
 
-Owner Nicole. Status: implementation/audit, not a completed forecasting result.
+Owner Nicole. Status: completed bounded diagnostic; [result](../../results/fed-text-information-v1/summary.md).
+Runtime source `5288e66ce5826123e9f3abc754947a17bd4cc99d`; reviewed audit SHA256
+`f5e3e8cab1b6f0ab506bd06575c7907bde99036fc3d8df0f2faf2bae57c5c003`.
 Question: do low-capacity text representations improve the existing +20/+30-minute
 return task beyond fixed training medians and known event schedule/category?
 This is a bounded D03/D05 diagnostic. Price+metadata and fusion are later comparisons.

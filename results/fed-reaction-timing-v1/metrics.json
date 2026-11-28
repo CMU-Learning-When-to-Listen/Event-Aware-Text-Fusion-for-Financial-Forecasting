@@ -1,0 +1,314 @@
+{
+  "audit": {
+    "clock_limitation": "ET bar-start inferred, not vendor-confirmed; five-minute closes cannot isolate instantaneous reaction",
+    "code_commit": "3dd46087a826c6f7c01ca05c4c85142353df369f",
+    "cohort_id": "FED-PXTX-ALL-REL5-v2",
+    "descriptive_only": true,
+    "future_definition": "Original endpoint cumulative Close return from decision origin Close to+20/+30min",
+    "grouping": "fixed all and event-type; total weight1 per release instant within group",
+    "input_sha256": {
+      "alignment": "0ab047bf9f918d798bd1c4f4eac8c6d59e0317c8d36fcb25c81a6801cfee0270",
+      "forecast_audit": "f5e3e8cab1b6f0ab506bd06575c7907bde99036fc3d8df0f2faf2bae57c5c003",
+      "legacy_validation_zip": "30b959eb9cb40eeae6fd6fa02aba4ed9e3c6bf9635920612b7a161d5cbd22ec4",
+      "prices": "6a873b1d72d27f9188c6bf12acb756775916be8ed9ff42d9e9dd98028f68de2a",
+      "train_jsonl": "7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc5760",
+      "val_jsonl": "b2e52208741d3b1a4f32d55e5cd06292b275eaa92028b81b1d4aff8abd0495be"
+    },
+    "market_test_scored": false,
+    "numeric_price_upper_bar_start": "2021-08-18 14:30:00",
+    "outcome_selection": false,
+    "price_values_parsed_during_metadata_audit": false,
+    "primary_eligibility": "Release on5min grid; market and market-5min bars exist, same actual XNYS session and exactly5min apart",
+    "reaction_definition": "10000 log(Close[market bar]/Close[market-5min bar]); market bar ends at decision=market+5min",
+    "run_id": "fed-reaction-timing-v1",
+    "source_sha256": {
+      "scripts/audit_fed_reaction_timing.py": "3dbddb5faae48031375eb28d40a4983f223fcf982ce866a003d7fb95c9b24398"
+    },
+    "splits": {
+      "train": {
+        "documents": 171,
+        "eligible_dates": 163,
+        "eligible_documents": 168,
+        "eligible_instants": 164,
+        "status_counts": {
+          "eligible": 168,
+          "reaction_or_previous_bar_outside_session": 3
+        },
+        "status_counts_by_type": {
+          "fed_board_monetary_release": {
+            "eligible": 10
+          },
+          "fed_speech": {
+            "eligible": 43,
+            "reaction_or_previous_bar_outside_session": 3
+          },
+          "fed_testimony": {
+            "eligible": 1
+          },
+          "fomc_minutes": {
+            "eligible": 27
+          },
+          "fomc_statement": {
+            "eligible": 87
+          }
+        }
+      },
+      "val": {
+        "documents": 149,
+        "eligible_dates": 123,
+        "eligible_documents": 147,
+        "eligible_instants": 137,
+        "status_counts": {
+          "eligible": 147,
+          "reaction_or_previous_bar_outside_session": 2
+        },
+        "status_counts_by_type": {
+          "fed_board_monetary_release": {
+            "eligible": 32,
+            "reaction_or_previous_bar_outside_session": 1
+          },
+          "fed_speech": {
+            "eligible": 75,
+            "reaction_or_previous_bar_outside_session": 1
+          },
+          "fed_testimony": {
+            "eligible": 11
+          },
+          "fomc_minutes": {
+            "eligible": 11
+          },
+          "fomc_statement": {
+            "eligible": 18
+          }
+        }
+      }
+    }
+  },
+  "endpoint_audit": {
+    "calendar": "XNYS",
+    "cross_split_shared_bars": 0,
+    "exchange_calendars_version": "4.13.3",
+    "input_sha256": {
+      "alignment": "0ab047bf9f918d798bd1c4f4eac8c6d59e0317c8d36fcb25c81a6801cfee0270",
+      "catalog": "56157fe018beeba6f051f765e0f9d6763e839324b9d95ebbf49f15ec47c9d939",
+      "prices": "6a873b1d72d27f9188c6bf12acb756775916be8ed9ff42d9e9dd98028f68de2a"
+    },
+    "splits": {
+      "train": {
+        "dates": 787,
+        "distinct_instants": 929,
+        "eligible_rows": 978,
+        "excluded": {
+          "outside_xnys_session": 35
+        },
+        "main_input_rows": 1013
+      },
+      "val": {
+        "dates": 165,
+        "distinct_instants": 192,
+        "eligible_rows": 207,
+        "excluded": {
+          "outside_xnys_session": 8
+        },
+        "main_input_rows": 215
+      }
+    }
+  },
+  "legacy_val_eventwise_target_max_abs_difference_bp": 7.105427357601002e-15,
+  "legacy_val_target_tolerance_bp": 1e-11,
+  "limitations": [
+    "Initial response and future return share the decision Close; correlations can reflect shared measurement error/mechanical effects.",
+    "No correlation is a causal, trading or forecast-performance claim.",
+    "Overlapping windows and dates remain dependent; event-type groups descriptive, no selected subgroup.",
+    "Only initial5min response is measured; not instantaneous announcement surprise.",
+    "Reused historical train/validation; no new independent confirmation."
+  ],
+  "market_test_scored": false,
+  "run_id": "fed-reaction-timing-v1",
+  "splits": {
+    "train": {
+      "all": {
+        "dates": 163,
+        "documents": 168,
+        "future_mean_abs_bp": {
+          "20": 22.119611586290304,
+          "30": 23.752923293990754
+        },
+        "initial_reaction_mean_abs_bp": 15.34497954192629,
+        "initial_reaction_median_abs_bp": 7.543135372456024,
+        "instants": 164,
+        "signed_reaction_future_correlation": {
+          "20": -0.0291973811793684,
+          "30": 0.06853231534646621
+        }
+      },
+      "fed_board_monetary_release": {
+        "dates": 10,
+        "documents": 10,
+        "future_mean_abs_bp": {
+          "20": 24.43011636185249,
+          "30": 37.7611854495356
+        },
+        "initial_reaction_mean_abs_bp": 9.566432099445391,
+        "initial_reaction_median_abs_bp": 4.162230740544838,
+        "instants": 10,
+        "signed_reaction_future_correlation": {
+          "20": -0.5624032336190417,
+          "30": -0.38776076612653027
+        }
+      },
+      "fed_speech": {
+        "dates": 43,
+        "documents": 43,
+        "future_mean_abs_bp": {
+          "20": 10.456960074370997,
+          "30": 13.330295396649507
+        },
+        "initial_reaction_mean_abs_bp": 6.392964556015883,
+        "initial_reaction_median_abs_bp": 4.572300937052535,
+        "instants": 43,
+        "signed_reaction_future_correlation": {
+          "20": 0.21741087297469547,
+          "30": 0.21013765738657808
+        }
+      },
+      "fed_testimony": {
+        "dates": 1,
+        "documents": 1,
+        "future_mean_abs_bp": {
+          "20": 32.554850706212164,
+          "30": 32.481574796766466
+        },
+        "initial_reaction_mean_abs_bp": 11.97106648942648,
+        "initial_reaction_median_abs_bp": 11.97106648942648,
+        "instants": 1,
+        "signed_reaction_future_correlation": {
+          "20": null,
+          "30": null
+        }
+      },
+      "fomc_minutes": {
+        "dates": 27,
+        "documents": 27,
+        "future_mean_abs_bp": {
+          "20": 13.758195566566858,
+          "30": 12.469603718109207
+        },
+        "initial_reaction_mean_abs_bp": 10.229786537032503,
+        "initial_reaction_median_abs_bp": 7.543135372456024,
+        "instants": 27,
+        "signed_reaction_future_correlation": {
+          "20": 0.22495943307541494,
+          "30": 0.5915354525928065
+        }
+      },
+      "fomc_statement": {
+        "dates": 87,
+        "documents": 87,
+        "future_mean_abs_bp": {
+          "20": 30.15544977355077,
+          "30": 30.695097702094643
+        },
+        "initial_reaction_mean_abs_bp": 22.249612578048794,
+        "initial_reaction_median_abs_bp": 14.144051642134244,
+        "instants": 87,
+        "signed_reaction_future_correlation": {
+          "20": -0.07524676910390438,
+          "30": 0.025903170745742967
+        }
+      }
+    },
+    "val": {
+      "all": {
+        "dates": 123,
+        "documents": 147,
+        "future_mean_abs_bp": {
+          "20": 16.048693897385625,
+          "30": 20.40325917129564
+        },
+        "initial_reaction_mean_abs_bp": 11.465338982555199,
+        "initial_reaction_median_abs_bp": 6.032608015815748,
+        "instants": 137,
+        "signed_reaction_future_correlation": {
+          "20": 0.020308319188188324,
+          "30": -0.07809273384134266
+        }
+      },
+      "fed_board_monetary_release": {
+        "dates": 30,
+        "documents": 32,
+        "future_mean_abs_bp": {
+          "20": 17.352596189473722,
+          "30": 28.32634124655994
+        },
+        "initial_reaction_mean_abs_bp": 16.993875555733595,
+        "initial_reaction_median_abs_bp": 8.75867990340983,
+        "instants": 30,
+        "signed_reaction_future_correlation": {
+          "20": 0.42886493585968094,
+          "30": 0.2864391424410482
+        }
+      },
+      "fed_speech": {
+        "dates": 70,
+        "documents": 75,
+        "future_mean_abs_bp": {
+          "20": 14.792174325620147,
+          "30": 17.826897599990126
+        },
+        "initial_reaction_mean_abs_bp": 6.740498198986645,
+        "initial_reaction_median_abs_bp": 4.658929135183157,
+        "instants": 74,
+        "signed_reaction_future_correlation": {
+          "20": 0.21060171170783454,
+          "30": 0.07077466237777959
+        }
+      },
+      "fed_testimony": {
+        "dates": 11,
+        "documents": 11,
+        "future_mean_abs_bp": {
+          "20": 11.318369045756235,
+          "30": 15.42461034912242
+        },
+        "initial_reaction_mean_abs_bp": 8.827166398927151,
+        "initial_reaction_median_abs_bp": 6.136103021408952,
+        "instants": 11,
+        "signed_reaction_future_correlation": {
+          "20": 0.5585948715721635,
+          "30": 0.34122001755758047
+        }
+      },
+      "fomc_minutes": {
+        "dates": 11,
+        "documents": 11,
+        "future_mean_abs_bp": {
+          "20": 23.81881464958046,
+          "30": 22.15797303898695
+        },
+        "initial_reaction_mean_abs_bp": 10.505297747524208,
+        "initial_reaction_median_abs_bp": 6.822491059397605,
+        "instants": 11,
+        "signed_reaction_future_correlation": {
+          "20": -0.051438899135250064,
+          "30": 0.16956454491143774
+        }
+      },
+      "fomc_statement": {
+        "dates": 18,
+        "documents": 18,
+        "future_mean_abs_bp": {
+          "20": 15.902223399223525,
+          "30": 19.185977107569407
+        },
+        "initial_reaction_mean_abs_bp": 28.262172897771343,
+        "initial_reaction_median_abs_bp": 13.09504890409287,
+        "instants": 18,
+        "signed_reaction_future_correlation": {
+          "20": -0.5812676384346771,
+          "30": -0.7437981857011242
+        }
+      }
+    }
+  }
+}

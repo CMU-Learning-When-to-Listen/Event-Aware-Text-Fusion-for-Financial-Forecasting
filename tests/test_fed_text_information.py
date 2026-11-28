@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 from scripts.run_fed_text_information import (bounded_legacy_prices, date_folds,
-    full_embeddings, instant_weights, weighted_median, weighted_metrics, representations)
+    full_embeddings, instant_weights, weighted_median, weighted_metrics, representations, fit_predict)
 
 
 class FedTextInformationTests(unittest.TestCase):
@@ -48,6 +48,15 @@ class FedTextInformationTests(unittest.TestCase):
         dev = [{'model_text': 'uniqueheldoutword'}]
         _, v = representations('TFIDF', fit, dev, {}, {})
         self.assertEqual(v.nnz, 0)
+
+    def test_identical_extra_article_does_not_change_weighted_qwen_fit(self):
+        rows = [{'market_et': f'2020-01-{i + 1:02d} 14:00:00'} for i in range(4)]
+        x = np.array([[1., 3.], [2., 5.], [3., 7.], [4., 9.]])
+        y = np.array([[1.], [3.], [2.], [4.]])
+        first = fit_predict('QwenFull', 1., rows, rows, {'QwenFull': x}, {'QwenFull': x}, y)
+        second = fit_predict('QwenFull', 1., rows + [rows[0]], rows,
+            {'QwenFull': np.concatenate([x, x[:1]])}, {'QwenFull': x}, np.concatenate([y, y[:1]]))
+        np.testing.assert_allclose(first, second, rtol=0, atol=1e-8)
 
 
 if __name__ == '__main__':

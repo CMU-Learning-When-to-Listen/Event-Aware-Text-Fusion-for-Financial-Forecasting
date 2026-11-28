@@ -1,8 +1,10 @@
 # Fixed expanding chronological price references
 
-Owner Nicole. **Prepared; not fitted or scored.** Runner
-`scripts/run_calendar_expanding_price.py`. Metadata audit precedes internal
-review and training. This is the CPU portion of C03; Transformer expansion
+Owner Nicole. **Completed November28,2026**, source
+`3af6e48c9104b0c1d1f9707d39be4c02d862946c`, exit0.
+See the [verified result](../../results/calendar-price-expanding-v1/summary.md).
+Runner `scripts/run_calendar_expanding_price.py`. Metadata audit and internal
+review preceded training. This is the CPU portion of C03; Transformer expansion
 is a separate campaign.
 
 Question: do fixed price-reference recipes show consistent relative performance

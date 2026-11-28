@@ -1,0 +1,23 @@
+{
+  "id": "calendar-optimization-v1",
+  "title": "Fixed batch, learning-rate and loss comparison",
+  "owner": "Nicole",
+  "kind": "Experiment",
+  "status": "planned",
+  "question": "Can a bounded optimization recipe improve temporal price MAE beyond the fixed train median?",
+  "configuration": "Seven fixed candidates including one reused reference; DEC calendar cohort,128d/four layers; fit pre2016/select2016\u201317 only; six new fits at most.",
+  "finding": "Implementation, four focused checks and real-input audit completed. Not submitted: scheduler service unavailable at last check.",
+  "limitations": "Prepared work is not a completed market experiment. No final test scored; old training-era development only.",
+  "figure": null,
+  "evidence": [
+    {
+      "label": "Protocol",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/calendar-optimization-v1/README.md"
+    }
+  ],
+  "related": [
+    "calendar-clock-pair-v1",
+    "research-trainability-v1"
+  ],
+  "updated_at": "2026-11-28T17:31:43.287869+00:00"
+}

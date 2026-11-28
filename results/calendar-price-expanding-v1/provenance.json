@@ -1,0 +1,62 @@
+{
+  "analysis_script_sha256": "02b6c90dcc2fd980199d835fc819f6d5dc5443f0aba8b2ba5c5898565dddc79d",
+  "artifact_sha256": {
+    "audit.json": "ceaf3c205b5ddd9613a0ba11910a97e2807beb01236c07af615a56250fafaac0",
+    "config.json": "b1a93777a46c0f481a19bef18b536da015f20ff00306693b77ece5e8593b57ba",
+    "metrics.json": "ec7b520ac03db83b3f090d37da313eb8a455faafcff9b6fe433ab22dc8396073",
+    "outer2014_15/metrics.json": "0ed1de4f66c741f8e181e6a106bf3b895b93bf4837c17f4065a01607c9bbadc4",
+    "outer2014_15/private-score-predictions.npz": "bfa6cb131ff77b5314715cd513ba088e4d28effa5f7cc4081af0383320979df8",
+    "outer2014_15/private-weights.pkl": "041e5dc8b3964f9b5ddddc86e78d0cf42381a181d48dad932b42e269258d2a8b",
+    "outer2016_17/metrics.json": "d64233836f25d6334d54312b583410efd52fc026cce49b50d0c00229b304eae3",
+    "outer2016_17/private-score-predictions.npz": "85294f207a1eab1572855cc7bda2b7a2a5377eb863bb8460ea90ce917c0eb973",
+    "outer2016_17/private-weights.pkl": "18177252124718dddfa6ffeceb9e2026e1272554690cc9499ad08e51c3d7ed22",
+    "outer2018_19/metrics.json": "2bbcb8f795af002a13853bb42c451da4cea05dc5b050f01a6a104356cade4b22",
+    "outer2018_19/private-score-predictions.npz": "677857248d7a4e25763fd27fffab8b3f0ee2494281be8476f02bfcd405fbeeaa"
+  },
+  "bootstrap": {
+    "blocks_dates": [
+      5,
+      10
+    ],
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 23,
+    "method": "per-fold circular date blocks, equal window weights, percentile intervals, unadjusted exploratory"
+  },
+  "environment": {
+    "numpy": "1.24.3",
+    "sklearn": "1.8.0"
+  },
+  "execution": {
+    "code_commit": "3af6e48c9104b0c1d1f9707d39be4c02d862946c",
+    "elapsed_seconds": 48.44278849998955,
+    "exit_code": 0,
+    "import_note": "private namespace bootstrap skips unrelated optional model package initialization; actual scripts,estimators and fold source unchanged; third fold saved predictions reused without refitting or prediction calls"
+  },
+  "market_test_scored": false,
+  "original_validation_labels_computed": false,
+  "owner": "Nicole",
+  "price_sha256": "6a873b1d72d27f9188c6bf12acb756775916be8ed9ff42d9e9dd98028f68de2a",
+  "run_id": "calendar-price-expanding-v1",
+  "runtime_code_commit": "3af6e48c9104b0c1d1f9707d39be4c02d862946c",
+  "source_sha256": {
+    "data/decision_price_endpoints.py": "8952c2d4d6a0ca73a586fb6cd0941c3ba800470de15883cddb1f2714a641da73",
+    "data/dense_price_endpoints.py": "520d89476efcac457cf3c87716e76b67c44b30b55c2218497fbbdea5073a2842",
+    "scripts/run_calendar_expanding_price.py": "9b9286d6685ba618ed44c245e51ff7a92028f05d023c5e428a4f99edd9005661",
+    "scripts/run_calendar_price_baselines.py": "c20a3c7fae4e11730358da260033183385f4942e4feb071e5cde22a06a17fe43",
+    "scripts/run_calendar_price_features.py": "5ee3620c7f54f4e4c1eae5da0291de6763cf433730f729d86c3bba7f7c233aa4"
+  },
+  "verification": {
+    "all_private_artifact_hashes_match": true,
+    "all_score_and_group_metrics_recomputed": true,
+    "all_targets_times_volatility_rebuilt_exact": true,
+    "first_two_original_score_passes_each": 1,
+    "first_two_scalers_fit_only_verified": true,
+    "first_two_successful_verification_prediction_replays_each": 1,
+    "first_two_weight_reload_predictions_match": true,
+    "fold_audits_rebuilt_exact": true,
+    "ridge_choices_inner_select_only_reproduced": true,
+    "source_hashes_match_runtime": true,
+    "third_fold_fits_and_predict_calls": 0,
+    "third_fold_saved_predictions_reused_exact": true
+  }
+}

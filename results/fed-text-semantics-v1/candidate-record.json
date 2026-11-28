@@ -1,0 +1,38 @@
+{
+  "id": "fed-text-semantics-v1",
+  "title": "Qwen distinguishes document types; source-PDF scope is broader than model text",
+  "owner": "Nicole",
+  "kind": "Experiment",
+  "status": "completed",
+  "question": "Do frozen text representations retain document-category distinctions, and can strictly past same-kind text-difference features be prepared without future inputs?",
+  "configuration": "171 train documents only; fixed alpha100 RidgeClassifier, three expanding date folds, instant weights; majority/TF-IDF/Qwen prefix/full; statement/minutes strict-past differences; source6616900. No return targets or validation text.",
+  "finding": "Held-forward training-document category accuracy: majority/TF-IDF0.376, Qwen prefix0.776, Qwen full0.808; fixed-five-type macroF1 0.1093/0.1093/0.6058/0.6299. 112/114 statement/minutes documents have valid prior texts. Source/model strings identical97/171; extra source-PDF numeric content remains after format normalization, concentrated in minutes appendices.",
+  "limitations": "Category separability does not establish number/policy-surprise retention or return value. Speech/testimony classes appear before training examples in later folds. Nearest prior is limited to the archive. Difference features only prepared, no return model. Full token coverage applies to frozen model_text, not every source-PDF appendix; novelty/availability of extra PDF material is unresolved.",
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-semantics-v1/category-and-history.png",
+    "alt": "Train-only category accuracy/macroF1 for four fixed forecasts and strict-past predecessor availability for87 statements and27 minutes. Category discrimination is a limited probe, not financial forecasting evidence."
+  },
+  "evidence": [
+    {
+      "label": "Summary",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-semantics-v1/summary.md"
+    },
+    {
+      "label": "Metrics and source-scope audit",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-semantics-v1/metrics.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-semantics-v1/provenance.json"
+    },
+    {
+      "label": "Protocol",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-text-semantics-v1/README.md"
+    }
+  ],
+  "related": [
+    "fed-text-information-v1",
+    "fed-qwen-coverage-v1"
+  ],
+  "updated_at": "2026-11-28T12:40:10.977412-05:00"
+}

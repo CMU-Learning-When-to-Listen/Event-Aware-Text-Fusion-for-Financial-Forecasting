@@ -306,8 +306,4294 @@
   ],
   "conclusion": "The new Fed reserved test calendar era overlaps the historically scored C1 screened test era. It cannot be described as a project-wide previously unseen independent price era. Event-date overlap does not establish exact shared windows or labels. No new test is created by this audit.",
   "pending": [
-    "Exact shared price-bar/window and target-label identity requires a separate metadata/support audit; not established here.",
     "Comprehensive prior exposure outside the listed completed campaigns has not been audited.",
-    "No claim that the new Fed test labels were directly scored by those old runs."
-  ]
+    "No claim that the new Fed test labels were directly scored by those old runs.",
+    "A comprehensive project-wide exposure audit and a frozen new confirmation protocol remain required; timestamp overlap does not score new labels."
+  ],
+  "exact_timestamp_support_audit": {
+    "scope": "Timestamp metadata only; pd.read_csv(usecols=[date]); zero OHLC conversion, labels, forecasts or inference.",
+    "sources": {
+      "old_manifest": {
+        "path": "splits/manifests/purged_split_c1_date_screen_v1.json",
+        "sha256": "1b04373a4361238b09c0b1d952163973403d2d7839dbb9e7215c429af14b23d1"
+      },
+      "old_emitted_metadata": {
+        "path": "analysis/text_value/c1_emitted_windows.csv",
+        "sha256": "ce5355bb467c685abd29af0cb143b75d3d088215291df18660ce8288a523d3f2"
+      },
+      "old_audit": {
+        "path": "analysis/text_value/c1_date_screen_v1_audit_summary.json",
+        "sha256": "436d3795d4d59ee5bf484db872b968ff88701342c5ed88cc56161edafc767611"
+      },
+      "old_scored_provenance": {
+        "path": "results/screened-price-v1/provenance.json",
+        "sha256": "dc0fed3d8eb4e1f1d6063a9b530fdcdcc22c6bf4f929592bc29186758e677732"
+      },
+      "new_manifest": {
+        "path": "results/fed-spx-text-files-v2/FED-PXTX-ALL-REL5-v2-manifest.csv",
+        "sha256": "022afc83c0e7955674f87930c0f2dd70c616fa93bb3dca95479e72702e0e79b8"
+      },
+      "fed_alignment": {
+        "path": "analysis/macro_releases/price_alignment_v1/fed_price_alignment_v1.csv",
+        "sha256": "e356909afb27e8ef24e26cf371423d3c9cd8a29bcf8f52f3949d0ead29cd6cd7"
+      },
+      "old_clock_source": {
+        "path": "data/c1_protocol.py",
+        "sha256": "e896c780efd6406cbb362c862f1f222ff86bba68e2b22f2c3961a055628b73fb"
+      },
+      "fed_clock_source": {
+        "path": "data/fed_spx_endpoints.py",
+        "sha256": "03f5be65b075b7c639cb752b788d9702fa78e4a57327488635b0eef2f30ccf7c"
+      },
+      "fed_regular_time_source": {
+        "path": "scripts/build_fed_price_alignment.py",
+        "sha256": "ac1b0dbfeeee60316d7491417968f3d95a21ba010b0d5f73fc8e1a74758593a0"
+      },
+      "audit_source": {
+        "path": "scripts/audit_holdout_support_metadata.py",
+        "sha256": "22822ada1cb2c2d37c56dc9e6c8429ac862a804d880f0efacabcc822cce40293"
+      }
+    },
+    "frozen_price_sha256": "6a873b1d72d27f9188c6bf12acb756775916be8ed9ff42d9e9dd98028f68de2a",
+    "timestamp_timeline": {
+      "columns_selected": [
+        "date"
+      ],
+      "raw_rows": 331256,
+      "unique_timestamps": 331094,
+      "duplicate_timestamp_rows": 162
+    },
+    "old_clock": "category4_1400_strict_before; cat4 anchor last timestamp <14:00, others <08:30; 35 history and next140 target rows on original ALL-TIMES timeline.",
+    "fed_clock": "Existing REL5 endpoint clock hypothetically applied to reserved metadata: origin=ceil(available,5min); denominator Close bar start origin-5min, +20/+30m endpoints origin+15/+25min. 35 history bars from aligned regular timeline.",
+    "calendar_version": "4.13.3",
+    "summary": {
+      "reserved_manifest_documents": 172,
+      "metadata_endpoint_eligible_documents": 172,
+      "metadata_endpoint_eligible_dates": 133,
+      "metadata_exclusions": [],
+      "old_screened_test_windows": 2236,
+      "old_test_unique_support_bars": 63577,
+      "old_test_unique_target_bars": 61233,
+      "first_old_test_support_start": "2021-01-11T13:20:00.000000000",
+      "last_old_test_target_start": "2024-04-08T14:15:00.000000000",
+      "all_original_emitted_windows_checked": 11588,
+      "identical_prior_return_label_pairs": 0,
+      "history": {
+        "documents_any_prior_test_support": 168,
+        "documents_all_prior_test_support": 158,
+        "documents_all_prior_test_target": 154,
+        "unique_bars": 5116,
+        "unique_bars_in_prior_test_support": 4798,
+        "unique_bars_in_prior_test_targets": 4690
+      },
+      "required_path": {
+        "documents_any_prior_test_support": 166,
+        "documents_all_prior_test_support": 165,
+        "documents_all_prior_test_target": 154,
+        "unique_bars": 1078,
+        "unique_bars_in_prior_test_support": 1033,
+        "unique_bars_in_prior_test_targets": 987
+      },
+      "label_bars": {
+        "documents_any_prior_test_support": 166,
+        "documents_all_prior_test_support": 165,
+        "documents_all_prior_test_target": 154,
+        "unique_bars": 464,
+        "unique_bars_in_prior_test_support": 444,
+        "unique_bars_in_prior_test_targets": 424
+      },
+      "all_direct_label_bars_in_prior_test_targets_documents": 154,
+      "both_label_pairs_observed_within_prior_target_windows_documents": 154,
+      "no_prior_screened_test_support_overlap_documents": [
+        {
+          "event_id": "speech_kugler20240207a",
+          "market_et": "2024-02-07 11:00:00"
+        },
+        {
+          "event_id": "speech_bowman20240403a",
+          "market_et": "2024-04-03 09:30:00"
+        },
+        {
+          "event_id": "speech_powell20240403a",
+          "market_et": "2024-04-03 12:10:00"
+        },
+        {
+          "event_id": "min_20240320",
+          "market_et": "2024-04-10 14:00:00"
+        }
+      ],
+      "no_prior_test_direct_label_bar_overlap_documents": [
+        {
+          "event_id": "speech_kugler20240207a",
+          "market_et": "2024-02-07 11:00:00",
+          "history_bars_in_prior_test_support": 0
+        },
+        {
+          "event_id": "speech_kugler20240301a",
+          "market_et": "2024-03-01 15:20:00",
+          "history_bars_in_prior_test_support": 23
+        },
+        {
+          "event_id": "speech_bowman20240402a",
+          "market_et": "2024-04-02 10:10:00",
+          "history_bars_in_prior_test_support": 6
+        },
+        {
+          "event_id": "speech_bowman20240403a",
+          "market_et": "2024-04-03 09:30:00",
+          "history_bars_in_prior_test_support": 0
+        },
+        {
+          "event_id": "speech_powell20240403a",
+          "market_et": "2024-04-03 12:10:00",
+          "history_bars_in_prior_test_support": 0
+        },
+        {
+          "event_id": "min_20240320",
+          "market_et": "2024-04-10 14:00:00",
+          "history_bars_in_prior_test_support": 0
+        }
+      ]
+    },
+    "per_reserved_event_metadata": [
+      {
+        "event_id": "speech_bowman20210909a",
+        "market_et": "2021-09-09 13:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20210922b",
+        "market_et": "2021-09-22 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20210922a",
+        "market_et": "2021-09-22 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_powell20210924a",
+        "market_et": "2021-09-24 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 29,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_quarles20211005a",
+        "market_et": "2021-10-05 13:15:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 6,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_brainard20211007a",
+        "market_et": "2021-10-07 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 29,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_clarida20211012a",
+        "market_et": "2021-10-12 11:15:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 14,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20211019a",
+        "market_et": "2021-10-19 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_waller20211019a",
+        "market_et": "2021-10-19 15:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 20,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_quarles20211020a",
+        "market_et": "2021-10-20 13:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20211022a",
+        "market_et": "2021-10-22 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20211103a",
+        "market_et": "2021-11-03 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_powell20211108a",
+        "market_et": "2021-11-08 10:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 23,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20211108a",
+        "market_et": "2021-11-08 12:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 5,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_waller20211117a",
+        "market_et": "2021-11-17 12:40:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_waller20211119a",
+        "market_et": "2021-11-19 10:45:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_powell20211129a",
+        "market_et": "2021-11-29 15:05:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 21,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "testimony_powell20211130a",
+        "market_et": "2021-11-30 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 29,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_clarida20211130a",
+        "market_et": "2021-11-30 13:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20211130a",
+        "market_et": "2021-11-30 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_quarles20211202a",
+        "market_et": "2021-12-02 11:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 17,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20211215b",
+        "market_et": "2021-12-15 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20211215a",
+        "market_et": "2021-12-15 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "min_20211215",
+        "market_et": "2022-01-05 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 35,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "testimony_powell20220111a",
+        "market_et": "2022-01-11 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 29,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "testimony_brainard20220113a",
+        "market_et": "2022-01-13 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 29,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20220126b",
+        "market_et": "2022-01-26 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20220126c",
+        "market_et": "2022-01-26 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20220126a",
+        "market_et": "2022-01-26 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "min_20220126",
+        "market_et": "2022-02-16 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 35,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20220218a",
+        "market_et": "2022-02-18 12:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_brainard20220218a",
+        "market_et": "2022-02-18 13:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20220222a",
+        "market_et": "2022-02-22 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 5,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 2,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "board_monetary20220316b",
+        "market_et": "2022-03-16 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20220316a",
+        "market_et": "2022-03-16 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20220317a",
+        "market_et": "2022-03-17 13:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20220318a",
+        "market_et": "2022-03-18 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20220504b",
+        "market_et": "2022-05-04 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20220504a",
+        "market_et": "2022-05-04 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_powell20220524a",
+        "market_et": "2022-05-24 12:20:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 1,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_brainard20220525a",
+        "market_et": "2022-05-25 12:15:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 16,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "min_20220504",
+        "market_et": "2022-05-25 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 35,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "testimony_brainard20220526a",
+        "market_et": "2022-05-26 12:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 5,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20220531a",
+        "market_et": "2022-05-31 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_waller20220603a",
+        "market_et": "2022-06-03 13:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20220615b",
+        "market_et": "2022-06-15 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20220615a",
+        "market_et": "2022-06-15 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20220617a",
+        "market_et": "2022-06-17 11:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "testimony_powell20220622a",
+        "market_et": "2022-06-22 09:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 33,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20220623a",
+        "market_et": "2022-06-23 11:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 17,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20220624a",
+        "market_et": "2022-06-24 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 5,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 2,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "min_20220615",
+        "market_et": "2022-07-06 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 35,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20220712a",
+        "market_et": "2022-07-12 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_brainard20220719a",
+        "market_et": "2022-07-19 14:35:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 15,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20220727a",
+        "market_et": "2022-07-27 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20220817a",
+        "market_et": "2022-08-17 09:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 33,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "min_20220727",
+        "market_et": "2022-08-17 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 35,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20220817b",
+        "market_et": "2022-08-17 14:20:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 35,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20220823a",
+        "market_et": "2022-08-23 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_powell20220826a",
+        "market_et": "2022-08-26 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_brainard20220907a",
+        "market_et": "2022-09-07 12:40:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_waller20220909a",
+        "market_et": "2022-09-09 12:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20220921b",
+        "market_et": "2022-09-21 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20220921a",
+        "market_et": "2022-09-21 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_powell20220928a",
+        "market_et": "2022-09-28 10:15:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 26,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20220930a",
+        "market_et": "2022-09-30 11:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_cook20221006a",
+        "market_et": "2022-10-06 13:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_brainard20221010a",
+        "market_et": "2022-10-10 13:35:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_barr20221012a",
+        "market_et": "2022-10-12 13:45:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 32,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "min_20220921",
+        "market_et": "2022-10-12 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 35,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_waller20221014a",
+        "market_et": "2022-10-14 12:15:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20221018a",
+        "market_et": "2022-10-18 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20221020a",
+        "market_et": "2022-10-20 14:05:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20221102a",
+        "market_et": "2022-11-02 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20221103a",
+        "market_et": "2022-11-03 13:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "testimony_barr20221115a",
+        "market_et": "2022-11-15 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 29,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_jefferson20221117a",
+        "market_et": "2022-11-17 10:40:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 21,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20221129a",
+        "market_et": "2022-11-29 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20221214b",
+        "market_et": "2022-12-14 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20221214a",
+        "market_et": "2022-12-14 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "min_20221214",
+        "market_et": "2023-01-04 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 35,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20230110a",
+        "market_et": "2023-01-10 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_brainard20230119a",
+        "market_et": "2023-01-19 13:15:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20230201b",
+        "market_et": "2023-02-01 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20230201a",
+        "market_et": "2023-02-01 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_waller20230210a",
+        "market_et": "2023-02-10 12:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20230215a",
+        "market_et": "2023-02-15 11:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 17,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_jefferson20230224a",
+        "market_et": "2023-02-24 10:15:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_jefferson20230227a",
+        "market_et": "2023-02-27 10:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 23,
+          "in_prior_test_target": 15,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20230228a",
+        "market_et": "2023-02-28 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20230303a",
+        "market_et": "2023-03-03 15:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 20,
+          "in_prior_test_target": 28,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "testimony_powell20230307a",
+        "market_et": "2023-03-07 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 29,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20230322b",
+        "market_et": "2023-03-22 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20230322a",
+        "market_et": "2023-03-22 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_cook20230404a",
+        "market_et": "2023-04-04 13:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "min_20230322",
+        "market_et": "2023-04-12 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 35,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20230418a",
+        "market_et": "2023-04-18 13:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_waller20230420a",
+        "market_et": "2023-04-20 12:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 5,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20230420a",
+        "market_et": "2023-04-20 15:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20230503a",
+        "market_et": "2023-05-03 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_cook20230505a",
+        "market_et": "2023-05-05 13:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_waller20230511a",
+        "market_et": "2023-05-11 10:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 23,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "testimony_barr20230516a",
+        "market_et": "2023-05-16 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 29,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_waller20230524a",
+        "market_et": "2023-05-24 12:10:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 16,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "min_20230503",
+        "market_et": "2023-05-24 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 35,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20230530a",
+        "market_et": "2023-05-30 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_jefferson20230531a",
+        "market_et": "2023-05-31 13:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20230614b",
+        "market_et": "2023-06-14 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20230614a",
+        "market_et": "2023-06-14 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "testimony_jefferson20230621a",
+        "market_et": "2023-06-21 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 29,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20230622a",
+        "market_et": "2023-06-22 09:55:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 30,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20230623a",
+        "market_et": "2023-06-23 11:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "min_20230614",
+        "market_et": "2023-07-05 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_barr20230710a",
+        "market_et": "2023-07-10 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 29,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_barr20230718a",
+        "market_et": "2023-07-18 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 29,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20230726a",
+        "market_et": "2023-07-26 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 8,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "min_20230726",
+        "market_et": "2023-08-16 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 35,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20230822a",
+        "market_et": "2023-08-22 14:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 13,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_powell20230825a",
+        "market_et": "2023-08-25 10:05:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20230920b",
+        "market_et": "2023-09-20 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20230920a",
+        "market_et": "2023-09-20 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20230922a",
+        "market_et": "2023-09-22 10:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20230926a",
+        "market_et": "2023-09-26 13:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 1,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_cook20230928a",
+        "market_et": "2023-09-28 13:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20231002a",
+        "market_et": "2023-10-02 10:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 23,
+          "in_prior_test_target": 14,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_barr20231002a",
+        "market_et": "2023-10-02 13:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 1,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20231004a",
+        "market_et": "2023-10-04 10:25:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 24,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20231006a",
+        "market_et": "2023-10-06 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 29,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_jefferson20231009a",
+        "market_et": "2023-10-09 13:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 1,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_waller20231010a",
+        "market_et": "2023-10-10 13:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 1,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "min_20230920",
+        "market_et": "2023-10-11 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 35,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20231017a",
+        "market_et": "2023-10-17 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_waller20231018a",
+        "market_et": "2023-10-18 12:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 5,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20231018a",
+        "market_et": "2023-10-18 13:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 1,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_powell20231019a",
+        "market_et": "2023-10-19 12:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 5,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_barr20231019a",
+        "market_et": "2023-10-19 13:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 1,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20231101a",
+        "market_et": "2023-11-01 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_cook20231106a",
+        "market_et": "2023-11-06 11:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 17,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_waller20231107a",
+        "market_et": "2023-11-07 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 29,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20231107a",
+        "market_et": "2023-11-07 13:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 1,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_barr20231116a",
+        "market_et": "2023-11-16 10:35:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 22,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_cook20231116a",
+        "market_et": "2023-11-16 12:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 5,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "min_20231101",
+        "market_et": "2023-11-21 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_waller20231128a",
+        "market_et": "2023-11-28 10:05:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 28,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20231128a",
+        "market_et": "2023-11-28 10:45:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 20,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_barr20231128a",
+        "market_et": "2023-11-28 13:05:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20231128a",
+        "market_et": "2023-11-28 15:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 19,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_powell20231201a",
+        "market_et": "2023-12-01 11:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 17,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_bowman20231205a",
+        "market_et": "2023-12-05 15:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 19,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20231213b",
+        "market_et": "2023-12-13 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "stmt_20231213a",
+        "market_et": "2023-12-13 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "min_20231213",
+        "market_et": "2024-01-03 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 35,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20240109a",
+        "market_et": "2024-01-09 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 4,
+          "in_prior_test_full_support": 4
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 1,
+          "in_prior_test_full_support": 1
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "speech_waller20240116a",
+        "market_et": "2024-01-16 11:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20240131b",
+        "market_et": "2024-01-31 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "board_monetary20240131c",
+        "market_et": "2024-01-31 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "stmt_20240131a",
+        "market_et": "2024-01-31 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "speech_kugler20240207a",
+        "market_et": "2024-02-07 11:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "speech_bowman20240207a",
+        "market_et": "2024-02-07 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "speech_waller20240215a",
+        "market_et": "2024-02-15 13:15:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 5,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 2,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "min_20240131",
+        "market_et": "2024-02-21 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "speech_jefferson20240222a",
+        "market_et": "2024-02-22 10:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 29,
+          "in_prior_test_target": 6,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "board_monetary20240227a",
+        "market_et": "2024-02-27 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "speech_waller20240301a",
+        "market_et": "2024-03-01 10:15:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "speech_kugler20240301a",
+        "market_et": "2024-03-01 15:20:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 23,
+          "in_prior_test_full_support": 23
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "board_monetary20240320b",
+        "market_et": "2024-03-20 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "stmt_20240320a",
+        "market_et": "2024-03-20 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 7,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 3,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "speech_bowman20240402a",
+        "market_et": "2024-04-02 10:10:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 6,
+          "in_prior_test_full_support": 6
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "speech_bowman20240403a",
+        "market_et": "2024-04-03 09:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "speech_powell20240403a",
+        "market_et": "2024-04-03 12:10:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      },
+      {
+        "event_id": "speech_bowman20240405a",
+        "market_et": "2024-04-05 12:30:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 35,
+          "in_prior_test_full_support": 35
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 7,
+          "in_prior_test_full_support": 7
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 3,
+          "in_prior_test_full_support": 3
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": true
+      },
+      {
+        "event_id": "min_20240320",
+        "market_et": "2024-04-10 14:00:00",
+        "history": {
+          "total": 35,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "required_path": {
+          "total": 7,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "label_bars": {
+          "total": 3,
+          "in_prior_test_input": 0,
+          "in_prior_test_target": 0,
+          "in_prior_test_full_support": 0
+        },
+        "identical_prior_return_label_pairs": 0,
+        "both_label_endpoints_in_one_prior_target_window": false
+      }
+    ],
+    "direct_label_identity_limit": "Exact return-pair count refers to old cumulative-return anchor/target identity. Raw-price test campaigns already scored all four OHLC channels over all140 target bars, so nonidentical returns can still reuse the same realized Close observations.",
+    "recommendation": "Do not describe the full Fed reserved period as an independent previously unseen price holdout. Metadata-nonoverlap events are only candidates with respect to listed screened-C1 windows; complete project-wide exposure/vintage audit and freeze protocol before any confirmation. A later forward period/new series needs separate access, timing and pretrained-knowledge checks.",
+    "limitations": [
+      "Endpoint eligibility of reserved metadata is audited without values; this does not authorize constructing or scoring its labels.",
+      "No assessment of price validity or conflicting duplicate values was performed here; prior audited frozen-byte identity supplies that provenance.",
+      "Comparison covers listed screened-C1 test windows, not every prior project campaign or pretrained-model training corpus.",
+      "Bar-start New York convention remains inferred, not vendor confirmed.",
+      "Metadata alone cannot certify a new statistically useful independent confirmation set."
+    ]
+  },
+  "updated_conclusion": "Exact timestamp reconstruction verifies support reuse beyond calendar-date coincidence: 166/172 reserved Fed documents share directly used label bars with previously scored screened-C1 test support; 154 have all three direct Close label bars within old scored target windows. Identical old cumulative-return anchor/target pairs: 0. 4 documents have no complete-input/path support intersection with the audited old test campaign; this limited nonintersection does not certify project-wide untouched confirmation. No new labels were constructed or scored."
 }

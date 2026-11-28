@@ -1,0 +1,489 @@
+{
+  "category_probe_alpha": 100.0,
+  "category_probes": [
+    {
+      "development_categories": [
+        "fed_board_monetary_release",
+        "fomc_minutes",
+        "fomc_statement"
+      ],
+      "development_documents": 42,
+      "development_types_absent_from_fit": [],
+      "fit_categories": [
+        "fed_board_monetary_release",
+        "fomc_minutes",
+        "fomc_statement"
+      ],
+      "fit_documents": 42,
+      "fit_instant_weight_by_category": {
+        "fed_board_monetary_release": 2.0,
+        "fomc_minutes": 2.0,
+        "fomc_statement": 38.0
+      },
+      "fold": 1,
+      "metrics": {
+        "Majority": {
+          "accuracy": 0.6951219512195121,
+          "macro_f1_development_present_types": 0.2733812949640288,
+          "macro_f1_fixed_five_types": 0.16402877697841728
+        },
+        "QwenFirst2048": {
+          "accuracy": 1.0,
+          "macro_f1_development_present_types": 1.0,
+          "macro_f1_fixed_five_types": 0.6
+        },
+        "QwenFull": {
+          "accuracy": 1.0,
+          "macro_f1_development_present_types": 1.0,
+          "macro_f1_fixed_five_types": 0.6
+        },
+        "TFIDF": {
+          "accuracy": 0.6951219512195121,
+          "macro_f1_development_present_types": 0.2733812949640288,
+          "macro_f1_fixed_five_types": 0.16402877697841728
+        }
+      },
+      "single_class_fit_fallback": false
+    },
+    {
+      "development_categories": [
+        "fed_board_monetary_release",
+        "fed_speech",
+        "fomc_minutes",
+        "fomc_statement"
+      ],
+      "development_documents": 45,
+      "development_types_absent_from_fit": [
+        "fed_speech"
+      ],
+      "fit_categories": [
+        "fed_board_monetary_release",
+        "fomc_minutes",
+        "fomc_statement"
+      ],
+      "fit_documents": 84,
+      "fit_instant_weight_by_category": {
+        "fed_board_monetary_release": 3.5,
+        "fomc_minutes": 13.0,
+        "fomc_statement": 66.5
+      },
+      "fold": 2,
+      "metrics": {
+        "Majority": {
+          "accuracy": 0.25,
+          "macro_f1_development_present_types": 0.1,
+          "macro_f1_fixed_five_types": 0.08
+        },
+        "QwenFirst2048": {
+          "accuracy": 0.5,
+          "macro_f1_development_present_types": 0.4201388888888889,
+          "macro_f1_fixed_five_types": 0.33611111111111114
+        },
+        "QwenFull": {
+          "accuracy": 0.5,
+          "macro_f1_development_present_types": 0.4201388888888889,
+          "macro_f1_fixed_five_types": 0.33611111111111114
+        },
+        "TFIDF": {
+          "accuracy": 0.25,
+          "macro_f1_development_present_types": 0.1,
+          "macro_f1_fixed_five_types": 0.08
+        }
+      },
+      "single_class_fit_fallback": false
+    },
+    {
+      "development_categories": [
+        "fed_board_monetary_release",
+        "fed_speech",
+        "fed_testimony",
+        "fomc_minutes",
+        "fomc_statement"
+      ],
+      "development_documents": 42,
+      "development_types_absent_from_fit": [
+        "fed_testimony"
+      ],
+      "fit_categories": [
+        "fed_board_monetary_release",
+        "fed_speech",
+        "fomc_minutes",
+        "fomc_statement"
+      ],
+      "fit_documents": 129,
+      "fit_instant_weight_by_category": {
+        "fed_board_monetary_release": 5.0,
+        "fed_speech": 20.0,
+        "fomc_minutes": 23.0,
+        "fomc_statement": 77.0
+      },
+      "fold": 3,
+      "metrics": {
+        "Majority": {
+          "accuracy": 0.19047619047619047,
+          "macro_f1_development_present_types": 0.064,
+          "macro_f1_fixed_five_types": 0.064
+        },
+        "QwenFirst2048": {
+          "accuracy": 0.8333333333333334,
+          "macro_f1_development_present_types": 0.6764340518816223,
+          "macro_f1_fixed_five_types": 0.6764340518816223
+        },
+        "QwenFull": {
+          "accuracy": 0.9285714285714286,
+          "macro_f1_development_present_types": 0.7482352941176471,
+          "macro_f1_fixed_five_types": 0.7482352941176471
+        },
+        "TFIDF": {
+          "accuracy": 0.19047619047619047,
+          "macro_f1_development_present_types": 0.064,
+          "macro_f1_fixed_five_types": 0.064
+        }
+      },
+      "single_class_fit_fallback": false
+    }
+  ],
+  "code_commit": "6616900a1ae16b67839fe99f94b84b4b9972f764",
+  "date_blocks": [
+    [
+      "2008-01-30",
+      "2013-01-30",
+      42
+    ],
+    [
+      "2013-03-20",
+      "2016-11-02",
+      41
+    ],
+    [
+      "2016-12-14",
+      "2018-05-23",
+      41
+    ],
+    [
+      "2018-06-13",
+      "2019-05-20",
+      41
+    ]
+  ],
+  "input_sha256": {
+    "forecast_audit": "f5e3e8cab1b6f0ab506bd06575c7907bde99036fc3d8df0f2faf2bae57c5c003",
+    "qwen_train_npz": "58efc8a8667e82f92c721c0ffc307cd8bb4d129136046185cf5d3d709f1cc0c6",
+    "train_jsonl": "7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc5760"
+  },
+  "lexical_aggregate_by_type": {
+    "fed_board_monetary_release": {
+      "documents": 10,
+      "numeric_spans": 90,
+      "policy_phrase_occurrences": {
+        "accommodation": 0,
+        "balance sheet": 2,
+        "economic activity": 0,
+        "employment": 0,
+        "federal funds": 6,
+        "inflation": 0,
+        "interest rate": 5,
+        "target range": 1,
+        "unemployment": 0
+      }
+    },
+    "fed_speech": {
+      "documents": 46,
+      "numeric_spans": 3326,
+      "policy_phrase_occurrences": {
+        "accommodation": 17,
+        "balance sheet": 48,
+        "economic activity": 32,
+        "employment": 158,
+        "federal funds": 77,
+        "inflation": 572,
+        "interest rate": 66,
+        "target range": 3,
+        "unemployment": 195
+      }
+    },
+    "fed_testimony": {
+      "documents": 1,
+      "numeric_spans": 65,
+      "policy_phrase_occurrences": {
+        "accommodation": 0,
+        "balance sheet": 0,
+        "economic activity": 0,
+        "employment": 0,
+        "federal funds": 0,
+        "inflation": 0,
+        "interest rate": 0,
+        "target range": 0,
+        "unemployment": 0
+      }
+    },
+    "fomc_minutes": {
+      "documents": 27,
+      "numeric_spans": 3901,
+      "policy_phrase_occurrences": {
+        "accommodation": 100,
+        "balance sheet": 104,
+        "economic activity": 370,
+        "employment": 380,
+        "federal funds": 744,
+        "inflation": 2170,
+        "interest rate": 44,
+        "target range": 390,
+        "unemployment": 400
+      }
+    },
+    "fomc_statement": {
+      "documents": 87,
+      "numeric_spans": 707,
+      "policy_phrase_occurrences": {
+        "accommodation": 53,
+        "balance sheet": 15,
+        "economic activity": 137,
+        "employment": 200,
+        "federal funds": 266,
+        "inflation": 766,
+        "interest rate": 0,
+        "target range": 148,
+        "unemployment": 101
+      }
+    }
+  },
+  "lexical_missing_source_numeric_occurrences": 22541,
+  "limitations": [
+    "Predecessor is nearest in the available archive, which is not an exhaustive public history.",
+    "Previous development documents may be used only when already public; no vocabulary is fit on development text.",
+    "Text differences are not monetary surprises without expectations.",
+    "Lexical numeric/keyword counts do not prove embedding preservation or return value."
+  ],
+  "missing_policy": "All difference features zero plus has_previous=0; unknown difference, not evidence of unchanged language",
+  "novelty_by_type": {
+    "fomc_minutes": {
+      "documents": 27,
+      "with_previous": 26
+    },
+    "fomc_statement": {
+      "documents": 87,
+      "with_previous": 86
+    }
+  },
+  "novelty_documents": 114,
+  "novelty_folds": [
+    {
+      "development_documents": 40,
+      "development_with_previous": 40,
+      "fit_documents": 40,
+      "fit_with_previous": 38,
+      "fold": 1,
+      "vocabulary_size": 2000
+    },
+    {
+      "development_documents": 22,
+      "development_with_previous": 22,
+      "fit_documents": 80,
+      "fit_with_previous": 78,
+      "fold": 2,
+      "vocabulary_size": 2000
+    },
+    {
+      "development_documents": 12,
+      "development_with_previous": 12,
+      "fit_documents": 102,
+      "fit_with_previous": 100,
+      "fold": 3,
+      "vocabulary_size": 2000
+    }
+  ],
+  "novelty_types": [
+    "fomc_statement",
+    "fomc_minutes"
+  ],
+  "pooled_category_probes": {
+    "Majority": {
+      "accuracy": 0.376,
+      "documents": 129,
+      "instants": 125,
+      "macro_f1_fixed_five_types": 0.10930232558139534
+    },
+    "QwenFirst2048": {
+      "accuracy": 0.776,
+      "documents": 129,
+      "instants": 125,
+      "macro_f1_fixed_five_types": 0.6057838986410415
+    },
+    "QwenFull": {
+      "accuracy": 0.808,
+      "documents": 129,
+      "instants": 125,
+      "macro_f1_fixed_five_types": 0.6299306779708902
+    },
+    "TFIDF": {
+      "accuracy": 0.376,
+      "documents": 129,
+      "instants": 125,
+      "macro_f1_fixed_five_types": 0.10930232558139534
+    }
+  },
+  "previous_policy": "same kind, prior cutoff < current cutoff, prior market < current market and prior market+5min < current cutoff; latest eligible market then ID tie-break",
+  "prices_or_return_targets_opened": false,
+  "source_scope_audit": {
+    "by_type": {
+      "fed_board_monetary_release": {
+        "documents": 10,
+        "explicit_source_page_labels": 0,
+        "model_chars": 11232,
+        "normalized_excess_source_numeric_occurrences": 0,
+        "normalized_model_numeric_spans": 90,
+        "normalized_source_numeric_spans": 90,
+        "raw_model_numeric_spans": 90,
+        "raw_source_numeric_spans": 90,
+        "same_text": 10,
+        "source_bare_numeric_lines": 1,
+        "source_chars": 11232
+      },
+      "fed_speech": {
+        "documents": 46,
+        "explicit_source_page_labels": 0,
+        "model_chars": 826387,
+        "normalized_excess_source_numeric_occurrences": 2252,
+        "normalized_model_numeric_spans": 3234,
+        "normalized_source_numeric_spans": 5401,
+        "raw_model_numeric_spans": 3326,
+        "raw_source_numeric_spans": 5434,
+        "same_text": 0,
+        "source_bare_numeric_lines": 161,
+        "source_chars": 923969
+      },
+      "fed_testimony": {
+        "documents": 1,
+        "explicit_source_page_labels": 0,
+        "model_chars": 15915,
+        "normalized_excess_source_numeric_occurrences": 0,
+        "normalized_model_numeric_spans": 65,
+        "normalized_source_numeric_spans": 65,
+        "raw_model_numeric_spans": 65,
+        "raw_source_numeric_spans": 65,
+        "same_text": 0,
+        "source_bare_numeric_lines": 0,
+        "source_chars": 15939
+      },
+      "fomc_minutes": {
+        "documents": 27,
+        "explicit_source_page_labels": 504,
+        "model_chars": 1567570,
+        "normalized_excess_source_numeric_occurrences": 20045,
+        "normalized_model_numeric_spans": 3891,
+        "normalized_source_numeric_spans": 23869,
+        "raw_model_numeric_spans": 3901,
+        "raw_source_numeric_spans": 23964,
+        "same_text": 0,
+        "source_bare_numeric_lines": 5125,
+        "source_chars": 2351361
+      },
+      "fomc_statement": {
+        "documents": 87,
+        "explicit_source_page_labels": 0,
+        "model_chars": 262801,
+        "normalized_excess_source_numeric_occurrences": 0,
+        "normalized_model_numeric_spans": 707,
+        "normalized_source_numeric_spans": 707,
+        "raw_model_numeric_spans": 707,
+        "raw_source_numeric_spans": 707,
+        "same_text": 87,
+        "source_bare_numeric_lines": 0,
+        "source_chars": 262801
+      }
+    },
+    "documents": 171,
+    "identical_text_documents": 97,
+    "interpretation": "PDF source and HTML model-text scope differ. Sampled minutes PDFs include economic-projection appendices/figures absent from model-text body. Page labels and formatting contribute but do not explain all differences. No frozen texts/embeddings changed. Appendix content may have been public before minutes release; availability/novelty not established by this audit.",
+    "normalization": "NFKC, join line-end word hyphenation, remove explicit Page N/footer/underscore lines, join decimal spacing, collapse whitespace; numeric value/percent units canonicalized. Bare numeric lines retained as possible table cells.",
+    "not_established": [
+      "That excess source occurrences are new policy information omitted at decision time",
+      "That numeric words in text are represented numerically by an embedding",
+      "That total model-text token coverage implies full source-PDF content coverage"
+    ],
+    "scope_phrase_examples": [
+      {
+        "event_id": "min_20120620",
+        "model_chars": 50462,
+        "scope_phrases": {
+          "economic projections": {
+            "model": 5,
+            "source": 14
+          },
+          "figure": {
+            "model": 0,
+            "source": 15
+          },
+          "median": {
+            "model": 0,
+            "source": 0
+          },
+          "summary of economic projections": {
+            "model": 2,
+            "source": 8
+          }
+        },
+        "source_chars": 91278
+      },
+      {
+        "event_id": "min_20150917",
+        "model_chars": 49386,
+        "scope_phrases": {
+          "economic projections": {
+            "model": 1,
+            "source": 12
+          },
+          "figure": {
+            "model": 0,
+            "source": 15
+          },
+          "median": {
+            "model": 0,
+            "source": 13
+          },
+          "summary of economic projections": {
+            "model": 1,
+            "source": 8
+          }
+        },
+        "source_chars": 89620
+      },
+      {
+        "event_id": "min_20181219",
+        "model_chars": 56282,
+        "scope_phrases": {
+          "economic projections": {
+            "model": 1,
+            "source": 24
+          },
+          "figure": {
+            "model": 0,
+            "source": 28
+          },
+          "median": {
+            "model": 3,
+            "source": 46
+          },
+          "summary of economic projections": {
+            "model": 1,
+            "source": 9
+          }
+        },
+        "source_chars": 105146
+      }
+    ],
+    "source_sha256": "6e939b99d6850fa3bb3d8e64d7bfae819dc56d53d98f08459a23ea27d89ea637",
+    "train_jsonl_sha256": "7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc5760",
+    "train_only": true
+  },
+  "source_sha256": {
+    "scripts/audit_fed_text_semantics.py": "0d4878e4b8b0815631a80f550dcff3dcd24299983d2e3eda82712649b0836970"
+  },
+  "status": "feature preparation; no return fitting",
+  "train_documents": 171,
+  "train_only": true,
+  "validation_opened": false,
+  "with_previous": 112,
+  "without_previous": 2
+}

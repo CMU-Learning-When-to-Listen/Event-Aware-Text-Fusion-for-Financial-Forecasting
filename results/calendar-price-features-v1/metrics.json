@@ -1,0 +1,1159 @@
+{
+  "audit": {
+    "cleaning": {
+      "calendar_excluded_rows": 8680,
+      "calendar_illegal_rows_in_inherited_regular": 2996,
+      "duplicate_calendar_rows_removed": 156,
+      "expected_calendar_bars": 222739,
+      "inherited_regular_rows": 225719,
+      "missing_expected_calendar_bars": 172,
+      "observed_ordinal_discontinuities": 4,
+      "permitted_rows_before_calendar_filter": 231403,
+      "retained_calendar_bars": 222567
+    },
+    "cross_fold_shared_bars": {
+      "fit_score": 0,
+      "fit_select": 0,
+      "select_score": 0
+    },
+    "folds": {
+      "fit": {
+        "anchor_digest": "d7c35969024bcc434152c515771baffc74e9fc9e6ba30b5f33536292a8e04060",
+        "bounded_intraday_candidate_windows": 144314,
+        "dates": 2014,
+        "first_anchor": "2008-01-02T12:25:00.000000000",
+        "first_support_start": "2008-01-02T09:30:00.000000000",
+        "last_anchor": "2015-12-31T15:25:00.000000000",
+        "last_support_end": "2015-12-31T16:00:00.000000000",
+        "lower_bar_start_inclusive": "2008-01-02T09:30:00.000000000",
+        "rejected_missing_calendar_support_windows": 70,
+        "retained_windows": 144244,
+        "target_digest": "8321e7b6fce5f2c5ccc2fc29cdffdcec708fd9cd0fb1f3ee74590710333441da",
+        "upper_bar_end_inclusive": "2016-01-01"
+      },
+      "score": {
+        "anchor_digest": "88ef6f8b911ca25d78e2a019d3cbde12fd3f37b6411e519ca2adde2c15ad8368",
+        "bounded_intraday_candidate_windows": 24890,
+        "dates": 348,
+        "first_anchor": "2018-01-02T12:25:00.000000000",
+        "first_support_start": "2018-01-02T09:30:00.000000000",
+        "last_anchor": "2019-05-22T13:30:00.000000000",
+        "last_support_end": "2019-05-22T14:05:00.000000000",
+        "lower_bar_start_inclusive": "2018-01-01",
+        "rejected_missing_calendar_support_windows": 35,
+        "retained_windows": 24855,
+        "target_digest": "974bb9340afbf312290c8c2464dc5a76b53635ac8a45469a64f30b7dc3d40e68",
+        "upper_bar_end_inclusive": "2019-05-22T14:05:00.000000"
+      },
+      "select": {
+        "anchor_digest": "d7563bce07b0026043672ebaba95a0d9855157efc110ef738b6bf367ba94d33e",
+        "bounded_intraday_candidate_windows": 36067,
+        "dates": 503,
+        "first_anchor": "2016-01-04T12:25:00.000000000",
+        "first_support_start": "2016-01-04T09:30:00.000000000",
+        "last_anchor": "2017-12-29T15:25:00.000000000",
+        "last_support_end": "2017-12-29T16:00:00.000000000",
+        "lower_bar_start_inclusive": "2016-01-01",
+        "rejected_missing_calendar_support_windows": 35,
+        "retained_windows": 36032,
+        "target_digest": "39db3de821dcc25178f780564dfc5eacc3d807da3148bf2977e749c2efad510a",
+        "upper_bar_end_inclusive": "2018-01-01"
+      }
+    }
+  },
+  "bootstrap": {
+    "blocks_dates": [
+      5,
+      10
+    ],
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 23,
+    "method": "circular moving unique-date blocks; equal window weights; unadjusted exploratory percentile intervals; condition on this fixed development package"
+  },
+  "calendar_cells": {
+    "time": 13,
+    "weekday_time": 65
+  },
+  "calendar_score_fallback_counts": {
+    "global": 0,
+    "time_only": 0,
+    "weekday_time": 24855
+  },
+  "comparisons": {
+    "CalendarMedian_vs_TrainMedian": {
+      "ci95_bp_5_10_date_blocks": {
+        "10": [
+          [
+            -0.0028091091129721986,
+            0.0003084032005495267
+          ],
+          [
+            -0.007974890855373592,
+            -0.0001669833661414443
+          ],
+          [
+            -0.012672588224557009,
+            0.0006970456549157154
+          ],
+          [
+            -0.018490396037102858,
+            0.00168143524455533
+          ],
+          [
+            -0.02644301762967718,
+            0.0005613140640261395
+          ],
+          [
+            -0.0416797625935403,
+            -0.005247956907270655
+          ],
+          [
+            -0.017208508316994935,
+            -0.0014685252287590066
+          ]
+        ],
+        "5": [
+          [
+            -0.0028659398198691175,
+            0.00027034637562884414
+          ],
+          [
+            -0.008048905438065856,
+            2.382479999864837e-05
+          ],
+          [
+            -0.012824914238430908,
+            0.0003346477268789358
+          ],
+          [
+            -0.01807900159291829,
+            0.0001788430368016912
+          ],
+          [
+            -0.02564739757923196,
+            -0.0006170231961360252
+          ],
+          [
+            -0.04080198753053578,
+            -0.006997336194024083
+          ],
+          [
+            -0.016853287607979803,
+            -0.0022937575848554705
+          ]
+        ]
+      },
+      "column_order": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        "mean6H"
+      ],
+      "gain_by_horizon_bp": [
+        -0.0012559252929922023,
+        -0.004040364572325056,
+        -0.0059712029543606635,
+        -0.008623333709803978,
+        -0.012855296275568811,
+        -0.023598671722095944
+      ],
+      "mean_gain_bp": -0.009390799087857817,
+      "role": "primary_calendar"
+    },
+    "feature_gbdt_mae_vs_TrainMedian": {
+      "ci95_bp_5_10_date_blocks": {
+        "10": [
+          [
+            0.003230803612198223,
+            0.018149373051399454
+          ],
+          [
+            -0.00756570095810168,
+            0.015517712886816297
+          ],
+          [
+            -0.014147696182698639,
+            0.02161600711737625
+          ],
+          [
+            -0.021580965558189263,
+            0.023591600852795623
+          ],
+          [
+            -0.0073720855927445934,
+            0.04958342721401807
+          ],
+          [
+            -0.035315770385314776,
+            0.031187068621066568
+          ],
+          [
+            -0.0090676783494169,
+            0.02211195885075121
+          ]
+        ],
+        "5": [
+          [
+            0.003330480483416663,
+            0.018888688766892266
+          ],
+          [
+            -0.008941928798171232,
+            0.01642983873230325
+          ],
+          [
+            -0.014061766890541727,
+            0.02189635189003116
+          ],
+          [
+            -0.023508845798446854,
+            0.024453751490570347
+          ],
+          [
+            -0.0073577953187560175,
+            0.04836380702781045
+          ],
+          [
+            -0.03569344279468081,
+            0.03085684944017632
+          ],
+          [
+            -0.009900043377359856,
+            0.02225191110724062
+          ]
+        ]
+      },
+      "column_order": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        "mean6H"
+      ],
+      "gain_by_horizon_bp": [
+        0.010782270498898367,
+        0.0037163681542659996,
+        0.0036718308490797896,
+        0.00022777342598196088,
+        0.01943595977976154,
+        -0.0032505301337874587
+      ],
+      "mean_gain_bp": 0.005763945429033353,
+      "role": "secondary"
+    },
+    "feature_gbdt_mae_vs_feature_gbdt_mse": {
+      "ci95_bp_5_10_date_blocks": {
+        "10": [
+          [
+            -0.007761361777162935,
+            0.0161248895651367
+          ],
+          [
+            0.0012152151150509605,
+            0.035862226751587845
+          ],
+          [
+            -0.01074893837428656,
+            0.050847753134416175
+          ],
+          [
+            -0.006762348761905455,
+            0.08752888908053434
+          ],
+          [
+            0.011667594250026251,
+            0.10719587191645402
+          ],
+          [
+            0.004090917153387444,
+            0.12362349189368965
+          ],
+          [
+            0.005153565709846019,
+            0.06612506836805536
+          ]
+        ],
+        "5": [
+          [
+            -0.006994571982351158,
+            0.015915503843497665
+          ],
+          [
+            0.00016401697723193975,
+            0.03548332295576744
+          ],
+          [
+            -0.010221465675844402,
+            0.049525654543297354
+          ],
+          [
+            -0.007279847170279422,
+            0.08571763402298717
+          ],
+          [
+            0.013915674214398054,
+            0.10535939716597348
+          ],
+          [
+            0.0027010244944374625,
+            0.12448881871720939
+          ],
+          [
+            0.005443818723151588,
+            0.06429516555403654
+          ]
+        ]
+      },
+      "column_order": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        "mean6H"
+      ],
+      "gain_by_horizon_bp": [
+        0.005250935253694615,
+        0.017592539468981018,
+        0.017612836036284284,
+        0.03310802079261688,
+        0.0540611605065089,
+        0.05627071593981101
+      ],
+      "mean_gain_bp": 0.03064936799964938,
+      "role": "primary_loss"
+    },
+    "feature_gbdt_mse_vs_TrainMedian": {
+      "ci95_bp_5_10_date_blocks": {
+        "10": [
+          [
+            -0.003077553484352559,
+            0.017519603321677325
+          ],
+          [
+            -0.028472341473672558,
+            -0.0026019741728950736
+          ],
+          [
+            -0.039548700479233916,
+            0.010510079348116017
+          ],
+          [
+            -0.07646226658818436,
+            -0.004399746421157117
+          ],
+          [
+            -0.07372371898256883,
+            -0.005839899560665905
+          ],
+          [
+            -0.11968052173969954,
+            -0.013498690920676407
+          ],
+          [
+            -0.051594335030282955,
+            -0.0060496451469936085
+          ]
+        ],
+        "5": [
+          [
+            -0.0036688917702367187,
+            0.0171341730607798
+          ],
+          [
+            -0.029057280308916925,
+            -0.0021152642710510093
+          ],
+          [
+            -0.04141339200615947,
+            0.011206807546453045
+          ],
+          [
+            -0.07899157575976737,
+            -0.0009082313805767611
+          ],
+          [
+            -0.07730720707639739,
+            -0.0010977195511577412
+          ],
+          [
+            -0.12556910415122055,
+            -0.009566402918400906
+          ],
+          [
+            -0.05558867712393003,
+            -0.0028850285607646834
+          ]
+        ]
+      },
+      "column_order": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        "mean6H"
+      ],
+      "gain_by_horizon_bp": [
+        0.005531335245203724,
+        -0.013876171314715021,
+        -0.013941005187204411,
+        -0.03288024736663482,
+        -0.03462520072674733,
+        -0.05952124607359783
+      ],
+      "mean_gain_bp": -0.024885422570616034,
+      "role": "secondary"
+    },
+    "feature_gbdt_mse_vs_raw_gbdt_mse": {
+      "ci95_bp_5_10_date_blocks": {
+        "10": [
+          [
+            0.001766753022749942,
+            0.013509202929661701
+          ],
+          [
+            -0.004461494112682126,
+            0.010829274982259956
+          ],
+          [
+            -0.020289624895171336,
+            0.019775361782976442
+          ],
+          [
+            -0.059088300370257085,
+            0.010897748607637954
+          ],
+          [
+            -0.027368378925917647,
+            0.034500527906712083
+          ],
+          [
+            -0.08029724681281822,
+            0.03238224599124815
+          ],
+          [
+            -0.025530623669386996,
+            0.012473661652246943
+          ]
+        ],
+        "5": [
+          [
+            0.002181608421021542,
+            0.012413741590992611
+          ],
+          [
+            -0.006152486749049182,
+            0.012881974613514298
+          ],
+          [
+            -0.02252448899182494,
+            0.023261241635615843
+          ],
+          [
+            -0.06339838218188079,
+            0.015017181684164127
+          ],
+          [
+            -0.033123814777943135,
+            0.03980913753068516
+          ],
+          [
+            -0.08116095196879149,
+            0.02966480960627543
+          ],
+          [
+            -0.029596754610600653,
+            0.01460654232269411
+          ]
+        ]
+      },
+      "column_order": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        "mean6H"
+      ],
+      "gain_by_horizon_bp": [
+        0.0066271245625055255,
+        0.0030206665116391087,
+        0.0012545647201949507,
+        -0.01729643028640306,
+        0.0062286820292982315,
+        -0.018145923805466556
+      ],
+      "mean_gain_bp": -0.0030518860447052935,
+      "role": "primary_feature_package"
+    }
+  },
+  "configuration": {
+    "architectures": {
+      "CalendarMedian": "CalendarMedian",
+      "feature_gbdt_mae": "none+GBDT~none~none",
+      "feature_gbdt_mse": "none+GBDT~none~none"
+    },
+    "base_features": 140,
+    "calendar_median": {
+      "fallback": "weekday\u00d7time -> time -> global",
+      "minimum_fit_samples": 50,
+      "time_bucket_minutes": 30,
+      "weekday_conditioning": true
+    },
+    "clock": "decision",
+    "code_commit": "2d12173bb12eb4014d41bce377178e90e80b544e",
+    "cohort_id": "SPX-PX6-CAL-GRID5-DEC-v1",
+    "derived_features": 27,
+    "environment": {
+      "numpy": "1.24.3",
+      "sklearn": "1.8.0"
+    },
+    "feature_names": [
+      "Open_observed_-34",
+      "Open_observed_-33",
+      "Open_observed_-32",
+      "Open_observed_-31",
+      "Open_observed_-30",
+      "Open_observed_-29",
+      "Open_observed_-28",
+      "Open_observed_-27",
+      "Open_observed_-26",
+      "Open_observed_-25",
+      "Open_observed_-24",
+      "Open_observed_-23",
+      "Open_observed_-22",
+      "Open_observed_-21",
+      "Open_observed_-20",
+      "Open_observed_-19",
+      "Open_observed_-18",
+      "Open_observed_-17",
+      "Open_observed_-16",
+      "Open_observed_-15",
+      "Open_observed_-14",
+      "Open_observed_-13",
+      "Open_observed_-12",
+      "Open_observed_-11",
+      "Open_observed_-10",
+      "Open_observed_-9",
+      "Open_observed_-8",
+      "Open_observed_-7",
+      "Open_observed_-6",
+      "Open_observed_-5",
+      "Open_observed_-4",
+      "Open_observed_-3",
+      "Open_observed_-2",
+      "Open_observed_-1",
+      "Open_observed_0",
+      "High_observed_-34",
+      "High_observed_-33",
+      "High_observed_-32",
+      "High_observed_-31",
+      "High_observed_-30",
+      "High_observed_-29",
+      "High_observed_-28",
+      "High_observed_-27",
+      "High_observed_-26",
+      "High_observed_-25",
+      "High_observed_-24",
+      "High_observed_-23",
+      "High_observed_-22",
+      "High_observed_-21",
+      "High_observed_-20",
+      "High_observed_-19",
+      "High_observed_-18",
+      "High_observed_-17",
+      "High_observed_-16",
+      "High_observed_-15",
+      "High_observed_-14",
+      "High_observed_-13",
+      "High_observed_-12",
+      "High_observed_-11",
+      "High_observed_-10",
+      "High_observed_-9",
+      "High_observed_-8",
+      "High_observed_-7",
+      "High_observed_-6",
+      "High_observed_-5",
+      "High_observed_-4",
+      "High_observed_-3",
+      "High_observed_-2",
+      "High_observed_-1",
+      "High_observed_0",
+      "Low_observed_-34",
+      "Low_observed_-33",
+      "Low_observed_-32",
+      "Low_observed_-31",
+      "Low_observed_-30",
+      "Low_observed_-29",
+      "Low_observed_-28",
+      "Low_observed_-27",
+      "Low_observed_-26",
+      "Low_observed_-25",
+      "Low_observed_-24",
+      "Low_observed_-23",
+      "Low_observed_-22",
+      "Low_observed_-21",
+      "Low_observed_-20",
+      "Low_observed_-19",
+      "Low_observed_-18",
+      "Low_observed_-17",
+      "Low_observed_-16",
+      "Low_observed_-15",
+      "Low_observed_-14",
+      "Low_observed_-13",
+      "Low_observed_-12",
+      "Low_observed_-11",
+      "Low_observed_-10",
+      "Low_observed_-9",
+      "Low_observed_-8",
+      "Low_observed_-7",
+      "Low_observed_-6",
+      "Low_observed_-5",
+      "Low_observed_-4",
+      "Low_observed_-3",
+      "Low_observed_-2",
+      "Low_observed_-1",
+      "Low_observed_0",
+      "Close_observed_-34",
+      "Close_observed_-33",
+      "Close_observed_-32",
+      "Close_observed_-31",
+      "Close_observed_-30",
+      "Close_observed_-29",
+      "Close_observed_-28",
+      "Close_observed_-27",
+      "Close_observed_-26",
+      "Close_observed_-25",
+      "Close_observed_-24",
+      "Close_observed_-23",
+      "Close_observed_-22",
+      "Close_observed_-21",
+      "Close_observed_-20",
+      "Close_observed_-19",
+      "Close_observed_-18",
+      "Close_observed_-17",
+      "Close_observed_-16",
+      "Close_observed_-15",
+      "Close_observed_-14",
+      "Close_observed_-13",
+      "Close_observed_-12",
+      "Close_observed_-11",
+      "Close_observed_-10",
+      "Close_observed_-9",
+      "Close_observed_-8",
+      "Close_observed_-7",
+      "Close_observed_-6",
+      "Close_observed_-5",
+      "Close_observed_-4",
+      "Close_observed_-3",
+      "Close_observed_-2",
+      "Close_observed_-1",
+      "Close_observed_0",
+      "decision_minute_sin",
+      "decision_minute_cos",
+      "weekday_0",
+      "weekday_1",
+      "weekday_2",
+      "weekday_3",
+      "weekday_4",
+      "close_change_1_observed_intervals_bp",
+      "close_change_3_observed_intervals_bp",
+      "close_change_6_observed_intervals_bp",
+      "close_change_12_observed_intervals_bp",
+      "close_change_34_observed_intervals_bp",
+      "ohlc_range_last1_bars_bp",
+      "ohlc_range_last3_bars_bp",
+      "ohlc_range_last6_bars_bp",
+      "ohlc_range_last12_bars_bp",
+      "ohlc_range_last35_bars_bp",
+      "mean_bar_range_35_bp",
+      "max_bar_range_35_bp",
+      "intraday_close_rms_last1_intervals_bp",
+      "intraday_close_rms_last3_intervals_bp",
+      "intraday_close_rms_last6_intervals_bp",
+      "intraday_close_rms_last12_intervals_bp",
+      "intraday_close_rms_last34_intervals_bp",
+      "max_observed_gap_minutes",
+      "latest_observed_gap_minutes",
+      "history_has_session_gap"
+    ],
+    "features": 167,
+    "gbdt_fixed_parameters": {
+      "early_stopping": false,
+      "l2_regularization": 1,
+      "learning_rate": 0.1,
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 50
+    },
+    "losses": [
+      "squared_error",
+      "absolute_error"
+    ],
+    "market_test_scored": false,
+    "original_validation_labels_computed": false,
+    "price_sha256": "6a873b1d72d27f9188c6bf12acb756775916be8ed9ff42d9e9dd98028f68de2a",
+    "reference_config_sha256": "d8da6f80c9d769eac4c785175bd31aef148b7def98d3ffc874823aa686c32df7",
+    "reference_run": "calendar-price-baselines-v1",
+    "reference_score_sha256": "aa3dae1b21706ac31596899476390598b5e3330590a953f21e20956c3fab0189",
+    "resolved_parameters": {
+      "absolute_error": {
+        "categorical_features": "from_dtype",
+        "early_stopping": false,
+        "interaction_cst": null,
+        "l2_regularization": 1,
+        "learning_rate": 0.1,
+        "loss": "absolute_error",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 100,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 50,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "quantile": null,
+        "random_state": null,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "squared_error": {
+        "categorical_features": "from_dtype",
+        "early_stopping": false,
+        "interaction_cst": null,
+        "l2_regularization": 1,
+        "learning_rate": 0.1,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 100,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 50,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "quantile": null,
+        "random_state": null,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "run_id": "calendar-price-features-v1",
+    "scaler_policy": "StandardScaler fitted only on fit; no target scaling",
+    "score_policy": "one final development score pass after all estimators are fixed; reused old-train score is exploratory",
+    "selection_policy": "No tuning or estimator/checkpoint selection; fixed100 iterations, all settings declared before fit",
+    "source_sha256": {
+      "data/decision_price_endpoints.py": "8952c2d4d6a0ca73a586fb6cd0941c3ba800470de15883cddb1f2714a641da73",
+      "data/dense_price_endpoints.py": "520d89476efcac457cf3c87716e76b67c44b30b55c2218497fbbdea5073a2842",
+      "scripts/run_calendar_clock_pair.py": "dfdaf7fb5766fd00a4995c37450795a6fd5e752a0c365936e86b6352c87ec380",
+      "scripts/run_calendar_price_baselines.py": "c20a3c7fae4e11730358da260033183385f4942e4feb071e5cde22a06a17fe43",
+      "scripts/run_calendar_price_features.py": "5ee3620c7f54f4e4c1eae5da0291de6763cf433730f729d86c3bba7f7c233aa4"
+    },
+    "threadpool_limit": 4,
+    "upper": "2019-05-22 14:05:00"
+  },
+  "created_utc": "2026-11-28T17:33:17.223717+00:00",
+  "fold_metrics": {
+    "fit": {
+      "CalendarMedian": {
+        "mae_by_horizon_bp": {
+          "10": 9.928289007054177,
+          "15": 12.084648623823565,
+          "20": 13.902446655275233,
+          "25": 15.542220235025226,
+          "30": 17.069451510730826,
+          "5": 6.969787136266866
+        },
+        "mean_mae_bp": 12.582807194695981,
+        "mean_mse_bp2": 452.18451561089023,
+        "mse_by_horizon_bp2": {
+          "10": 263.3759958364903,
+          "15": 388.0408139531055,
+          "20": 512.5676174057935,
+          "25": 638.5580674505752,
+          "30": 777.8140202809345,
+          "5": 132.7505787384421
+        }
+      },
+      "Persistence": {
+        "mae_by_horizon_bp": {
+          "10": 9.934178917014235,
+          "15": 12.097086321405131,
+          "20": 13.918675664857815,
+          "25": 15.564176320457527,
+          "30": 17.097947595034142,
+          "5": 6.971783927531248
+        },
+        "mean_mae_bp": 12.597308124383352,
+        "mean_mse_bp2": 452.26290117881734,
+        "mse_by_horizon_bp2": {
+          "10": 263.3880741597534,
+          "15": 388.08268453189686,
+          "20": 512.6067337357912,
+          "25": 638.7801207916525,
+          "30": 777.9639834672384,
+          "5": 132.75581038657194
+        }
+      },
+      "TrainMedian": {
+        "mae_by_horizon_bp": {
+          "10": 9.931841424615937,
+          "15": 12.092456350689554,
+          "20": 13.911568595804894,
+          "25": 15.554630812941623,
+          "30": 17.08529242383203,
+          "5": 6.971167709795099
+        },
+        "mean_mae_bp": 12.591159552946522,
+        "mean_mse_bp2": 452.3786206907243,
+        "mse_by_horizon_bp2": {
+          "10": 263.4238002737917,
+          "15": 388.1556268467532,
+          "20": 512.728755841143,
+          "25": 638.9660188445778,
+          "30": 778.2360905778498,
+          "5": 132.76143176023012
+        }
+      },
+      "feature_gbdt_mae": {
+        "mae_by_horizon_bp": {
+          "10": 9.728345719760897,
+          "15": 11.817000337951335,
+          "20": 13.590508035978303,
+          "25": 15.153229575890228,
+          "30": 16.624417396818764,
+          "5": 6.836206105724024
+        },
+        "mean_mae_bp": 12.291617862020592,
+        "mean_mse_bp2": 433.08721946906854,
+        "mse_by_horizon_bp2": {
+          "10": 255.43520107806904,
+          "15": 373.3565382389492,
+          "20": 493.1440230712142,
+          "25": 607.8838772737961,
+          "30": 739.4798451737479,
+          "5": 129.2238319786349
+        }
+      },
+      "feature_gbdt_mse": {
+        "mae_by_horizon_bp": {
+          "10": 9.676841999591433,
+          "15": 11.733081038992676,
+          "20": 13.462838723276548,
+          "25": 15.024606706375462,
+          "30": 16.454952033005426,
+          "5": 6.814902070686028
+        },
+        "mean_mae_bp": 12.194537095321264,
+        "mean_mse_bp2": 381.8164361632092,
+        "mse_by_horizon_bp2": {
+          "10": 229.59369754216445,
+          "15": 331.8290880657015,
+          "20": 433.0930142157292,
+          "25": 535.3573974731222,
+          "30": 643.2978845977075,
+          "5": 117.72753508483063
+        }
+      },
+      "raw_gbdt_mse": {
+        "mae_by_horizon_bp": {
+          "10": 9.714043522392554,
+          "15": 11.819569379589437,
+          "20": 13.596944586301085,
+          "25": 15.21647961629531,
+          "30": 16.694973005354004,
+          "5": 6.828520052031787
+        },
+        "mean_mae_bp": 12.31175502699403,
+        "mean_mse_bp2": 404.1231201500047,
+        "mse_by_horizon_bp2": {
+          "10": 236.15993572105262,
+          "15": 346.67725067307316,
+          "20": 457.88059247311077,
+          "25": 570.6904167708207,
+          "30": 693.7196184623284,
+          "5": 119.61090679964232
+        }
+      }
+    },
+    "score": {
+      "CalendarMedian": {
+        "mae_by_horizon_bp": {
+          "10": 8.20205909335942,
+          "15": 10.058272868850931,
+          "20": 11.562300485306254,
+          "25": 12.918788035029603,
+          "30": 14.163058862799138,
+          "5": 5.790596194823671
+        },
+        "mean_mae_bp": 10.449179256694837,
+        "mean_mse_bp2": 265.45270630465694,
+        "mse_by_horizon_bp2": {
+          "10": 152.47998188620525,
+          "15": 229.12401298001086,
+          "20": 303.6387726391712,
+          "25": 376.7625301985439,
+          "30": 453.20673827526053,
+          "5": 77.5042018487501
+        }
+      },
+      "Persistence": {
+        "mae_by_horizon_bp": {
+          "10": 8.202832303253867,
+          "15": 10.060271908174915,
+          "20": 11.56252364011846,
+          "25": 12.921089762713773,
+          "30": 14.159162674918646,
+          "5": 5.7910542910194724
+        },
+        "mean_mae_bp": 10.449489096699857,
+        "mean_mse_bp2": 264.91349428481794,
+        "mse_by_horizon_bp2": {
+          "10": 152.33468665136232,
+          "15": 228.70066344206927,
+          "20": 303.0933602060377,
+          "25": 375.9777882992461,
+          "30": 451.906095013114,
+          "5": 77.46837209707826
+        }
+      },
+      "TrainMedian": {
+        "mae_by_horizon_bp": {
+          "10": 8.198018728787105,
+          "15": 10.05230166589657,
+          "20": 11.553677151596471,
+          "25": 12.905932738754046,
+          "30": 14.139460191077108,
+          "5": 5.789340269530577
+        },
+        "mean_mae_bp": 10.43978845760698,
+        "mean_mse_bp2": 265.1759432559109,
+        "mse_by_horizon_bp2": {
+          "10": 152.39244262576852,
+          "15": 228.85331802668247,
+          "20": 303.371175609933,
+          "25": 376.4105982739268,
+          "30": 452.5502085141797,
+          "5": 77.47791648497478
+        }
+      },
+      "feature_gbdt_mae": {
+        "mae_by_horizon_bp": {
+          "10": 8.194302360632877,
+          "15": 10.04862983504755,
+          "20": 11.553449378170571,
+          "25": 12.886496778974406,
+          "30": 14.142710721210944,
+          "5": 5.7785579990317535
+        },
+        "mean_mae_bp": 10.434024512178016,
+        "mean_mse_bp2": 265.51066152376194,
+        "mse_by_horizon_bp2": {
+          "10": 152.7193178468631,
+          "15": 229.1483141746455,
+          "20": 303.3839533843173,
+          "25": 376.07248241223164,
+          "30": 454.2071449851727,
+          "5": 77.5327563393415
+        }
+      },
+      "feature_gbdt_mse": {
+        "mae_by_horizon_bp": {
+          "10": 8.211894900101848,
+          "15": 10.066242671083758,
+          "20": 11.586557398963132,
+          "25": 12.940557939480836,
+          "30": 14.198981437150708,
+          "5": 5.783808934285354
+        },
+        "mean_mae_bp": 10.464673880177607,
+        "mean_mse_bp2": 268.2936644101427,
+        "mse_by_horizon_bp2": {
+          "10": 153.5203196076069,
+          "15": 230.57411743580295,
+          "20": 308.2737606669382,
+          "25": 380.75402153245227,
+          "30": 459.2973245991172,
+          "5": 77.34244261893862
+        }
+      },
+      "raw_gbdt_mse": {
+        "mae_by_horizon_bp": {
+          "10": 8.214915566613582,
+          "15": 10.067497235803941,
+          "20": 11.569260968676728,
+          "25": 12.946786621510164,
+          "30": 14.180835513345285,
+          "5": 5.790436058847923
+        },
+        "mean_mae_bp": 10.461621994132937,
+        "mean_mse_bp2": 266.0439351658855,
+        "mse_by_horizon_bp2": {
+          "10": 152.9503092404513,
+          "15": 228.9351990044666,
+          "20": 302.698395384885,
+          "25": 379.40893941125563,
+          "30": 454.7654595716544,
+          "5": 77.50530838260009
+        }
+      }
+    },
+    "select": {
+      "CalendarMedian": {
+        "mae_by_horizon_bp": {
+          "10": 5.2138536124871955,
+          "15": 6.418473207287173,
+          "20": 7.363640778414421,
+          "25": 8.2046820830283,
+          "30": 8.99394652445195,
+          "5": 3.6453109002355277
+        },
+        "mean_mae_bp": 6.639984517650761,
+        "mean_mse_bp2": 110.0040134483716,
+        "mse_by_horizon_bp2": {
+          "10": 63.93657571548816,
+          "15": 95.25243330135395,
+          "20": 125.60894089643817,
+          "25": 156.13503376231083,
+          "30": 187.41479924522525,
+          "5": 31.676297769413196
+        }
+      },
+      "Persistence": {
+        "mae_by_horizon_bp": {
+          "10": 5.212940886471903,
+          "15": 6.415632739195921,
+          "20": 7.362010656314285,
+          "25": 8.20531659690734,
+          "30": 8.988573226893728,
+          "5": 3.6437292012810336
+        },
+        "mean_mae_bp": 6.638033884510701,
+        "mean_mse_bp2": 109.78504524455843,
+        "mse_by_horizon_bp2": {
+          "10": 63.8552175281369,
+          "15": 95.06630025937817,
+          "20": 125.38374834426352,
+          "25": 155.8839327323756,
+          "30": 186.88112268251177,
+          "5": 31.63994992068464
+        }
+      },
+      "TrainMedian": {
+        "mae_by_horizon_bp": {
+          "10": 5.2083236219876134,
+          "15": 6.405986094881649,
+          "20": 7.3481789751253705,
+          "25": 8.187692368020334,
+          "30": 8.96544239772255,
+          "5": 3.6421921465008578
+        },
+        "mean_mae_bp": 6.626302600706396,
+        "mean_mse_bp2": 109.77588940801468,
+        "mse_by_horizon_bp2": {
+          "10": 63.85279256881982,
+          "15": 95.06140232376724,
+          "20": 125.37378318258469,
+          "25": 155.86512067439227,
+          "30": 186.8633442448674,
+          "5": 31.63889345365664
+        }
+      },
+      "feature_gbdt_mae": {
+        "mae_by_horizon_bp": {
+          "10": 5.201904200053916,
+          "15": 6.398136237451193,
+          "20": 7.340106311948303,
+          "25": 8.18491193513793,
+          "30": 8.965659707413002,
+          "5": 3.6391930338936747
+        },
+        "mean_mae_bp": 6.621651904316336,
+        "mean_mse_bp2": 110.01175012878673,
+        "mse_by_horizon_bp2": {
+          "10": 64.15361767943254,
+          "15": 95.28949122059903,
+          "20": 125.42279049473126,
+          "25": 156.05107025451798,
+          "30": 187.345398991667,
+          "5": 31.808132131772574
+        }
+      },
+      "feature_gbdt_mse": {
+        "mae_by_horizon_bp": {
+          "10": 5.207468597591295,
+          "15": 6.415003383752899,
+          "20": 7.359237782669952,
+          "25": 8.202303829109178,
+          "30": 8.985911203223626,
+          "5": 3.643320587080675
+        },
+        "mean_mae_bp": 6.635540897237938,
+        "mean_mse_bp2": 109.67650905023322,
+        "mse_by_horizon_bp2": {
+          "10": 63.579514084058935,
+          "15": 95.2148649757556,
+          "20": 125.32746818471894,
+          "25": 155.55732233223492,
+          "30": 186.7370491153275,
+          "5": 31.642835609303393
+        }
+      },
+      "raw_gbdt_mse": {
+        "mae_by_horizon_bp": {
+          "10": 5.208075750798496,
+          "15": 6.413204460201927,
+          "20": 7.362381338688263,
+          "25": 8.204852864772077,
+          "30": 8.986351652228704,
+          "5": 3.6445101192431135
+        },
+        "mean_mae_bp": 6.636562697655431,
+        "mean_mse_bp2": 109.57796934794119,
+        "mse_by_horizon_bp2": {
+          "10": 63.584523585115946,
+          "15": 95.14593158487806,
+          "20": 125.29864424024345,
+          "25": 155.4611442287939,
+          "30": 186.3227179586513,
+          "5": 31.65485448996451
+        }
+      }
+    }
+  },
+  "id": "calendar-price-features-v1",
+  "limitations": [
+    "Former training-era development and reused score: exploratory only.",
+    "Feature package effect is not attribution to individual added features.",
+    "Fixed100-iteration tree budgets do not establish optimization to the population optimum.",
+    "Overlapping windows and previous model selection limit generalization claims."
+  ],
+  "market_test_scored": false,
+  "original_validation_labels_computed": false,
+  "runtime_seconds": 47.865612374967895,
+  "verification": {
+    "all_private_hashes_match": true,
+    "all_saved_score_mae_mse_recomputed": true,
+    "new_cohort_rebuild_exact": true,
+    "reference_labels_and_anchors_exact": true,
+    "reference_raw_predictions_exact": true,
+    "runtime_source_hashes_match": true,
+    "saved_weights_reload_and_score_predictions_match": true,
+    "score_evaluations_per_new_estimator": 1
+  }
+}

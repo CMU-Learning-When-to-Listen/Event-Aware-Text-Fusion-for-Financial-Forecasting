@@ -1,3 +1,52 @@
+# November 28 completed CPU follow-ups — temporal MAE remains weak; conditional-risk score improves
+
+Three expanding development folds show no stable signed-return MAE benefit of Ridge or the fixed
+MAE-trained feature GBDT. [Temporal comparison](results/calendar-price-expanding-v1/summary.md).
+A separately declared conditional-quantile GBDT lowers pinball9.44% versus unconditional fit
+quantiles and1.49% versus past-RMS calibration on reused development score, with positive date-block
+intervals. This is a risk/distribution result, not a replacement signed-MAE success or text result.
+[Risk evidence](results/calendar-risk-quantiles-v1/summary.md).
+Qwen retains accessible release-category information in train-only forward probes.112 of114
+statement/minute documents have strictly prior cached texts; difference features are prepared,
+without fitting returns. Source-PDF versus model_text scope differences include extra SEP
+appendices/figures; full-token encoding covers model_text only.
+[Semantic/scope audit](results/fed-text-semantics-v1/summary.md).
+Initial reaction versus subsequent returns is a separately documented descriptive analysis;
+no event-content prediction or causal conclusion follows.
+[Timing](results/fed-reaction-timing-v1/summary.md).
+
+# November 28 research reset continuation — references and functional diagnostics completed
+
+The price path is functional, but a useful out-of-time signed-return advantage remains unestablished.
+Fixed Ridge/GBDT references trail TrainMedian on the paired development cohort.
+[Price references](results/calendar-price-baselines-v1/summary.md).
+Adding past-only derived/calendar features does not clearly help the squared-error GBDT.
+Changing the same feature estimator to absolute-error loss improves its MAE by0.030649bp versus
+squared loss, but its0.005764bp gain over TrainMedian remains unresolved.
+[Feature/loss comparison](results/calendar-price-features-v1/summary.md).
+
+The selected DEC Transformer has sample-variable hidden representations, finite nonzero gradients
+and outputs that change under history replacement. A strict-hash256-date fit-only FP32 CPU diagnostic
+completed without optimization or weight changes. This establishes functional dependence, not market
+predictive value or convergence. [B02](results/calendar-representation-diagnostics-v1/summary.md).
+
+Fixed metadata, TF-IDF and Qwen Ridge references completed on171 training/149 reused validation
+Fed documents, with training-only chronological selection and equal instant weights. No clear
+text-only improvement over metadata or full-pooling improvement over prefix was found.
+[Text references](results/fed-text-information-v1/summary.md). Train-only category probes and strictly past change features completed; text-return fusion has not yet been newly trained.
+
+Timestamp-only holdout auditing finds166/172 reserved Fed documents reuse direct label-price bars
+within previously scored C1 support;154 have all three label bars within old scored target windows.
+Exact old cumulative-return pairs differ, which does not make the underlying prices unexposed.
+Only4 documents on3 dates avoid the examined old support; this is neither sufficient confirmation
+nor a project-wide certification. No new test OHLC/labels were constructed or scored.
+[Audit](results/research-reset-audit-v1/README.md).
+
+Batch/LR/MAE-aligned Transformer code, tests and input audit are ready. The current scheduler service
+refuses connections; no new GPU job has been submitted. CPU analyses continue. The research branch
+is published as draft PR#75; results are not merged to main/Research Home yet. Remaining gates and
+conditional tasks are tracked in [NEXT_PHASE_PLAN](docs/NEXT_PHASE_PLAN.md).
+
 # November 28 research reset — training paths passed; matched-clock comparison prepared
 
 Three bounded training-path diagnostics completed successfully:64 original training windows fit to

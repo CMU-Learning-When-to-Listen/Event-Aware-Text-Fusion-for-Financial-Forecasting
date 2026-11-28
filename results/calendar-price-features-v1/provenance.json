@@ -1,0 +1,54 @@
+{
+  "analysis_script_sha256": "625ac13269bb678d0988943cd2e5a19e9f2c1776f98a4673d67260551d4e3e5d",
+  "artifact_sha256": {
+    "audit.json": "7b5ae7b66e8466182f61bea1e117989010e80e6690b18b491ee59044c3545dad",
+    "config.json": "f252d2a7e6de03d7748e93abe091ca5fa8ca553219d14931c71abf52d4537758",
+    "metrics.json": "c42826af6cdecbb46dad659562c3e1fefe5ab7364be1100f5e4ddbf86a415448",
+    "private-score-predictions.npz": "75899c8d18f5a8c5daef3e52c2799a49be95f886b0b5704c27e35b031c099449",
+    "private-weights.pkl": "0f2d99438559978014ec811cbdf06a7aae3cef00b5fc59ebe4607cbccd0b787b"
+  },
+  "bootstrap": {
+    "blocks_dates": [
+      5,
+      10
+    ],
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 23,
+    "method": "circular moving unique-date blocks; equal window weights; unadjusted exploratory percentile intervals; condition on this fixed development package"
+  },
+  "environment": {
+    "numpy": "1.24.3",
+    "sklearn": "1.8.0"
+  },
+  "execution": {
+    "code_commit": "2d12173bb12eb4014d41bce377178e90e80b544e",
+    "elapsed_seconds": 51.312980499933474,
+    "exit_code": 0,
+    "import_note": "private namespace bootstrap skips optional model package initialization; canonical scripts module used so serialized CalendarMedian is reloadable; actual imported feature/estimator/fold code unchanged"
+  },
+  "market_test_scored": false,
+  "original_validation_labels_computed": false,
+  "owner": "Nicole",
+  "price_sha256": "6a873b1d72d27f9188c6bf12acb756775916be8ed9ff42d9e9dd98028f68de2a",
+  "reference_run": "calendar-price-baselines-v1",
+  "reference_score_sha256": "aa3dae1b21706ac31596899476390598b5e3330590a953f21e20956c3fab0189",
+  "run_id": "calendar-price-features-v1",
+  "runtime_code_commit": "2d12173bb12eb4014d41bce377178e90e80b544e",
+  "source_sha256": {
+    "data/decision_price_endpoints.py": "8952c2d4d6a0ca73a586fb6cd0941c3ba800470de15883cddb1f2714a641da73",
+    "data/dense_price_endpoints.py": "520d89476efcac457cf3c87716e76b67c44b30b55c2218497fbbdea5073a2842",
+    "scripts/run_calendar_clock_pair.py": "dfdaf7fb5766fd00a4995c37450795a6fd5e752a0c365936e86b6352c87ec380",
+    "scripts/run_calendar_price_baselines.py": "c20a3c7fae4e11730358da260033183385f4942e4feb071e5cde22a06a17fe43",
+    "scripts/run_calendar_price_features.py": "5ee3620c7f54f4e4c1eae5da0291de6763cf433730f729d86c3bba7f7c233aa4"
+  },
+  "verification": {
+    "all_private_hashes_match": true,
+    "all_saved_score_mae_mse_recomputed": true,
+    "new_cohort_rebuild_exact": true,
+    "reference_labels_and_anchors_exact": true,
+    "reference_raw_predictions_exact": true,
+    "runtime_source_hashes_match": true,
+    "saved_weights_reload_and_score_predictions_match": true,
+    "score_evaluations_per_new_estimator": 1
+  }
+}

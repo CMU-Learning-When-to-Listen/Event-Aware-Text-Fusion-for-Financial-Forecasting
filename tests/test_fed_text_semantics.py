@@ -2,6 +2,7 @@
 import unittest
 import numpy as np
 from scripts.audit_fed_text_semantics import previous_public, novelty_fold, lexical_counts, classify_fold
+from scripts.audit_fed_source_scope import normalize, numeric_counter
 
 
 def row(event_id, minute, text='policy rate one common', kind='fomc_statement'):
@@ -10,6 +11,11 @@ def row(event_id, minute, text='policy rate one common', kind='fomc_statement'):
 
 
 class FedTextSemanticsTests(unittest.TestCase):
+    def test_source_normalization_preserves_numeric_table_lines(self):
+        value = normalize('Page 12\nFederal Open Market Committee\n_____\n2\n2.0 percent')
+        self.assertEqual(numeric_counter(value), {('2', ''): 1, ('2', 'pct'): 1})
+        self.assertEqual(numeric_counter('2.0% 2 percent 1.2.3'), {('2', 'pct'): 2, ('nondecimal:1.2.3', ''): 1})
+
     def test_same_instant_and_not_ready_document_are_ineligible(self):
         rows = [row('a', 0), row('b', 0), row('c', 4), row('d', 10), row('e', 15, kind='fomc_minutes')]
         previous = previous_public(rows)
