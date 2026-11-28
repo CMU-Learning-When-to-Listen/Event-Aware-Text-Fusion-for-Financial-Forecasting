@@ -202,3 +202,12 @@ This is an exploratory reference comparison; order is lost by full-document pool
 `calendar-risk-quantiles-v1` compares these with a fixed quantile-objective
 `none+GBDT~none~none` on the existing167 past-only features. Pinball/interval
 scores answer a separate distributional question; they do not replace signed MAE.
+
+## Strict-calendar Fed price/text parity candidate
+
+`FED-PX6TX-ALL-CAL-REL5-EMB-v1` keeps the original Qwen171/149 document
+membership as the candidate population, with35 strict-calendar EMB price bars
+and six+5..30minute targets. `fed-calendar-price-parity-v1` audits retention,
+original20/30minute label parity, actual UTC PE, changed historical inputs and
+full support separation. Final retained counts are the audit output, not assumed.
+It is a distinct price-input/target cohort from `FED-PXTX-ALL-REL5-v2`.
