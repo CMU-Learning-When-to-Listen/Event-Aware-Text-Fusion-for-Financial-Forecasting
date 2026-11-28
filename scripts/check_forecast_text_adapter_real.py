@@ -36,9 +36,11 @@ def run(args):
     text = np.load(args.qwen_cache / 'train.npz', allow_pickle=False)
     price_ids, text_ids = prices['event_ids'].astype(str), text['event_ids'].astype(str)
     lookup = {event: i for i, event in enumerate(text_ids)}
-    selected = np.arange(min(args.documents, len(price_ids)))
-    text_indices = np.array([lookup[price_ids[i]] for i in selected])
     offsets = text['doc_offsets']
+    all_lengths = np.array([offsets[lookup[event] + 1] - offsets[lookup[event]] for event in price_ids])
+    rank = np.argsort(all_lengths, kind='stable')
+    selected = rank[np.linspace(0, len(rank) - 1, min(args.documents, len(rank))).round().astype(int)]
+    text_indices = np.array([lookup[price_ids[i]] for i in selected])
     lengths = [int(offsets[i + 1] - offsets[i]) for i in text_indices]
     width = text['chunk_embeddings'].shape[-1]
     if width != 1024:
@@ -76,6 +78,7 @@ def run(args):
     write_json(args.out / 'metrics.json', {'code_commit': args.code_commit,
         'source_sha256': {p: sha(ROOT / p) for p in files},
         'price_cohort_id': price_info['cohort_id'], 'documents': len(selected),
+        'selection': 'target-blind equally spaced chunk-count ranks among training documents, includes shortest/longest',
         'price_query_shape': list(queries.shape), 'text_chunk_shape': list(chunks.shape),
         'text_dimension': width, 'future_positions': 6, 'available_chunk_counts': lengths,
         'document_age_minutes_min_max': [float(ages.min()), float(ages.max())],
