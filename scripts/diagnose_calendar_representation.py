@@ -190,8 +190,8 @@ def diagnose(model, history, minutes, truth, input_scale, target_scale, batch_si
 def run(args):
     if args.device == 'cuda' and torch.cuda.device_count() != 1:
         raise RuntimeError('GPU diagnostics require exactly one visible GPU')
-    if args.device == 'cpu' and args.samples > 16:
-        raise ValueError('CPU mode is a <=16-date smoke only; use one GPU for full diagnostics')
+    if args.device == 'cpu' and args.samples > 256:
+        raise ValueError('CPU diagnostic is bounded to256 dates; no training is performed')
     checkpoint = torch.load(args.checkpoint, map_location='cpu', weights_only=False)
     config = checkpoint['config']
     if config['clock'] != 'decision' or config['cohort_id'] != CLOCK_IDS['decision']:

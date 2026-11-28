@@ -1,6 +1,7 @@
 # Fit-only representation and input-path diagnostics (B02)
 
-Status: implemented; full GPU execution pending. Owner Nicole.
+Status: implemented; four focused tests and a four-date original-environment CPU
+smoke passed on November28; full256-date GPU execution pending. Owner Nicole.
 Existing architecture `none+Transformer128x4~none~none`, existing
 `SPX-PX6-CAL-GRID5-DEC-v1` cohort and DEC selected epoch14 checkpoint from
 `calendar-clock-pair-v1`. No architecture, checkpoint or training change.
@@ -79,3 +80,35 @@ unchanged weights and near-invariant jointly permuted input/time pairs. Then
 interpret input perturbations and block-wise statistics together with the
 existing fixed-baseline comparison. A failure of these checks requires
 diagnosis before attributing poor forecasts to absence of predictive signal.
+
+## Implementation verification
+
+Four focused tests check date-balanced target-blind sampling, removal of fixed
+PE from sample-variation rank, declared counterfactual semantics and joint
+price/time permutation invariance, plus finite gradients through every block
+without changing weights. They passed locally with PyTorch2.5.1.
+
+The original-environment CPU smoke used PyTorch2.8.0+cu128/NumPy2.5.5, the
+original selected DEC checkpoint (SHA256
+`0e8e31aa894b55826ca6461857b2ceba7573b2a8e73b4d9c3330e75a3dfaf063`),
+four dates and no training. Strict original fit anchor and target hashes passed;
+all intended modules and inputs had finite gradients, state was unchanged,
+and reversing historical value/PE pairs together changed outputs by at most
+1.143e-6bp. Metrics were downloaded and SHA256 verified. This is a pipeline
+smoke, not full B02 evidence or a generalization result. Execution used a
+private immutable bundle of the original fixed source plus the new diagnostic
+script; the script's actual SHA256 is retained in the private receipt.
+
+An earlier local smoke was correctly blocked before diagnosis by a target-hash
+mismatch across NumPy1.x versus the original NumPy2.5.5 logarithm arithmetic.
+The default exact provenance gate was retained; no tolerance was added and no
+held-out values were accessed to resolve this environment difference.
+
+## Scheduler-outage execution amendment
+
+The full256-date diagnostic may run on CPU with four threads and a600-second wall
+cap in the original environment. It performs no optimizer steps; GPU allocation
+is not scientifically required for these functional checks. Source/input/weight
+hashes and sample definition stay fixed. CPU mode remains FP32, and the existing
+production-BF16 versus diagnostic-FP32 limitation remains. This amendment is fixed
+before the full diagnostic is executed; it does not relax data-parity checks.
