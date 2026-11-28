@@ -367,3 +367,21 @@ adds no resolved MAE benefit; past-change text gains0.072281bp versus price+meta
 fitted full-text head was checked with149 strictly past same-type donors. These linear
 references avoid supervised-backbone leakage, but do not complete nonlinear dense-price
 fusion or independent confirmation. Do not expand the alpha grid after seeing validation.
+
+E01/E02 bounded nonlinear attempt now completed as
+[fed-joint-reader-pilot-v1](../results/fed-joint-reader-pilot-v1/summary.md).
+The inherited backbone selects on2016–2017; head dev is57 events from2018 onward,
+outside that selection period, with114 earlier fit events and no support overlap.
+Five fixed nonlinear residual readers each execute250 full-pass updates. MLP-Text
+fit MAE27.10531→11.60094bp, dev13.87548→19.72887bp; attention training fluctuates.
+All select update0. Equal final validation forecasts(18.479602bp) therefore do not
+constitute a text-value comparison between nonzero fitted readers. E04 contains
+removed-language and past-donor inference checks, but all corrections are zero;
+the planned full reference/control campaign is still incomplete.
+
+Decision: no further width/depth sweep or validation-based head tuning. Training
+curves provide no convergence certificate; this single fixed recipe supports only
+failure to select useful adaptation. The prepared dense-price optimization remains
+pending resource recovery. In parallel, audit additional timestamped language
+coverage and expectations; preserve owner PR51 and do not call timestamp-only
+macro counts ready language supervision. All current findings remain exploratory.
