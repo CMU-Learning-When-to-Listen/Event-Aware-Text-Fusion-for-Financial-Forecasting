@@ -221,3 +221,18 @@ statement/minute differences use
 `Qwen3-Embedding-0.6B(frozen)+PriceFeatures~PastChangePool~Ridge`.
 All keep the same metadata controls and train-only preprocessing. They are linear
 event-trained references, not replacements for dense Transformer pretraining.
+
+## Frozen-price nonlinear reader pilot
+
+`fed-joint-reader-pilot-v1` uses `FED-PX6TX-ALL-CAL-REL5-EMB-v1` with frozen
+`none+Transformer128x4~none~none` price weights. New architecture IDs:
+`none+Transformer128x4(frozen)~none~PriceResidualMLP32` (PriceOnly),
+`EventMetadata+Transformer128x4(frozen)~JointResidualMLP32~none` (MLP-Metadata),
+`Qwen3-Embedding-0.6B(frozen)+Transformer128x4(frozen)~JointResidualMLP32~none`
+(MLP-Text), `EventMetadata+Transformer128x4(frozen)~PriceQueryCrossAttention128~ResidualMLP32`
+(Attn-Metadata), and
+`Qwen3-Embedding-0.6B(frozen)+Transformer128x4(frozen)~PriceQueryCrossAttention128~ResidualMLP32`
+(Attn-Text). Metadata partners retain the same nominal module shapes with zero
+language channels. `[language=removed]` and `[language=past-same-kind]` denote
+inference interventions on the same fitted text head. See the
+[frozen pilot protocol](FED_JOINT_READER_PILOT.md).
