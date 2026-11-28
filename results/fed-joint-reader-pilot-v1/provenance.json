@@ -1,0 +1,45 @@
+{
+  "checkpoint_sha256": "861c4c06d69bad815d6cf6b6cb79b12ed1f1319961262f021b847722addbb3c6",
+  "execution": "CPU FP32; four numerical threads; model namespace bootstrap avoids optional unrelated backbone imports without changing source",
+  "final_checkpoint_sha256": {
+    "Attn-Metadata": "50efb5a4cf05ad21fc560791949633ff285ad0be7d3ed07b091971e8687f4b47",
+    "Attn-Text": "d100a33fee07bfa8cbe38296a07c98aa5617daab176f4106f7f3c3560754b6e9",
+    "MLP-Metadata": "1d9dc694c3ca74ef609abb0a693776c30b0c2685c33e819801219ab1f71baa83",
+    "MLP-Text": "98172378bf4ec3c7e2f08418271359e747ae248a30c0687f459921f325e2e6d4",
+    "PriceOnly": "9d8efda43b756bd6e92dea653bd0a1addc7c86f0fe9bca7a82770ba2b68d2d19"
+  },
+  "input_audit_sha256": "9d8224ec5409382f7640263ecdebb1b2aa66c1bc5021c22bd5a3e0a636a331ad",
+  "market_test_scored": false,
+  "private_metrics_sha256": "fbdd35baa788fbcf367a3884bf3e0832ec4da9e77fbf82e860db98400c5fcf9d",
+  "runtime_commit": "84733ed6c231c018efe8b75dce0e2d97346ed19b",
+  "source_sha256": {
+    "model/compact_return.py": "3cf8ca67a373c2fbaf85f9dad463cec17bdf877e580dd1c4fdb8ca224188fd3e",
+    "model/forecast_text_adapter.py": "689d6c6983e6bc6f49ed23047d480743c49d6b77d3a54943bb2fb2584bc53654",
+    "model/prediction_token_transformer.py": "4ca79cfc25c7f09564906fae230b9cd39a182676eef16082aebb918eee95c032",
+    "scripts/audit_fed_text_semantics.py": "0d4878e4b8b0815631a80f550dcff3dcd24299983d2e3eda82712649b0836970",
+    "scripts/encode_fed_qwen_chunks.py": "5079522da78a2f66b3ce8b22b45be9e2fb5a5c1764f6882f662133e137676685",
+    "scripts/run_fed_joint_reader_pilot.py": "d4ba1bdae10a406f27d64974c86fd5e04cb4c5a3ab8a1c66385234ea009b843f",
+    "scripts/run_fed_price_text_references.py": "94fd06b2fe3bf76347f9616c7ff047d2a4994649e9f9fe01df9e65caae26378f",
+    "scripts/run_fed_text_information.py": "d8c9827f99af715b99ce79251adb41f911e58c75f0260167d533662b26816378"
+  },
+  "tests": {
+    "existing_adapter_checks_rerun": 4,
+    "new_chronology_intervention_objective_checks": 3,
+    "passed": 7
+  },
+  "validation_choices_changed_after_scoring": false,
+  "verification": {
+    "all_inner_training_mae_decreased": true,
+    "market_test_scored": false,
+    "metrics_exact": true,
+    "reloaded_prediction_max_abs_diff": {
+      "Attn-Metadata": 0.0,
+      "Attn-Text": 0.0,
+      "MLP-Metadata": 0.0,
+      "MLP-Text": 0.0,
+      "PriceOnly": 0.0
+    },
+    "selected_update_choice_verified": true,
+    "validation_choices_changed": false
+  }
+}

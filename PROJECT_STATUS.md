@@ -1,3 +1,17 @@
+# November28 frozen-price nonlinear reader pilot completed
+
+The [fixed CPU reader pilot](results/fed-joint-reader-pilot-v1/summary.md) fits114
+pre2018 events and selects duration on57 later original-training events, outside
+the inherited price checkpoint's selection period, with no42-endpoint overlap.
+All five arms execute250 full-pass updates; MLP-Text fit MAE falls27.10531→11.60094bp,
+while dev worsens13.87548→19.72887bp. Attention training is less stable late.
+All arms select update0. Their original-validation forecasts therefore exactly
+equal the inherited price forecast(18.479602bp); zero contrasts do not identify
+absence of a language effect. Reload/metric checks and seven focused tests pass.
+This completes a bounded nonlinear pilot, not final dense-price optimization,
+convergence certification or independent text confirmation. Stop expanding readers
+on this validation; complete the prepared price campaign and audit supervision.
+
 # November28 CPU price/text-reference follow-through
 
 The remaining direct-event price+metadata/text-change reference was implemented,

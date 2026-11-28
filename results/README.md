@@ -43,3 +43,7 @@ Do not commit raw articles, model weights, credentials or private access records
 See [the delivery workflow](../docs/FINAL_DELIVERY_WORKFLOW.md) for owners,
 GPU handoffs, writing, backups and suggested dates. The old midterm files remain
 unchanged under report/overleaf; new writing lives under report/final.
+
+The [frozen-price nonlinear reader pilot](fed-joint-reader-pilot-v1/summary.md)
+reports falling training error but zero-update chronological selection. Identical
+final validation forecasts are not evidence that language has no information.

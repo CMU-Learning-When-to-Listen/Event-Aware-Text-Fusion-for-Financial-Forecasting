@@ -109,6 +109,19 @@ events before text checks. Decisions and limits are in the
 [November 23 update](docs/updates/2026-11-23-fed-spx-text-evidence.md). The matched experiment and held-out
 scoring remain pending.
 
+## Frozen-price nonlinear reader pilot — completed November28
+
+Nicole's `fed-joint-reader-pilot-v1` uses the strict171/149 Fed cohort and inherited
+frozen depth4 price weights. Five fixed readers use raw20/30minute MAE and a
+114-fit/57-dev chronological head split. Each executes250 full-pass updates;
+all select update0. MLP-Text fitting MAE drops57.20% while dev worsens; attention
+training fluctuates. Final forecasts equal the inherited18.479602bp validation
+forecast, so this pilot does not identify language value. Code84733ed; CPU FP32;
+no new GPU submission or market-test scoring. All final weights, curves and
+predictions stay in private run storage. [Protocol](docs/FED_JOINT_READER_PILOT.md),
+[result](results/fed-joint-reader-pilot-v1/summary.md),
+[provenance](results/fed-joint-reader-pilot-v1/provenance.json).
+
 ## Entry template for future work
 
 Copy this block into a focused result note linked from the index:
