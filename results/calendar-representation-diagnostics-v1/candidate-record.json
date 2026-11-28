@@ -1,0 +1,34 @@
+{
+  "id": "calendar-representation-diagnostics-v1",
+  "title": "Selected forecast responds to prices with finite gradients",
+  "owner": "Nicole",
+  "kind": "Experiment",
+  "status": "completed",
+  "question": "Are price inputs inaccessible or hidden representations constant in the selected DEC checkpoint?",
+  "configuration": "Selected DEC Transformer128x4 epoch14;256 target-blind date-uniform fit examples; FP32 CPU diagnosis, no optimizer steps.",
+  "finding": "History reassignment changes mean output0.582bp; all expected module/input gradient groups finite and nonzero; final future-token centered RMS0.0511 and effective rank3.011. Functional dependence exists; market predictive value remains unresolved.",
+  "limitations": "One selected checkpoint and training-only sample; perturbations can be out of distribution; effective rank depends on centering/sample. No validation/score/final-test evaluation or convergence claim.",
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-representation-diagnostics-v1/diagnostics.png",
+    "alt": "Centered hidden RMS and inference intervention output changes for the selected DEC checkpoint."
+  },
+  "evidence": [
+    {
+      "label": "Summary",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-representation-diagnostics-v1/summary.md"
+    },
+    {
+      "label": "Metrics",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-representation-diagnostics-v1/metrics.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-representation-diagnostics-v1/provenance.json"
+    }
+  ],
+  "related": [
+    "calendar-clock-pair-v1",
+    "research-trainability-v1"
+  ],
+  "updated_at": "2026-11-28T17:37:24.126083+00:00"
+}

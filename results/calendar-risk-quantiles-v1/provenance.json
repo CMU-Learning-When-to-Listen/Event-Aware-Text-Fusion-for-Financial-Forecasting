@@ -1,0 +1,37 @@
+{
+  "runtime_code_commit": "88a12288841d2e8fb1029e848fc75540fc02e881",
+  "source_sha256": {
+    "data/decision_price_endpoints.py": "8952c2d4d6a0ca73a586fb6cd0941c3ba800470de15883cddb1f2714a641da73",
+    "data/dense_price_endpoints.py": "520d89476efcac457cf3c87716e76b67c44b30b55c2218497fbbdea5073a2842",
+    "scripts/run_calendar_clock_pair.py": "dfdaf7fb5766fd00a4995c37450795a6fd5e752a0c365936e86b6352c87ec380",
+    "scripts/run_calendar_price_baselines.py": "c20a3c7fae4e11730358da260033183385f4942e4feb071e5cde22a06a17fe43",
+    "scripts/run_calendar_price_features.py": "5ee3620c7f54f4e4c1eae5da0291de6763cf433730f729d86c3bba7f7c233aa4",
+    "scripts/run_calendar_risk_quantiles.py": "74195d3f1b99f1c3983bd01b8dfe9a3146dfebdceb24da03e26a3dcf371914dc"
+  },
+  "verification": {
+    "source_hashes": true,
+    "all_private_checksums": true,
+    "saved_metrics_recomputed_max_abs_difference": 1.7763568394002505e-15,
+    "saved_metrics_tolerance_absolute": 1e-12,
+    "reloaded_weights_forecasts_exact": true,
+    "score_targets_anchors_exact_C02_cohort": true,
+    "verification_prediction_replay": "One deterministic score-forecast reproduction after model locking; no refit or selection.",
+    "public_analyzer_contrasts_match_exactly": true
+  },
+  "artifact_sha256": {
+    "audit.json": "7b5ae7b66e8466182f61bea1e117989010e80e6690b18b491ee59044c3545dad",
+    "config.json": "8600b58e3bb585acdc53433e29d4942ee5c6d5bd65367a6b2c36387326c79da0",
+    "fit-progress.json": "0f6da3feab95655e12b27a963fc2768ed53603b339f943208dcf0176e147c30f",
+    "metrics.json": "220e1b39d6dfb2c03facb4de26311de710477e1d2de6c19b06588a382575cbab",
+    "private-fit-predictions.npz": "95135bc321ed9e55041130ee9cbff3990e4ca5200c59d0a627b29b70eb234b1a",
+    "private-score-predictions.npz": "b322163f8c6b4fc04f769270e6ec6917590baf4e4278424d869ec7a4ce48c9a5",
+    "private-select-predictions.npz": "38edc6e3e355716642679d4d660b58c1e7351591eb490dcf92665bd87e6e0b68",
+    "private-weights.pkl": "e4f32918e5ccd8766a136e97ffdd0f66c5a7c666e5f9b130d43805beee248255",
+    "score-started.json": "c904dea0ba85f4287b7f19187a2ab08506b5f1ae86a36c63e9379c4edc88b408"
+  },
+  "execution": "four-thread CPU, fixed18 estimators; no GPU job",
+  "no_final_test": true,
+  "analysis_source_sha256": {
+    "scripts/analyze_calendar_risk_quantiles.py": "13bb33d4e84062902b881bedc15f3bacdd9ef287fe973e440f7725a17bc873f2"
+  }
+}

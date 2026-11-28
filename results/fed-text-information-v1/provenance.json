@@ -1,0 +1,51 @@
+{
+  "audit_sha256": "f5e3e8cab1b6f0ab506bd06575c7907bde99036fc3d8df0f2faf2bae57c5c003",
+  "code_commit": "5288e66ce5826123e9f3abc754947a17bd4cc99d",
+  "input_sha256": {
+    "alignment_sha256": "0ab047bf9f918d798bd1c4f4eac8c6d59e0317c8d36fcb25c81a6801cfee0270",
+    "catalog_sha256": "56157fe018beeba6f051f765e0f9d6763e839324b9d95ebbf49f15ec47c9d939",
+    "legacy_validation_zip_sha256": "30b959eb9cb40eeae6fd6fa02aba4ed9e3c6bf9635920612b7a161d5cbd22ec4",
+    "prices_sha256": "6a873b1d72d27f9188c6bf12acb756775916be8ed9ff42d9e9dd98028f68de2a",
+    "qwen_npz_sha256": {
+      "train": "58efc8a8667e82f92c721c0ffc307cd8bb4d129136046185cf5d3d709f1cc0c6",
+      "val": "7b19c7a2d8a247954847f31dc3844bd671487907c5353a1e96605a05a1ac96d3"
+    },
+    "text_jsonl_sha256": {
+      "train": "7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc5760",
+      "val": "b2e52208741d3b1a4f32d55e5cd06292b275eaa92028b81b1d4aff8abd0495be"
+    }
+  },
+  "limitations": [
+    "Local-only verification; public aggregate backup/PR delivery pending",
+    "Source frozen at commit; supplementary statistics do not retrain predictors"
+  ],
+  "market_test_scored": false,
+  "private_artifact_sha256": {
+    "audit.json": "f5e3e8cab1b6f0ab506bd06575c7907bde99036fc3d8df0f2faf2bae57c5c003",
+    "metadata-plan.json": "9ba078ff8385c08f60722300f302051b49ec9e78a1c590910605b0dd2604a2f0",
+    "metrics.json": "b9c900b9cfb971b2e5608052493ad3a920c4e472686f4fb8a53a6f4905ab85b0",
+    "private-val-predictions.npz": "97f472ed20cdfeab240bba2d8e30c8c61e752e8e7e52e623a80854e6bb0ff6eb",
+    "selection.json": "a01031194b9e5cb81e2d54ef498ad2eee2e112f3a4ee7ad03a1c32b9402483d9",
+    "validation-started.json": "8580c27c505e795e8d3e5f07ed76a6fcfa36c0b37fa02703f328a90ea99b1cd5"
+  },
+  "run_id": "fed-text-information-v1",
+  "runtime": {
+    "device": "CPU",
+    "numpy": "1.24.3",
+    "pandas": "2.1.4",
+    "sklearn": "1.8.0",
+    "threads": 2
+  },
+  "source_sha256": {
+    "scripts/run_fed_text_information.py": "d8c9827f99af715b99ce79251adb41f911e58c75f0260167d533662b26816378"
+  },
+  "verification": [
+    "Six meaningful CPU checks passed",
+    "171/149 exact text-Qwen-event memberships and cutoffs checked",
+    "149 legacy validation targets agree eventwise within 1e-11 bp absolute; max7.11e-15 bp",
+    "Frozen original alignment copied explicitly because checkout alignment differs",
+    "All original train/validation cross-shared price support and all inner fold sharing are zero",
+    "All saved validation metrics recomputed exactly from private forecasts and instant weights",
+    "Qwen feature files match the completed encoding aggregate checksums"
+  ]
+}

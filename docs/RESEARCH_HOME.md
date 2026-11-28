@@ -4,6 +4,11 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
+The [November 27 research reset plan](NEXT_PHASE_PLAN.md) is the current priority:
+diagnose the information clock, trainability, objective, effective event coverage and text conditioning
+before expanding architecture search. It records 33 tasks, decision gates, two-GPU authorization,
+and GPT-6.1-Sol delegation for routine verification. It is a plan, not a submitted training campaign.
+
 The [November 18 decision brief](RESEARCH_DECISION_BRIEF.md) reviews the two
 screened price runs and teammates' available evidence. It includes a new
 [last-price comparison](../results/screened-price-v1/persistence.md), three

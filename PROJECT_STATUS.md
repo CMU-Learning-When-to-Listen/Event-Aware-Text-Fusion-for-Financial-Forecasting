@@ -1,3 +1,79 @@
+# November 28 completed CPU follow-ups — temporal MAE remains weak; conditional-risk score improves
+
+Three expanding development folds show no stable signed-return MAE benefit of Ridge or the fixed
+MAE-trained feature GBDT. [Temporal comparison](results/calendar-price-expanding-v1/summary.md).
+A separately declared conditional-quantile GBDT lowers pinball9.44% versus unconditional fit
+quantiles and1.49% versus past-RMS calibration on reused development score, with positive date-block
+intervals. This is a risk/distribution result, not a replacement signed-MAE success or text result.
+[Risk evidence](results/calendar-risk-quantiles-v1/summary.md).
+Qwen retains accessible release-category information in train-only forward probes.112 of114
+statement/minute documents have strictly prior cached texts; difference features are prepared,
+without fitting returns. Source-PDF versus model_text scope differences include extra SEP
+appendices/figures; full-token encoding covers model_text only.
+[Semantic/scope audit](results/fed-text-semantics-v1/summary.md).
+Initial reaction versus subsequent returns is a separately documented descriptive analysis;
+no event-content prediction or causal conclusion follows.
+[Timing](results/fed-reaction-timing-v1/summary.md).
+
+# November 28 research reset continuation — references and functional diagnostics completed
+
+The price path is functional, but a useful out-of-time signed-return advantage remains unestablished.
+Fixed Ridge/GBDT references trail TrainMedian on the paired development cohort.
+[Price references](results/calendar-price-baselines-v1/summary.md).
+Adding past-only derived/calendar features does not clearly help the squared-error GBDT.
+Changing the same feature estimator to absolute-error loss improves its MAE by0.030649bp versus
+squared loss, but its0.005764bp gain over TrainMedian remains unresolved.
+[Feature/loss comparison](results/calendar-price-features-v1/summary.md).
+
+The selected DEC Transformer has sample-variable hidden representations, finite nonzero gradients
+and outputs that change under history replacement. A strict-hash256-date fit-only FP32 CPU diagnostic
+completed without optimization or weight changes. This establishes functional dependence, not market
+predictive value or convergence. [B02](results/calendar-representation-diagnostics-v1/summary.md).
+
+Fixed metadata, TF-IDF and Qwen Ridge references completed on171 training/149 reused validation
+Fed documents, with training-only chronological selection and equal instant weights. No clear
+text-only improvement over metadata or full-pooling improvement over prefix was found.
+[Text references](results/fed-text-information-v1/summary.md). Train-only category probes and strictly past change features completed; text-return fusion has not yet been newly trained.
+
+Timestamp-only holdout auditing finds166/172 reserved Fed documents reuse direct label-price bars
+within previously scored C1 support;154 have all three label bars within old scored target windows.
+Exact old cumulative-return pairs differ, which does not make the underlying prices unexposed.
+Only4 documents on3 dates avoid the examined old support; this is neither sufficient confirmation
+nor a project-wide certification. No new test OHLC/labels were constructed or scored.
+[Audit](results/research-reset-audit-v1/README.md).
+
+Batch/LR/MAE-aligned Transformer code, tests and input audit are ready. The current scheduler service
+refuses connections; no new GPU job has been submitted. CPU analyses continue. The research branch
+is published as draft PR#75; results are not merged to main/Research Home yet. Remaining gates and
+conditional tasks are tracked in [NEXT_PHASE_PLAN](docs/NEXT_PHASE_PLAN.md).
+
+# November 28 research reset — training paths passed; matched-clock comparison prepared
+
+Three bounded training-path diagnostics completed successfully:64 original training windows fit to
+less than0.1% of the zero-predictor MSE; a known synthetic price signal transferred to fresh synthetic
+inputs; the existing joint MLP fit a balanced interaction that additive branches cannot represent.
+These are debugging checks, not production convergence or market accuracy.
+[Evidence](results/research-trainability-v1/summary.md).
+
+Pinned Qwen3-Embedding-0.6B encoding completed on171 train/149 validation documents:935946 tokens
+across1089 ordered nonoverlapping chunks, zero token loss and finite embeddings. Original paragraph
+structure is not recoverable from much of the stored text.
+[Coverage evidence](results/fed-qwen-coverage-v1/summary.md).
+
+The strict-calendar DEC/EMB cohorts and development experiment passed20 focused checks.
+The paired protocol uses144244 fit,36032 select,24855 score windows from the earlier training era,
+with identical anchors/targets across clocks and zero shared support between partitions.
+[Protocol](experiments/calendar-clock-pair-v1/README.md).
+The [holdout exposure audit](results/research-reset-audit-v1/holdout-exposure.json) found107 calendar
+dates shared between Fed reserved-test metadata and previously scored screened-C1 test metadata;
+exact shared windows/labels are not established. Do not call this period project-wide untouched.
+
+# November 27 research reset — diagnosis before further architecture expansion
+
+The user requests autonomous scientific direction and now authorizes **two concurrent single-GPU jobs**, superseding the earlier one-GPU limit. The [current plan](docs/NEXT_PHASE_PLAN.md) defines 33 tasks with decision gates: information-clock correctness, trainability/optimization, temporal price baselines, text coverage/novelty, joint conditioning, and locked confirmation. Routine verification is delegated to GPT-6.1-Sol; lead-agent effort is reserved for research decisions. New training has not started in this planning session; live scheduler state was not queried.
+
+Read-only inspection identified an inherited five-minute price-information embargo, a normalized SmoothL1 versus raw-bp MAE objective mismatch, and an unvalidated full-batch optimization choice. These are hypotheses/design issues, not established causes of failure. Reanalysis of saved `SPX-PX6-GRID5-v1 val` forecasts finds +30m prediction SD 0.520075 bp for `none+Transformer128x4~none~none` and 1.126803 bp for `none+Transformer128x12~none~none`, versus realized SD 27.607671 bp. This does not prove latent collapse. [Reproducible diagnostic](results/transformer-depth-sweep-v2/prediction-diagnostics.json). No new test access or training is claimed. The prior depth comparison remains completed.
+
 # November 27 Transformer depth comparison — completed
 
 All three `none+Transformer128x4~none~none`, `none+Transformer128x8~none~none`, and `none+Transformer128x12~none~none` fits completed 1,000 full-batch updates on `SPX-PX6-GRID5-v1`. Selected mean validation MAE is 11.689790 / 11.692259 / 11.687593 bp. Depth12 gains only 0.0188% over depth4, with the paired mean-MAE interval spanning zero. Deeper fits lower training loss but show larger late validation deterioration. The concurrent one-H200 job exited 0 in 2h22m10s. No test scored. [Verified result](results/transformer-depth-sweep-v2/summary.md).

@@ -139,3 +139,66 @@ the completed depth-4 fit and runs depths 8/12 sequentially on one H200.
 [Fixed comparison](../experiments/transformer-depth-sweep-v1/README.md).
 
 `transformer-depth-sweep-v2` supersedes the canceled sequential attempt: depths8/12 run concurrently as two processes sharing one H200, with all scientific settings retained. [Concurrent protocol](../experiments/transformer-depth-sweep-v2/README.md).
+
+## November 27 research reset — planned references and candidates
+
+These names reserve distinct candidates for [NEXT_PHASE_PLAN](NEXT_PHASE_PLAN.md).
+They are not implemented/runnable/completed experiments; exact configs and any new cohort IDs must
+be frozen before submission. Existing IDs and data versions retain their meanings.
+
+| Planned ID | Intended definition |
+|---|---|
+| `TrainMedian` | Per-horizon constant median fitted only on the corresponding training fold. |
+| `CalendarMedian` | Train-fitted conditional median by a predeclared calendar/time-of-day partition, with train-only fallback. |
+| `EventMetadata` | Low-capacity predictor using only known release category and calendar metadata; exact estimator fixed before fit. |
+| `none+GBDT~none~none` | Gradient-boosted tree reference on a predeclared set of past-only price/calendar features. |
+| `none+Chronos2(frozen)~none~none` | One pinned inference-only pretrained forecasting reference; input history and any covariates recorded explicitly. |
+| `TFIDF+none~Pool~Ridge` | Train-fitted sparse document representation and regularized linear text-only endpoint predictor; no price encoder. |
+| `Qwen3-Embedding-0.6B(frozen)+none~Pool~MLP` | Text-only reference with the official embedding interface and a small trained endpoint head. |
+| `Qwen3-Embedding-0.6B(frozen)+Transformer128x4(frozen)~Pool~MLP1-Residual` | Joint MLP over fixed price context and paragraph-aggregated text; same price checkpoint as its paired reference. |
+| `Qwen3-Embedding-0.6B(frozen)+Transformer128x4(frozen)~CrossAttn~QueryResidual` | Six price-conditioned future tokens query projected paragraph embeddings through a small cross-attention residual adapter. |
+
+Top-block adaptation, longer/multiscale histories, changed information cutoffs and distributional
+targets require separately specified variants/cohorts; none is silently included in the definitions above.
+
+## November 28 strict-calendar information-clock cohorts
+
+- `SPX-PX6-CAL-GRID5-DEC-v1`: calendar-legal complete five-minute bars,35 observed bars
+  ending at the decision-time Close, six subsequent cumulative return targets.
+- `SPX-PX6-CAL-GRID5-EMB-v1`: identical anchors, targets and conservative union-support
+  split masks, but history ends one observed bar earlier (before the decision's anchor bar).
+  Real overnight/DST offsets are preserved; no assumption of a five-minute overnight gap.
+
+Both are built by `data/decision_price_endpoints.py`; they exclude incomplete/session-external
+bars under the inherited inferred bar-start convention and reject windows crossing missing
+expected calendar bars/sessions. Full permitted train/validation populations are205201/40717
+for both clocks, with zero shared price bars. They are distinct from older GRID5 cohorts.
+
+`calendar-clock-pair-v1` uses only earlier training-era folds of those cohorts:
+fit144244 (before2016), select36032 (2016–17), score24855 (2018 through2019-05-22).
+All full-support intersections are zero. These are development partitions, not a new independent
+test. The unchanged architecture is `none+Transformer128x4~none~none`.
+
+## November 28 fixed text-information references
+
+- `Qwen3-Embedding-0.6B(frozen)+none~First2048~Ridge`: first2048 Qwen-token
+  frozen document embedding, fold-local scaling and regularized linear readout.
+- `Qwen3-Embedding-0.6B(frozen)+none~TokenWeightedPool~Ridge`: full-document
+  chunk-token-weighted normalized mean, the same fold-local scaling/readout.
+
+`fed-text-information-v1` compares these with `TFIDF+none~Pool~Ridge`,
+`EventMetadata` and `TrainMedian` on the existing171/149 subset of
+`FED-PXTX-ALL-REL5-v2`, at20/30minutes, with train-only chronological selection.
+`EventMetadata` is Ridge on category/weekday indicators and release-time sine/cosine.
+This is an exploratory reference comparison; order is lost by full-document pooling.
+
+## November 28 separate conditional-risk references
+
+- `TrainQuantiles`: fit-only unconditional signed-return quantiles .1/.5/.9,
+  separately for each of the six cumulative-return horizons.
+- `PastRMSQuantiles`: past35bar five-minute-pair return RMS scale, with fit-only
+  floor and per-horizon standardized-return empirical quantile calibration.
+
+`calendar-risk-quantiles-v1` compares these with a fixed quantile-objective
+`none+GBDT~none~none` on the existing167 past-only features. Pinball/interval
+scores answer a separate distributional question; they do not replace signed MAE.

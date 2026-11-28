@@ -1,4 +1,226 @@
-# Current phase: controlled experiments, analysis and final writing
+# Current priority: diagnose and rebuild the forecasting experiment
+
+Updated November 27, 2026. This section supersedes the older next-step list below.
+Owner: Nicole's research agent. Status: **execution started; November28 checkpoint below**.
+The user authorizes autonomous follow-up experiments and **two concurrent single-GPU jobs** on
+Nicole's personal GPU resource. The earlier one-GPU restriction is superseded.
+Use bounded batches with decisions between them, without asking the user to specify each experiment.
+GPU availability does not remove the need to control model-call/token cost.
+
+November28 continuation: fixed Ridge/GBDT references completed and both trail TrainMedian;
+text/metadata references are being collected. Full256-date strict-hash CPU input-sensitivity diagnostics passed without changing weights.
+The batch/LR/loss screen awaits scheduler recovery. No new GPU job
+is submitted. C01 is complete as a bounded reference comparison, not an exhaustive estimator search.
+
+November28 execution checkpoint: A03 identified historical calendar-support defects under the
+inferred bar-start convention; a separate strict loader and matched DEC/EMB protocol are implemented.
+A05 metadata inspection found107 shared dates with previously scored C1 test data; exact shared
+windows remain unverified. B01's three diagnostic fits passed, with no market-accuracy conclusion.
+D01 coverage inspection and D02 complete-token Qwen feature extraction passed. Text is largely
+flattened, so these are ordered token chunks rather than recovered original paragraphs.
+The current comparison protocol fixes fit/select/score within the previous training era; all new
+final-market-test evaluation remains pending. See PROJECT_STATUS for evidence links.
+
+## Objective and success criteria
+
+The research question remains: **does information in text available at the decision time improve
+future-return forecasts beyond price history and event metadata?** The current engineering objective
+is to identify which parts of the pipeline prevent a credible answer, repair verified defects, and
+produce a strong, adequately trained comparison on time-separated data. A positive answer is a
+hypothesis, not a promised outcome.
+
+Three deliverables define success for this campaign:
+
+1. A reproducible diagnosis separating input/label errors, optimization failure, lack of useful
+   information in the chosen inputs, and poor out-of-time generalization. Each diagnosis must have
+   an experiment that could falsify it; merely completing another architecture is insufficient.
+2. A price/text experiment with real text, a separately trained price baseline, event-metadata
+   baseline, text-only baseline, and matched text interventions. It must preserve actual information
+   availability and report uncertainty at the date/event level.
+3. A locked final evaluation and a report explaining what changed and why. If this setting cannot
+   detect a practically useful text effect, make a documented data/task decision before expanding
+   architecture search. A distribution/volatility result is a separate outcome, not a renamed MAE win.
+
+Keep six-horizon return MAE in basis points as the primary price endpoint. Define the event-text
+primary endpoint and smallest worthwhile effect **before** new fits, using the intended use and a
+date-block precision analysis on development data. A provisional engineering target is a 1% relative
+MAE reduction; it is not a universal financial threshold or a claim of profitability. Report absolute
+basis-point changes too. Selection-adjusted confirmation, temporal consistency and effect size all
+matter; a tiny selected point improvement is not the campaign's success criterion.
+
+## What the evidence currently establishes
+
+| Observation | Evidence | What remains unknown / decision |
+|---|---|---|
+| `SPX-PX6-GRID5-v1` has 204,694 train windows but only one cash-index series, across 2,865 train dates. | [Audit](../results/transformer-depth-sweep-v2/depth8/audit.json) | It is not a 500-stock panel. Overlapping windows do not create 204,694 independent shocks; count dates, events and instruments separately. |
+| `none+Transformer128x4~none~none`, x8 and x12 have nearly tied selected validation MAEs. Deeper fits reduce training loss and worsen late validation. | [Depth comparison](../results/transformer-depth-sweep-v2/summary.md) | Larger capacity alone did not solve this fixed setting. This is not proof that optimization is optimal or that price inputs contain no signal. |
+| At +30m, selected x4 prediction SD is 0.520075 bp, x12 is 1.126803 bp; realized-return SD is 27.607671 bp. | [Reproducible output diagnostic](../results/transformer-depth-sweep-v2/prediction-diagnostics.json), [script](../results/transformer-depth-sweep-v2/diagnose_predictions.py) | Outputs vary little. Low conditional-forecast variance can be appropriate under noise; this alone does not establish latent collapse. Test against training-fitted constants and input interventions. |
+| Dense input excludes anchor bar j, but the target return is measured from Close[j], known at the decision time j+5min under the current bar-start convention. | [Dense loader](../data/dense_price_endpoints.py) | This inherits the Fed embargo intentionally. Its suitability for dense price prediction was not established. Compare with a separately versioned decision-time information set while keeping labels/anchors matched. |
+| Train loss is per-horizon RMS-normalized SmoothL1; checkpoint selection is unweighted mean absolute error in bp. | [Runner](../scripts/train_prediction_token_transformer.py) | These objectives weight horizons/tails differently. This is a design mismatch to test, not an arithmetic bug already proved. |
+| Every Transformer update used all 204,694 train windows; one recipe was used for all depths. | Same runner and recorded configurations | Maximum memory-feasible batch was never shown to be an appropriate optimization batch. Compare mini-batch recipes with full-batch under declared sample and compute budgets. |
+| `FED-PXTX-ALL-REL5-v2` text arm uses 171 train releases; 62 train and 70/149 validation texts hit the 2,048-token cap. | [Exact text arm](../results/fed-spx-text-llama31-8b-v1/summary.md) | Dense price windows do not increase independent text supervision. Check where omitted content lies, document types, and event-level power. |
+| Completed `Llama-3.1-8B(frozen)+CNN(frozen)~Pool~Add` computes f(price)+g(text). Both branches contain nonlinear layers. | [CompactReturn](../model/compact_return.py) | Separate nonlinear branches cannot express a price-dependent text correction through addition alone. Joint MLP alternatives exist but have not been trained. This is not a claim that the CNN has no nonlinear decoder. |
+
+Additional information-clock issue to audit: inherited cleaning admits bars starting at 16:00, and
+historical windows may cross sessions. The exchange calendar constrains targets more strictly than
+historical bars. Verify early closes and historical support before calling the entire series clean.
+The bar-start/timezone convention itself is inferred from this file, not vendor-certified.
+
+Do not conflate three questions. Near-Persistence MAE does not prove a constant latent; beating
+Persistence with price alone is not a mathematical prerequisite for independent text information;
+and pooling contextual token vectors is not automatically meaningless. All three require direct tests.
+For squared loss the population optimum is the conditional mean; for absolute loss it is a conditional
+median. A price martingale assumption alone does not prove Persistence minimizes every return metric.
+
+## What relevant research changes about the plan
+
+These are verified primary sources, not a claim to an exhaustive or universally best leaderboard.
+
+| Work | Relevant practice | Boundary for this project |
+|---|---|---|
+| [MSE-ITT, Koval et al., 2025](https://arxiv.org/html/2509.19628v1) | Joint reasoning over interleaved price/text, modality-specific processing and salient-token alignment. Its training table lists 155,146 examples across 2,591 companies. | Its 7/30-day directional task and multi-company sample differ sharply from 171 Fed releases and 5–30-minute SPX returns. Architectural success does not transfer by name. |
+| [Chronos-2, 2025](https://arxiv.org/abs/2510.15821) | Models related series and covariates rather than treating forecasting as only a larger univariate network. | A bounded external reference is useful; generic forecasting benchmarks do not establish intraday financial alpha. Audit training-data overlap and model vintage. |
+| [Qwen3 Embedding, 2025](https://arxiv.org/abs/2506.05176) | Trains specifically for embedding; provides a small 0.6B option and an official pooling interface. | Use an actual embedding model as one controlled candidate. General semantic quality does not guarantee preservation of financial surprise. |
+| [Sentence-BERT](https://arxiv.org/html/1908.10084v1) | Its default mean pooling is trained to yield useful sentence embeddings. | The issue is representation training and task suitability, not a theorem that averaging destroys semantics. |
+| [Financial LLM evaluation position paper, 2026](https://arxiv.org/abs/2602.14233) | Explicit diagnosis of look-ahead, survivorship, narrative, objective and cost biases. | Historical text availability does not remove future knowledge stored in pretrained parameters. Modern frozen encoders require a limitation and contamination probes. |
+| [SF Fed USMPD, updated October 2026](https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/) | Separates statements, press conferences and minutes and provides high-frequency cross-asset responses. | Useful for event-type and timing diagnostics. Its post-announcement rate changes are outcomes, not permissible pre-decision input features. |
+
+The resulting design priorities are information quality and novelty, matched event/asset/time scale,
+joint conditioning, and genuinely forward evaluation. More parameters are an option after these checks.
+
+## Ordered task list and decision gates
+
+`DONE` below means the bounded acceptance was verified in linked evidence; `PARTIAL` means
+only part of the item is verified. Unmarked items remain future work. New cohorts/designs need finalized IDs, fingerprints and configs before execution; their planned
+names in [NAMING](NAMING.md) are not runnable or completed experiments.
+
+### P0 — Establish what is actually being learned
+
+| ID | Task | Acceptance / next decision |
+|---|---|---|
+| A01 DONE | Read actual CNN/Transformer/text forwards, dense loader, loss, batch and saved curves. | Distinguish executed code from proposal; findings above link to sources. |
+| A02 DONE | Recompute prediction amplitude, correlation and MAE from all three saved selected validation forecasts. | Same 40,548 times/targets; SHA fingerprints and reproducible aggregate output; no test labels. |
+| A03 PARTIAL | Audit price bar clock, close availability, early-close/16:00 handling, missing bars, overnight support and all horizons on hand-worked examples. | Calendar-valid support, exact expected labels and no cross-split bar sharing; a defect blocks dependent fits until fixed/versioned. |
+| A04 PARTIAL | Compare against training-fitted zero/median/calendar baselines; inspect residuals and error by year, time of day, lagged volatility and event type. | Separate improvements from constant drift and price-dependent information. All bins use information available at the decision time. |
+| A05 PARTIAL | Measure temporal precision and sample concentration: unique dates/releases, shared instants, overlap and regime coverage. Audit prior exposure of proposed holdout dates across earlier project campaigns. | No claim of independent test merely because a new script has not loaded those labels. Report detectable effect before increasing model complexity. |
+| A06 | Build the evidence-to-hypothesis table and freeze primary metrics, development folds, selection rule and stopping criteria. | Every proposed GPU job names a hypothesis, counterfactual and decision; existing validation remains exploratory. |
+
+**Gate A:** proceed with corrected common inputs and a declared evaluation protocol. Do not wait for
+a positive price result before doing independent text diagnostics. Failures here prompt repair, not
+another depth run.
+
+### P1 — Make optimization and information availability testable
+
+| ID | Task | Acceptance / next decision |
+|---|---|---|
+| B01 DONE | On 32–64 distinct training windows, disable regularization and fit the six targets; test known synthetic price signals and a synthetic price×text interaction. | Substantial loss reduction approaching the finite-sample interpolation floor; finite nonzero gradients in intended modules. Failure diagnoses implementation/optimization before real-market conclusions. |
+| B02 DONE | Audit input sensitivity, embeddings, hidden-feature variance/rank, gradients per block, prediction-token differences and output changes under history perturbation. | Separate output shrinkage from inaccessible inputs, dead paths or genuinely invariant representations. Attention plots alone do not count as explanation. |
+| B03 DONE | Compare original embargo and last-completed-bar inputs at identical anchors/labels; keep text latency unchanged. | Completed matched calendar-clock development pair: [result](../results/calendar-clock-pair-v1/summary.md). No resolved DEC/EMB difference; improvement over TrainMedian uncertain. Bounded diagnostic, not causal root identification. |
+| B04 | Compare full-batch with 2,048 and 8,192 examples/update and two learning rates on inner development data. | Curves against updates, examples and GPU time; avoid attributing recipe differences to batch alone. Do not repeat full d4/d8/d12 sweep. |
+| B05 | Compare current normalized SmoothL1 with MAE in bp divided by one fixed global scale. | Same horizon weighting at training/selection for the aligned arm; assess gradient scale and outlier behavior explicitly. |
+| B06 | Track train objective against corresponding constant predictors, train/validation gap, clipping fraction and progress after learning-rate reduction. | Convergence is measured, not inferred from count. Extend a fit only when training diagnostics justify it; worsening validation is not an argument for blind continuation. |
+
+**Gate B:** identify a functioning training recipe and whether the information restriction matters.
+If training cannot learn synthetic/finite-sample targets, stop market fits and fix that path. If training
+fits well but future periods fail, shift effort to information/generalization rather than capacity.
+
+### P2 — Locate transferable price signal
+
+| ID | Task | Acceptance / next decision |
+|---|---|---|
+| C01 DONE | Train comparable Ridge, GBDT and existing width128/depth4 references on all permitted price windows. | Same information clock, targets, split and feature-availability policy; event-only Ridge is not a dense-data reference. |
+| C02 PARTIAL | Add controlled known-at-decision features: time of day, overnight gap, lagged return/range/volatility; then one multiscale history package. | Train-only preprocessing. Any gain is assigned to a named feature package before escalating architecture. |
+| C03 DONE | Run expanding chronological development evaluations, with full history+target support purged at boundaries. Fit all scalers/heads inside each training fold. | Start with 2014–15, 2016–17 and 2018–May2019 forward blocks within the old training era, subject to metadata checks. Inner stopping; aggregate outer folds once per frozen candidate set. These are development backtests, not untouched final tests. |
+| C04 | Compare one pinned pretrained forecasting reference, initially inference-only, only after input/parity checks. | Use a suitable long history and record information differences; audit checkpoint/data vintage. Do not assume a generic foundation model should win. |
+| C05 DONE | Probe both signed-return and volatility/quantile information with separately declared objectives. | Distinguish directional/median predictability from conditional-risk information; score distributions with proper scores and historical-volatility references. Do not replace a failed primary endpoint post hoc. |
+
+**Gate C:** select at most two price candidates with temporal evidence. If multiple adequately fitted
+families fail on signed returns, quantify what has been ruled out for these inputs. Continue the
+independent text test; consider richer covariates or asset coverage rather than an unbounded depth search.
+
+### P3 — Test whether the text experiment contains the right information
+
+| ID | Task | Acceptance / next decision |
+|---|---|---|
+| D01 PARTIAL | Audit document type, release/availability time, exact version, boilerplate, duplicates and omitted sections for all current train/validation texts. | Reuse existing timing evidence; inspect unresolved rows rather than redoing the entire archive. Separate speeches, statements, minutes and administrative releases. |
+| D02 DONE | Compare full-document paragraph encoding with existing 2,048-token head truncation using a pinned Qwen3-Embedding-0.6B encoder. | Preserve paragraph order, masks, timestamps and token accounting; no unreported tail loss. Use official embedding pooling, cache once per content/model hash. |
+| D03 PARTIAL | Build a low-capacity TF-IDF reference and probes for known document categories, numbers and policy-language changes. | Demonstrate that representations retain relevant distinctions; semantic probe success does not establish return predictability. Training vocabulary and projections are fold-local. |
+| D04 PARTIAL | Construct changes relative to previous same-kind releases using only previously public documents; separate repeated language from new content. | Call these textual changes/novelty, not measured monetary surprise unless expectations are observed. No future-document retrieval. |
+| D05 PARTIAL | Compare text-only, metadata-only and price+metadata predictions on identical events. | Distinguish language content from event scheduling/category; compare against price-only at the same instants. |
+| D06 DONE | Examine the release-to-decision first reaction separately from the subsequent 5–30-minute target. | Use post-release prices only as diagnostic outcomes. A contemporaneous explanatory result is not a tradable forecast. No selecting windows/events because realized returns were large. |
+
+**Gate D:** decide whether current event coverage and statistical precision support a text comparison.
+If not, inspect the existing macro-expansion PR #51 and its owner evidence; do not duplicate or edit
+another owner's campaign. Audit availability of a larger timestamp-verifiable event/asset panel before
+committing to that separate dataset. More overlapping price windows do not manufacture text events.
+
+### P4 — Build one justified joint price/text design
+
+| ID | Task | Acceptance / next decision |
+|---|---|---|
+| E01 | Use the selected dense-price representation and frozen paragraph embeddings; compare the implemented joint MLP with a small cross-attention residual adapter. | Same price weights, text encoder/coverage, train events and endpoint. First isolate fusion; distinguish a multi-change package from a component ablation. |
+| E02 | Let six price-conditioned forecast tokens query paragraph vectors projected to128d, carrying paragraph order and document age; shared linear residual readout. | One shared prediction parameter remains replicated across six future positions. Begin with one small cross-attention block; masks forbid future text. This is representation-level joint conditioning, not full token-level LLM early fusion. |
+| E03 | Compare fully frozen price encoding with top-block adaptation only if the joint adapter shows useful development signal. | Trainable parameter count and effective event count reported; dense price fitting uses all price windows, text loss only legitimate text-bearing events. |
+| E04 | Evaluate real text, past-only matched reassignment, removed text, event metadata, and separately trained price-only/text-only references. | Distinguish input interventions from retraining; donor policy preserves release category/time constraints where feasible. No inference of causality from a shuffle gap alone. |
+| E05 | Check numeric/directional edits and removal of high-content paragraphs, with controlled counterfactuals. | Show that the trained joint predictor responds to relevant changes and not merely length/boilerplate. Explain failures without cherry-picking examples. |
+
+**Gate E:** advance only a small frozen candidate set to confirmation. If text encoding is sensible but
+all adequately trained matched approaches fail, report the precision of that negative result and decide
+on data coverage, horizon or a separately registered distributional question. Do not keep changing fusion
+until an old validation set happens to improve.
+
+### P5 — Confirm and deliver
+
+| ID | Task | Acceptance / next decision |
+|---|---|---|
+| F01 | Lock task/cohort, candidate, preprocessing, event weights, endpoint and evaluation code; finish the holdout-exposure audit. | Respect the existing team's test protocol. New access/uses are made explicit; old validation cannot become a new test. |
+| F02 | Run the predeclared forward confirmation once; quantify paired date/event-block uncertainty and sensitivity to extreme periods. | Improvement must survive the frozen comparison, not just checkpoint selection; keep absolute and relative effect sizes. |
+| F03 | Evaluate trading relevance only if executable instrument, costs, latency and position rules exist. | Cash SPX is not itself an executable instrument; predictive MAE does not establish net profit. No fabricated transaction-cost claims. |
+| F04 | Produce one causal argument per engineering change, a failure map, generated result tables and a concise final narrative. | Every claim maps to a versioned result; distinguish design contributions, evidence findings and untested hypotheses. |
+| F05 | Publish code/configs/aggregate results through reviewed PRs; verify backups and update Research Home after merge. | Private prices, forecasts, embeddings and weights stay off public Git. Plans are never marked as completed runs. |
+
+## Two-GPU execution and token budget
+
+The current user instruction authorizes two GPUs and routine autonomous submission. Each job requests
+one GPU. Prefer separate independent experiments on the two cards; no DDP is needed for these small
+price architectures. Inspect live scheduler/owner state before submitting; this planning session did
+not check the live scheduler or submit new jobs.
+
+First bounded execution batch, after Gate A:
+
+- GPU A: B01/B02 training-path diagnostics, then a matched price-clock/optimization comparison.
+- GPU B: D02 cached paragraph embedding and D03 representation checks, then independent price
+  recipe candidates. Text preprocessing does not wait for a price-MAE win.
+- Initial limits: up to2 GPU-hours total for correctness/embedding setup, then up to8 GPU-hours for
+  the first training/clock/loss batch. A per-job cap is a safety limit, not proof of convergence.
+- At that checkpoint, choose follow-ups from measured evidence. Subsequent batches may continue
+  under the existing authorization, each with a finite candidate list and recorded resource cap.
+  No arbitrary overall GPU limit is imposed by this plan; no perpetual unattended adaptation is claimed.
+- Fixed-depth optimization screening starts with at most six batch/LR recipes. Compare learning
+  curves at common examples and at common GPU time, documenting different update counts; equal
+  update count is not a fair sample/compute match. Use inner development only. Reuse original
+  full-batch evidence wherever inputs/objective are identical, and rerun only necessary matched arms.
+- Existing d4/d8/d12 results remain complete. New information clocks or objectives get new run IDs.
+- Report when a result changes a decision, a job fails, or user input is truly necessary. Do not narrate
+  unchanged scheduler snapshots or continuously invoke an LLM to monitor jobs.
+
+**Model-call policy (user requested):** the lead agent owns hypotheses, experimental decisions and
+scientific conclusions. Delegate bounded file checks, metric recomputation, log summarization and
+formatting to **GPT-6.1-Sol** with minimal context and explicit output limits. Use scripts for arrays,
+training, monitoring and repeated transformations. Cache embeddings and literature notes. Do not
+spawn several agents for the same question, copy the entire history into routine subtasks, or use an
+LLM per data row when deterministic code suffices. This session delegated the saved-prediction
+verification to one GPT-6.1-Sol subagent. No numerical token budget was specified by the user.
+
+## Immediate continuation
+
+Next executable work is A03–A06 plus B01/D01 preparation, followed by the two independent GPU
+tracks above. Do not reopen the completed depth campaign or ask the user which isolated tweak to try.
+Keep the decisions and checklist here current; archive old settings without overwriting them.
+
+---
+
+## Historical plan — controlled experiments, analysis and final writing
 
 The frozen screened dataset is ready, and Nicole's price reference and full
 paired evaluations have completed. Routine data preparation is finished.
@@ -81,3 +303,48 @@ collect verified evidence, and update the same page from a new record.
 Nicole authorizes reasonable follow-up experiments within the project scope.
 Preserve frozen inputs, keep teammates' existing campaigns intact, and use
 scheduler dependencies and scripts for execution and collection.
+
+## November 28 execution decisions and remaining gates
+
+- B02 rules out a fully disconnected price path for the selected checkpoint; it does not establish
+  useful latent information. [Full fit-only diagnostic](../results/calendar-representation-diagnostics-v1/summary.md).
+- C01 references and C02 first feature/loss package completed. Squared-error fit reduction does not
+  transfer to future development MAE; aligned GBDT improves over its squared-error counterpart but
+  not clearly over TrainMedian. Longer/multiscale history remains unimplemented.
+- D05 fixed text/metadata references completed, but price+metadata and joint fusion remain open.
+  Full token coverage refers to frozen model_text, not necessarily every appendix in source PDFs.
+- B06 original DEC curve still falls after selected epoch14 (fit SmoothL1 .31388→.30927 by24),
+  while select MAE worsens6.62295→6.62865bp. Clip fraction1.115%. This is not convergence evidence;
+  it supports separating fit progress from selection/generalization and testing aligned recipes.
+- B04/B05 are prepared but not submitted because the scheduler is unavailable. No automatic wake-up
+  or recurring research controller is installed. CPU semantic/temporal/risk diagnostics can proceed.
+- A05 exact support overlap is verified for the examined C1 campaign. F01 remains open: the current
+  reserved Fed period cannot be certified as a project-wide untouched confirmation set. Do not select
+  its4 nonoverlapping documents as a new test. Further exposure audit or a genuinely later verified
+  source is required before claiming independent confirmation. No new final labels have been scored.
+
+Current component hypotheses: batch/objective sensitivity is still open; input-path disconnection
+is unsupported for the selected checkpoint; event representation and novelty can be tested
+independently of price-MAE gains; economic forecasting value remains unestablished. Each following
+fit must reference its frozen protocol and report negative outcomes with uncertainty.
+
+Additional completed comparisons: [three-period price references](../results/calendar-price-expanding-v1/summary.md)
+show no stable signed-MAE gain. [Separate risk quantiles](../results/calendar-risk-quantiles-v1/summary.md)
+improve raw pinball9.44% over unconditional training quantiles and1.49% over past-RMS calibration,
+with positive exploratory date-block intervals; this is a separate conditional-risk result.
+[Text semantics](../results/fed-text-semantics-v1/summary.md) verifies accessible category information
+and prepares112 strictly past statement/minute differences; return-value testing of differences
+is still pending. [Reaction timing](../results/fed-reaction-timing-v1/summary.md) is descriptive only.
+
+Gate D resource review: existing [owner PR51](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/pull/51)
+at043177498ef8d66d61a60fcc7cd5500b2e10d1eb advertises1395/276/326 timestamp-only macro rows,
+mostly08:30 OPEN decisions. Its text audit is still marked in progress and no verified text-cohort
+counts are supplied. Do not equate these counts with ready language supervision or duplicate the
+owner's campaign. Expectations/surprise data are absent from that proposal.
+
+C04 remains gated on an audited longer-history common population and fixed runtime/model revision.
+The [official Chronos2 model card](https://huggingface.co/amazon/chronos-2) supports CPU/GPU quantile
+forecasting and up to8192 context positions; this does not establish suitability or unseen-data
+status on historical intraday SPX. Its public model vintage is later than this task's historical
+period. No model was downloaded or inferred, and no pretrained benchmark success is transferred
+to a financial alpha claim.
