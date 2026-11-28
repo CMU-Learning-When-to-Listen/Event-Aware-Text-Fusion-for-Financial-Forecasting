@@ -1,0 +1,26 @@
+{
+  "id": "research-trainability-v1",
+  "resource": "Nicole's personal GPU resource",
+  "source_commit": "372dd925074ef2ef6301bb006c30c7074bee1a9f",
+  "runner_source_sha256": "38e2e7c83ec433f9f72be841c0983fa3fa32366e4a1815eea870108ce45d761f",
+  "source_training_tensors_sha256": "1be52a3a36426de97f01db0737f87348a1d85c1c459662b2b00dd98a7c055d66",
+  "source_metrics_sha256": "7a7397908de5f4a2a12ca9b34302bdf855a549bb4beab5d0cc98042c538ba788",
+  "checkpoint_sha256": {
+    "real64": "7a2a7d5e67164faa74e60f34cd49804d5707423ee0a30f59d82f92d7ab80c04f",
+    "synthetic_price": "bfc8508d4350299d69985d010dd99a38dd58982207576862b44e17997934abec",
+    "joint_interaction": "f40b290afd46c3d9c93b18ece22f39d8d031e2ee0b882fe3138f8c4fa6f0ba20"
+  },
+  "curve_sha256": {
+    "real64": "7e01e5436dfe6da284a80a9223422822bf51d8065d98e20a9ce6f83ec66049fa",
+    "synthetic_price": "6c3461cad3dad3667b6cbfc9321dfc87afefb10660f813888c28246793a6443f",
+    "joint_interaction": "43788b96f87a5ad525628439ae01a62012e59ecbb17f12bb33e3dc66335746bb"
+  },
+  "collection_verification": {
+    "verified_files": 10,
+    "all_sha256_match": true
+  },
+  "scheduler_exit_status": 0,
+  "market_validation_scored": false,
+  "test_scored": false,
+  "public_artifacts": "Aggregate metrics/curves only; no weights or per-window forecasts."
+}

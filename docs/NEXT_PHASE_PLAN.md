@@ -1,11 +1,20 @@
 # Current priority: diagnose and rebuild the forecasting experiment
 
 Updated November 27, 2026. This section supersedes the older next-step list below.
-Owner: Nicole's research agent. Status: **evidence review and plan; new training has not started**.
+Owner: Nicole's research agent. Status: **execution started; November28 checkpoint below**.
 The user authorizes autonomous follow-up experiments and **two concurrent single-GPU jobs** on
 Nicole's personal GPU resource. The earlier one-GPU restriction is superseded.
 Use bounded batches with decisions between them, without asking the user to specify each experiment.
 GPU availability does not remove the need to control model-call/token cost.
+
+November28 execution checkpoint: A03 identified historical calendar-support defects under the
+inferred bar-start convention; a separate strict loader and matched DEC/EMB protocol are implemented.
+A05 metadata inspection found107 shared dates with previously scored C1 test data; exact shared
+windows remain unverified. B01's three diagnostic fits passed, with no market-accuracy conclusion.
+D01 coverage inspection and D02 complete-token Qwen feature extraction passed. Text is largely
+flattened, so these are ordered token chunks rather than recovered original paragraphs.
+The current comparison protocol fixes fit/select/score within the previous training era; all new
+final-market-test evaluation remains pending. See PROJECT_STATUS for evidence links.
 
 ## Objective and success criteria
 

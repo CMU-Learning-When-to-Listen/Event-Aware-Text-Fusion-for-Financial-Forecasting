@@ -1,3 +1,24 @@
+# November 28 research reset — training paths passed; matched-clock comparison prepared
+
+Three bounded training-path diagnostics completed successfully:64 original training windows fit to
+less than0.1% of the zero-predictor MSE; a known synthetic price signal transferred to fresh synthetic
+inputs; the existing joint MLP fit a balanced interaction that additive branches cannot represent.
+These are debugging checks, not production convergence or market accuracy.
+[Evidence](results/research-trainability-v1/summary.md).
+
+Pinned Qwen3-Embedding-0.6B encoding completed on171 train/149 validation documents:935946 tokens
+across1089 ordered nonoverlapping chunks, zero token loss and finite embeddings. Original paragraph
+structure is not recoverable from much of the stored text.
+[Coverage evidence](results/fed-qwen-coverage-v1/summary.md).
+
+The strict-calendar DEC/EMB cohorts and development experiment passed20 focused checks.
+The paired protocol uses144244 fit,36032 select,24855 score windows from the earlier training era,
+with identical anchors/targets across clocks and zero shared support between partitions.
+[Protocol](experiments/calendar-clock-pair-v1/README.md).
+The [holdout exposure audit](results/research-reset-audit-v1/holdout-exposure.json) found107 calendar
+dates shared between Fed reserved-test metadata and previously scored screened-C1 test metadata;
+exact shared windows/labels are not established. Do not call this period project-wide untouched.
+
 # November 27 research reset — diagnosis before further architecture expansion
 
 The user requests autonomous scientific direction and now authorizes **two concurrent single-GPU jobs**, superseding the earlier one-GPU limit. The [current plan](docs/NEXT_PHASE_PLAN.md) defines 33 tasks with decision gates: information-clock correctness, trainability/optimization, temporal price baselines, text coverage/novelty, joint conditioning, and locked confirmation. Routine verification is delegated to GPT-6.1-Sol; lead-agent effort is reserved for research decisions. New training has not started in this planning session; live scheduler state was not queried.

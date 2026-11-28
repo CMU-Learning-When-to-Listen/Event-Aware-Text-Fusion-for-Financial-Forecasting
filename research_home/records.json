@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "Controlled experiments and final writing",
   "overview": "Rolling-price CNN training produced small ordinary-market validation gains, while matched Fed validation did not improve over Persistence. Earlier controlled text comparisons found little reliable benefit from the matched report. These findings remain scoped to their protocols; the Fed test is reserved.",
-  "updated_at": "2026-11-27T22:16:37+00:00",
+  "updated_at": "2026-11-28T05:41:44+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -41,6 +41,75 @@
     }
   ],
   "experiments": [
+    {
+      "id": "research-trainability-v1",
+      "title": "Three debugging cases pass declared fit tolerances",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Can controlled debug configurations fit a small training subset and known synthetic price/text signals?",
+      "configuration": "Nicole's personal GPU resource; FP32, dropout0, weight_decay0, AdamW initial LR0.001, MSE; real64 / synthetic_price / joint_interaction.",
+      "finding": "All three declared training tolerances passed after 700/250/200 updates. Train MSE / zero MSE: 0.000798869 / 0.007958837 / 0.000002414983. Synthetic unseen-input ratio 0.01048126.",
+      "limitations": "Debug recipe differs from production. Does not establish full-size production convergence or market gain. No market validation or test scored.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/research-trainability-v1/training-curves.png",
+        "alt": "Three aggregate debugging training MSE ratios versus optimizer updates; not market validation scores."
+      },
+      "evidence": [
+        {
+          "label": "Diagnostic summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/research-trainability-v1/summary.md"
+        },
+        {
+          "label": "Original numeric metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/research-trainability-v1/metrics.json"
+        },
+        {
+          "label": "Hashes and verification",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/research-trainability-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "shared-token-transformer-v1",
+        "transformer-depth-sweep-v2"
+      ],
+      "updated_at": "2026-11-28T05:40:38.198203+00:00"
+    },
+    {
+      "id": "fed-qwen-coverage-v1",
+      "title": "Frozen Qwen extraction covers all retained train/validation tokens",
+      "kind": "Experiment",
+      "status": "completed",
+      "owner": "Nicole",
+      "question": "Can frozen Qwen3-Embedding-0.6B features cover every token of the retained FED-PXTX-ALL-REL5-v2 train/validation documents?",
+      "configuration": "Pinned Qwen3-Embedding-0.6B; BF16 offline inference, batch8, continuous nonoverlapping 1024-token chunks, last nonpadding token pooling and float32 L2 normalization; 171 train/149 validation; separate first2048 Qwen-token embeddings.",
+      "finding": "Feature extraction completed: 935946 tokens, 1089 chunks, 1024 dimensions, zero lost tokens and zero nonfinite values. Three collected artifact checksums matched. No forecasting accuracy was measured.",
+      "limitations": "Successful extraction does not establish semantic quality or forecasting value. Chunks are tokenizer blocks, not original paragraphs. First2048 Qwen tokens need not match Llama prefixes. Two incomplete training statements remain excluded; test unopened. Pretraining may contain later historical knowledge.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-coverage-v1/token-coverage.png",
+        "alt": "Actual full-document Qwen token counts for 171 train and 149 validation documents, using common 1024-token histogram bins. Dashed line marks the Qwen 2048-token comparison prefix, not the original Llama token cap."
+      },
+      "evidence": [
+        {
+          "label": "Aggregate extraction summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-coverage-v1/summary.md"
+        },
+        {
+          "label": "Exact metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-coverage-v1/metrics.json"
+        },
+        {
+          "label": "Provenance and checksums",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-coverage-v1/provenance.json"
+        },
+        {
+          "label": "Extraction protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-qwen-coverage-v1/README.md"
+        }
+      ],
+      "related": [],
+      "updated_at": "2026-11-28T05:40:50.663098+00:00"
+    },
     {
       "id": "transformer-depth-sweep-v2",
       "title": "Greater depth fit training better but gave no clear validation gain",
