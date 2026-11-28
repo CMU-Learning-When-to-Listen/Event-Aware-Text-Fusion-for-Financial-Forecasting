@@ -1,0 +1,34 @@
+{
+  "id": "forecast-text-adapter-check-v1",
+  "title": "Future-token text readers pass CPU functionality checks",
+  "owner": "Nicole",
+  "kind": "Experiment",
+  "status": "completed",
+  "question": "Do the shared joint MLP and price-query cross-attention reader have functioning interaction and availability paths?",
+  "configuration": "Six128dprice-conditionedfuturetokens; real1024dQwenchunks;MLP37985/CrossAttention222529 trainable parameters;CPUfunctionalchecks.",
+  "finding": "Both fit balanced synthetic price\u00d7text MSE<.001; real4train-document smoke covers1/1/4/17chunks, correct6\u00d7128queries and exact mask/no-text behavior.",
+  "limitations": "Synthetic4cases do not establish market learning/generalization. Real smoke uses inputs only. Fold-specific price pretraining and matched market evaluation remain pending.",
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/forecast-text-adapter-check-v1/interaction-curves.png",
+    "alt": "Future-token text readers pass CPU functionality checks"
+  },
+  "evidence": [
+    {
+      "label": "Summary",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/forecast-text-adapter-check-v1/summary.md"
+    },
+    {
+      "label": "Metrics",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/forecast-text-adapter-check-v1/metrics.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/forecast-text-adapter-check-v1/provenance.json"
+    }
+  ],
+  "related": [
+    "research-trainability-v1",
+    "fed-calendar-price-parity-v1"
+  ],
+  "updated_at": "2026-11-28T18:22:36.721554+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "synthetic_runtime_commit": "62b5937446c7a4a9ad3994df55faedf4a715c748",
+  "synthetic_source_sha256": {
+    "scripts/check_forecast_text_adapter.py": "98f7b404b0fa7d67ca9d44a64a4a58e8eff08b4fd27f3236dc78c0687a282ae3",
+    "model/forecast_text_adapter.py": "689d6c6983e6bc6f49ed23047d480743c49d6b77d3a54943bb2fb2584bc53654",
+    "model/compact_return.py": "3cf8ca67a373c2fbaf85f9dad463cec17bdf877e580dd1c4fdb8ca224188fd3e"
+  },
+  "real_smoke_runtime_commit": "599692dbc420ae39c675f7e113e14a7507a25f51",
+  "real_source_sha256": {
+    "model/forecast_text_adapter.py": "689d6c6983e6bc6f49ed23047d480743c49d6b77d3a54943bb2fb2584bc53654",
+    "model/prediction_token_transformer.py": "4ca79cfc25c7f09564906fae230b9cd39a182676eef16082aebb918eee95c032",
+    "scripts/check_forecast_text_adapter_real.py": "87e5af5362f55a7316e7b311ffb4deade9de4197a7b96e2392177189b53636c9",
+    "scripts/run_fed_text_information.py": "d8c9827f99af715b99ce79251adb41f911e58c75f0260167d533662b26816378"
+  },
+  "checkpoint_sha256": "861c4c06d69bad815d6cf6b6cb79b12ed1f1319961262f021b847722addbb3c6",
+  "price_text_cache_hashes_verified": true,
+  "synthetic_market_inputs": false,
+  "real_smoke_market_targets_used": false,
+  "real_smoke_validation_inputs_loaded": false,
+  "environment": {
+    "device": "cpu",
+    "numpy": "1.24.3",
+    "precision": "FP32",
+    "torch": "2.5.1"
+  },
+  "private_synthetic_weights_sha256": {
+    "cross_attention.pt": "40267be1379424014da47a5cdd54ca92f08d5e379a9d21e6e9ad57623ce4eedd",
+    "joint_mlp.pt": "67b26240f8130d729f7670ad4e76b2f6875a6ad4d5e0c97e494644332d4789d4"
+  },
+  "limits": "Real-cache smoke is not market fitting or evaluation; text width8 used only in the balanced synthetic fixture."
+}

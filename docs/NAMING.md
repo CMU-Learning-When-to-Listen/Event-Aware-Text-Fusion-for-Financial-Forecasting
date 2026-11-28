@@ -202,3 +202,22 @@ This is an exploratory reference comparison; order is lost by full-document pool
 `calendar-risk-quantiles-v1` compares these with a fixed quantile-objective
 `none+GBDT~none~none` on the existing167 past-only features. Pinball/interval
 scores answer a separate distributional question; they do not replace signed MAE.
+
+## Strict-calendar Fed price/text parity candidate
+
+`FED-PX6TX-ALL-CAL-REL5-EMB-v1` keeps the original Qwen171/149 document
+membership as the candidate population, with35 strict-calendar EMB price bars
+and six+5..30minute targets. `fed-calendar-price-parity-v1` audits retention,
+original20/30minute label parity, actual UTC PE, changed historical inputs and
+full support separation. Final retained counts are the audit output, not assumed.
+It is a distinct price-input/target cohort from `FED-PXTX-ALL-REL5-v2`.
+
+`fed-price-text-references-v1` fixes these direct-event CPU references:
+`EventMetadata-Availability` adds token length/prior-document availability/gap
+to the category/calendar baseline; `none+PriceFeatures~none~Ridge` adds twelve
+past-only price summaries. Full text uses
+`Qwen3-Embedding-0.6B(frozen)+PriceFeatures~TokenWeightedPool~Ridge`; strictly past
+statement/minute differences use
+`Qwen3-Embedding-0.6B(frozen)+PriceFeatures~PastChangePool~Ridge`.
+All keep the same metadata controls and train-only preprocessing. They are linear
+event-trained references, not replacements for dense Transformer pretraining.

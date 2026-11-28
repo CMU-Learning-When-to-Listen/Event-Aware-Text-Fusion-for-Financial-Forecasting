@@ -1,3 +1,27 @@
+# November28 CPU price/text-reference follow-through
+
+The remaining direct-event price+metadata/text-change reference was implemented,
+reviewed against a frozen input audit, fitted with training-only chronological alpha
+selection and verified on the same171/149 documents. Price+metadata/full/change MAE
+is18.338819/18.457273/18.266538bp. Change-text gain0.072281bp has10-date interval
+[-0.061149,0.210708]; no resolved language advantage. All149 past-donor interventions
+reuse the same fitted head and satisfy availability.
+[Evidence](results/fed-price-text-references-v1/summary.md).
+This supplements the nonlinear-reader implementation and strict Fed parity audit;
+market neural fusion and independent confirmation remain uncompleted.
+
+# November28 publication and CPU joint-reader preparation
+
+PR72–75 are merged to main through fd217bb. The Research Home source registry was
+read back byte-for-byte with67 records; no other owner's records were lost or changed.
+85 relevant checks across the reset and upstream stack passed.
+New future-token readers and [CPU functionality checks](results/forecast-text-adapter-check-v1/summary.md)
+preserve the six128d price queries and accept actual1024d Qwen chunks, with availability
+masks, order and document age. They are not newly trained market forecasters.
+[Fed strict price parity](results/fed-calendar-price-parity-v1/summary.md) retains171/149 texts,
+preserves the old20/30minute targets and removes no events, but changes26/53 price histories.
+Joint-market training and independent confirmation remain pending.
+
 # November 28 completed CPU follow-ups — temporal MAE remains weak; conditional-risk score improves
 
 Three expanding development folds show no stable signed-return MAE benefit of Ridge or the fixed

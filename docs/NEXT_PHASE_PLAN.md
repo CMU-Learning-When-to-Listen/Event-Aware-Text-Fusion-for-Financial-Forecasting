@@ -145,7 +145,7 @@ independent text test; consider richer covariates or asset coverage rather than 
 | D01 PARTIAL | Audit document type, release/availability time, exact version, boilerplate, duplicates and omitted sections for all current train/validation texts. | Reuse existing timing evidence; inspect unresolved rows rather than redoing the entire archive. Separate speeches, statements, minutes and administrative releases. |
 | D02 DONE | Compare full-document paragraph encoding with existing 2,048-token head truncation using a pinned Qwen3-Embedding-0.6B encoder. | Preserve paragraph order, masks, timestamps and token accounting; no unreported tail loss. Use official embedding pooling, cache once per content/model hash. |
 | D03 PARTIAL | Build a low-capacity TF-IDF reference and probes for known document categories, numbers and policy-language changes. | Demonstrate that representations retain relevant distinctions; semantic probe success does not establish return predictability. Training vocabulary and projections are fold-local. |
-| D04 PARTIAL | Construct changes relative to previous same-kind releases using only previously public documents; separate repeated language from new content. | Call these textual changes/novelty, not measured monetary surprise unless expectations are observed. No future-document retrieval. |
+| D04 DONE | Construct changes relative to previous same-kind releases using only previously public documents; separate repeated language from new content. | Call these textual changes/novelty, not measured monetary surprise unless expectations are observed. No future-document retrieval. |
 | D05 PARTIAL | Compare text-only, metadata-only and price+metadata predictions on identical events. | Distinguish language content from event scheduling/category; compare against price-only at the same instants. |
 | D06 DONE | Examine the release-to-decision first reaction separately from the subsequent 5–30-minute target. | Use post-release prices only as diagnostic outcomes. A contemporaneous explanatory result is not a tradable forecast. No selecting windows/events because realized returns were large. |
 
@@ -158,8 +158,8 @@ committing to that separate dataset. More overlapping price windows do not manuf
 
 | ID | Task | Acceptance / next decision |
 |---|---|---|
-| E01 | Use the selected dense-price representation and frozen paragraph embeddings; compare the implemented joint MLP with a small cross-attention residual adapter. | Same price weights, text encoder/coverage, train events and endpoint. First isolate fusion; distinguish a multi-change package from a component ablation. |
-| E02 | Let six price-conditioned forecast tokens query paragraph vectors projected to128d, carrying paragraph order and document age; shared linear residual readout. | One shared prediction parameter remains replicated across six future positions. Begin with one small cross-attention block; masks forbid future text. This is representation-level joint conditioning, not full token-level LLM early fusion. |
+| E01 PARTIAL | Use the selected dense-price representation and frozen paragraph embeddings; compare the implemented joint MLP with a small cross-attention residual adapter. | Same price weights, text encoder/coverage, train events and endpoint. First isolate fusion; distinguish a multi-change package from a component ablation. |
+| E02 PARTIAL | Let six price-conditioned forecast tokens query paragraph vectors projected to128d, carrying paragraph order and document age; shared linear residual readout. | One shared prediction parameter remains replicated across six future positions. Begin with one small cross-attention block; masks forbid future text. This is representation-level joint conditioning, not full token-level LLM early fusion. |
 | E03 | Compare fully frozen price encoding with top-block adaptation only if the joint adapter shows useful development signal. | Trainable parameter count and effective event count reported; dense price fitting uses all price windows, text loss only legitimate text-bearing events. |
 | E04 | Evaluate real text, past-only matched reassignment, removed text, event metadata, and separately trained price-only/text-only references. | Distinguish input interventions from retraining; donor policy preserves release category/time constraints where feasible. No inference of causality from a shuffle gap alone. |
 | E05 | Check numeric/directional edits and removal of high-content paragraphs, with controlled counterfactuals. | Show that the trained joint predictor responds to relevant changes and not merely length/boilerplate. Explain failures without cherry-picking examples. |
@@ -348,3 +348,22 @@ forecasting and up to8192 context positions; this does not establish suitability
 status on historical intraday SPX. Its public model vintage is later than this task's historical
 period. No model was downloaded or inferred, and no pretrained benchmark success is transferred
 to a financial alpha claim.
+
+November28 CPU continuation: shared future-token jointMLP and128d cross-attention
+readers are implemented and functionally checked (synthetic interaction plus actual1024d
+Qwen caches with1/1/4/17chunks), with no market training claim. See
+[reader checks](../results/forecast-text-adapter-check-v1/summary.md). Strict Fed parity
+retains all171/149 documents and preserves20/30minute labels, but changes26/53 historical
+windows; [new cohort audit](../results/fed-calendar-price-parity-v1/summary.md). Do not reuse
+old-input price predictions as matched references for the corrected histories.
+Remaining unblocked D05 work is direct past-price+metadata and text-change low-capacity
+references on the same events; these avoid supervised-backbone leakage into inner folds.
+Market nonlinear fusion still requires the declared price-pretraining/selection protocol.
+
+D05 direct-event CPU references are now completed on the new strict cohort: full text
+adds no resolved MAE benefit; past-change text gains0.072281bp versus price+metadata,
+10-dateCI[-0.061149,0.210708]. All fixed contrasts remain exploratory/inconclusive;
+[complete reference result](../results/fed-price-text-references-v1/summary.md). The same
+fitted full-text head was checked with149 strictly past same-type donors. These linear
+references avoid supervised-backbone leakage, but do not complete nonlinear dense-price
+fusion or independent confirmation. Do not expand the alpha grid after seeing validation.
