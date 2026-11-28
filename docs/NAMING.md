@@ -211,3 +211,13 @@ and six+5..30minute targets. `fed-calendar-price-parity-v1` audits retention,
 original20/30minute label parity, actual UTC PE, changed historical inputs and
 full support separation. Final retained counts are the audit output, not assumed.
 It is a distinct price-input/target cohort from `FED-PXTX-ALL-REL5-v2`.
+
+`fed-price-text-references-v1` fixes these direct-event CPU references:
+`EventMetadata-Availability` adds token length/prior-document availability/gap
+to the category/calendar baseline; `none+PriceFeatures~none~Ridge` adds twelve
+past-only price summaries. Full text uses
+`Qwen3-Embedding-0.6B(frozen)+PriceFeatures~TokenWeightedPool~Ridge`; strictly past
+statement/minute differences use
+`Qwen3-Embedding-0.6B(frozen)+PriceFeatures~PastChangePool~Ridge`.
+All keep the same metadata controls and train-only preprocessing. They are linear
+event-trained references, not replacements for dense Transformer pretraining.
