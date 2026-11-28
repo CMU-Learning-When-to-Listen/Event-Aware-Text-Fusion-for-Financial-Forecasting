@@ -1,0 +1,127 @@
+{
+  "bar_timestamp_convention": "five-minute New York bar start is inferred, not vendor confirmed",
+  "bootstrap": {
+    "block_lengths_dates": [
+      5,
+      10
+    ],
+    "gain": "abs(truth-other)-abs(truth-first); positive favors first",
+    "implementation": "scripts/score_fed_spx_paired.py:bootstrap_gain",
+    "interval": "percentile2.5/97.5; mean6H calculated from each window mean, not averaging horizon CI bounds",
+    "method": "circular moving blocks over ordered unique score dates; per-date gain sums divided by sampled window count",
+    "multiplicity": "uncorrected; per-horizon and baseline contrasts secondary",
+    "replicates": 2000,
+    "seed": 23,
+    "selection": "conditional on separate select-fold checkpoint choice and development protocol; excludes prior research selection uncertainty",
+    "weighting": "equal per score window; equal mean over six horizons"
+  },
+  "checkpoint_sha256": {
+    "decision": "0e8e31aa894b55826ca6461857b2ceba7573b2a8e73b4d9c3330e75a3dfaf063",
+    "embargo": "861c4c06d69bad815d6cf6b6cb79b12ed1f1319961262f021b847722addbb3c6"
+  },
+  "folds": {
+    "fit": {
+      "anchor_digest": "d7c35969024bcc434152c515771baffc74e9fc9e6ba30b5f33536292a8e04060",
+      "bounded_intraday_candidate_windows": 144314,
+      "dates": 2014,
+      "first_anchor": "2008-01-02T12:25:00.000000000",
+      "first_support_start": "2008-01-02T09:30:00.000000000",
+      "last_anchor": "2015-12-31T15:25:00.000000000",
+      "last_support_end": "2015-12-31T16:00:00.000000000",
+      "lower_bar_start_inclusive": "2008-01-02T09:30:00.000000000",
+      "rejected_missing_calendar_support_windows": 70,
+      "retained_windows": 144244,
+      "target_digest": "709f05ba08cbe7461a4c329f2b9d4ecc8b12e16eec1fe7251d5e86b2357f613d",
+      "upper_bar_end_inclusive": "2016-01-01"
+    },
+    "score": {
+      "anchor_digest": "88ef6f8b911ca25d78e2a019d3cbde12fd3f37b6411e519ca2adde2c15ad8368",
+      "bounded_intraday_candidate_windows": 24890,
+      "dates": 348,
+      "first_anchor": "2018-01-02T12:25:00.000000000",
+      "first_support_start": "2018-01-02T09:30:00.000000000",
+      "last_anchor": "2019-05-22T13:30:00.000000000",
+      "last_support_end": "2019-05-22T14:05:00.000000000",
+      "lower_bar_start_inclusive": "2018-01-01",
+      "rejected_missing_calendar_support_windows": 35,
+      "retained_windows": 24855,
+      "target_digest": "02237d17608b2569c65c52fc630fc9e0b3a969e769fe8dcc87a047039d51cc59",
+      "upper_bar_end_inclusive": "2019-05-22T14:05:00.000000"
+    },
+    "select": {
+      "anchor_digest": "d7563bce07b0026043672ebaba95a0d9855157efc110ef738b6bf367ba94d33e",
+      "bounded_intraday_candidate_windows": 36067,
+      "dates": 503,
+      "first_anchor": "2016-01-04T12:25:00.000000000",
+      "first_support_start": "2016-01-04T09:30:00.000000000",
+      "last_anchor": "2017-12-29T15:25:00.000000000",
+      "last_support_end": "2017-12-29T16:00:00.000000000",
+      "lower_bar_start_inclusive": "2016-01-01",
+      "rejected_missing_calendar_support_windows": 35,
+      "retained_windows": 36032,
+      "target_digest": "b7d7e09e91154680f5924e66799af45ee0bf461348b4e082c1be491c891232b1",
+      "upper_bar_end_inclusive": "2018-01-01"
+    }
+  },
+  "owner": "Nicole",
+  "price_sha256": "6a873b1d72d27f9188c6bf12acb756775916be8ed9ff42d9e9dd98028f68de2a",
+  "private_artifacts": "18 files downloaded privately and SHA256 verified; weights, per-window predictions and raw prices excluded",
+  "runtime": {
+    "decision": {
+      "best_checkpoint_sha256": "0e8e31aa894b55826ca6461857b2ceba7573b2a8e73b4d9c3330e75a3dfaf063",
+      "elapsed_seconds": 38.8653732938692,
+      "environment": {
+        "gpu": "NVIDIA H200",
+        "numpy": "2.5.5",
+        "torch": "2.8.0+cu128"
+      },
+      "examples_seen": 3461856,
+      "max_memory_allocated_bytes": 2309387776,
+      "max_memory_reserved_bytes": 2684354560,
+      "updates": 1704
+    },
+    "embargo": {
+      "best_checkpoint_sha256": "861c4c06d69bad815d6cf6b6cb79b12ed1f1319961262f021b847722addbb3c6",
+      "elapsed_seconds": 44.716291012242436,
+      "environment": {
+        "gpu": "NVIDIA H200",
+        "numpy": "2.5.5",
+        "torch": "2.8.0+cu128"
+      },
+      "examples_seen": 4183076,
+      "max_memory_allocated_bytes": 2309387776,
+      "max_memory_reserved_bytes": 2684354560,
+      "updates": 2059
+    }
+  },
+  "runtime_source_commit": "67691df6bd28b951e1fb42db64d392d0acbb82ee",
+  "scheduler": {
+    "decision": {
+      "exit_status": 0,
+      "job_id": "3090864.pbs1",
+      "job_state": "F"
+    },
+    "embargo": {
+      "exit_status": 0,
+      "job_id": "3090865.pbs1",
+      "job_state": "F"
+    }
+  },
+  "source_sha256": {
+    "data/decision_price_endpoints.py": "8952c2d4d6a0ca73a586fb6cd0941c3ba800470de15883cddb1f2714a641da73",
+    "data/dense_price_endpoints.py": "520d89476efcac457cf3c87716e76b67c44b30b55c2218497fbbdea5073a2842",
+    "model/prediction_token_transformer.py": "4ca79cfc25c7f09564906fae230b9cd39a182676eef16082aebb918eee95c032",
+    "scripts/run_calendar_clock_pair.py": "dfdaf7fb5766fd00a4995c37450795a6fd5e752a0c365936e86b6352c87ec380"
+  },
+  "status": "completed",
+  "verification": {
+    "all_remote_artifact_sha256_match": true,
+    "fold_support_disjoint": true,
+    "market_test_scored": false,
+    "matched_anchors_targets_times_source_fold_config_and_target_scales": true,
+    "old_validation_labels_computed": false,
+    "score_evaluations_each": 1,
+    "select_only_selection_reproduced": true,
+    "source_files_match_fixed_commit_archive": true
+  }
+}

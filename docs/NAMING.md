@@ -178,3 +178,16 @@ for both clocks, with zero shared price bars. They are distinct from older GRID5
 fit144244 (before2016), select36032 (2016–17), score24855 (2018 through2019-05-22).
 All full-support intersections are zero. These are development partitions, not a new independent
 test. The unchanged architecture is `none+Transformer128x4~none~none`.
+
+## November 28 fixed text-information references
+
+- `Qwen3-Embedding-0.6B(frozen)+none~First2048~Ridge`: first2048 Qwen-token
+  frozen document embedding, fold-local scaling and regularized linear readout.
+- `Qwen3-Embedding-0.6B(frozen)+none~TokenWeightedPool~Ridge`: full-document
+  chunk-token-weighted normalized mean, the same fold-local scaling/readout.
+
+`fed-text-information-v1` compares these with `TFIDF+none~Pool~Ridge`,
+`EventMetadata` and `TrainMedian` on the existing171/149 subset of
+`FED-PXTX-ALL-REL5-v2`, at20/30minutes, with train-only chronological selection.
+`EventMetadata` is Ridge on category/weekday indicators and release-time sine/cosine.
+This is an exploratory reference comparison; order is lost by full-document pooling.

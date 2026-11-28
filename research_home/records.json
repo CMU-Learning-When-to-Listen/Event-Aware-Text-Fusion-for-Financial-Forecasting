@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "Controlled experiments and final writing",
   "overview": "Rolling-price CNN training produced small ordinary-market validation gains, while matched Fed validation did not improve over Persistence. Earlier controlled text comparisons found little reliable benefit from the matched report. These findings remain scoped to their protocols; the Fed test is reserved.",
-  "updated_at": "2026-11-28T05:41:44+00:00",
+  "updated_at": "2026-11-28T17:29:36+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -41,6 +41,86 @@
     }
   ],
   "experiments": [
+    {
+      "id": "calendar-price-baselines-v1",
+      "title": "Fixed Ridge and GBDT references trail the training median",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Do regularized linear or fixed tree forecasts extract a development MAE advantage from the same calendar-valid price histories?",
+      "configuration": "none+Ridge~none~none and none+GBDT~none~none; DEC/EMB calendar cohorts;144244 fit/36032 select/24855 development score;140 OHLC features;fit-only scaler;Ridge alpha select-only;fixed squared-error GBDT.",
+      "finding": "DEC Ridge/GBDT MAE10.462573/10.461622bp; EMB10.461808/10.454189bp;TrainMedian10.439788bp. Both references trail TrainMedian; Transformer advantage over TrainMedian remains unresolved.",
+      "limitations": "Former training-era development; correlated windows and prior project exposure; squared-error objectives; bounded fixed candidates, not exhaustive tuning. No original validation or market test scored.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-price-baselines-v1/paired-gains.png",
+        "alt": "Paired10-date-block intervals of Ridge,GBDT and Transformer MAE gain over fit-only median for DEC and EMB; Transformer crosses zero, references below zero."
+      },
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-price-baselines-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-price-baselines-v1/metrics.json"
+        },
+        {
+          "label": "Paired contrasts",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-price-baselines-v1/comparison.csv"
+        },
+        {
+          "label": "Diagnostic groups",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-price-baselines-v1/groups.csv"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-price-baselines-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "calendar-clock-pair-v1",
+        "research-trainability-v1"
+      ],
+      "updated_at": "2026-11-28T17:27:34.881048+00:00"
+    },
+    {
+      "id": "calendar-clock-pair-v1",
+      "title": "Completed-bar clock has no resolved development gain",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Does including the latest completed origin bar improve forecasts at identical calendar-valid anchors and targets?",
+      "configuration": "none+Transformer128x4~none~none; SPX-PX6-CAL-GRID5-DEC-v1 and SPX-PX6-CAL-GRID5-EMB-v1; 144244 fit / 36032 select / 24855 development score; seed0 minibatch2048 normalized SmoothL1; source67691df.",
+      "finding": "DEC/EMB score MAE10.435477/10.435110bp; paired gain-0.000367bp, 10-date CI[-0.011832,0.010980]. DEC gain over Persistence0.014012bp; over TrainMedian0.004312bp with CI[-0.009158,0.018350].",
+      "limitations": "Single seed; reused former training-era dates; overlapping windows; clock-specific input RMS. No resolved clock difference or improvement over TrainMedian; does not establish absence of price information. No original validation or market test scored.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-clock-pair-v1/learning-curves.png",
+        "alt": "Fit normalized SmoothL1 and select mean bp MAE by completed epoch for DEC and EMB clocks, with selected epochs; score unused in selection."
+      },
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-clock-pair-v1/summary.md"
+        },
+        {
+          "label": "Metrics and epoch curves",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-clock-pair-v1/metrics.json"
+        },
+        {
+          "label": "Paired intervals",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-clock-pair-v1/comparison.csv"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-clock-pair-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "research-trainability-v1",
+        "shared-token-transformer-v1"
+      ],
+      "updated_at": "2026-11-28T06:49:50.562801+00:00"
+    },
     {
       "id": "research-trainability-v1",
       "title": "Three debugging cases pass declared fit tolerances",

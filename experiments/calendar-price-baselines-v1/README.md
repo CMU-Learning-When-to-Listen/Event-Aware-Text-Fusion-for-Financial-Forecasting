@@ -1,7 +1,15 @@
 # Calendar price baselines: fixed development protocol
 
-Owner Nicole. Preparation only; full-cohort execution has not been performed.
+Owner Nicole. Completed November 28, 2026; both clocks exited0.
+See the [verified result](../../results/calendar-price-baselines-v1/summary.md).
 Runner: `scripts/run_calendar_price_baselines.py`.
+
+Runtime source31c642dd92644e6ecfc3818c68f7aa89529052f8. A private namespace
+bootstrap skipped unrelated optional GSFuse package initialization blocked by
+local iCloud placeholders; actual fold builder/Transformer/runner source was
+unchanged. The earlier blocked attempt produced no fit or result. Local NumPy1
+versus remote NumPy2 changes recomputed Transformer-reference targets by at most
+2.84e-14bp; anchors/support match exactly and targets agree within1e-12bp.
 
 Run each clock separately: `--clock decision` uses `SPX-PX6-CAL-GRID5-DEC-v1`;
 `--clock embargo` uses `SPX-PX6-CAL-GRID5-EMB-v1`. Comparisons require the same
@@ -37,6 +45,16 @@ Ridge candidate fit/select metrics, chosen alpha, config/audit, fit median,
 scaler hash, runtime and artifact checksums. Private outputs include serialized
 weights/scaler and score anchor times, truth and baseline predictions; keep these
 outside public Git. Overlapping windows are correlated.
+
+Post-fit diagnostics, specified before reading saved score predictions, use
+anchor year, decision time (anchor+5minutes) before11:00/11:00–14:00/14:00onward
+ET, and past-volatility terciles. Past volatility is RMS of close increments
+between observed adjacent five-minute bars only, excluding overnight gaps;
+tercile thresholds fit only on fit, separately by clock. These are descriptive
+groups with no candidate selection or retraining based on score. Paired
+uncertainty uses2,000 circular5/10-date-block bootstrap resamples, equal window
+weights and six-horizon mean error differences; contrasts are unadjusted and
+conditional on this development protocol.
 
 ```sh
 python scripts/run_calendar_price_baselines.py --clock decision \

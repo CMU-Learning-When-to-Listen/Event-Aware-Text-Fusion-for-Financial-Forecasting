@@ -1,6 +1,7 @@
 # Matched calendar price-clock development experiment
 
-Status: implementation and local audits only; no GPU job submitted and no result claimed.
+Status: completed on November 28, 2026; both executions exited0. Runtime source
+`67691df6bd28b951e1fb42db64d392d0acbb82ee`. See [verified results](../../results/calendar-clock-pair-v1/summary.md): no resolved DEC/EMB difference; small DEC gain versus Persistence but uncertain gain versus TrainMedian. This is a bounded development diagnostic, not a causal root finding.
 Owner: Nicole. Architecture: `none+Transformer128x4~none~none`.
 Cohorts: `SPX-PX6-CAL-GRID5-DEC-v1` and `SPX-PX6-CAL-GRID5-EMB-v1`.
 
