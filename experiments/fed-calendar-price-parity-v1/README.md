@@ -1,6 +1,6 @@
 # Audit price-backbone parity before joint Fed training
 
-Owner Nicole; prepared. No backbone/head training or market-test construction.
+Owner Nicole; audit completed. No backbone/head training or market-test construction.
 Question: can the original171/149 frozen-text candidate documents use exactly
 the audited dense-price EMB preprocessing and temporal encoding, and which
 historical inputs change under strict calendar filtering?
@@ -24,3 +24,7 @@ extraction. Publish only aggregate audit/versions/hashes. Passing parity does
 not show predictive value, approve independent confirmation, or justify reusing
 forecasts from an encoder trained on different histories. The bar-start convention
 remains inferred. No new final-test labels are computed.
+
+All171/149 documents retained;26/53 historical windows change;20/30minute labels
+match exactly locally, and match the saved old validation cache within7.11e-15bp.
+[Result pack](../../results/fed-calendar-price-parity-v1/summary.md).

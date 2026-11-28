@@ -1,6 +1,6 @@
 # Direct price/metadata and frozen-text references on identical Fed events
 
-Owner Nicole. Prepared, not fitted. This bounded CPU experiment completes the
+Owner Nicole. Completed fixed reference fit and reused-validation evaluation. This bounded CPU experiment completes the
 missing D05 direct price+metadata reference and tests D04 cached text changes.
 It is independent of supervised price-backbone training, which remains pending.
 
@@ -44,3 +44,6 @@ These event-trained linear references do not replace dense price pretraining or
 test arbitrary nonlinear interactions. Squared fitting differs from MAE selection.
 Source/model_text scope and encoder-vintage limitations remain. The old validation
 has been repeatedly inspected; this is not an independent final confirmation.
+
+[Result pack](../../results/fed-price-text-references-v1/summary.md) records every
+candidate and uncertainty; no hyperparameter expansion or outcome-based subgroup selection.

@@ -1,0 +1,35 @@
+{
+  "id": "fed-price-text-references-v1",
+  "title": "Matched price and text-change references remain inconclusive",
+  "owner": "Nicole",
+  "kind": "Experiment",
+  "status": "completed",
+  "question": "Does full or strictly past-change text improve20/30minute return MAE beyond the same price and metadata inputs?",
+  "configuration": "Strict Fed171/149documents;12pastpricefeatures;fixedRidge alpha1/100/10000 selected on3purged chronological train folds;instant weights;full/past-change1024dQwen.",
+  "finding": "Price+metadata18.338819bp;full18.457273;change18.266538. Change gain0.072281bp,10-dateCI[-0.061149,0.210708];all fixed paired contrasts unresolved.",
+  "limitations": "Reused validation, small shifted event coverage, squared fit/MAE selection, strong regularization, linear interactions and encoder vintage/scope. No independent test or nonlinear text-value conclusion.",
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-price-text-references-v1/reference-comparison.png",
+    "alt": "Same-event reference MAEs and paired text contrasts with intervals crossing zero."
+  },
+  "evidence": [
+    {
+      "label": "Summary",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-price-text-references-v1/summary.md"
+    },
+    {
+      "label": "Metrics",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-price-text-references-v1/metrics.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-price-text-references-v1/provenance.json"
+    }
+  ],
+  "related": [
+    "fed-calendar-price-parity-v1",
+    "fed-text-information-v1",
+    "fed-text-semantics-v1"
+  ],
+  "updated_at": "2026-11-28T18:33:11.956646+00:00"
+}

@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "Controlled experiments and final writing",
   "overview": "Rolling-price CNN training produced small ordinary-market validation gains, while matched Fed validation did not improve over Persistence. Earlier controlled text comparisons found little reliable benefit from the matched report. These findings remain scoped to their protocols; the Fed test is reserved.",
-  "updated_at": "2026-11-28T17:59:13+00:00",
+  "updated_at": "2026-11-28T18:33:12+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -41,6 +41,109 @@
     }
   ],
   "experiments": [
+    {
+      "id": "fed-price-text-references-v1",
+      "title": "Matched price and text-change references remain inconclusive",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Does full or strictly past-change text improve20/30minute return MAE beyond the same price and metadata inputs?",
+      "configuration": "Strict Fed171/149documents;12pastpricefeatures;fixedRidge alpha1/100/10000 selected on3purged chronological train folds;instant weights;full/past-change1024dQwen.",
+      "finding": "Price+metadata18.338819bp;full18.457273;change18.266538. Change gain0.072281bp,10-dateCI[-0.061149,0.210708];all fixed paired contrasts unresolved.",
+      "limitations": "Reused validation, small shifted event coverage, squared fit/MAE selection, strong regularization, linear interactions and encoder vintage/scope. No independent test or nonlinear text-value conclusion.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-price-text-references-v1/reference-comparison.png",
+        "alt": "Same-event reference MAEs and paired text contrasts with intervals crossing zero."
+      },
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-price-text-references-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-price-text-references-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-price-text-references-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "fed-calendar-price-parity-v1",
+        "fed-text-information-v1",
+        "fed-text-semantics-v1"
+      ],
+      "updated_at": "2026-11-28T18:33:11.956646+00:00"
+    },
+    {
+      "id": "forecast-text-adapter-check-v1",
+      "title": "Future-token text readers pass CPU functionality checks",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Do the shared joint MLP and price-query cross-attention reader have functioning interaction and availability paths?",
+      "configuration": "Six128dprice-conditionedfuturetokens; real1024dQwenchunks;MLP37985/CrossAttention222529 trainable parameters;CPUfunctionalchecks.",
+      "finding": "Both fit balanced synthetic price×text MSE<.001; real4train-document smoke covers1/1/4/17chunks, correct6×128queries and exact mask/no-text behavior.",
+      "limitations": "Synthetic4cases do not establish market learning/generalization. Real smoke uses inputs only. Fold-specific price pretraining and matched market evaluation remain pending.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/forecast-text-adapter-check-v1/interaction-curves.png",
+        "alt": "Future-token text readers pass CPU functionality checks"
+      },
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/forecast-text-adapter-check-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/forecast-text-adapter-check-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/forecast-text-adapter-check-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "research-trainability-v1",
+        "fed-calendar-price-parity-v1"
+      ],
+      "updated_at": "2026-11-28T18:22:36.721554+00:00"
+    },
+    {
+      "id": "fed-calendar-price-parity-v1",
+      "title": "Strict Fed price parity preserves labels but changes histories",
+      "owner": "Nicole",
+      "kind": "Analysis",
+      "status": "completed",
+      "question": "Can the existing frozen Fed texts use exactly the strict dense-price EMB preprocessing?",
+      "configuration": "FED-PX6TX-ALL-CAL-REL5-EMB-v1;171/149 documents;35strictlegalpastbars;6futurehorizons; original20/30endpoints checked.",
+      "finding": "All171/149 documents retained;26train/53val histories change;20/30minute targets exactly equal locally; zero shared train/val support.",
+      "limitations": "New price-input cohort; old forecasts cannot be reused as matched new-input references. Inferred bar convention; no fitting or final test.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-calendar-price-parity-v1/price-parity.png",
+        "alt": "Strict Fed price parity preserves labels but changes histories"
+      },
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-calendar-price-parity-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-calendar-price-parity-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-calendar-price-parity-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "calendar-clock-pair-v1",
+        "fed-text-information-v1"
+      ],
+      "updated_at": "2026-11-28T18:22:36.721554+00:00"
+    },
     {
       "id": "research-reset-audit-v1",
       "title": "Reserved Fed prices overlap earlier scored support",

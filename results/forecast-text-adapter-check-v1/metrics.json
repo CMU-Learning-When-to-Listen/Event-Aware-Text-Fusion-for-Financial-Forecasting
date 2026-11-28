@@ -1,0 +1,231 @@
+{
+  "synthetic": {
+    "code_commit": "62b5937446c7a4a9ad3994df55faedf4a715c748",
+    "source_sha256": {
+      "scripts/check_forecast_text_adapter.py": "98f7b404b0fa7d67ca9d44a64a4a58e8eff08b4fd27f3236dc78c0687a282ae3",
+      "model/forecast_text_adapter.py": "689d6c6983e6bc6f49ed23047d480743c49d6b77d3a54943bb2fb2584bc53654",
+      "model/compact_return.py": "3cf8ca67a373c2fbaf85f9dad463cec17bdf877e580dd1c4fdb8ca224188fd3e"
+    },
+    "settings": {
+      "max_steps": 500,
+      "lr": 0.005,
+      "weight_decay": 0,
+      "dropout": 0,
+      "threads": 4,
+      "device": "cpu",
+      "precision": "FP32",
+      "seed": 0
+    },
+    "price_query_shape": [
+      4,
+      6,
+      128
+    ],
+    "synthetic_text_shape": [
+      4,
+      2,
+      8
+    ],
+    "question": "Can each joint reader fit balanced price-sign times text-sign interaction?",
+    "analytic_additive_best_mse": 1.0,
+    "results": {
+      "joint_mlp": {
+        "updates": 70,
+        "final_mse": 0.0007611101027578115,
+        "passed": true,
+        "parameters": 5473,
+        "trace": [
+          {
+            "updates": 0,
+            "mse": 1.0
+          },
+          {
+            "updates": 10,
+            "mse": 0.9642224311828613
+          },
+          {
+            "updates": 20,
+            "mse": 0.713169276714325
+          },
+          {
+            "updates": 30,
+            "mse": 0.21217262744903564
+          },
+          {
+            "updates": 40,
+            "mse": 0.054433971643447876
+          },
+          {
+            "updates": 50,
+            "mse": 0.0037933718413114548
+          },
+          {
+            "updates": 60,
+            "mse": 0.008914566598832607
+          },
+          {
+            "updates": 70,
+            "mse": 0.0007611101027578115
+          }
+        ]
+      },
+      "cross_attention": {
+        "updates": 195,
+        "final_mse": 0.00015978205192368478,
+        "passed": true,
+        "parameters": 92481,
+        "trace": [
+          {
+            "updates": 0,
+            "mse": 1.0
+          },
+          {
+            "updates": 10,
+            "mse": 0.40103140473365784
+          },
+          {
+            "updates": 20,
+            "mse": 1.0866411924362183
+          },
+          {
+            "updates": 30,
+            "mse": 0.23124118149280548
+          },
+          {
+            "updates": 40,
+            "mse": 0.1055828407406807
+          },
+          {
+            "updates": 50,
+            "mse": 0.19445115327835083
+          },
+          {
+            "updates": 60,
+            "mse": 0.42326411604881287
+          },
+          {
+            "updates": 70,
+            "mse": 0.15429061651229858
+          },
+          {
+            "updates": 80,
+            "mse": 0.19776315987110138
+          },
+          {
+            "updates": 90,
+            "mse": 0.048120349645614624
+          },
+          {
+            "updates": 100,
+            "mse": 0.04404919221997261
+          },
+          {
+            "updates": 110,
+            "mse": 0.08660466223955154
+          },
+          {
+            "updates": 120,
+            "mse": 0.11606136709451675
+          },
+          {
+            "updates": 130,
+            "mse": 0.0836668610572815
+          },
+          {
+            "updates": 140,
+            "mse": 0.04120788350701332
+          },
+          {
+            "updates": 150,
+            "mse": 0.0187191404402256
+          },
+          {
+            "updates": 160,
+            "mse": 0.04029756411910057
+          },
+          {
+            "updates": 170,
+            "mse": 0.015558574348688126
+          },
+          {
+            "updates": 180,
+            "mse": 0.015169725753366947
+          },
+          {
+            "updates": 190,
+            "mse": 0.01753675378859043
+          },
+          {
+            "updates": 195,
+            "mse": 0.00015978205192368478
+          }
+        ]
+      }
+    },
+    "runtime_seconds": 1.4236339590279385,
+    "limitations": [
+      "Four synthetic cases; no market data, generalization, production convergence or text-value result.",
+      "Text dimension8 only for synthetic fixture; production cache dimension1024 is checked separately.",
+      "Backbone not loaded or updated; production fold/cutoff parity remains mandatory."
+    ]
+  },
+  "real_cache_smoke": {
+    "available_chunk_counts": [
+      1,
+      1,
+      4,
+      17
+    ],
+    "cache_hashes_verified": true,
+    "checkpoint_sha256": "861c4c06d69bad815d6cf6b6cb79b12ed1f1319961262f021b847722addbb3c6",
+    "code_commit": "599692dbc420ae39c675f7e113e14a7507a25f51",
+    "document_age_minutes_min_max": [
+      5.0,
+      5.0
+    ],
+    "documents": 4,
+    "environment": {
+      "device": "cpu",
+      "numpy": "1.24.3",
+      "precision": "FP32",
+      "torch": "2.5.1"
+    },
+    "finite_price_queries": true,
+    "future_positions": 6,
+    "limitations": [
+      "Functional smoke only; no market forecast accuracy or text-value measurement.",
+      "This selected full-era backbone must not be reused for early inner-fold selection if it consumed later inner labels.",
+      "Readout was set manually only to test padding invariance, not fitted or proposed as a market checkpoint."
+    ],
+    "market_targets_used": false,
+    "optimizer_updates": 0,
+    "parameters": {
+      "cross_attention": 222529,
+      "joint_mlp": 37985
+    },
+    "price_checkpoint_training_end": "2016-01-01",
+    "price_cohort_id": "FED-PX6TX-ALL-CAL-REL5-EMB-v1",
+    "price_query_shape": [
+      4,
+      6,
+      128
+    ],
+    "selection": "target-blind equally spaced chunk-count ranks among training documents, includes shortest/longest",
+    "source_sha256": {
+      "model/forecast_text_adapter.py": "689d6c6983e6bc6f49ed23047d480743c49d6b77d3a54943bb2fb2584bc53654",
+      "model/prediction_token_transformer.py": "4ca79cfc25c7f09564906fae230b9cd39a182676eef16082aebb918eee95c032",
+      "scripts/check_forecast_text_adapter_real.py": "87e5af5362f55a7316e7b311ffb4deade9de4197a7b96e2392177189b53636c9",
+      "scripts/run_fed_text_information.py": "d8c9827f99af715b99ce79251adb41f911e58c75f0260167d533662b26816378"
+    },
+    "text_chunk_shape": [
+      4,
+      18,
+      1024
+    ],
+    "text_dimension": 1024,
+    "unavailable_padding_nan_invariance": true,
+    "validation_inputs_loaded": false,
+    "zero_correction_identity": true
+  },
+  "cpu_unit_tests_passed": 4
+}

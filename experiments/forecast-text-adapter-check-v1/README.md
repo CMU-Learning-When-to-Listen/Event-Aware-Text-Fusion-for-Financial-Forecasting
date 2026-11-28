@@ -1,6 +1,6 @@
 # Future-token text readers: implementation checks
 
-Owner Nicole; code/functionality preparation for E01/E02, no market fit yet.
+Owner Nicole; CPU checks completed for E01/E02 preparation, no market fit yet.
 The existing128d price backbone and one shared prediction parameter expanded
 to six future positions remain unchanged. Readers accept its six final future
 representations; they add a correction through a shared final linear layer.
@@ -37,3 +37,7 @@ already consumed inner-development labels. Report trainable parameter counts
 against independent release/date counts. Include price-only, price+metadata,
 text-only and matched intervention comparisons. Dense-price production fitting,
 frozen runner protocol and independent confirmation remain open gates.
+
+Completed evidence: [result pack](../../results/forecast-text-adapter-check-v1/summary.md).
+The expanded real-cache smoke uses four target-blind chunk-count ranks, including
+1/1/4/17chunks,1024d text and six128d future states.
