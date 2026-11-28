@@ -191,3 +191,14 @@ test. The unchanged architecture is `none+Transformer128x4~none~none`.
 `FED-PXTX-ALL-REL5-v2`, at20/30minutes, with train-only chronological selection.
 `EventMetadata` is Ridge on category/weekday indicators and release-time sine/cosine.
 This is an exploratory reference comparison; order is lost by full-document pooling.
+
+## November 28 separate conditional-risk references
+
+- `TrainQuantiles`: fit-only unconditional signed-return quantiles .1/.5/.9,
+  separately for each of the six cumulative-return horizons.
+- `PastRMSQuantiles`: past35bar five-minute-pair return RMS scale, with fit-only
+  floor and per-horizon standardized-return empirical quantile calibration.
+
+`calendar-risk-quantiles-v1` compares these with a fixed quantile-objective
+`none+GBDT~none~none` on the existing167 past-only features. Pinball/interval
+scores answer a separate distributional question; they do not replace signed MAE.
