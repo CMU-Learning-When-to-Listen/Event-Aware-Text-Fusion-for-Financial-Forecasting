@@ -1,0 +1,313 @@
+{
+  "audit": "A05 holdout exposure metadata review",
+  "date": "2026-11-28",
+  "scope": "Split date metadata and already published aggregate result records only. No price values, test labels, forecasts, or model inference read/run.",
+  "old_manifests": [
+    {
+      "path": "splits/manifests/purged_split_c1_macro_eras.json",
+      "sha256": "7da0d5666ccf54fa41f99f2b947c83344acc1fd4c40c4017127e3a5bb87276fa",
+      "split_name": "C1_Macro_Eras",
+      "schedule": [
+        {
+          "block_id": 0,
+          "role": "train",
+          "start": "2008-01-02",
+          "end": "2011-04-04",
+          "retained": 1075,
+          "purged": 10
+        },
+        {
+          "block_id": 1,
+          "role": "train",
+          "start": "2011-04-04",
+          "end": "2014-07-06",
+          "retained": 3312,
+          "purged": 13
+        },
+        {
+          "block_id": 2,
+          "role": "train",
+          "start": "2014-07-06",
+          "end": "2017-10-07",
+          "retained": 1780,
+          "purged": 9
+        },
+        {
+          "block_id": 3,
+          "role": "vali",
+          "start": "2017-10-07",
+          "end": "2021-01-08",
+          "retained": 2500,
+          "purged": 21
+        },
+        {
+          "block_id": 4,
+          "role": "test",
+          "start": "2021-01-08",
+          "end": "2024-04-11",
+          "retained": 2921,
+          "purged": 7
+        }
+      ],
+      "event_date_metadata": {
+        "train": {
+          "events": 6167,
+          "unique_event_dates": 2412,
+          "first_event_date": "2008-01-10",
+          "last_event_date": "2017-10-04"
+        },
+        "vali": {
+          "events": 2500,
+          "unique_event_dates": 994,
+          "first_event_date": "2017-10-11",
+          "last_event_date": "2021-01-05"
+        },
+        "test": {
+          "events": 2921,
+          "unique_event_dates": 939,
+          "first_event_date": "2021-01-12",
+          "last_event_date": "2024-04-05"
+        }
+      }
+    },
+    {
+      "path": "splits/manifests/purged_split_c1_date_screen_v1.json",
+      "sha256": "1b04373a4361238b09c0b1d952163973403d2d7839dbb9e7215c429af14b23d1",
+      "split_name": "C1_Macro_Eras_Date_Screen_V1",
+      "schedule": [
+        {
+          "block_id": 0,
+          "role": "train",
+          "start": "2008-01-02",
+          "end": "2011-04-04",
+          "retained": 1075,
+          "purged": 10
+        },
+        {
+          "block_id": 1,
+          "role": "train",
+          "start": "2011-04-04",
+          "end": "2014-07-06",
+          "retained": 3312,
+          "purged": 13
+        },
+        {
+          "block_id": 2,
+          "role": "train",
+          "start": "2014-07-06",
+          "end": "2017-10-07",
+          "retained": 1780,
+          "purged": 9
+        },
+        {
+          "block_id": 3,
+          "role": "vali",
+          "start": "2017-10-07",
+          "end": "2021-01-08",
+          "retained": 2302,
+          "purged": 21,
+          "article_date_screen_excluded": 198
+        },
+        {
+          "block_id": 4,
+          "role": "test",
+          "start": "2021-01-08",
+          "end": "2024-04-11",
+          "retained": 2236,
+          "purged": 7,
+          "article_date_screen_excluded": 685
+        }
+      ],
+      "event_date_metadata": {
+        "train": {
+          "events": 6167,
+          "unique_event_dates": 2412,
+          "first_event_date": "2008-01-10",
+          "last_event_date": "2017-10-04"
+        },
+        "vali": {
+          "events": 2302,
+          "unique_event_dates": 974,
+          "first_event_date": "2017-10-11",
+          "last_event_date": "2021-01-05"
+        },
+        "test": {
+          "events": 2236,
+          "unique_event_dates": 845,
+          "first_event_date": "2021-01-12",
+          "last_event_date": "2024-04-05"
+        }
+      }
+    },
+    {
+      "path": "splits/manifests/purged_split_c1_macro_only_v1.json",
+      "sha256": "fb708d285d942d2c363facdf8af95c391582c0240471560b558d6e4059be01c6",
+      "split_name": "C1_Macro_Only_Date_Screen_V1",
+      "schedule": null,
+      "event_date_metadata": {
+        "train": {
+          "events": 927,
+          "unique_event_dates": 825,
+          "first_event_date": "2008-01-10",
+          "last_event_date": "2017-09-28"
+        },
+        "vali": {
+          "events": 245,
+          "unique_event_dates": 221,
+          "first_event_date": "2017-10-11",
+          "last_event_date": "2020-12-31"
+        },
+        "test": {
+          "events": 343,
+          "unique_event_dates": 283,
+          "first_event_date": "2021-01-13",
+          "last_event_date": "2024-04-05"
+        }
+      }
+    }
+  ],
+  "new_fed_metadata": {
+    "source": "results/fed-spx-text-files-v2/FED-PXTX-ALL-REL5-v2-manifest.csv",
+    "split_date_extents": {
+      "train": {
+        "first_date": "2008-01-30",
+        "last_date": "2019-05-20",
+        "unique_dates": 167,
+        "manifest_rows": 173
+      },
+      "val": {
+        "first_date": "2019-05-30",
+        "last_date": "2021-08-18",
+        "unique_dates": 125,
+        "manifest_rows": 149
+      },
+      "test": {
+        "first_date": "2021-09-09",
+        "last_date": "2024-04-10",
+        "unique_dates": 133,
+        "manifest_rows": 172
+      }
+    }
+  },
+  "new_dense_metadata": {
+    "source": "results/transformer-depth-sweep-v2/depth8/audit.json",
+    "train_anchor_dates": [
+      "2008-01-02",
+      "2019-05-22"
+    ],
+    "validation_anchor_dates": [
+      "2019-05-23",
+      "2021-08-24"
+    ],
+    "test_scored_in_this_audit": false
+  },
+  "prior_scored_evidence": [
+    {
+      "source": "results/screened-price-v1/summary.md",
+      "claim": "Completed seed-0 evaluation on 2236 screened test events / 845 dates.",
+      "manifest_provenance": "results/screened-price-v1/provenance.json"
+    },
+    {
+      "source": "results/screened-price-only-v1/summary.md",
+      "claim": "Completed seed-0/1 independently trained price-only and news-package comparisons on the same 2236 test examples."
+    },
+    {
+      "source": "results/screened-return-r0-r2-v1/summary.md",
+      "claim": "Completed R0/R1/R2 and zero-return scores on the same 2236 screened test examples; frozen-price and screened manifest protocol documented."
+    },
+    {
+      "source": "results/adaeze-screened-r3-h200-v2/summary.md",
+      "claim": "Completed R3 test evaluation and text interventions.",
+      "manifest_provenance": "results/adaeze-screened-r3-h200-v2/provenance.json"
+    }
+  ],
+  "date_overlap": [
+    {
+      "old_manifest": "splits/manifests/purged_split_c1_macro_eras.json",
+      "old_split": "train",
+      "old_event_dates_inside_new_fed_test_date_extent": 0,
+      "same_calendar_dates_as_new_fed_test_events": 0,
+      "first_shared_event_date": null,
+      "last_shared_event_date": null,
+      "interpretation": "Calendar-date coincidence only; exact shared price bars/windows/labels not established."
+    },
+    {
+      "old_manifest": "splits/manifests/purged_split_c1_macro_eras.json",
+      "old_split": "vali",
+      "old_event_dates_inside_new_fed_test_date_extent": 0,
+      "same_calendar_dates_as_new_fed_test_events": 0,
+      "first_shared_event_date": null,
+      "last_shared_event_date": null,
+      "interpretation": "Calendar-date coincidence only; exact shared price bars/windows/labels not established."
+    },
+    {
+      "old_manifest": "splits/manifests/purged_split_c1_macro_eras.json",
+      "old_split": "test",
+      "old_event_dates_inside_new_fed_test_date_extent": 736,
+      "same_calendar_dates_as_new_fed_test_events": 108,
+      "first_shared_event_date": "2021-09-09",
+      "last_shared_event_date": "2024-04-05",
+      "interpretation": "Calendar-date coincidence only; exact shared price bars/windows/labels not established."
+    },
+    {
+      "old_manifest": "splits/manifests/purged_split_c1_date_screen_v1.json",
+      "old_split": "train",
+      "old_event_dates_inside_new_fed_test_date_extent": 0,
+      "same_calendar_dates_as_new_fed_test_events": 0,
+      "first_shared_event_date": null,
+      "last_shared_event_date": null,
+      "interpretation": "Calendar-date coincidence only; exact shared price bars/windows/labels not established."
+    },
+    {
+      "old_manifest": "splits/manifests/purged_split_c1_date_screen_v1.json",
+      "old_split": "vali",
+      "old_event_dates_inside_new_fed_test_date_extent": 0,
+      "same_calendar_dates_as_new_fed_test_events": 0,
+      "first_shared_event_date": null,
+      "last_shared_event_date": null,
+      "interpretation": "Calendar-date coincidence only; exact shared price bars/windows/labels not established."
+    },
+    {
+      "old_manifest": "splits/manifests/purged_split_c1_date_screen_v1.json",
+      "old_split": "test",
+      "old_event_dates_inside_new_fed_test_date_extent": 673,
+      "same_calendar_dates_as_new_fed_test_events": 107,
+      "first_shared_event_date": "2021-09-09",
+      "last_shared_event_date": "2024-04-05",
+      "interpretation": "Calendar-date coincidence only; exact shared price bars/windows/labels not established."
+    },
+    {
+      "old_manifest": "splits/manifests/purged_split_c1_macro_only_v1.json",
+      "old_split": "train",
+      "old_event_dates_inside_new_fed_test_date_extent": 0,
+      "same_calendar_dates_as_new_fed_test_events": 0,
+      "first_shared_event_date": null,
+      "last_shared_event_date": null,
+      "interpretation": "Calendar-date coincidence only; exact shared price bars/windows/labels not established."
+    },
+    {
+      "old_manifest": "splits/manifests/purged_split_c1_macro_only_v1.json",
+      "old_split": "vali",
+      "old_event_dates_inside_new_fed_test_date_extent": 0,
+      "same_calendar_dates_as_new_fed_test_events": 0,
+      "first_shared_event_date": null,
+      "last_shared_event_date": null,
+      "interpretation": "Calendar-date coincidence only; exact shared price bars/windows/labels not established."
+    },
+    {
+      "old_manifest": "splits/manifests/purged_split_c1_macro_only_v1.json",
+      "old_split": "test",
+      "old_event_dates_inside_new_fed_test_date_extent": 225,
+      "same_calendar_dates_as_new_fed_test_events": 39,
+      "first_shared_event_date": "2021-09-09",
+      "last_shared_event_date": "2024-04-05",
+      "interpretation": "Calendar-date coincidence only; exact shared price bars/windows/labels not established."
+    }
+  ],
+  "conclusion": "The new Fed reserved test calendar era overlaps the historically scored C1 screened test era. It cannot be described as a project-wide previously unseen independent price era. Event-date overlap does not establish exact shared windows or labels. No new test is created by this audit.",
+  "pending": [
+    "Exact shared price-bar/window and target-label identity requires a separate metadata/support audit; not established here.",
+    "Comprehensive prior exposure outside the listed completed campaigns has not been audited.",
+    "No claim that the new Fed test labels were directly scored by those old runs."
+  ]
+}

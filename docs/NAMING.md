@@ -160,3 +160,21 @@ be frozen before submission. Existing IDs and data versions retain their meaning
 
 Top-block adaptation, longer/multiscale histories, changed information cutoffs and distributional
 targets require separately specified variants/cohorts; none is silently included in the definitions above.
+
+## November 28 strict-calendar information-clock cohorts
+
+- `SPX-PX6-CAL-GRID5-DEC-v1`: calendar-legal complete five-minute bars,35 observed bars
+  ending at the decision-time Close, six subsequent cumulative return targets.
+- `SPX-PX6-CAL-GRID5-EMB-v1`: identical anchors, targets and conservative union-support
+  split masks, but history ends one observed bar earlier (before the decision's anchor bar).
+  Real overnight/DST offsets are preserved; no assumption of a five-minute overnight gap.
+
+Both are built by `data/decision_price_endpoints.py`; they exclude incomplete/session-external
+bars under the inherited inferred bar-start convention and reject windows crossing missing
+expected calendar bars/sessions. Full permitted train/validation populations are205201/40717
+for both clocks, with zero shared price bars. They are distinct from older GRID5 cohorts.
+
+`calendar-clock-pair-v1` uses only earlier training-era folds of those cohorts:
+fit144244 (before2016), select36032 (2016–17), score24855 (2018 through2019-05-22).
+All full-support intersections are zero. These are development partitions, not a new independent
+test. The unchanged architecture is `none+Transformer128x4~none~none`.
