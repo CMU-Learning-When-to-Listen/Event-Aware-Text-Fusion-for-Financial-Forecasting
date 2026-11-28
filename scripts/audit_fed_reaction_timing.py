@@ -51,6 +51,8 @@ def metadata_plan(args):
     if sha(args.prices) != endpoints.INPUT_SHA256['prices'] or sha(args.alignment) != endpoints.INPUT_SHA256['alignment']:
         raise ValueError('Frozen price/alignment hash mismatch')
     source_audit = json.loads(args.forecast_audit.read_text())
+    if sha(args.legacy_validation_zip) != source_audit['inputs']['legacy_validation_zip_sha256']:
+        raise ValueError('Legacy forecast archive differs from the previously reviewed exact input')
     frozen_order = json.loads((args.forecast_audit.parent / 'metadata-plan.json').read_text())['event_order']
     rows = {s: load_rows(args.text_dir, s) for s in ('train', 'val')}
     for split in rows:
