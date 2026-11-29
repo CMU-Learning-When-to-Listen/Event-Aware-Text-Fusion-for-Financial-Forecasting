@@ -122,6 +122,19 @@ predictions stay in private run storage. [Protocol](docs/FED_JOINT_READER_PILOT.
 [result](results/fed-joint-reader-pilot-v1/summary.md),
 [provenance](results/fed-joint-reader-pilot-v1/provenance.json).
 
+## Event precision and source feasibility — completed November28
+
+Nicole's `fed-event-precision-v1` reconstructs fixed alpha10000 Ridge references
+on the same3 purged training-era folds, retaining129 held-forward documents and
+123dates for conditional precision planning. Pooled detectable relative-gain
+scenarios are7.33–8.50% full text and1.94–2.13% change text, not universal power
+or sample-size requirements. Source metadata rejects USMPD as a drop-in match for
+the current prediction task and identifies a school-data entitlement probe.
+No raw validation/test inputs or external asset outcomes are used. Four tests and
+an independent16-calculation numerical review pass. [Protocol](docs/FED_EVENT_PRECISION_PROTOCOL.md),
+[result](results/fed-event-precision-v1/summary.md),
+[source audit](results/fed-event-precision-v1/source-feasibility.json).
+
 ## Entry template for future work
 
 Copy this block into a focused result note linked from the index:

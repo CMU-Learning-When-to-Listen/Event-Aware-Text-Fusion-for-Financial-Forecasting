@@ -1,3 +1,16 @@
+# November28 event precision and confirmation-source review completed
+
+The [train-only precision analysis](results/fed-event-precision-v1/summary.md)
+reconstructs fixed forward references, without new candidate selection or raw
+validation/test inputs. Candidate-dependent planning indicates weak sensitivity
+to the provisional1% gain, with strong era dependence; it does not prove universal
+sample insufficiency. Existing data remain exploratory. USMPD announcement-window
+outcomes cannot replace the unchanged post-decision prediction target. The next
+source decision is actual CMU/WRDS entitlement and one-session schema/clock probing,
+using the [prepared request](results/fed-event-precision-v1/school-data-probe.md).
+No external asset outcomes or new test scores were used; no data purchase or
+dataset switch occurred. Price optimization remains separately pending access.
+
 # November28 outcome review — primary goal remains unachieved
 
 The [client decision brief](docs/RESEARCH_DECISION_BRIEF.md) now reconciles the
