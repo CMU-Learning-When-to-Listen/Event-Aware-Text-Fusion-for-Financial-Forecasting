@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
-  "overview": "项目尚未证明加入文本能稳定改善未来收益预测。已修复部分时间与价格窗口问题，并确认学习路径能够工作；价格训练充分性、文本事件的检验精度，以及独立最终验证数据仍未验收。当前先完成数据与评估可行性判断，资源恢复后补齐预定价格训练比较；风险预测的独立进展不替代主问题。",
-  "updated_at": "2026-11-29T02:10:03+00:00",
+  "overview": "文本能否改善未来收益预测仍未证实。训练期精度分析显示，已检查方案对小幅改善的辨别力偏弱，且随时期变化。当前数据保留作探索，停止继续堆叠读取头；先核实学校分钟行情资源与新增独立事件。价格训练验收和最终独立确认仍未完成。",
+  "updated_at": "2026-11-29T02:29:17+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,8 +28,8 @@
   ],
   "next": [
     {
-      "title": "先核定现有数据能否回答研究问题",
-      "reason": "不依赖GPU，量化事件集中度与检验精度，核查扩展数据及独立确认时间段；窗口多不等于独立新闻多。"
+      "title": "核实学校分钟行情权限，先做一个交易日的来源检查",
+      "reason": "当前固定方案的精度规划不支持强有力的小幅收益确认；公告整段反应数据又不匹配预测目标。先核实WRDS/TAQ实际权限、字段和时钟，再冻结新增数据方案。"
     },
     {
       "title": "补齐价格预测的训练验收",
@@ -41,6 +41,44 @@
     }
   ],
   "experiments": [
+    {
+      "id": "fed-event-precision-v1",
+      "title": "Current event precision limits small-effect confirmation; school data route identified",
+      "owner": "Nicole",
+      "kind": "Analysis",
+      "status": "completed",
+      "question": "Can the current event sample distinguish a provisional1% gain, and can candidate external data confirm the unchanged forecasting task?",
+      "configuration": "Existing171train documents;fixed3forward folds and alpha10000 Ridge references;5/10event-date blocks;5000draw conditional location-shift planning;no val/test inputs.",
+      "finding": "Train-only fixed-reference planning: full-text pooled detectable gain7.33–8.50%, text-change1.94–2.13%, under explicit80%/95% location-shift scenarios. USMPD windows lack current target parity; CMU/WRDS entitlement is next to verify.",
+      "limitations": "Candidate-dependent reused-development planning, heterogeneous eras and few blocks; no universal power/sample-size guarantee. No independent confirmation or new predictive gain. School access unverified.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-event-precision-v1/precision-and-coverage.png",
+        "alt": "Event documents are concentrated by category; conditional detectable gain scenarios exceed the provisional1% goal across fixed forward references."
+      },
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-event-precision-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-event-precision-v1/metrics.json"
+        },
+        {
+          "label": "Source feasibility",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-event-precision-v1/source-feasibility.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-event-precision-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "fed-price-text-references-v1",
+        "research-reset-audit-v1"
+      ],
+      "updated_at": "2026-11-29T02:25:42.135523+00:00"
+    },
     {
       "id": "fed-joint-reader-pilot-v1",
       "title": "Nonlinear event readers fit training data; chronological selection rejects adaptation",

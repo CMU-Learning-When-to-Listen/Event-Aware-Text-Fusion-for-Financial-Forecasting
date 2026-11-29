@@ -51,6 +51,20 @@ reference, informative language controls and a locked confirmation plan. No top-
 without development evidence. The positive risk-forecasting branch remains separate from the
 primary signed-return/text hypothesis.
 
+GateD/A05 planning checkpoint: [fed-event-precision-v1](../results/fed-event-precision-v1/summary.md)
+reconstructs existing fixed Ridge references on training-only forward folds and retains129
+document/123date paired errors. Under explicitly conditional location-shift scenarios, pooled
+detectable relative gains are7.33–8.50% for full text and1.94–2.13% for text change, with substantial
+fold variation. These are not universal power/sample-size estimates. A05 remains partial because
+future-regime transfer and project-wide confirmation exposure are unresolved.
+
+USMPD metadata audit confirms no post-decision endpoint parity or raw35bar history. Its42unique
+dates after the examined old-price support, or9 under a conservative postrevision scenario,
+are upper bounds before text/asset availability checks and cannot fill the confirmation gap.
+CMU/WRDS TAQ is the next access route to verify; an ETF proxy would be a separately versioned
+package, not the same cash-SPX task. Follow the
+[minimal source probe](../results/fed-event-precision-v1/school-data-probe.md) before bulk acquisition.
+
 Client updates lead with: where the original outcome stands, what evidence changed a decision,
 the largest unresolved risk, and what the agent will do next. Code changes, PRs, checksums and
 optimizer logs belong in supporting evidence. See the current
