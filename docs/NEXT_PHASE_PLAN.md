@@ -1,25 +1,61 @@
 # Current priority: diagnose and rebuild the forecasting experiment
 
-Updated November 27, 2026. This section supersedes the older next-step list below.
-Owner: Nicole's research agent. Status: **execution started; November28 checkpoint below**.
+Updated November 28, 2026. This section supersedes the older next-step list below.
+Owner: Nicole's research agent. Status: **diagnosis advanced; primary research success unestablished**.
 The user authorizes autonomous follow-up experiments and **two concurrent single-GPU jobs** on
 Nicole's personal GPU resource. The earlier one-GPU restriction is superseded.
 Use bounded batches with decisions between them, without asking the user to specify each experiment.
 GPU availability does not remove the need to control model-call/token cost.
 
-November28 continuation: fixed Ridge/GBDT references completed and both trail TrainMedian;
-text/metadata references are being collected. Full256-date strict-hash CPU input-sensitivity diagnostics passed without changing weights.
-The batch/LR/loss screen awaits scheduler recovery. No new GPU job
-is submitted. C01 is complete as a bounded reference comparison, not an exhaustive estimator search.
+## November28 outcome review and current decisions
 
-November28 execution checkpoint: A03 identified historical calendar-support defects under the
-inferred bar-start convention; a separate strict loader and matched DEC/EMB protocol are implemented.
-A05 metadata inspection found107 shared dates with previously scored C1 test data; exact shared
-windows remain unverified. B01's three diagnostic fits passed, with no market-accuracy conclusion.
-D01 coverage inspection and D02 complete-token Qwen feature extraction passed. Text is largely
-flattened, so these are ordered token chunks rather than recovered original paragraphs.
-The current comparison protocol fixes fit/select/score within the previous training era; all new
-final-market-test evaluation remains pending. See PROJECT_STATUS for evidence links.
+The original goal is unchanged. **No reliable incremental text benefit for future-return
+prediction has been established.** Repairs and functioning code are supporting progress,
+not completion of that goal. The current work is late diagnosis and experiment redesign;
+the decisive price/text comparison and independent confirmation remain open.
+
+The33 tasks now have12 bounded acceptances completed,14 partly completed and7 not yet
+executed. This is a checklist count, not36% research success or an estimate of time left.
+Partial tasks retain their missing acceptance criteria. E03/E05/F03 are conditional;
+executing them just to check a box would violate the decision gates.
+
+Evidence now separates the following issues:
+
+- Strict-calendar input defects were found and repaired in versioned cohorts. The vendor's
+  bar-label convention remains inferred. A corrected clock alone gave no resolved gain.
+- Price input paths function, but the prepared batch/LR/aligned-loss comparison has not run.
+  Adequate dense-price optimization therefore remains an unpassed gate.
+- Complete-token specialized text embeddings and matched references are available. The nonlinear
+  pilot fit training events but selected no adaptation on later development events. It does not
+  identify absence of text information or prove the best attainable recipe has been trained.
+- There are171 text-training documents, not a500-stock panel. Whether the event sample can detect
+  a useful gain still needs explicit precision analysis; count alone does not prove insufficiency.
+- Exact timestamp auditing finds166/172 reserved Fed documents share direct label-price bars
+  with prior C1 test support. Four documents on three dates avoid that examined support, without
+  project-wide independence certification. A credible final confirmation source is not yet secured.
+
+Priority1, executable without GPU: finish A05/GateD and the F01 evaluation-data decision.
+Use metadata/existing development evidence to quantify detectable effects under stated assumptions,
+audit current event-type/date concentration, and inspect existing owner evidence for additional
+timestamp-verifiable events/assets and unexposed confirmation periods. Do not fit new candidates,
+read reserved test prices, or treat timestamp-only macro rows as verified language cases.
+The decision must say whether the present sample supports a meaningful bounded test; if not,
+specify the evidence-backed data/task change and its cost before another architecture campaign.
+
+Priority2, dependent on personal GPU resource recovery: execute only the frozen B04/B05 price
+optimization package and complete B06, selecting entirely within development. Do not repeat depth
+sweeps. Resource recovery alone does not clear the data/confirmation gates.
+
+Priority3, conditional on those results: one matched E-stage comparison with a justified price
+reference, informative language controls and a locked confirmation plan. No top-block unfreezing
+without development evidence. The positive risk-forecasting branch remains separate from the
+primary signed-return/text hypothesis.
+
+Client updates lead with: where the original outcome stands, what evidence changed a decision,
+the largest unresolved risk, and what the agent will do next. Code changes, PRs, checksums and
+optimizer logs belong in supporting evidence. See the current
+[decision brief](RESEARCH_DECISION_BRIEF.md). Technical checking and normal integration are
+the agent's responsibility under the user's authorization, not a request for teammate supervision.
 
 ## Objective and success criteria
 
@@ -103,7 +139,7 @@ names in [NAMING](NAMING.md) are not runnable or completed experiments.
 | A03 PARTIAL | Audit price bar clock, close availability, early-close/16:00 handling, missing bars, overnight support and all horizons on hand-worked examples. | Calendar-valid support, exact expected labels and no cross-split bar sharing; a defect blocks dependent fits until fixed/versioned. |
 | A04 PARTIAL | Compare against training-fitted zero/median/calendar baselines; inspect residuals and error by year, time of day, lagged volatility and event type. | Separate improvements from constant drift and price-dependent information. All bins use information available at the decision time. |
 | A05 PARTIAL | Measure temporal precision and sample concentration: unique dates/releases, shared instants, overlap and regime coverage. Audit prior exposure of proposed holdout dates across earlier project campaigns. | No claim of independent test merely because a new script has not loaded those labels. Report detectable effect before increasing model complexity. |
-| A06 | Build the evidence-to-hypothesis table and freeze primary metrics, development folds, selection rule and stopping criteria. | Every proposed GPU job names a hypothesis, counterfactual and decision; existing validation remains exploratory. |
+| A06 PARTIAL | Build the evidence-to-hypothesis table and freeze primary metrics, development folds, selection rule and stopping criteria. | Multiple run protocols are frozen and the failure map is updated; campaign-wide meaningful effect, precision and confirmation decisions remain open. Existing validation remains exploratory. |
 
 **Gate A:** proceed with corrected common inputs and a declared evaluation protocol. Do not wait for
 a positive price result before doing independent text diagnostics. Failures here prompt repair, not
@@ -118,7 +154,7 @@ another depth run.
 | B03 DONE | Compare original embargo and last-completed-bar inputs at identical anchors/labels; keep text latency unchanged. | Completed matched calendar-clock development pair: [result](../results/calendar-clock-pair-v1/summary.md). No resolved DEC/EMB difference; improvement over TrainMedian uncertain. Bounded diagnostic, not causal root identification. |
 | B04 | Compare full-batch with 2,048 and 8,192 examples/update and two learning rates on inner development data. | Curves against updates, examples and GPU time; avoid attributing recipe differences to batch alone. Do not repeat full d4/d8/d12 sweep. |
 | B05 | Compare current normalized SmoothL1 with MAE in bp divided by one fixed global scale. | Same horizon weighting at training/selection for the aligned arm; assess gradient scale and outlier behavior explicitly. |
-| B06 | Track train objective against corresponding constant predictors, train/validation gap, clipping fraction and progress after learning-rate reduction. | Convergence is measured, not inferred from count. Extend a fit only when training diagnostics justify it; worsening validation is not an argument for blind continuation. |
+| B06 PARTIAL | Track train objective against corresponding constant predictors, train/validation gap, clipping fraction and progress after learning-rate reduction. | Clock-pair and reader curves exist; the pending B04/B05 optimization package and its complete diagnostics remain unverified. Convergence is measured, not inferred from count. |
 
 **Gate B:** identify a functioning training recipe and whether the information restriction matters.
 If training cannot learn synthetic/finite-sample targets, stop market fits and fix that path. If training
@@ -146,7 +182,7 @@ independent text test; consider richer covariates or asset coverage rather than 
 | D02 DONE | Compare full-document paragraph encoding with existing 2,048-token head truncation using a pinned Qwen3-Embedding-0.6B encoder. | Preserve paragraph order, masks, timestamps and token accounting; no unreported tail loss. Use official embedding pooling, cache once per content/model hash. |
 | D03 PARTIAL | Build a low-capacity TF-IDF reference and probes for known document categories, numbers and policy-language changes. | Demonstrate that representations retain relevant distinctions; semantic probe success does not establish return predictability. Training vocabulary and projections are fold-local. |
 | D04 DONE | Construct changes relative to previous same-kind releases using only previously public documents; separate repeated language from new content. | Call these textual changes/novelty, not measured monetary surprise unless expectations are observed. No future-document retrieval. |
-| D05 PARTIAL | Compare text-only, metadata-only and price+metadata predictions on identical events. | Distinguish language content from event scheduling/category; compare against price-only at the same instants. |
+| D05 DONE | Compare text-only, metadata-only and price+metadata predictions on identical events. | Bounded [text-only/metadata](../results/fed-text-information-v1/summary.md), [price+metadata/text-change](../results/fed-price-text-references-v1/summary.md) and [reader](../results/fed-joint-reader-pilot-v1/summary.md) references completed on the same171/149 documents and unchanged20/30minute labels. No resolved text benefit; this does not clear the final E-stage gate. |
 | D06 DONE | Examine the release-to-decision first reaction separately from the subsequent 5–30-minute target. | Use post-release prices only as diagnostic outcomes. A contemporaneous explanatory result is not a tradable forecast. No selecting windows/events because realized returns were large. |
 
 **Gate D:** decide whether current event coverage and statistical precision support a text comparison.
@@ -161,7 +197,7 @@ committing to that separate dataset. More overlapping price windows do not manuf
 | E01 PARTIAL | Use the selected dense-price representation and frozen paragraph embeddings; compare the implemented joint MLP with a small cross-attention residual adapter. | Same price weights, text encoder/coverage, train events and endpoint. First isolate fusion; distinguish a multi-change package from a component ablation. |
 | E02 PARTIAL | Let six price-conditioned forecast tokens query paragraph vectors projected to128d, carrying paragraph order and document age; shared linear residual readout. | One shared prediction parameter remains replicated across six future positions. Begin with one small cross-attention block; masks forbid future text. This is representation-level joint conditioning, not full token-level LLM early fusion. |
 | E03 | Compare fully frozen price encoding with top-block adaptation only if the joint adapter shows useful development signal. | Trainable parameter count and effective event count reported; dense price fitting uses all price windows, text loss only legitimate text-bearing events. |
-| E04 | Evaluate real text, past-only matched reassignment, removed text, event metadata, and separately trained price-only/text-only references. | Distinguish input interventions from retraining; donor policy preserves release category/time constraints where feasible. No inference of causality from a shuffle gap alone. |
+| E04 PARTIAL | Evaluate real text, past-only matched reassignment, removed text, event metadata, and separately trained price-only/text-only references. | Linear and pilot references/interventions exist, but all final neural corrections are zero. Informative controls for a useful nonzero joint candidate and the final matched campaign remain open. |
 | E05 | Check numeric/directional edits and removal of high-content paragraphs, with controlled counterfactuals. | Show that the trained joint predictor responds to relevant changes and not merely length/boilerplate. Explain failures without cherry-picking examples. |
 
 **Gate E:** advance only a small frozen candidate set to confirmation. If text encoding is sensible but
@@ -173,11 +209,11 @@ until an old validation set happens to improve.
 
 | ID | Task | Acceptance / next decision |
 |---|---|---|
-| F01 | Lock task/cohort, candidate, preprocessing, event weights, endpoint and evaluation code; finish the holdout-exposure audit. | Respect the existing team's test protocol. New access/uses are made explicit; old validation cannot become a new test. |
+| F01 PARTIAL | Lock task/cohort, candidate, preprocessing, event weights, endpoint and evaluation code; finish the holdout-exposure audit. | Exact C1/Fed timestamp exposure audit is complete; broader project exposure, a suitable confirmation source and final candidate freeze remain open. Old validation cannot become a new test. |
 | F02 | Run the predeclared forward confirmation once; quantify paired date/event-block uncertainty and sensitivity to extreme periods. | Improvement must survive the frozen comparison, not just checkpoint selection; keep absolute and relative effect sizes. |
 | F03 | Evaluate trading relevance only if executable instrument, costs, latency and position rules exist. | Cash SPX is not itself an executable instrument; predictive MAE does not establish net profit. No fabricated transaction-cost claims. |
-| F04 | Produce one causal argument per engineering change, a failure map, generated result tables and a concise final narrative. | Every claim maps to a versioned result; distinguish design contributions, evidence findings and untested hypotheses. |
-| F05 | Publish code/configs/aggregate results through reviewed PRs; verify backups and update Research Home after merge. | Private prices, forecasts, embeddings and weights stay off public Git. Plans are never marked as completed runs. |
+| F04 PARTIAL | Produce one causal argument per engineering change, a failure map, generated result tables and a concise final narrative. | Failure map and evidence-linked client brief exist; final scientific narrative awaits open gates. Package comparisons are not component causal proofs. |
+| F05 PARTIAL | Publish code/configs/aggregate results through reviewed PRs; verify backups and update Research Home after merge. | Completed batches are checked, merged and aggregate-backed-up; final campaign/deliverables remain unfinished. Private prices, forecasts, embeddings and weights stay off public Git. |
 
 ## Two-GPU execution and token budget
 
@@ -214,9 +250,10 @@ verification to one GPT-6.1-Sol subagent. No numerical token budget was specifie
 
 ## Immediate continuation
 
-Next executable work is A03–A06 plus B01/D01 preparation, followed by the two independent GPU
-tracks above. Do not reopen the completed depth campaign or ask the user which isolated tweak to try.
-Keep the decisions and checklist here current; archive old settings without overwriting them.
+Next executable work is A05/GateD/F01: event coverage, precision and an independent confirmation
+source decision, with metadata/development evidence only. B01/B02/D02 are completed; do not repeat
+them as preparation. B04/B05 remain prepared but not submitted pending resource recovery.
+Do not reopen the completed depth campaign or ask the user which isolated tweak to try.
 
 ---
 
