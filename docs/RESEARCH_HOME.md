@@ -7,12 +7,16 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 The [November 27 research reset plan](NEXT_PHASE_PLAN.md) is the current priority:
 diagnose the information clock, trainability, objective, effective event coverage and text conditioning
 before expanding architecture search. It records 33 tasks, decision gates, two-GPU authorization,
-and GPT-6.1-Sol delegation for routine verification. It is a plan, not a submitted training campaign.
+and GPT-6.1-Sol delegation for routine verification. Completed diagnostic campaigns
+are linked there; the prepared price-optimization campaign has not been submitted.
 
-The [November 18 decision brief](RESEARCH_DECISION_BRIEF.md) reviews the two
-screened price runs and teammates' available evidence. It includes a new
-[last-price comparison](../results/screened-price-v1/persistence.md), three
-follow-up experiments, and the completed [two-seed price-only comparison](../results/screened-price-only-v1/summary.md).
+The [November28 client decision brief](RESEARCH_DECISION_BRIEF.md) states the
+current outcome: useful incremental text forecasting remains unestablished.
+Twelve of33 bounded task acceptances are complete,14 are partial and7 are not
+executed; these counts do not measure research success. Current priorities are
+event precision/coverage and an independent confirmation source, followed by the
+prepared price optimization after resource recovery. The November18 meeting notes
+remain below that brief as historical evidence, not the current next-step list.
 
 ## Continue the work
 

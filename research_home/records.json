@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
-  "stage": "Controlled experiments and final writing",
-  "overview": "Rolling-price CNN training produced small ordinary-market validation gains, while matched Fed validation did not improve over Persistence. Earlier controlled text comparisons found little reliable benefit from the matched report. These findings remain scoped to their protocols; the Fed test is reserved.",
-  "updated_at": "2026-11-28T18:59:11+00:00",
+  "stage": "关键假设验证中：文本预测收益尚未证实",
+  "overview": "项目尚未证明加入文本能稳定改善未来收益预测。已修复部分时间与价格窗口问题，并确认学习路径能够工作；价格训练充分性、文本事件的检验精度，以及独立最终验证数据仍未验收。当前先完成数据与评估可行性判断，资源恢复后补齐预定价格训练比较；风险预测的独立进展不替代主问题。",
+  "updated_at": "2026-11-29T02:10:03+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,16 +28,16 @@
   ],
   "next": [
     {
-      "title": "Use the last-price benchmark in the paper",
-      "reason": "Show what each comparison answers. The training package improved one baseline, while the matched article and simple last-price comparisons set the limits."
+      "title": "先核定现有数据能否回答研究问题",
+      "reason": "不依赖GPU，量化事件集中度与检验精度，核查扩展数据及独立确认时间段；窗口多不等于独立新闻多。"
     },
     {
-      "title": "Collect Adaeze’s remaining Delta results",
-      "reason": "R3 finished on Nicole’s personal GPU resource. The Delta R3 run will let us compare the shortcut on the same hardware as R2."
+      "title": "补齐价格预测的训练验收",
+      "reason": "资源恢复后执行已准备的有限训练方案比较，依据开发期结果选择；停止重复加深网络和增加读取头复杂度。"
     },
     {
-      "title": "Test a simple article readout",
-      "reason": "A small model can check whether the text contains useful information that the current fusion route misses."
+      "title": "通过前置验收后，再做最终文本比较",
+      "reason": "用同条件的价格与事件信息参考、信息充分的对照和锁定的确认数据检验。没有可靠改善就报告证据边界，不替换主目标。"
     }
   ],
   "experiments": [

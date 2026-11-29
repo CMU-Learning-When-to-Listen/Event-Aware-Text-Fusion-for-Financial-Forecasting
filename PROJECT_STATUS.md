@@ -1,3 +1,15 @@
+# November28 outcome review — primary goal remains unachieved
+
+The [client decision brief](docs/RESEARCH_DECISION_BRIEF.md) now reconciles the
+original33-task plan with evidence:12 bounded acceptances complete,14 partial,
+7 not executed. This is not a research-success percentage. Input repairs and
+diagnostics progressed; a reliably improved price/text predictor and independent
+confirmation remain unestablished. The highest unblocked priority is event
+precision/coverage and the final confirmation-data decision. Price optimization
+awaits resource recovery. Do not substitute more reader/depth experiments or the
+separate risk result for the primary question. Research Home's summary/next steps
+are updated to this decision; individual historical experiment records are preserved.
+
 # November28 frozen-price nonlinear reader pilot completed
 
 The [fixed CPU reader pilot](results/fed-joint-reader-pilot-v1/summary.md) fits114
