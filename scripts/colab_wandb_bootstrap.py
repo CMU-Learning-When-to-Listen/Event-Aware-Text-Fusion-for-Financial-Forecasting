@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 
 
 def main():
@@ -63,8 +64,14 @@ def main():
     original_sha = hashlib.sha256(args.hardware_report.read_bytes()).hexdigest()
     if hashlib.sha256((Path(restored)/'hardware.json').read_bytes()).hexdigest() != original_sha:
         raise RuntimeError('Artifact readback mismatch')
-    summary = dict(api.run(f'{entity}/{args.project}/{run_id}').summary)
-    if summary.get('connection_check') != 1:
+    # Artifact persistence and the run-summary index can become visible at
+    # different times. Re-open the API instead of reusing a cached Run object.
+    for attempt in range(6):
+        summary = dict(wandb.Api(timeout=15).run(f'{entity}/{args.project}/{run_id}').summary)
+        if summary.get('connection_check') == 1:
+            break
+        time.sleep(2 * (attempt + 1))
+    else:
         raise RuntimeError('Run summary readback mismatch')
     receipt = {'entity': entity, 'project': args.project, 'visibility': 'private',
         'run_id': run_id, 'run_url': run_url, 'artifact': artifact_name,
