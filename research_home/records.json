@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
-  "overview": "文本预测收益仍未证实。长历史与预训练价格参考已完成，均未建立稳定基线优势。本轮进一步核对31份官方文本，1份有发布10分08秒后的同日历史正文匹配，尚无五分钟决策前版本认证；最终评估门禁已实现，候选和独立样本仍未就绪。整日SPY报价已下载并在做窗口质量检查。",
-  "updated_at": "2026-11-30T02:44:12+00:00",
+  "overview": "文本预测收益仍未证实。本轮完成31份官方文本审计、最终评估门禁与整日SPY报价质量检查；38个固定端点窗口中37个可用，但尚无文本配对的独立确认集。一份较晚同日文本快照匹配当前正文，五分钟决策前的版本仍未认证。固定训练输入与重新训练参考组的路径已通过CPU检查，等待GPU执行。",
+  "updated_at": "2026-11-30T02:55:18+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,12 +28,12 @@
   ],
   "next": [
     {
-      "title": "完成报价窗口与版本证据核查",
-      "reason": "整日SPY源只用于质量开发，不是cash-SPX确认集。核对状态失效和窗口覆盖；31份文本仅1份有较晚同日捕获，不把当前版本假设称已认证。"
+      "title": "按明确证据等级核定确认样本",
+      "reason": "整日报价质量已检查，但SPY与cash SPX不同，事件覆盖和历史文本版本仍未核定。候选尚未锁定，不提前读取新确认结果。"
     },
     {
-      "title": "执行固定的价格训练与修正文本比较",
-      "reason": "CPU多尺度和预训练参考未救回基线优势。保留有限的批量、学习率和损失验收，以及独立修正文本缓存；不扩大架构搜索。"
+      "title": "执行固定输入的价格训练与修正文本比较",
+      "reason": "新比较七臂共用同一份固定缓存，参考组也重新训练。CPU预检完成；等待执行环境和GPU验收，不再重跑深度搜索。"
     },
     {
       "title": "按锁定顺序完成最终重训与独立确认",
@@ -41,6 +41,66 @@
     }
   ],
   "experiments": [
+    {
+      "id": "calendar-optimization-fresh-v1",
+      "title": "Fresh-input fixed optimization comparison",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "planned",
+      "question": "Can a bounded optimization recipe improve temporal price MAE beyond the matched fresh reference and fixed train median?",
+      "configuration": "Seven fixed candidates, including a newly trained reference, share a pinned fit/select input cache for SPX-PX6-CAL-GRID5-DEC-v1. Architecture none+Transformer128x4~none~none; fit through 2015 and select 2016–17; unchanged per-arm optimization budget.",
+      "finding": "CPU cache and entrypoint preflight prepared; no candidate training or development scoring performed. Pending GPU availability and execution-platform preflight.",
+      "limitations": "Planned work is not an experiment result. Historical reference checkpoint is not reused. The 2018–May 2019 score period was previously inspected and is not independent confirmation; no original validation or final test scored.",
+      "figure": null,
+      "evidence": [
+        {
+          "label": "Fresh-input successor protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/calendar-optimization-v1/README.md#fresh-input-successor-cpu-checked-gpu-execution-pending"
+        },
+        {
+          "label": "Fresh cache runner",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_calendar_optimization_fresh.py"
+        }
+      ],
+      "related": [
+        "calendar-optimization-v1",
+        "calendar-clock-pair-v1"
+      ],
+      "updated_at": "2026-11-30T02:55:18+00:00"
+    },
+    {
+      "id": "taq-full-session-quality-v1",
+      "title": "Full-session SPY quote source and endpoint availability",
+      "owner": "Nicole",
+      "kind": "Analysis",
+      "status": "completed",
+      "question": "Does the fixed single-session quote extract support conservative intraday endpoint construction?",
+      "configuration": "2025-01-02 SPY 09:30–16:00; streaming 10,000-row chunks; Arca state; fixed 5-minute boundaries and 60-second age sensitivity.",
+      "finding": "26,336,828 updates; Arca endpoints are available at 78/79 boundaries and 37/38 fixed windows. No predictive score.",
+      "limitations": "One development session; not NBBO or cash SPX; later backfills and event/text coverage unresolved; 3 requested fields absent.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/taq-full-session-quality-v1/figure.png",
+        "alt": "78 valid and one unavailable boundary; 37 eligible and one excluded endpoint window, in one development session."
+      },
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/taq-full-session-quality-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/taq-full-session-quality-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/taq-full-session-quality-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "taq-quote-source-probe-v2"
+      ],
+      "updated_at": "2026-11-30T02:51:05+00:00"
+    },
     {
       "id": "fed-text-version-information-v1",
       "title": "Current Federal Reserve text content and version audit",
@@ -811,8 +871,8 @@
       "status": "planned",
       "question": "Can a bounded optimization recipe improve temporal price MAE beyond the fixed train median?",
       "configuration": "Seven fixed candidates including one reused reference; DEC calendar cohort,128d/four layers; fit pre2016/select2016–17 only; six new fits at most.",
-      "finding": "Implementation, four focused checks and real-input audit completed. Not submitted: scheduler service unavailable at last check.",
-      "limitations": "Prepared work is not a completed market experiment. No final test scored; old training-era development only.",
+      "finding": "Historical-reference path remains unsubmitted and fails the unresolved fit-byte identity gate. The prepared fresh-input successor retrains every arm including the matched reference.",
+      "limitations": "No candidate training or new development scoring. Original historical fit arrays were not recovered; the tiny observed select difference does not establish fit equivalence. Do not bypass this gate or reuse the old checkpoint as the fresh reference.",
       "figure": null,
       "evidence": [
         {
@@ -822,9 +882,10 @@
       ],
       "related": [
         "calendar-clock-pair-v1",
-        "research-trainability-v1"
+        "research-trainability-v1",
+        "calendar-optimization-fresh-v1"
       ],
-      "updated_at": "2026-11-28T17:31:43.287869+00:00"
+      "updated_at": "2026-11-30T02:55:18+00:00"
     },
     {
       "id": "calendar-price-baselines-v1",

@@ -158,7 +158,7 @@ def run(args):
     sources = {str(p): sha(ROOT / p) for p in [Path('scripts/run_calendar_optimization.py'),
         Path('data/decision_price_endpoints.py'), Path('data/dense_price_endpoints.py'),
         Path('model/prediction_token_transformer.py')]}
-    config = {'run_id': 'calendar-optimization-v1', 'recipe': args.recipe, 'clock': args.clock,
+    config = {'run_id': getattr(args, 'run_id', 'calendar-optimization-v1'), 'recipe': args.recipe, 'clock': args.clock,
         'cohort_id': CLOCK_IDS[args.clock], 'code_commit': args.code_commit, 'source_sha256': sources,
         'price_sha256': PRICE_SHA256, 'architecture': 'none+Transformer128x4~none~none',
         'settings': SETTINGS, 'precision': 'FP32 parameters/optimizer; BF16 CUDA autocast',
@@ -201,6 +201,8 @@ def run(args):
     curves, order = [], torch.randperm(len(x), generator=generator)
     if args.resume:
         state = torch.load(args.out / 'resume-last.pt', map_location='cpu', weights_only=False)
+        if state['config'] != config or state['input_scale'] != input_scale or list(state['target_scale']) != target_scale.tolist():
+            raise ValueError('Resume checkpoint metadata mismatch')
         model.load_state_dict(state['state_dict'])
         opt.load_state_dict(state['optimizer_state_dict'])
         epoch, cursor, examples, updates = (state[k] for k in ('epoch', 'cursor', 'examples', 'updates'))
@@ -303,7 +305,7 @@ def run(args):
     for name, prediction in [('select', select_prediction)]:
         np.savez_compressed(args.out / f'private-{name}-predictions.npz', prediction=prediction,
                             truth=folds[name].returns, anchor_times=folds[name].times.astype(str))
-    result = {'run_id': 'calendar-optimization-v1', 'recipe': args.recipe, 'clock': args.clock,
+    result = {'run_id': getattr(args, 'run_id', 'calendar-optimization-v1'), 'recipe': args.recipe, 'clock': args.clock,
         'configuration': config, 'parameters': sum(p.numel() for p in model.parameters()),
         'selected_epoch': chosen['selected_epoch'], 'epochs_completed': epoch,
         'partial_epoch_examples': cursor, 'updates': updates, 'examples_seen': examples,

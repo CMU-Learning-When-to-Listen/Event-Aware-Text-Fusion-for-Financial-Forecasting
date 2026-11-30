@@ -1,0 +1,116 @@
+{
+  "rows": 26336828,
+  "schema": [
+    "DATE",
+    "TIME_M",
+    "EX",
+    "BID",
+    "BIDSIZ",
+    "ASK",
+    "ASKSIZ",
+    "QU_COND",
+    "QU_SEQNUM",
+    "NATBBO_IND",
+    "QU_CANCEL",
+    "QU_SOURCE",
+    "SYM_ROOT",
+    "SYM_SUFFIX"
+  ],
+  "optional_requested_present": [],
+  "optional_requested_missing": [
+    "ASKEX",
+    "BIDEX",
+    "NASDBBO_IND"
+  ],
+  "counts": {
+    "EX": {
+      "T": 3393876,
+      "B": 638495,
+      "U": 1587270,
+      "K": 2945385,
+      "J": 1047675,
+      "Z": 2817498,
+      "A": 293857,
+      "P": 4641014,
+      "X": 862503,
+      "H": 943507,
+      "C": 1025068,
+      "Y": 1592916,
+      "V": 1552838,
+      "N": 1876407,
+      "M": 60703,
+      "L": 1057816
+    },
+    "QU_COND": {
+      "R": 26336828
+    },
+    "QU_CANCEL": {
+      "<blank>": 26336828
+    },
+    "QU_SOURCE": {
+      "C": 26336828
+    },
+    "NATBBO_IND": {
+      "A": 21403969,
+      "U": 4323538,
+      "G": 609321
+    }
+  },
+  "blank_field_counts": {
+    "DATE": 0,
+    "TIME_M": 0,
+    "EX": 0,
+    "BID": 0,
+    "BIDSIZ": 0,
+    "ASK": 0,
+    "ASKSIZ": 0,
+    "QU_COND": 0,
+    "QU_SEQNUM": 0,
+    "NATBBO_IND": 0,
+    "QU_CANCEL": 26336828,
+    "QU_SOURCE": 0,
+    "SYM_ROOT": 0,
+    "SYM_SUFFIX": 26336828
+  },
+  "quality": {
+    "BID_missing_or_nonfinite": 0,
+    "BID_nonpositive": 670282,
+    "ASK_missing_or_nonfinite": 0,
+    "ASK_nonpositive": 671666,
+    "BIDSIZ_missing_or_nonfinite": 0,
+    "BIDSIZ_nonpositive": 670282,
+    "ASKSIZ_missing_or_nonfinite": 0,
+    "ASKSIZ_nonpositive": 671666,
+    "crossed": 265579,
+    "locked": 406087
+  },
+  "clock": {
+    "equal_time_adjacent": 2452013,
+    "fractional_ns_divisible_256": 26336828,
+    "fractional_ns_divisible_1000": 210520
+  },
+  "arca": {
+    "updates": 4641014,
+    "duration_ns": {
+      "unknown": 3781376,
+      "valid": 23399996218624,
+      "invalid": 0
+    },
+    "boundaries": {
+      "count": 79,
+      "unknown": 1,
+      "known_invalid": 0,
+      "known_valid": 78,
+      "known_valid_age_le_60s": 78,
+      "valid_age_ns_min": 171520,
+      "valid_age_ns_median": 25971712,
+      "valid_age_ns_max": 278276352
+    },
+    "windows": {
+      "candidate_windows": 38,
+      "endpoint_valid_windows": 37,
+      "endpoint_fresh_60s_windows": 37
+    }
+  },
+  "intervals": 78
+}

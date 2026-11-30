@@ -21,8 +21,10 @@ of price selection, joint-reader development, final all-permitted-training refit
 confirmation. C02/C04 bounded tasks now complete:13 DONE,14 PARTIAL,6 unexecuted;
 counts are not research success. Primary incremental text benefit is unestablished.
 English progress commits are pushed; resource unavailability does not block these
-CPU/source tasks. The follow-up full-session quote quality query is now submitted;
-the earlier five-minute download is done. Neither is a final forecasting cohort.
+CPU/source tasks. The [full-session quote quality check](results/taq-full-session-quality-v1/summary.md)
+is complete:26,336,828 source updates;37/38 fixed endpoint windows available.
+Independent vectorized recomputation matches the corresponding metrics exactly.
+This is a development source check, not a final forecasting cohort.
 
 The [text content/version audit](results/fed-text-version-information-v1/summary.md)
 and [confirmation metadata validator](docs/CONFIRMATION_EVALUATION_RULES.md) are
@@ -30,6 +32,13 @@ implemented and checked. The incomplete manifest correctly cannot freeze a
 confirmation. [Generated evidence tables](report/final/evidence-table.md) distinguish
 training-fold selection, reused validation and unperformed confirmation. Two prior
 aggregate Drive backups are UI-verified complete, without claiming remote checksums.
+
+The historical price reference's original fit-target bytes were not recovered.
+A [fresh-input successor](experiments/calendar-optimization-v1/README.md#fresh-input-successor-cpu-checked-gpu-execution-pending)
+now pins one immutable fit/select cache and retrains all seven recipes including
+the reference. Fifteen focused checks and the actual CPU audit-only path pass;
+GPU training/scoring remain unexecuted. The last read-only resource probe still
+could not reach the scheduler; maintenance and quota causes remain unverified.
 
 # November29 CPU reference diagnostics completed
 

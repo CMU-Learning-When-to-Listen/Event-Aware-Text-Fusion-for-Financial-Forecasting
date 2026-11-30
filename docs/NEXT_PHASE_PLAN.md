@@ -17,8 +17,8 @@ agreement, with separate evidence for archival capture timing. It does not test
 embeddings or market forecasting. Updated writing and a generated evidence table
 are under [report/final](../report/final/README.md).
 
-The full-session [SPY quality probe](TAQ_FULL_SESSION_QUALITY_PROTOCOL.md) is now
-submitted, extending the earlier five-minute source check. It is a development
+The full-session [SPY quality probe](../results/taq-full-session-quality-v1/summary.md) is now
+complete, extending the earlier five-minute source check. It is a development
 source diagnostic, not final confirmation. User-operated repeated exports are
 unnecessary; the agent handles acquisition. The two previously pending aggregate
 Drive backups have now been uploaded and verified by exact filenames and the
@@ -43,12 +43,15 @@ No user page action is required. Independent confirmation remains mandatory for 
 confirmed predictive claim.
 
 Immediate work:
-1. Complete the full-session source replay and report exactly which window checks pass.
-   Keep cash-SPX and SPY cohorts separate and do not score new confirmation outcomes.
+1. The full-session source replay passes its bounded checks, with37/38 endpoint
+   windows available. Keep cash-SPX and SPY cohorts separate; event coverage and
+   independent confirmation are still unverified.
 2. Preserve the text-version evidence tiers and declare any current-version assumption;
    one later capture cannot establish all documents' availability at a five-minute decision.
-3. Resolve the remaining historical fit-target fingerprint evidence before GPU scoring.
-   Keep the strict gate; do not hide a mismatch by weakening identity checks.
+3. Use the [fresh-input successor](../experiments/calendar-optimization-v1/README.md#fresh-input-successor-cpu-checked-gpu-execution-pending)
+   for the finite GPU comparison. All seven arms, including the reference, train
+   from one pinned cache. The missing historical fit bytes remain unresolved;
+   neither the old checkpoint nor its score is relabeled as a fresh reference.
 4. After resource recovery, execute the finite price recipes and corrected text cache,
    then the matched comparison in the locked selection/refit order. No depth/head sweeps.
 
