@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Encode the corrected train-only Qwen cache on a bounded Colab session.
+"""Encode a corrected or matched raw-content train-only Qwen cache on Colab.
 
 The notebook must independently enforce the absolute deadline and disconnect.
 The manifest is a JSON object mapping every model-relative filename to SHA-256.
@@ -19,7 +19,8 @@ STARTED = time.monotonic()
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = '97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3'
 TRAIN_SHA = '7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc5760'
-RUN_ID = 'fed-qwen-model-default-v2-train-v1'
+RUN_IDS = {'model-default-v2': 'fed-qwen-model-default-v2-train-v1',
+           'raw-content-v1': 'fed-qwen-raw-content-v1-colab-train-v1'}
 PROJECT = 'gs-fuse-research-reset'
 
 
@@ -67,21 +68,23 @@ def main():
         p.add_argument('--' + arg, type=Path, required=True)
     p.add_argument('--code-commit', required=True)
     p.add_argument('--budget-seconds', type=float, required=True)
+    p.add_argument('--input-policy', choices=tuple(RUN_IDS), default='model-default-v2')
     args = p.parse_args()
     if not re.fullmatch(r'[0-9a-f]{40}', args.code_commit):
         p.error('code commit must be a full lowercase SHA-1')
     if not 180 < args.budget_seconds <= 5400:
         p.error('budget must exceed 180 and be at most 5400 seconds')
     args.out.mkdir(parents=True, exist_ok=False)
-    receipt = {'run_id': RUN_ID, 'status': 'failed', 'stage': 'tracking',
+    run_id = RUN_IDS[args.input_policy]
+    receipt = {'run_id': run_id, 'status': 'failed', 'stage': 'tracking',
                'model_revision': REVISION, 'code_commit': args.code_commit,
-               'input_policy': 'model-default-v2', 'chunk_tokens': 1024, 'batch_size': 8,
+               'input_policy': args.input_policy, 'chunk_tokens': 1024, 'batch_size': 8,
                'split': 'train', 'budget_seconds': args.budget_seconds}
     run = None
     try:
         import wandb
         entity = private_api(wandb)
-        run = wandb.init(entity=entity, project=PROJECT, id=RUN_ID, resume='allow',
+        run = wandb.init(entity=entity, project=PROJECT, id=run_id, resume='allow',
                          job_type='train-cache', save_code=False, config=receipt)
         receipt['run_url'] = run.url
         receipt['stage'] = 'provenance'
@@ -108,7 +111,7 @@ def main():
         output = args.out / 'cache'
         command = [sys.executable, str(encoder), '--model-dir', str(args.model_dir),
                    '--text-dir', str(args.text_dir), '--out', str(output), '--model-revision', REVISION,
-                   '--code-commit', args.code_commit, '--input-policy', 'model-default-v2',
+                   '--code-commit', args.code_commit, '--input-policy', args.input_policy,
                    '--splits', 'train', '--chunk-tokens', '1024', '--batch-size', '8']
         # Reserve 120 seconds for receipt/artifact upload and notebook teardown.
         timeout = STARTED + args.budget_seconds - 120 - time.monotonic()
@@ -129,7 +132,7 @@ def main():
         if code:
             raise RuntimeError('Encoder failed')
         report = json.loads((output / 'aggregate.json').read_text())
-        if (set(report['splits']) != {'train'} or report['input_policy'] != 'model-default-v2'
+        if (set(report['splits']) != {'train'} or report['input_policy'] != args.input_policy
                 or report['model_revision'] != REVISION or report['code_commit'] != args.code_commit
                 or report['model_source_file_sha256'] != receipt['model_files_sha256']
                 or report['private_file_sha256'].get('train.npz') != sha(output / 'train.npz')):
@@ -137,7 +140,7 @@ def main():
         receipt['train_npz_sha256'] = sha(output / 'train.npz')
         receipt['aggregate_sha256'] = sha(output / 'aggregate.json')
         receipt['stage'] = 'cache-upload'
-        artifact = wandb.Artifact(RUN_ID + '-cache', type='private-embedding-cache',
+        artifact = wandb.Artifact(run_id + '-cache', type='private-embedding-cache',
                                   metadata={'revision': REVISION, 'code_commit': args.code_commit})
         artifact.add_file(str(output / 'train.npz'), name='train.npz')
         artifact.add_file(str(output / 'aggregate.json'), name='aggregate.json')
@@ -157,7 +160,7 @@ def main():
         receipt_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
         if run is not None:
             try:
-                artifact = wandb.Artifact(RUN_ID + '-receipt', type='receipt', metadata={'status': receipt['status']})
+                artifact = wandb.Artifact(run_id + '-receipt', type='receipt', metadata={'status': receipt['status']})
                 artifact.add_file(str(receipt_path), name='receipt.json')
                 run.log_artifact(artifact, aliases=['latest']).wait(timeout=45)
                 run.summary.update(receipt)

@@ -12,7 +12,7 @@ import signal
 import sys
 
 
-def launch(work, source, code_commit, deadline, env):
+def launch(work, source, code_commit, deadline, env, command=None, archive_name='aggregate-evidence.zip'):
     import psutil
     from google.colab import files, runtime
     work, source = Path(work), Path(source)
@@ -46,10 +46,12 @@ def launch(work, source, code_commit, deadline, env):
             runtime.unassign()
 
     threading.Thread(target=watchdog, daemon=True).start()
-    process = subprocess.Popen([str(work/'venv/bin/python'),
+    if command is None:
+        command = [str(work/'venv/bin/python'),
         str(source/'scripts/run_colab_price_session.py'), '--work',str(work),
         '--input-zip','/content/colab-train-input-v1.zip',
-        '--code-commit',code_commit,'--budget-seconds',str(remaining)],
+        '--code-commit',code_commit,'--budget-seconds',str(remaining)]
+    process = subprocess.Popen(command,
         env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         text=True, bufsize=1, start_new_session=True)
     holder['process'] = process
@@ -60,7 +62,7 @@ def launch(work, source, code_commit, deadline, env):
             terminal |= line.startswith('GSF_SESSION_TERMINAL ')
         code = process.wait()
         print('GSF_SESSION_PROCESS_RETURN', code, flush=True)
-        archive = work/'aggregate-evidence.zip'
+        archive = work/archive_name
         if archive.exists():
             files.download(str(archive))
         if terminal:
