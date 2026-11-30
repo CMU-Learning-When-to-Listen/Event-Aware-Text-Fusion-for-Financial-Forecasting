@@ -9,6 +9,15 @@ GPU availability does not remove the need to control model-call/token cost.
 
 ## November29: execute high-value CPU work before the next GPU campaign
 
+Colab is now an additional execution route to assess.
+The [hardware preflight](COLAB_RESEARCH_PREFLIGHT.md) is CPU-checked but has not
+run on a Colab GPU. Do not infer a GPU, compute-unit balance or full-campaign
+budget from the subscription price. The current BF16 recipe has no silent T4
+precision fallback; any changed recipe requires a matched fresh reference.
+The current narrative also has a [buildable development PDF](../output/pdf/gs-fuse-research-reset-draft.pdf).
+Remaining non-GPU work is explicitly separated from conditional GPU-dependent
+acceptances in the preflight note. The task ledger remains13/14/6.
+
 The current non-GPU pass adds an executable [confirmation metadata gate](CONFIRMATION_EVALUATION_RULES.md)
 and a [31-document text/version audit](../results/fed-text-version-information-v1/summary.md).
 The gate deliberately rejects the incomplete template; it does not freeze an actual
