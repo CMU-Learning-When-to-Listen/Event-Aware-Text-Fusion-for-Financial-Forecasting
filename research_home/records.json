@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
-  "overview": "文本预测收益仍未证实。本轮完成31份官方文本审计、最终评估门禁与整日SPY报价质量检查；38个固定端点窗口中37个可用，但尚无文本配对的独立确认集。一份较晚同日文本快照匹配当前正文，五分钟决策前的版本仍未认证。固定训练输入与重新训练参考组的路径已通过CPU检查，等待GPU执行。",
-  "updated_at": "2026-11-30T02:55:18+00:00",
+  "overview": "文本预测收益仍未证实。整日报价质量、31份官方文本与评估门禁已完成限定检查；独立确认的版本、覆盖和候选条件仍未落实。Colab硬件检查本已准备但尚未分配或使用资源；三页开发报告已从现有证据生成，主结论与确认仍待完成。",
+  "updated_at": "2026-11-30T03:22:49+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -32,8 +32,8 @@
       "reason": "整日报价质量已检查，但SPY与cash SPX不同，事件覆盖和历史文本版本仍未核定。候选尚未锁定，不提前读取新确认结果。"
     },
     {
-      "title": "执行固定输入的价格训练与修正文本比较",
-      "reason": "新比较七臂共用同一份固定缓存，参考组也重新训练。CPU预检完成；等待执行环境和GPU验收，不再重跑深度搜索。"
+      "title": "检查Colab资源并执行固定输入比较",
+      "reason": "专用Colab硬件检查本已准备，实际GPU、可用额度和执行仍待核验。七个方案和新参考共用固定输入，精度改变需统一重跑，继续保留单卡限制。"
     },
     {
       "title": "按锁定顺序完成最终重训与独立确认",
@@ -60,13 +60,17 @@
         {
           "label": "Fresh cache runner",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_calendar_optimization_fresh.py"
+        },
+        {
+          "label": "Colab hardware preflight (GPU execution unverified)",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/notebooks/colab_research_preflight.ipynb"
         }
       ],
       "related": [
         "calendar-optimization-v1",
         "calendar-clock-pair-v1"
       ],
-      "updated_at": "2026-11-30T02:55:18+00:00"
+      "updated_at": "2026-11-30T03:22:49+00:00"
     },
     {
       "id": "taq-full-session-quality-v1",

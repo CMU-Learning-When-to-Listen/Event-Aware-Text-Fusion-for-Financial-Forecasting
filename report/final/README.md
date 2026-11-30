@@ -24,3 +24,15 @@ or flatten paths in a separately recorded export. The Overleaf shared-project
 landing page supplied by Nicole does not identify a specific project. No live
 Overleaf project was changed. Bring final edits back to Git and record the exact
 submission commit. Generated final PDFs and slides may also be archived in Drive.
+
+## Research reset draft PDF
+
+Build the development-only narrative from the canonical Markdown with
+`python report/final/build_research_reset_pdf.py`
+from the repository root. The script finds Pandoc and pdfLaTeX on `PATH` and reports any missing
+executable without installing it.
+It writes `output/pdf/gs-fuse-research-reset-draft.pdf` and keeps intermediate
+files in a temporary directory. Relative evidence links become GitHub links
+pinned to commit `0856c9915ffdf602021a01e2d5b152efb1763f41`; update the pin
+when rebuilding against a different reviewed evidence snapshot. The narrative
+is a draft with independent confirmation pending, not a submission-ready paper.

@@ -4,6 +4,12 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
+An additional Colab route has a [pinned hardware notebook](../notebooks/colab_research_preflight.ipynb)
+and [migration checks](COLAB_RESEARCH_PREFLIGHT.md) are available; allocation,
+credits, GPU execution and forecasting gains remain unverified. The current
+[development draft PDF](../output/pdf/gs-fuse-research-reset-draft.pdf) is rendered
+from the existing narrative, with confirmation explicitly pending.
+
 The current non-GPU work includes [text content/version evidence](../results/fed-text-version-information-v1/summary.md),
 an executable [confirmation metadata gate](CONFIRMATION_EVALUATION_RULES.md), and
 [generated writing tables](../report/final/evidence-table.md). The confirmation

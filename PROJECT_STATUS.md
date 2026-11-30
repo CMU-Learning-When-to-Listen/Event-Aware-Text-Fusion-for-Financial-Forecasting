@@ -1,3 +1,18 @@
+# November29 Colab option and development report
+
+An additional Colab execution route is being assessed. The dedicated
+[hardware notebook](notebooks/colab_research_preflight.ipynb) pins the actual
+width128/depth4 backbone, verifies its source and reports the single-GPU/native
+BF16 requirement. It is CPU-checked only; no Colab allocation, credit balance,
+GPU benchmark or model training has been verified. Existing coursework sessions
+are preserved. The [execution note](docs/COLAB_RESEARCH_PREFLIGHT.md) distinguishes
+this probe from a complete campaign and lists unresolved non-GPU work.
+
+A [three-page development PDF](output/pdf/gs-fuse-research-reset-draft.pdf) now
+renders the canonical narrative with22 pinned evidence links and explicit
+pending confirmation. All pages were visually checked. No new forecasting score
+or final submission is claimed. The checklist stays13 DONE/14 PARTIAL/6 unexecuted.
+
 # November29 resumed non-GPU research: matched price references and new-source evidence
 
 The [multiscale Ridge package](results/calendar-multiscale-reference-v1/summary.md)
