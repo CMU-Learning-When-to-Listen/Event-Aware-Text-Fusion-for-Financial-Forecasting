@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Regenerate the compact evidence table from existing aggregate metrics only."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = Path(__file__).with_name('evidence-table.md')
+def read(name):
+    return json.loads((ROOT / 'results' / name / 'metrics.json').read_text())
+lex = read('fed-lexical-reference-v1')
+val = read('fed-price-text-references-v1')
+pilot = read('fed-joint-reader-pilot-v1')
+versions = read('fed-text-version-information-v1')
+def selected(name):
+    alpha = lex['selected_alpha'][name]
+    return next(x['pooled_mae_bp'] for x in lex['selection'][name] if x['alpha'] == alpha)
+gain = val['paired_gain']['PriceMetadataDelta_vs_PriceMetadata']['10']
+lines = [
+    '# Evidence table — generated from saved aggregate metrics',
+    '',
+    'Run `python report/final/generate_evidence_table.py` from the repository root to regenerate. The rows answer different questions; do not rank scores across sections. MAE is the release-instant-weighted mean of 20- and 30-minute return errors in basis points, lower is better.',
+    '',
+    '## Original-training chronological folds — recipe selection',
+    '',
+    '| Fixed Ridge reference | Selected pooled MAE (bp) |', '|---|---:|',
+    f"| Price + metadata | {selected('PriceMetadata'):.6f} |",
+    f"| Price + metadata + TF-IDF | {selected('PriceMetadataTfidf'):.6f} |",
+    '',
+    'These scores include selection on the same folds and are not independent estimates. Source: [lexical metrics](../../results/fed-lexical-reference-v1/metrics.json).',
+    '',
+    '## Reused validation — exploratory', '',
+    '| Reference on the same 149 documents | MAE (bp) |', '|---|---:|',
+]
+for label, key in [('Price + metadata', 'PriceMetadata'), ('Price + metadata + full text', 'PriceMetadataFull'), ('Price + metadata + past text change', 'PriceMetadataDelta')]:
+    lines.append(f"| {label} | {val['validation'][key]['mean_mae_bp']:.6f} |")
+lines += ['', f"Past-change gain over price + metadata: {gain['gain_bp']:.6f} bp; exploratory 10-date-block 95% interval [{gain['ci95_bp'][0]:.6f}, {gain['ci95_bp'][1]:.6f}]. Historical custom Qwen input policy; the interval does not establish an advantage. Source: [Fed reference metrics](../../results/fed-price-text-references-v1/metrics.json).", '',
+          f"The separately trained joint-reader pilot selected zero updates in all {len(pilot['selected_updates'])} arms, so identical forecasts do not test a nonzero text contribution. Source: [pilot metrics](../../results/fed-joint-reader-pilot-v1/metrics.json).", '',
+          '## Source version audit — metadata, not forecasting', '',
+          f"Current official HTML: {versions['rows']} documents ({versions['statements']} statements, {versions['minutes']} minutes); {versions['pdf_comparisons']} partial PDF cross-format checks; {versions['verified_same_day_archive_captures']} of 31 sources has a verified same-day capture, 608 seconds after release, whose normalized paragraphs and numeric multiset match current text; {versions['verified_release_time_or_5min_versions']} release-time or five-minute versions verified. This is not byte equality; the other 30 sources have no verified capture in this audit. Source: [version metrics](../../results/fed-text-version-information-v1/metrics.json) and [audit](../../results/fed-text-version-information-v1/summary.md).", '',
+          '## Independent confirmation — not performed', '',
+          'No frozen eligible cohort or candidate and no confirmation score. The repeatedly used validation and exposed reserved Fed period cannot serve as an independent test. See [confirmation rules](../../docs/CONFIRMATION_EVALUATION_RULES.md).', '']
+OUT.write_text('\n'.join(lines))

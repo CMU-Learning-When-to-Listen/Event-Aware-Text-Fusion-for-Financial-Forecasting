@@ -1,0 +1,16 @@
+{
+  "rows": 31,
+  "statements": 15,
+  "minutes": 16,
+  "statement_policy_extraction": {
+    "('maintain', 'found', 'not_explicit')": 11,
+    "('lower', 'found', 'not_explicit')": 3,
+    "('raise', 'found', 'not_explicit')": 1
+  },
+  "implementation_note_links": 15,
+  "pdf_comparisons": 4,
+  "pdf_same_scope_proven": 0,
+  "initial_release_day_archive_certified": 0,
+  "verified_same_day_archive_captures": 1,
+  "verified_release_time_or_5min_versions": 0
+}

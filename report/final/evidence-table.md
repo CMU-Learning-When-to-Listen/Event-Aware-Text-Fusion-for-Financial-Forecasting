@@ -1,0 +1,32 @@
+# Evidence table — generated from saved aggregate metrics
+
+Run `python report/final/generate_evidence_table.py` from the repository root to regenerate. The rows answer different questions; do not rank scores across sections. MAE is the release-instant-weighted mean of 20- and 30-minute return errors in basis points, lower is better.
+
+## Original-training chronological folds — recipe selection
+
+| Fixed Ridge reference | Selected pooled MAE (bp) |
+|---|---:|
+| Price + metadata | 15.630001 |
+| Price + metadata + TF-IDF | 16.713815 |
+
+These scores include selection on the same folds and are not independent estimates. Source: [lexical metrics](../../results/fed-lexical-reference-v1/metrics.json).
+
+## Reused validation — exploratory
+
+| Reference on the same 149 documents | MAE (bp) |
+|---|---:|
+| Price + metadata | 18.338819 |
+| Price + metadata + full text | 18.457273 |
+| Price + metadata + past text change | 18.266538 |
+
+Past-change gain over price + metadata: 0.072281 bp; exploratory 10-date-block 95% interval [-0.061149, 0.210708]. Historical custom Qwen input policy; the interval does not establish an advantage. Source: [Fed reference metrics](../../results/fed-price-text-references-v1/metrics.json).
+
+The separately trained joint-reader pilot selected zero updates in all 5 arms, so identical forecasts do not test a nonzero text contribution. Source: [pilot metrics](../../results/fed-joint-reader-pilot-v1/metrics.json).
+
+## Source version audit — metadata, not forecasting
+
+Current official HTML: 31 documents (15 statements, 16 minutes); 4 partial PDF cross-format checks; 1 of 31 sources has a verified same-day capture, 608 seconds after release, whose normalized paragraphs and numeric multiset match current text; 0 release-time or five-minute versions verified. This is not byte equality; the other 30 sources have no verified capture in this audit. Source: [version metrics](../../results/fed-text-version-information-v1/metrics.json) and [audit](../../results/fed-text-version-information-v1/summary.md).
+
+## Independent confirmation — not performed
+
+No frozen eligible cohort or candidate and no confirmation score. The repeatedly used validation and exposed reserved Fed period cannot serve as an independent test. See [confirmation rules](../../docs/CONFIRMATION_EVALUATION_RULES.md).

@@ -1,0 +1,41 @@
+{
+  "input_metadata_sha256": "dc71becc1ac30aa1b9e2498265784451c7887403498890996790e494f2093bcc",
+  "frozen_protocol_and_script": {
+    "docs/FED_TEXT_VERSION_INFORMATION_AUDIT.md": "2ee62f44955d9961e42a79c2d2904727cb3c22d629b1dea0f93ce6bcbcc4c68e",
+    "scripts/audit_fed_text_versions.py": "adc42a521527f1171f9576f8da4e474eff43f0e2a889c502763958b0bea7a7c4",
+    "results/fed-recent-source-audit-v1/metadata.csv": "dc71becc1ac30aa1b9e2498265784451c7887403498890996790e494f2093bcc"
+  },
+  "protocol_amendment": "After initial frozen run, discover PDF links anywhere in page rather than article; fix policy regex for the word to between range endpoints and optional by-clause. Selection unchanged. Offline postprocessing compared first statement PDF page separately.",
+  "snapshot_count_sha256_verified": 31,
+  "scope": "31 dated current official snapshots and one verified same-day post-release capture; no verified release-time or five-minute version",
+  "reproducibility_amendment": {
+    "script_sha256": "3e5c5ebd3e3faeb1b4854197c1a1fbe9371976d7a53252afa26d40e024fd1601",
+    "method": "Offline runner validates previously recorded PDF hashes and observed hrefs; compares retained PDF snapshots via pdftotext in new exclusive output and private directories. Whole PDF and statement first page use original definitions.",
+    "verification": "All 31 row metrics and four PDF comparison objects exactly match the published JSON.",
+    "network_requests": 0,
+    "unmatched_minutes_numeric_inspection": "2025 minutes: 10 of 12 unmatched numeric occurrences are ASCII mixed fractions; 2026 minutes: 2 of 3 are ASCII mixed fractions. PDF extraction uses Unicode fraction glyphs. Remaining 2 and 1 occurrences are digit 1 and remain unresolved."
+  },
+  "archive_capture_amendment": {
+    "requests": 1,
+    "protocol_sha256": "3d4e244d9c5ccb6d2f50e03aedaab4fbec625b9e4b09b76b2a3cc78434adea40",
+    "capture_comparison": "archive-capture-comparison.json",
+    "verification_script_sha256": "5cc4465d5639b7471e59f73848995f620c85b537cf87394f71fd5c6531ced26d",
+    "limitation": "One post-release capture; no first-public or five-minute decision proof.",
+    "public_script_sha256": "a60852af33758b99a9114e9ff837f6e42067792f9f19ade9ec15e7e6069be1b4",
+    "offline_reproduction": "Public script replayed 31 rows, four PDF comparisons, and one archive comparison exactly using retained bytes, with zero network requests."
+  },
+  "initial_run_archive_state": {
+    "release_day_archive_certified": 0,
+    "meaning": "Initial run before capture retrieval; historical state only."
+  },
+  "initial_run_final_script_sha256": "0845ce65b5d3384ffae27684eb058de038033e0f9503bac6cfd7bc6a73c88551",
+  "initial_run_network_requests": 6,
+  "initial_run_network_note": "Two CDX requests for the same URL; four PDFs. No archive capture bytes fetched.",
+  "parent_verification": {
+    "row_metrics": "31 rows exact",
+    "pdf_comparisons": "4 objects exact",
+    "archive_comparison": "exact",
+    "metrics_correction": "Parent found runner omitted published descriptive pdf_same_scope_proven=0; runner now emits that explicit non-certification field. No measured result changed.",
+    "final_script_sha256": "a97910a22f5ca292d4a02cdfee24614bdbe83f97f348245512b8899ddb5ce6fb"
+  }
+}

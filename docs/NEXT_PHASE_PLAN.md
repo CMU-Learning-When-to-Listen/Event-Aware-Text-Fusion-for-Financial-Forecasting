@@ -9,6 +9,21 @@ GPU availability does not remove the need to control model-call/token cost.
 
 ## November29: execute high-value CPU work before the next GPU campaign
 
+The current non-GPU pass adds an executable [confirmation metadata gate](CONFIRMATION_EVALUATION_RULES.md)
+and a [31-document text/version audit](../results/fed-text-version-information-v1/summary.md).
+The gate deliberately rejects the incomplete template; it does not freeze an actual
+candidate or cohort. The audit measures policy content and partial cross-format
+agreement, with separate evidence for archival capture timing. It does not test
+embeddings or market forecasting. Updated writing and a generated evidence table
+are under [report/final](../report/final/README.md).
+
+The full-session [SPY quality probe](TAQ_FULL_SESSION_QUALITY_PROTOCOL.md) is now
+submitted, extending the earlier five-minute source check. It is a development
+source diagnostic, not final confirmation. User-operated repeated exports are
+unnecessary; the agent handles acquisition. The two previously pending aggregate
+Drive backups have now been uploaded and verified by exact filenames and the
+completion UI, without a remote byte-checksum claim.
+
 Latest completed batch: C02 and C04 now have bounded acceptance evidence. The
 [pinned pretrained reference](../results/pretrained-price-reference-v1/summary.md)
 completed397.62s of CPU inference, with94,760 matched windows and no baseline win.
@@ -18,35 +33,24 @@ release-day text versions and price coverage remain unresolved. The quote probe 
 only source development, not confirmation data. Current ledger is13 DONE,14 PARTIAL,
 6 unexecuted; neither these counts nor the completed diagnostics establish text benefit.
 
-Resume checkpoint: the [multiscale price reference](../results/calendar-multiscale-reference-v1/summary.md)
-completes the bounded C02 package, with same-cohort comparisons and no stable advantage
-over a fit-only median. The pinned [CPU pretrained reference](PRETRAINED_PRICE_REFERENCE.md)
-is running on three exposed development periods; it is not a completed result yet.
-The corrected WRDS quote export has been acquired and source checks are in progress.
-Further input work is agent-operated under renewed computer-use authorization.
 The [selection/refit contract](FINAL_MODEL_SELECTION_CONTRACT.md) fixes the remaining
 ordering; neither final refitting nor independent confirmation has run.
-Current ledger:12 bounded acceptances complete,14 partial,7 unexecuted, not a success rate.
 
 GPU unavailability blocks the next dense-price fit and full corrected embedding cache,
-not the research workflow. Further manual WRDS exports are paused: existing data suffice
-for the next development diagnostics, and new confirmation data are a later dependency.
+not the research workflow. Existing data suffice for the prepared development fits;
+source diagnostics and confirmation eligibility are separate remaining work.
 No user page action is required. Independent confirmation remains mandatory for a
 confirmed predictive claim.
 
-Immediate work (the bounded MAE and lexical CPU references are now completed):
-1. Audit and repair optimization candidate identity, shared fit/select support, settings,
-   checkpoint fingerprints and score-once recovery before any score prices are loaded.
-2. Test a convex, MAE-aligned text/price readout on CPU. Freeze the protocol and solver
-   checks before real fitting; use the same purged chronological training folds, fit-only
-   preprocessing and declared regularization grid. Verify optimization with primal/dual
-   evidence. Historical Qwen caches remain explicitly `raw-content-v1`; this diagnostic
-   cannot stand in for a corrected-cache or independent market result.
-3. Finish the final-refit and evaluation contract. The inherited price checkpoint is a
-   deliberately early frozen diagnostic. A final fit on all permitted training dates must
-   follow locking price/head selection, never precede selection on a later subperiod.
-4. Execute the prepared GPU recipes and corrected text cache only after resource recovery;
-   then run the matched evaluation fixed by the contract. Do not add depth/head sweeps.
+Immediate work:
+1. Complete the full-session source replay and report exactly which window checks pass.
+   Keep cash-SPX and SPY cohorts separate and do not score new confirmation outcomes.
+2. Preserve the text-version evidence tiers and declare any current-version assumption;
+   one later capture cannot establish all documents' availability at a five-minute decision.
+3. Resolve the remaining historical fit-target fingerprint evidence before GPU scoring.
+   Keep the strict gate; do not hide a mismatch by weakening identity checks.
+4. After resource recovery, execute the finite price recipes and corrected text cache,
+   then the matched comparison in the locked selection/refit order. No depth/head sweeps.
 
 The [input-policy audit](../results/qwen-input-policy-probe-v1/summary.md) found that the
 old cache bypassed the pinned tokenizer default marker. D02 is therefore **PARTIAL** until

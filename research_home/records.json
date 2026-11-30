@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
-  "overview": "文本预测收益仍未证实。本轮CPU完成更长价格历史和固定预训练价格模型对照：增加历史可改善各自部分结果，但仍未超过简单基线。WRDS报价字段已修正并取得样本，31条较新FOMC公告和纪要的官方日期、时间已核实；历史版本、行情覆盖及独立确认仍未完成。下一步完成来源接入，再执行已冻结的价格训练与修正文本比较。",
-  "updated_at": "2026-11-30T02:05:46.284853+00:00",
+  "overview": "文本预测收益仍未证实。长历史与预训练价格参考已完成，均未建立稳定基线优势。本轮进一步核对31份官方文本，1份有发布10分08秒后的同日历史正文匹配，尚无五分钟决策前版本认证；最终评估门禁已实现，候选和独立样本仍未就绪。整日SPY报价已下载并在做窗口质量检查。",
+  "updated_at": "2026-11-30T02:44:12+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,8 +28,8 @@
   ],
   "next": [
     {
-      "title": "完成可验证的新行情与事件配对",
-      "reason": "报价样本已取得，31条FOMC候选已核实官方发布日期和时间；接下来核对完整窗口覆盖和文本版本假设，不把来源试样当最终确认数据。"
+      "title": "完成报价窗口与版本证据核查",
+      "reason": "整日SPY源只用于质量开发，不是cash-SPX确认集。核对状态失效和窗口覆盖；31份文本仅1份有较晚同日捕获，不把当前版本假设称已认证。"
     },
     {
       "title": "执行固定的价格训练与修正文本比较",
@@ -41,6 +41,43 @@
     }
   ],
   "experiments": [
+    {
+      "id": "fed-text-version-information-v1",
+      "title": "Current Federal Reserve text content and version audit",
+      "owner": "Nicole",
+      "kind": "Analysis",
+      "status": "completed",
+      "question": "What policy information is present in current official FOMC bodies and what supports their version identity?",
+      "configuration": "31 SHA-verified snapshots; four fixed earliest/latest PDF checks; one same-day archive capture comparison.",
+      "finding": "15 of 15 statement bodies yield a target range and action; one post-release archive capture matches current normalized minutes paragraphs and numeric occurrences.",
+      "limitations": "One of 31 sources has a verified same-day capture 608 seconds after release; no release-time or five-minute version verified. Normalized paragraph and numeric equality do not imply byte equality; PDF checks are partial; embeddings, truncation and surprise were not measured.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-version-information-v1/figure.png",
+        "alt": "Counts of policy directions in current statement bodies; this figure makes no version claim."
+      },
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-version-information-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-version-information-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-version-information-v1/provenance.json"
+        },
+        {
+          "label": "Archive comparison",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-version-information-v1/archive-capture-comparison.json"
+        }
+      ],
+      "related": [
+        "fed-recent-source-audit-v1"
+      ],
+      "updated_at": "2026-11-30T02:44:12+00:00"
+    },
     {
       "id": "fed-recent-source-audit-v1",
       "title": "Federal Reserve release times supported for 31 recent candidates",

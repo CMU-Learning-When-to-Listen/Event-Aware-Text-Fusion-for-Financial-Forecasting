@@ -21,8 +21,15 @@ of price selection, joint-reader development, final all-permitted-training refit
 confirmation. C02/C04 bounded tasks now complete:13 DONE,14 PARTIAL,6 unexecuted;
 counts are not research success. Primary incremental text benefit is unestablished.
 English progress commits are pushed; resource unavailability does not block these
-CPU/source tasks. A follow-up full-session quote query has not been submitted while
-the user is using other Chrome windows; the corrected five-minute download is done.
+CPU/source tasks. The follow-up full-session quote quality query is now submitted;
+the earlier five-minute download is done. Neither is a final forecasting cohort.
+
+The [text content/version audit](results/fed-text-version-information-v1/summary.md)
+and [confirmation metadata validator](docs/CONFIRMATION_EVALUATION_RULES.md) are
+implemented and checked. The incomplete manifest correctly cannot freeze a
+confirmation. [Generated evidence tables](report/final/evidence-table.md) distinguish
+training-fold selection, reused validation and unperformed confirmation. Two prior
+aggregate Drive backups are UI-verified complete, without claiming remote checksums.
 
 # November29 CPU reference diagnostics completed
 

@@ -1,0 +1,62 @@
+{
+  "attempted": true,
+  "status": 200,
+  "metadata": [
+    [
+      "urlkey",
+      "timestamp",
+      "original",
+      "mimetype",
+      "statuscode",
+      "digest",
+      "length"
+    ],
+    [
+      "gov,federalreserve)/monetarypolicy/fomcminutes20241218.htm",
+      "20250108191008",
+      "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+      "text/html",
+      "200",
+      "5ANLAYWJY25Z4GZJ6EFMNCG4UIGKQ5LG",
+      "26310"
+    ],
+    [
+      "gov,federalreserve)/monetarypolicy/fomcminutes20241218.htm",
+      "20250108202654",
+      "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+      "text/html",
+      "200",
+      "PXGUU3JXLLXG733AKC5TCBUXTRT5AZSA",
+      "25426"
+    ],
+    [
+      "gov,federalreserve)/monetarypolicy/fomcminutes20241218.htm",
+      "20250109013948",
+      "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+      "text/html",
+      "200",
+      "PYZYKTRSQCC7DOK2UVZAH7FJXCO4JQ2G",
+      "25540"
+    ],
+    [
+      "gov,federalreserve)/monetarypolicy/fomcminutes20241218.htm",
+      "20250111004229",
+      "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+      "text/html",
+      "200",
+      "VY27EXLOJKVS4KGQ6VIXGXVL4RVZ2LYV",
+      "26625"
+    ],
+    [
+      "gov,federalreserve)/monetarypolicy/fomcminutes20241218.htm",
+      "20250114192526",
+      "https://www.federalreserve.gov/monetarypolicy/fomcminutes20241218.htm",
+      "text/html",
+      "200",
+      "VYDYRY7SOJ4XHIB6TVRMDFH5WB2AJQB2",
+      "25586"
+    ]
+  ],
+  "note": "Initial CDX metadata-only probe; later capture comparison is in archive-capture-comparison.json.",
+  "historical_initial_probe_only": true
+}
