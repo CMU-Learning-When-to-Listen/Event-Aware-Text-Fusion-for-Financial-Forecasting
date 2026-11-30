@@ -55,21 +55,29 @@ def launch(work, source, code_commit, deadline, env, command=None, archive_name=
         env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         text=True, bufsize=1, start_new_session=True)
     holder['process'] = process
-    terminal = False
     try:
         for line in process.stdout:
             print(line.replace(env['WANDB_API_KEY'],'[REDACTED]'), end='', flush=True)
-            terminal |= line.startswith('GSF_SESSION_TERMINAL ')
         code = process.wait()
         print('GSF_SESSION_PROCESS_RETURN', code, flush=True)
         archive = work/archive_name
         if archive.exists():
             files.download(str(archive))
-        if terminal:
-            # Evidence upload was waited on before the terminal marker.
-            runtime.unassign()
-            finished.set()
         return code
     except BaseException:
         stop_experiment()
         raise
+    finally:
+        # files.download uses notebook comm messages, which need the cell to
+        # return before serving bytes. Leave a bounded transfer window and also
+        # release the GPU on failed jobs, even without a terminal marker.
+        def teardown():
+            try:
+                runtime.unassign()
+                finished.set()
+            except Exception:
+                print('GSF_DEFERRED_TEARDOWN_FAILED; deadline watchdog remains active', flush=True)
+        delay = max(0, min(60, deadline-time.monotonic()-15))
+        release = threading.Timer(delay, teardown)
+        release.daemon = True
+        release.start()
