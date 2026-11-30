@@ -1,10 +1,10 @@
 # MAE + L2 linear reference: train-only protocol
 
-Status: synthetic solver feasibility passed; train-only CV implementation is
-prepared but has not been run on market inputs. Source and protocol must be
-frozen before the authorized fit. The original training JSONL has been recovered from the existing private
-project archive and its SHA-256 matches the frozen input exactly. No validation or test input is opened by this
-pipeline. CV is exploratory model selection, not independent confirmation.
+Status: completed training-only CV; all72 horizon-level fits passed the independent
+optimization certificate. The fixed selected recipes did not improve the matched
+Ridge reference. See [completed results](../results/fed-convex-mae-reference-v1/summary.md).
+The protocol below was frozen before fitting. No raw validation or test NPZ/JSONL
+was opened; CV is exploratory model selection, not independent confirmation.
 
 The two-horizon objective separately minimizes `sum(q * abs(y - X beta - b)) +
 lambda/2 * ||beta||²`, with normalized inverse-instant weights `q` and

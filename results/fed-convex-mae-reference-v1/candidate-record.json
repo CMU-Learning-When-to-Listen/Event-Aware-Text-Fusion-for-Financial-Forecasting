@@ -1,0 +1,33 @@
+{
+  "configuration": "171 train documents; three expanding support-purged folds; four fixed feature recipes; alpha 1, 100, 10000; Clarabel 0.9.0 with independent primal-dual certificates.",
+  "evidence": [
+    {
+      "label": "Summary",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-convex-mae-reference-v1/summary.md"
+    },
+    {
+      "label": "Metrics",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-convex-mae-reference-v1/metrics.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-convex-mae-reference-v1/provenance.json"
+    }
+  ],
+  "figure": {
+    "alt": "Training-fold MAE for matched Ridge and MAE plus L2 references.",
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-convex-mae-reference-v1/figure.png"
+  },
+  "finding": "All 72 fits certified; worst gap 2.82e-10. All four recipes selected alpha 10000. Training-fold scores are model selection, not independent evaluation.",
+  "id": "fed-convex-mae-reference-v1",
+  "kind": "Experiment",
+  "limitations": "Historical raw-content-v1 Qwen features, exploratory training-fold selection, and different loss/normalization/penalty recipe preclude causal or canonical Qwen claims. No new validation/test scoring.",
+  "owner": "Nicole",
+  "question": "Does a certified MAE + L2 linear recipe address the squared-loss versus MAE mismatch on matched training folds?",
+  "related": [
+    "fed-price-text-references-v1"
+  ],
+  "status": "completed",
+  "title": "Certified MAE linear references on training folds",
+  "updated_at": "2026-11-30T01:25:57.174630+00:00"
+}

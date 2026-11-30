@@ -1,0 +1,120 @@
+{
+  "cohort_id": "FED-PX6TX-ALL-CAL-REL5-EMB-v1",
+  "documents": 171,
+  "environment": {
+    "clarabel": "0.9.0",
+    "cpu_budget_seconds": 180,
+    "cpu_system_seconds": 0.58,
+    "cpu_user_seconds": 6.55,
+    "numpy": "1.24.3",
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "python": "3.11.11",
+    "scipy": "1.15.3",
+    "sklearn": "1.8.0",
+    "threads": 4,
+    "wall_seconds": 5.75
+  },
+  "folds": {
+    "date_blocks": [
+      [
+        "2008-01-30",
+        "2013-01-30",
+        42
+      ],
+      [
+        "2013-03-20",
+        "2016-11-02",
+        41
+      ],
+      [
+        "2016-12-14",
+        "2018-05-23",
+        41
+      ],
+      [
+        "2018-06-13",
+        "2019-05-20",
+        41
+      ]
+    ],
+    "folds": [
+      {
+        "cross_fold_shared_bars": 0,
+        "development_docs": 42,
+        "development_first_date": "2013-03-20",
+        "development_instants": 41,
+        "development_last_date": "2016-11-02",
+        "fit_docs": 42,
+        "fit_docs_before_purge": 42,
+        "fit_instants": 42,
+        "fit_last_date": "2013-01-30",
+        "fold": 1,
+        "purged_event_ids": []
+      },
+      {
+        "cross_fold_shared_bars": 0,
+        "development_docs": 45,
+        "development_first_date": "2016-12-14",
+        "development_instants": 42,
+        "development_last_date": "2018-05-23",
+        "fit_docs": 84,
+        "fit_docs_before_purge": 84,
+        "fit_instants": 83,
+        "fit_last_date": "2016-11-02",
+        "fold": 2,
+        "purged_event_ids": []
+      },
+      {
+        "cross_fold_shared_bars": 0,
+        "development_docs": 42,
+        "development_first_date": "2018-06-13",
+        "development_instants": 42,
+        "development_last_date": "2019-05-20",
+        "fit_docs": 129,
+        "fit_docs_before_purge": 129,
+        "fit_instants": 125,
+        "fit_last_date": "2018-05-23",
+        "fold": 3,
+        "purged_event_ids": []
+      }
+    ]
+  },
+  "historical_exposure": "Source aggregate metadata includes validation metadata; previous public reference included historical validation summaries. Train-reference contains training fields only.",
+  "historical_public_metrics_sha256": "e9cd6ff9977ae480ef3815322bcc6386646ed5a948e6ef2fa9c75dd833d871bc",
+  "input_sha256": {
+    "price_audit": "9a0f2a853523c3494b13f3daacb5f8d9c4761bd1c2a13329947373c8adaf8d20",
+    "price_train": "30d50d2b954bcec22ef58324c353c1753a2dadb807cde1c77e0cb6a0981dd00d",
+    "qwen_aggregate": "e5a12e1dea066f86db507c936b9bdea489cf64223f2e4865e786c9684de61896",
+    "qwen_train": "58efc8a8667e82f92c721c0ffc307cd8bb4d129136046185cf5d3d709f1cc0c6",
+    "train_jsonl": "7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc5760"
+  },
+  "new_validation_test_labels_or_predictions_read": false,
+  "previous_public_training_reference_sha256": "4ba29c4ffe0faa16ec6d3cc278fbbcb118b02e67a9b7d831fac24f37cd7e8fa6",
+  "protocol_sha256": "3cd190141fb71db12adf44e70d6c70ae60b750891ae0f7c36d1d426155a52886",
+  "qwen_input_policy": "raw-content-v1",
+  "raw_validation_test_npz_jsonl_opened": false,
+  "run_id": "fed-convex-mae-reference-v1",
+  "source_commit": "4c7e2548ec713ef89f6b8d3d0eb6cc62c70030d9",
+  "source_sha256": {
+    "scripts/audit_fed_text_semantics.py": "0d4878e4b8b0815631a80f550dcff3dcd24299983d2e3eda82712649b0836970",
+    "scripts/encode_fed_qwen_chunks.py": "ffddc5dbd268723c2a2aa130744c4a06e0d0ead78afbd01b368addd94c6d2047",
+    "scripts/fed_reference_training.py": "7b908a5c44d521b3b220ea1ed4fc462b4632ee4cafab9dec4a0b707364da171a",
+    "scripts/qwen_input_policy.py": "c8f05c437c81c1baa4029c3199eaeebb223192d239a9846212967d2feb3d3b78",
+    "scripts/run_fed_convex_mae_reference.py": "3f622d02af39c34218b8feda62299e5aed36e3d2b555acd6b4b1b89c36fa70ed",
+    "scripts/run_fed_price_text_references.py": "94fd06b2fe3bf76347f9616c7ff047d2a4994649e9f9fe01df9e65caae26378f",
+    "scripts/run_fed_text_information.py": "d8c9827f99af715b99ce79251adb41f911e58c75f0260167d533662b26816378"
+  },
+  "target_sha256": "4bbab3b0f564f903687e3eede285d09f9037c5671dfc249ec4dbb2df0467f0b3",
+  "verification": {
+    "certificate_count": 72,
+    "failed_count": 0,
+    "fold_audit_identical": true,
+    "max_bound_violation": 0.0,
+    "max_equality_violation": 1.0408340855860843e-16,
+    "max_gap": 2.8237434612776724e-10,
+    "min_gap": 1.881333630548987e-13,
+    "ridge_parity_max_abs_difference_bp": 0.0,
+    "ridge_parity_tolerance_bp": 1e-09,
+    "ridge_parity_values_checked": 120
+  }
+}

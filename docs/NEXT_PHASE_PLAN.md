@@ -15,7 +15,7 @@ for the next development diagnostics, and new confirmation data are a later depe
 No user page action is required. Independent confirmation remains mandatory for a
 confirmed predictive claim.
 
-Immediate work:
+Immediate work (the bounded MAE and lexical CPU references are now completed):
 1. Audit and repair optimization candidate identity, shared fit/select support, settings,
    checkpoint fingerprints and score-once recovery before any score prices are loaded.
 2. Test a convex, MAE-aligned text/price readout on CPU. Freeze the protocol and solver

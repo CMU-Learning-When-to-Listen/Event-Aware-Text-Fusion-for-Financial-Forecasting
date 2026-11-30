@@ -4,6 +4,15 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
+The November29 [MAE-aligned convex reference](../results/fed-convex-mae-reference-v1/summary.md)
+and [lexical reference](../results/fed-lexical-reference-v1/summary.md) are completed
+CPU training-period diagnostics. Neither improves the matched price/metadata reference
+under the fixed selected recipes. All72 convex solves pass independent optimization
+certificates; this clears only that penalized linear recipe's optimization question,
+not neural training adequacy or independent predictive value. D02 is now partial
+because real-corpus model-default encoding remains pending; the task ledger is
+11 bounded acceptances complete,15 partial and7 unexecuted.
+
 The [November 29 input-policy audit](../results/qwen-input-policy-probe-v1/summary.md)
 qualifies historical Qwen results as custom no-special-token encoding. The corrected
 cache protocol is frozen; no corrected market result is available. A real 2025 SPY
@@ -23,7 +32,7 @@ are linked there; the prepared price-optimization campaign has not been submitte
 
 The [November28 client decision brief](RESEARCH_DECISION_BRIEF.md) states the
 current outcome: useful incremental text forecasting remains unestablished.
-Twelve of33 bounded task acceptances are complete,14 are partial and7 are not
+Eleven of33 bounded task acceptances are complete,15 are partial and7 are not
 executed; these counts do not measure research success. Current priorities are
 event precision/coverage and an independent confirmation source, followed by the
 prepared price optimization after resource recovery. The November18 meeting notes

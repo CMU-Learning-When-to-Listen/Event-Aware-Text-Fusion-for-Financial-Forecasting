@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
-  "overview": "文本是否改善未来收益预测仍未证实。已修复文本编码与模型默认输入不一致的问题，旧结果保留并注明其自定义编码方式。保存预测的检查也未发现跨年份和事件类型一致的文本优势。当前优先完成已有数据的诊断与固定实验准备，暂停反复手工导出新行情；资源恢复后执行价格训练验收和修正编码的配对比较。独立确认仍未完成。",
-  "updated_at": "2026-11-30T01:23:39+00:00",
+  "overview": "仍未建立可靠的文本预测收益。本轮在CPU完成两项真实训练期对照：简单词汇参考和优化状态可核查的绝对误差线性读头均未优于既有价格加事件信息参考。它们补齐了失败诊断，不能代替修正文本编码后的神经网络或独立确认。手工补数暂停；继续完成已有数据上的受控实验与验收。",
+  "updated_at": "2026-11-30T01:34:08.416564+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,41 +28,84 @@
   ],
   "next": [
     {
-      "title": "完成已有数据的诊断与修正编码实验准备",
-      "reason": "文本输入路径已修复；用固定协议生成独立缓存并做同条件对照。已有开发期结果不支持继续堆叠读取头或挑选有利子集。"
+      "title": "完成待跑价格实验的输入一致性验收",
+      "reason": "已补充候选、配置、权重和一次性评分校验；CPU预检发现历史数值指纹末位差异，尚未证明fit目标逐项一致，保留严格门禁。"
     },
     {
-      "title": "资源恢复后执行有限价格训练验收",
-      "reason": "沿用已有全时段价格数据与预定方案，依据训练和开发曲线判断优化是否充分；不重复加深网络搜索。"
+      "title": "资源恢复后执行已固定的神经网络比较",
+      "reason": "完成价格训练验收与修正文本缓存的同条件对照，不再任意增加深度或读取头；CPU负结果不等于神经网络已训练充分。"
     },
     {
-      "title": "候选通过开发验收后推进独立确认来源",
-      "reason": "新行情最终用于独立验证，但反复手工试导出目前成本过高。暂停这条人工路线，已有样本私有保留；后续结合候选及冻结协议解决确认数据。"
+      "title": "候选通过开发验收后推进独立确认",
+      "reason": "独立确认仍需要可信的新数据或未暴露时期；暂停反复手工WRDS导出，避免把后续依赖当成当前所有工作的阻塞。"
     }
   ],
   "experiments": [
     {
-      "id": "fed-convex-mae-reference-v1",
-      "title": "CPU MAE-aligned convex reference with optimization certificates",
+      "id": "fed-lexical-reference-v1",
+      "title": "Train-only lexical return reference",
       "owner": "Nicole",
-      "kind": "Analysis",
-      "status": "planned",
-      "question": "Does a MAE-aligned, certifiably optimized linear readout change the training-period price/text comparison?",
-      "configuration": "Original171 training documents, three purged chronological folds, four fixed feature recipes, alpha1/100/10000, Clarabel0.9.0; no new validation/test evaluation.",
-      "finding": "Solver synthetic checks passed; real training-period CV has not yet been run.",
-      "limitations": "Legacy raw-content-v1 embeddings; model selection on reused training folds is exploratory. No independent forecasting claim.",
-      "figure": null,
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "How does fixed TF-IDF plus price/metadata score on the same chronological training folds as the historical Qwen references?",
+      "configuration": "171 training documents; three expanding support-purged folds; fit-only TF-IDF and scaling; fixed alpha grid; inverse-instant weighting.",
+      "finding": "Selected training-fold pooled MAE: price 15.630001 bp, TF-IDF 16.713815, historical Qwen full 16.847618, Qwen change 15.765693.",
+      "limitations": "Same folds select alpha and assess performance; squared fit differs from MAE; small sample and fixed lexical tokenization; no new validation or test, causal isolation, or text-value conclusion.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-lexical-reference-v1/figure.png",
+        "alt": "Pooled chronological training-fold MAE for price, lexical and historical Qwen references."
+      },
       "evidence": [
         {
-          "label": "Frozen protocol",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/FED_CONVEX_MAE_REFERENCE.md"
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-lexical-reference-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-lexical-reference-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-lexical-reference-v1/provenance.json"
         }
       ],
       "related": [
-        "fed-price-text-references-v1",
-        "qwen-input-policy-probe-v1"
+        "fed-price-text-references-v1"
       ],
-      "updated_at": "2026-11-30T01:23:39.132872+00:00"
+      "updated_at": "2026-11-30T01:22:16.990006+00:00"
+    },
+    {
+      "configuration": "171 train documents; three expanding support-purged folds; four fixed feature recipes; alpha 1, 100, 10000; Clarabel 0.9.0 with independent primal-dual certificates.",
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-convex-mae-reference-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-convex-mae-reference-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-convex-mae-reference-v1/provenance.json"
+        }
+      ],
+      "figure": {
+        "alt": "Training-fold MAE for matched Ridge and MAE plus L2 references.",
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-convex-mae-reference-v1/figure.png"
+      },
+      "finding": "All 72 fits certified; worst gap 2.82e-10. All four recipes selected alpha 10000. Training-fold scores are model selection, not independent evaluation.",
+      "id": "fed-convex-mae-reference-v1",
+      "kind": "Experiment",
+      "limitations": "Historical raw-content-v1 Qwen features, exploratory training-fold selection, and different loss/normalization/penalty recipe preclude causal or canonical Qwen claims. No new validation/test scoring.",
+      "owner": "Nicole",
+      "question": "Does a certified MAE + L2 linear recipe address the squared-loss versus MAE mismatch on matched training folds?",
+      "related": [
+        "fed-price-text-references-v1"
+      ],
+      "status": "completed",
+      "title": "Certified MAE linear references on training folds",
+      "updated_at": "2026-11-30T01:25:57.174630+00:00"
     },
     {
       "id": "fed-development-influence-v1",

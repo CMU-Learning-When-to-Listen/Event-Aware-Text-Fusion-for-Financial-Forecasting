@@ -42,6 +42,33 @@ The [joint reader pilot](../../results/fed-joint-reader-pilot-v1/metrics.json), 
 
 Separately, on the same strict-calendar price development score period, fixed quantile `none+GBDT~none~none` improves mean .1/.5/.9 pinball loss over `PastRMSQuantiles` by 0.050222 bp (10-date-block interval [0.034988, 0.067187]); see [risk metrics](../../results/calendar-risk-quantiles-v1/metrics.json), `paired_score_raw_pinball`. This price-only distributional diagnostic is not signed-return MAE or evidence for text value.
 
+## CPU objective and lexical checks
+
+Two additional diagnostics reuse the three support-purged chronological training folds,
+not the 149-document validation cohort. The fixed alpha grid is 1/100/10000; each recipe
+selects alpha10000 using these same folds. Pooled mean20/30-minute MAEs below therefore
+include development selection and are not independent performance estimates.
+
+| Training-fold reference | Pooled MAE (bp) |
+|---|---:|
+| Price + metadata, squared-loss Ridge | 15.630001 |
+| Price + metadata + TF-IDF, squared-loss Ridge | 16.713815 |
+| Price + metadata, MAE + L2 | 15.9302 |
+| Price + metadata + full text, MAE + L2 | 17.0139 |
+| Price + metadata + text change, MAE + L2 | 16.0496 |
+
+Sources: [lexical metrics](../../results/fed-lexical-reference-v1/metrics.json) and
+[convex metrics](../../results/fed-convex-mae-reference-v1/metrics.json). The lexical
+reference fits vocabulary only on each fold's fit documents. Its simple token pattern
+cannot preserve negative signs and decimal numbers as complete numerical values.
+The MAE+L2 dual QP has an unpenalized intercept and fit-only target scaling; all72
+horizon-level solves pass independent primal/dual feasibility and gap checks, with
+maximum gap2.82e-10 in normalized objective units. Matched Ridge fold metrics reproduce
+exactly. Neither fixed recipe rescues the training-period text comparison. This removes
+insufficient numerical optimization as an explanation for these penalized linear fits;
+it does not clear neural training, establish a pure loss-function effect, or evaluate
+corrected model-default Qwen embeddings. All source timing and sample limitations remain.
+
 ## Evidence, scope and confirmation
 
 | Claim | Evidence | Scope / remaining gap |
