@@ -145,6 +145,8 @@ def evaluate(model, cohort, input_scale, target_scale, device):
 
 
 def run(args):
+    observer = getattr(args, 'observer', None)
+    deadline = getattr(args, 'deadline', None)
     if args.resume:
         if (not (args.out / 'resume-last.pt').exists() or (args.out / 'metrics.json').exists()
                 or (args.out / 'score-started.json').exists()):
@@ -177,6 +179,8 @@ def run(args):
     if args.resume and json.loads((args.out / 'config.json').read_text()) != config:
         raise ValueError('Resume input/config/source provenance changed')
     write_json(args.out / 'config.json', config)
+    if observer and hasattr(observer, 'configure'):
+        observer.configure(config)
     if args.audit_only:
         print(json.dumps(config, indent=2), flush=True)
         return
@@ -231,6 +235,8 @@ def run(args):
                             'reserved': max(memory_before['reserved'], torch.cuda.max_memory_reserved())},
             'best_checkpoint': torch.load(args.out / 'best.pt', map_location='cpu', weights_only=False)
                                if (args.out / 'best.pt').exists() else None})
+        if observer:
+            observer.checkpoint(args.out)
 
     steps_path = args.out / 'optimizer-steps.csv'
     with steps_path.open('a' if args.resume else 'w', newline='') as stream:
@@ -239,7 +245,11 @@ def run(args):
             writer.writerow(['update', 'epoch_in_progress', 'examples_seen', 'batch_size', 'training_objective',
                              'gradient_norm_before_clip', 'learning_rate', 'step_seconds', 'training_seconds', 'elapsed_seconds'])
         stop_reason = 'max_epochs'
+        last_checkpoint = time.monotonic()
         while epoch < SETTINGS['max_epochs']:
+            if deadline is not None and time.monotonic() >= deadline:
+                stop_reason = 'campaign_budget'
+                break
             if (curves and epoch >= SETTINGS['min_epochs']
                     and epoch - select_checkpoint(curves) >= SETTINGS['patience']):
                 stop_reason = 'select_patience'
@@ -273,6 +283,14 @@ def run(args):
             writer.writerow([updates, epoch + 1, examples, len(batch_ids), loss_value, float(norm), lr,
                              duration, train_seconds, elapsed_before + time.perf_counter() - started])
             stream.flush()
+            if observer:
+                observer.log({'update': updates, 'examples_seen': examples, 'loss': loss_value,
+                              'gradient_norm': float(norm), 'learning_rate': lr,
+                              'step_seconds': duration, 'training_seconds': train_seconds})
+            # Checkpoint periodically even during a long epoch.
+            if deadline is not None and cursor < len(order) and time.monotonic() - last_checkpoint >= 120:
+                save_resume()
+                last_checkpoint = time.monotonic()
             if cursor < len(order):
                 continue
             epoch += 1
@@ -286,6 +304,8 @@ def run(args):
             row.update({f'{fold}_mae_{h}m_bp': result['mae_by_horizon_bp'][str(h)]
                         for fold, result in [('train', tm), ('select', sm)] for h in HORIZONS})
             curves.append(row)
+            if observer:
+                observer.log(row)
             pd.DataFrame(curves).to_csv(args.out / 'learning-curves.csv', index=False)
             best_epoch = select_checkpoint(curves)
             if best_epoch == epoch:
@@ -293,11 +313,18 @@ def run(args):
                     'input_scale': input_scale, 'target_scale': target_scale.tolist(), 'config': config})
             order, cursor = torch.randperm(len(x), generator=generator), 0
             save_resume()
+            if observer and best_epoch == epoch:
+                observer.checkpoint(args.out, force=True)
+            last_checkpoint = time.monotonic()
             print(json.dumps(row), flush=True)
             if epoch >= SETTINGS['min_epochs'] and epoch - best_epoch >= SETTINGS['patience']:
                 stop_reason = 'select_patience'
                 break
         save_resume()
+    if deadline is not None and time.monotonic() >= deadline:
+        stop_reason = 'campaign_budget'
+    if stop_reason == 'campaign_budget':
+        return 'campaign_budget'
     select_checkpoint(curves)  # Fail without score access if no complete epoch fit within budget.
     chosen = torch.load(args.out / 'best.pt', map_location='cpu', weights_only=False)
     model.load_state_dict(chosen['state_dict'])
@@ -323,6 +350,7 @@ def run(args):
                         'Optimizer-step time budget excludes evaluation and IO; at most one batch overshoots the limit.']}
     write_json(args.out / 'metrics.json', result)
     print('CALENDAR_OPTIMIZATION_RECIPE_FINISHED', flush=True)
+    return 'complete'
 
 
 def main():
