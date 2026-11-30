@@ -1,0 +1,73 @@
+"""Notebook-side supervisor; call launch(work, source, code_commit, deadline, env).
+
+`deadline` is an existing monotonic session deadline, never reset on retry.
+Only descendants of this experiment process and its own Colab runtime are stopped.
+"""
+from pathlib import Path
+import subprocess
+import threading
+import time
+import os
+import signal
+import sys
+
+
+def launch(work, source, code_commit, deadline, env):
+    import psutil
+    from google.colab import files, runtime
+    work, source = Path(work), Path(source)
+    remaining = deadline-time.monotonic()
+    if remaining <= 600:
+        raise RuntimeError('Insufficient remaining authorized session time')
+    holder = {}
+    finished = threading.Event()
+
+    def stop_experiment():
+        process = holder.get('process')
+        if process is not None and process.poll() is None:
+            try:
+                root = psutil.Process(process.pid)
+                descendants = root.children(recursive=True)
+                # Capture all descendants before killing any parent/session leader.
+                for child in reversed(descendants):
+                    try: child.kill()
+                    except psutil.NoSuchProcess: pass
+                root.kill()
+            except psutil.NoSuchProcess:
+                pass
+
+    def watchdog():
+        if finished.wait(max(0, deadline-time.monotonic()-90)):
+            return
+        print('GSF_NOTEBOOK_HARD_DEADLINE: stopping only experiment descendants', flush=True)
+        stop_experiment()
+        # A second independent attempt covers blocking notebook output/teardown.
+        if not finished.wait(75):
+            runtime.unassign()
+
+    threading.Thread(target=watchdog, daemon=True).start()
+    process = subprocess.Popen([str(work/'venv/bin/python'),
+        str(source/'scripts/run_colab_price_session.py'), '--work',str(work),
+        '--input-zip','/content/colab-train-input-v1.zip',
+        '--code-commit',code_commit,'--budget-seconds',str(remaining)],
+        env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        text=True, bufsize=1, start_new_session=True)
+    holder['process'] = process
+    terminal = False
+    try:
+        for line in process.stdout:
+            print(line.replace(env['WANDB_API_KEY'],'[REDACTED]'), end='', flush=True)
+            terminal |= line.startswith('GSF_SESSION_TERMINAL ')
+        code = process.wait()
+        print('GSF_SESSION_PROCESS_RETURN', code, flush=True)
+        archive = work/'aggregate-evidence.zip'
+        if archive.exists():
+            files.download(str(archive))
+        if terminal:
+            # Evidence upload was waited on before the terminal marker.
+            runtime.unassign()
+            finished.set()
+        return code
+    except BaseException:
+        stop_experiment()
+        raise
