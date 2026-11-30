@@ -30,5 +30,12 @@
   },
   "initial_run_final_script_sha256": "0845ce65b5d3384ffae27684eb058de038033e0f9503bac6cfd7bc6a73c88551",
   "initial_run_network_requests": 6,
-  "initial_run_network_note": "Two CDX requests for the same URL; four PDFs. No archive capture bytes fetched."
+  "initial_run_network_note": "Two CDX requests for the same URL; four PDFs. No archive capture bytes fetched.",
+  "parent_verification": {
+    "row_metrics": "31 rows exact",
+    "pdf_comparisons": "4 objects exact",
+    "archive_comparison": "exact",
+    "metrics_correction": "Parent found runner omitted published descriptive pdf_same_scope_proven=0; runner now emits that explicit non-certification field. No measured result changed.",
+    "final_script_sha256": "a97910a22f5ca292d4a02cdfee24614bdbe83f97f348245512b8899ddb5ce6fb"
+  }
 }

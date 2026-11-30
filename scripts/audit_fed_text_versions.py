@@ -122,5 +122,7 @@ def main():
     (out/'row-metrics.json').write_text(json.dumps(results,indent=2)+'\n');(out/'pdf-comparisons.json').write_text(json.dumps(comparisons,indent=2)+'\n');(out/'archive.json').write_text(json.dumps(archive,indent=2)+'\n')
     counts=collections.Counter((x.get('direction','unknown'),x.get('target_range','unknown'),x.get('basis_points','unknown')) for x in statements)
     metrics={'rows':len(results),'statements':len(statements),'minutes':len(results)-len(statements),'statement_policy_extraction':{str(k):v for k,v in counts.items()},'implementation_note_links':sum(x['implementation_note_link'] for x in statements),'initial_release_day_archive_certified':0,'verified_same_day_archive_captures':int(archive_comparison is not None),'verified_release_time_or_5min_versions':0,'pdf_comparisons':len(comparisons)}
+    # Cross-format similarity is not evidence of identical document scope.
+    metrics['pdf_same_scope_proven'] = 0
     (out/'metrics.json').write_text(json.dumps(metrics,indent=2)+'\n');print(json.dumps(metrics,indent=2))
 if __name__=='__main__':main()
