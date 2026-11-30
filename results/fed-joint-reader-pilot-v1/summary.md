@@ -1,5 +1,8 @@
 # Frozen-price nonlinear readers select no adaptation
 
+**November 29 input-policy qualification:** the historical Qwen cache uses custom `raw-content-v1` framing without the pinned tokenizer default terminal marker. The numeric results below remain the observed results for that custom protocol. They do not evaluate the corrected model-default cache; see [the input-policy audit](../qwen-input-policy-probe-v1/summary.md) and [corrected cache protocol](../../docs/FED_QWEN_INPUT_POLICY.md). No corrected market result is available yet.
+
+
 The fixed CPU pilot completed. Nonlinear text readers reduced fitting error,
 but none improved the chronological training-period development score at the
 scheduled25-update checkpoints. The predeclared rule selected update0 for all

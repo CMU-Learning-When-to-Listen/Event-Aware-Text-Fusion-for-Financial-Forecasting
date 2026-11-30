@@ -1,0 +1,33 @@
+{
+  "id": "fed-development-influence-v1",
+  "title": "Saved development gains vary across years and event types",
+  "owner": "Nicole",
+  "kind": "Analysis",
+  "status": "completed",
+  "question": "Are fixed full-text and text-change paired MAE differences driven by a few dates, and directionally consistent across years and types?",
+  "configuration": "Saved 149 validation forecasts; original instant document weights; whole-date deletion and all ID-defined types and years fixed before calculation.",
+  "finding": "All 125 single-date deletions retain global gain signs; Delta absolute contributions concentrate 19.95%/55.91%/76.17% in top 1/5/10 dates. Both contrasts vary in direction across years and event types.",
+  "limitations": "Repeatedly reused development set, small and overlapping groups, multiple comparisons, no independence or retuning; date diagnostics private. Historical custom raw-content-v1 encoding; corrected-cache results remain pending.",
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-development-influence-v1/figure.png",
+    "alt": "Ranges of paired gain after removing each whole date, and full-cohort gains."
+  },
+  "evidence": [
+    {
+      "label": "Summary",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-development-influence-v1/summary.md"
+    },
+    {
+      "label": "Metrics",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-development-influence-v1/metrics.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-development-influence-v1/provenance.json"
+    }
+  ],
+  "related": [
+    "fed-price-text-references-v1"
+  ],
+  "updated_at": "2026-11-30T00:59:55.061809+00:00"
+}

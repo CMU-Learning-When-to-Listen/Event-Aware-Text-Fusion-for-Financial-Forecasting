@@ -1,5 +1,8 @@
 # Frozen Qwen token coverage extraction
 
+**November 29 input-policy qualification:** the historical Qwen cache uses custom `raw-content-v1` framing without the pinned tokenizer default terminal marker. The numeric results below remain the observed results for that custom protocol. They do not evaluate the corrected model-default cache; see [the input-policy audit](../qwen-input-policy-probe-v1/summary.md) and [corrected cache protocol](../../docs/FED_QWEN_INPUT_POLICY.md). No corrected market result is available yet.
+
+
 Nicole's feature extraction run completed successfully: 171 training and 149 validation documents, 935,946 Qwen tokens across 1,089 chunks, with zero lost tokens and zero nonfinite embedding values. Each chunk embedding has 1,024 dimensions. No test inputs were opened.
 
 | Split | Documents | Full tokens | Chunks | Maximum document tokens |

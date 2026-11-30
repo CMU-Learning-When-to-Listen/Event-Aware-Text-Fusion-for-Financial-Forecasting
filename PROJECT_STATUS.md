@@ -1,3 +1,18 @@
+# November 29 input-policy audit and source probe
+
+A [fixed synthetic input-policy audit](results/qwen-input-policy-probe-v1/summary.md)
+identified that historical Qwen caches bypassed the pinned tokenizer default terminal
+marker. The encoder now supports an explicit corrected policy and separate cache;
+[the protocol](docs/FED_QWEN_INPUT_POLICY.md) is frozen. Historical metrics are
+preserved and qualified as custom-protocol results. Corrected market encoding,
+price training and independent confirmation remain pending. A small 2025 SPY trade
+extract verifies actual source access, but retrospective correction flags prevent
+claiming point-in-time reconstruction; the manual quote probe was incomplete. Further manual exports are paused;
+existing-data diagnostics and fixed experiment preparation take priority.
+No licensed extract or new confirmation labels are published. The [development
+narrative](report/final/research-reset-draft.md) remains a draft with unresolved
+primary hypothesis, not a final result.
+
 # November28 event precision and confirmation-source review completed
 
 The [train-only precision analysis](results/fed-event-precision-v1/summary.md)

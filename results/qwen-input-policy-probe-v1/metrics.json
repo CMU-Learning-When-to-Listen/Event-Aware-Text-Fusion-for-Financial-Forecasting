@@ -1,0 +1,79 @@
+{
+  "legacy": {
+    "C": {
+      "direction_accuracy": 1.0,
+      "direction_constant_baseline_accuracy": 0.5,
+      "magnitude_constant_50_mae_bp": 16.666666666666668,
+      "magnitude_mae_bp": 11.218363761901855,
+      "n": 6
+    },
+    "D": {
+      "direction_accuracy": 1.0,
+      "direction_constant_baseline_accuracy": 0.5,
+      "magnitude_constant_50_mae_bp": 16.666666666666668,
+      "magnitude_mae_bp": 6.876102924346924,
+      "n": 6
+    },
+    "fit": {
+      "direction_accuracy": 1.0,
+      "direction_constant_baseline_accuracy": 0.5,
+      "magnitude_constant_50_mae_bp": 16.666666666666668,
+      "magnitude_mae_bp": 0.7687190175056458,
+      "n": 12
+    }
+  },
+  "legacy_distance_summary": {
+    "direction_pairs": {
+      "count": 12,
+      "mean_cosine_distance": 0.11284381151199341,
+      "mean_euclidean": 0.4532961795727412
+    },
+    "magnitude_pairs": {
+      "count": 24,
+      "mean_cosine_distance": 0.012394361197948456,
+      "mean_euclidean": 0.1514566377736628
+    }
+  },
+  "paired_vector_change": {
+    "count": 24,
+    "max_euclidean": 0.5629022121429443,
+    "mean_cosine_distance": 0.14000211656093597,
+    "mean_euclidean": 0.5288622975349426,
+    "min_euclidean": 0.4986678659915924
+  },
+  "special_distance_summary": {
+    "direction_pairs": {
+      "count": 12,
+      "mean_cosine_distance": 0.13441647589206696,
+      "mean_euclidean": 0.5098721633354822
+    },
+    "magnitude_pairs": {
+      "count": 24,
+      "mean_cosine_distance": 0.027827739715576172,
+      "mean_euclidean": 0.23123342109223208
+    }
+  },
+  "special_tokens": {
+    "C": {
+      "direction_accuracy": 1.0,
+      "direction_constant_baseline_accuracy": 0.5,
+      "magnitude_constant_50_mae_bp": 16.666666666666668,
+      "magnitude_mae_bp": 6.848489284515381,
+      "n": 6
+    },
+    "D": {
+      "direction_accuracy": 1.0,
+      "direction_constant_baseline_accuracy": 0.5,
+      "magnitude_constant_50_mae_bp": 16.666666666666668,
+      "magnitude_mae_bp": 5.350502014160156,
+      "n": 6
+    },
+    "fit": {
+      "direction_accuracy": 1.0,
+      "direction_constant_baseline_accuracy": 0.5,
+      "magnitude_constant_50_mae_bp": 16.666666666666668,
+      "magnitude_mae_bp": 0.7259594798088074,
+      "n": 12
+    }
+  }
+}

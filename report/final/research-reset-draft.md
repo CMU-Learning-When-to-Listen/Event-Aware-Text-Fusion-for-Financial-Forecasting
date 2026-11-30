@@ -1,0 +1,54 @@
+# Research reset: testing incremental language information in intraday returns
+
+**DRAFT — development-only evidence. The main hypothesis is unestablished; GPU optimization and independent confirmation are pending.** This is a research narrative for review, not a final paper or a new certified benchmark.
+
+## Question and falsifiable explanation
+
+Can release-available Federal Reserve text improve short-horizon signed SPX return forecasts beyond price history and known event metadata? A testable explanation for weak apparent text effects is that information-clock errors, limited event supervision, or the training recipe prevent a reader from extracting incremental information. This explanation predicts that, after fixing the clock and holding the price reference and evaluation cohort fixed, an adequately trained text reader will outperform its metadata and price counterparts and respond to a past-only language intervention. Failure under a sufficiently powered, frozen protocol would count against that explanation for the tested setting; a single failed adapter does not settle it. The contribution sought is a controlled evaluation of this question, not a claim of state-of-the-art performance.
+
+## Information clock, sample and recipe
+
+The timestamp-only [clock audit](../../results/research-reset-audit-v1/clock-audit.json) found 3,583 calendar-illegal retained bars and 172 expected legal bars missing in the older grid (`retained_illegal_bar_count`, `session_gaps.calendar_expected_legal_bars_missing`). The five-minute bar-start convention is inferred, not vendor-confirmed. The strict-calendar cohorts reject illegal or discontinuous support and preserve actual time offsets across sessions. `SPX-PX6-CAL-GRID5-DEC-v1` observes 35 bars through the decision Close; `SPX-PX6-CAL-GRID5-EMB-v1` ends its history one bar earlier, with matched anchors and targets. Both predict six subsequent cumulative log returns in basis points. Thus a clock comparison is meaningful within the matched design; older CNN or Fed price histories are not interchangeable with these inputs.
+
+For `FED-PX6TX-ALL-CAL-REL5-EMB-v1`, direct references use 171 training and 149 validation documents, but only 165 and 125 distinct dates respectively. Text coverage varies considerably, and the earlier 2,048-token encoded-length cap was reached by 62 training and 70 validation documents; reaching the cap does not prove truncation. See [text coverage](../../results/research-reset-audit-v1/text-coverage.json), `splits` and `previous_encoder_cap`. Release timing and encoder vintage remain limitations. The direct Ridge fits use squared-error training and strong regularization selected at the upper grid boundary, while evaluation uses MAE; that recipe is a limited reference rather than an exhaustive test of language representations.
+
+## Controlled diagnostics
+
+The paired clock experiment trains `none+Transformer128x4~none~none` with identical anchors, targets and support masks. Fit/select/score contain 144,244/36,032/24,855 windows; the score era, 2018–May 2019, was previously used in project development. Mean six-horizon MAE is window-weighted, in bp. Paired gains below equal reference MAE minus DEC MAE; positive favors DEC.
+
+| Comparison on matched score windows | Mean MAE or paired gain (bp) |
+|---|---:|
+| DEC | 10.435477 |
+| EMB | 10.435110 |
+| DEC gain over EMB; 10-date-block 95% interval | −0.000367 [−0.011832, 0.010980] |
+| DEC gain over fit-only `TrainMedian`; same interval | 0.004312 [−0.009158, 0.018350] |
+
+Source: [clock metrics](../../results/calendar-clock-pair-v1/metrics.json), `score`, `baselines`, `comparisons` and `fold_counts`. The clock difference and the comparison with `TrainMedian` are unresolved. A separate [expanding chronology](../../results/calendar-price-expanding-v1/metrics.json), `outer_folds`, finds `none+Ridge~none~none` behind `TrainMedian` in all three periods; fixed augmented-feature `none+GBDT~none~none` is behind in 2014–15 and unresolved in the next two periods. The last period reuses saved forecasts. These development comparisons do not establish a stable price advantage or prove its absence.
+
+For the Fed references below, all rows use the same 149 validation documents and 20/30-minute mean return MAE in bp. All nonconstant rows include metadata and availability; the text rows also include price summaries.
+
+| Fixed reference | Mean MAE (bp) |
+|---|---:|
+| `TrainMedian` | 18.302051 |
+| `none+PriceFeatures~none~Ridge` | 18.338819 |
+| `Qwen3-Embedding-0.6B(frozen)+PriceFeatures~TokenWeightedPool~Ridge` | 18.457273 |
+| `Qwen3-Embedding-0.6B(frozen)+PriceFeatures~PastChangePool~Ridge` | 18.266538 |
+
+Source: [Fed reference metrics](../../results/fed-price-text-references-v1/metrics.json), `validation` and `paired_gain`. These text references use the historical `raw-content-v1` input policy, which bypasses the pinned tokenizer's default terminal marker. They test that custom encoding protocol rather than a faithful model-default Qwen reference. The [corrected input protocol](../../docs/FED_QWEN_INPUT_POLICY.md) appends the verified marker to each chunk and prefix; corrected market embeddings and paired forecasts are still pending. A small synthetic content probe cannot establish a market benefit from this correction.
+
+Under the historical policy, the past-change gain over price plus metadata is 0.072281 bp, with 10-date-block 95% interval [−0.061149, 0.210708]; the full-text contrast is also unresolved. Past-change availability is masked where no strictly earlier same-kind document exists. The donor intervention uses the same fitted full-text head and strictly earlier same-kind donors, so it is a useful sensitivity check, not causal proof. Intervals are exploratory and unadjusted for project-wide selection.
+
+The [joint reader pilot](../../results/fed-joint-reader-pilot-v1/metrics.json), `selected_updates`, selected zero updates for all five residual reader arms after chronological development selection. Their identical validation forecasts and language-intervention predictions follow algebraically from zero residuals; they cannot measure whether text carries information. Fitting error fell in some arms while development error worsened, leaving sample size, temporal shift, optimization and representation suitability unresolved.
+
+Separately, on the same strict-calendar price development score period, fixed quantile `none+GBDT~none~none` improves mean .1/.5/.9 pinball loss over `PastRMSQuantiles` by 0.050222 bp (10-date-block interval [0.034988, 0.067187]); see [risk metrics](../../results/calendar-risk-quantiles-v1/metrics.json), `paired_score_raw_pinball`. This price-only distributional diagnostic is not signed-return MAE or evidence for text value.
+
+## Evidence, scope and confirmation
+
+| Claim | Evidence | Scope / remaining gap |
+|---|---|---|
+| Latest-bar clock advantage is unresolved | Matched clock comparison above | One training run per arm; exposed development era; bar convention inferred. |
+| Incremental language MAE benefit is unestablished | Matched Fed Ridge contrasts; zero-update reader pilot | Limited event sample and recipes; no selected nonzero reader tested independently. |
+| Reserved Fed period is not an independent price holdout | [Exposure audit](../../results/research-reset-audit-v1/holdout-exposure.json), `exact_timestamp_support_audit` | 166 of 172 reserved documents reuse at least one direct Close-label bar in previously scored C1 price support; four metadata-nonoverlap candidates are not a powered confirmation set. |
+| Optimized joint forecasting remains open | [Pilot protocol](../../docs/FED_JOINT_READER_PILOT.md) and metrics | Prepared dense-price GPU optimization has not been run for this confirmation; independent evaluation remains pending. |
+
+Next, verify the supplier's bar semantics and obtain release-time-certified, sufficiently numerous event texts and expectation information. Freeze a prospective chronology and full-support exclusion against prior scored campaigns; specify sample size, primary signed-return MAE contrast, checkpoint selection and date-block uncertainty before labels are accessed. When GPU resources return, complete the prepared dense-price optimization and corrected text encoding, then compare matched price/metadata and text readers with identical inputs, selection and evaluation, including past-only interventions. Preserve pinball as a separately declared secondary question. Independent confirmation requires a justified new cohort and exposure audit, not reuse of the reserved 172 as an untouched test.

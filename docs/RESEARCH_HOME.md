@@ -4,6 +4,17 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
+The [November 29 input-policy audit](../results/qwen-input-policy-probe-v1/summary.md)
+qualifies historical Qwen results as custom no-special-token encoding. The corrected
+cache protocol is frozen; no corrected market result is available. A real 2025 SPY
+trade sample verifies source access, but retrospective correction flags limit its
+point-in-time use. The manual quote export was incomplete. Further manual exports
+are paused to prioritize existing-data diagnostics, corrected-cache preparation,
+and finite price optimization when compute returns. Independent confirmation
+remains required after a candidate passes development gates. The [saved-prediction
+influence diagnostic](../results/fed-development-influence-v1/summary.md) finds
+heterogeneous year/type effects; it does not justify selecting a favorable subset.
+
 The [November 27 research reset plan](NEXT_PHASE_PLAN.md) is the current priority:
 diagnose the information clock, trainability, objective, effective event coverage and text conditioning
 before expanding architecture search. It records 33 tasks, decision gates, two-GPU authorization,
