@@ -55,7 +55,7 @@ def load_rows(folder, split):
     return rows
 
 
-def main():
+def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     for name in ('model-dir', 'text-dir', 'out'):
         p.add_argument('--' + name, required=True, type=Path)
@@ -65,7 +65,20 @@ def main():
     p.add_argument('--batch-size', type=int, default=8)
     p.add_argument('--input-policy', choices=POLICIES, default=RAW,
                    help='raw-content-v1 preserves historical inputs; explicitly choose model-default-v2 for tokenizer framing')
-    a = p.parse_args()
+    p.add_argument('--splits', nargs='+', choices=('train', 'val'), default=['train', 'val'],
+                   help='Splits to encode; defaults to train and val. Test is never allowed.')
+    a = p.parse_args(argv)
+    if len(set(a.splits)) != len(a.splits):
+        p.error('Each split may be selected only once')
+    return a
+
+
+def load_selected_rows(folder, splits):
+    return {split: load_rows(folder, split) for split in splits}
+
+
+def main(argv=None):
+    a = parse_args(argv)
     if not re.fullmatch(r'[0-9a-f]{40}', a.model_revision):
         raise ValueError('Use an exact 40-character model revision SHA')
     if a.out.exists():
@@ -74,8 +87,8 @@ def main():
         raise ValueError('Chunk and batch sizes must be positive')
     if not a.model_dir.is_dir():
         raise ValueError('Model directory must exist locally')
-    # Validate both permitted splits before loading weights; never enumerate/open test.
-    rows = {s: load_rows(a.text_dir, s) for s in ('train', 'val')}
+    # Validate only selected splits before loading weights; never enumerate/open test.
+    rows = load_selected_rows(a.text_dir, a.splits)
     import numpy as np
     import torch
     from transformers import AutoModel, AutoTokenizer
@@ -95,7 +108,7 @@ def main():
     report = {'model_id': 'Qwen/Qwen3-Embedding-0.6B', 'model_revision': a.model_revision,
               'code_commit': a.code_commit, 'script_sha256': sha(Path(__file__)),
               'revision_provenance': 'Caller-supplied fixed local revision; file hashes identify actual local artifacts. No remote revision lookup performed.',
-              'model_source_file_sha256': model_files, 'source_jsonl_sha256': EXPECTED,
+              'model_source_file_sha256': model_files, 'source_jsonl_sha256': {s: EXPECTED[s] for s in a.splits},
               'chunk_tokens': a.chunk_tokens, 'batch_size': a.batch_size, 'dtype': 'bfloat16',
               'input_policy': a.input_policy, 'terminal_token_id': terminal_id,
               'input_policy_helper_sha256': sha(Path(__file__).with_name('qwen_input_policy.py')),
@@ -118,7 +131,7 @@ def main():
                 outputs.append(vectors.cpu().numpy())
         return np.concatenate(outputs)
 
-    for split in ('train', 'val'):
+    for split in a.splits:
         token_lists = [tokenizer(r['model_text'], add_special_tokens=False, truncation=False)['input_ids'] for r in rows[split]]
         sequences, offsets, counts = [], [0], []
         for tokens in token_lists:
@@ -153,7 +166,7 @@ def main():
             'first2048_model_input_tokens_sum': sum(map(len, first_inputs)),
             'tokens_lost': 0, 'nonfinite_values': 0}
     (a.out / 'aggregate.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
-    print('Encoded train/val only; aggregate.json and private NPZ files saved.')
+    print('Encoded ' + '/'.join(a.splits) + ' only; aggregate.json and private NPZ files saved.')
 
 
 if __name__ == '__main__':

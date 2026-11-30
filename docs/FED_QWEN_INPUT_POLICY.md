@@ -11,3 +11,27 @@ For each document, tokenize without special tokens or truncation. Split the comp
 Keep the same frozen source JSONL, event membership, release-time text cutoff, price inputs, labels, splits, and preprocessing for comparisons. Use only predeclared chronological training partitions to select representation, hyperparameters, and stopping; do not use historical validation results to choose the corrected configuration. Preserve the held-out test unopened until the separate evaluation protocol permits it. Evaluate the frozen corrected cache against the historical cache on exactly matched inputs and rows, using identical train-only selection and all other settings fixed. Report the input policy and both cache hashes with every comparison, and distinguish this paired framing comparison from changes to chunking, content, or forecasting architecture. The source hashes, exclusions, and split sizes enforced by the encoder remain authoritative for this cache; verify they match the chosen cohort and cutoff before use.
 
 The 24-sentence synthetic diagnostic establishes neither market prediction gain nor selection of a forecasting architecture. It is a tokenizer and content diagnostic only. Publication-time limitations of the source texts remain unchanged.
+
+## Train-only encoding option
+
+The encoder defaults to `train val`, as before. `--splits train` validates and
+encodes only the frozen training JSONL; it does not open validation or test JSONLs.
+The output aggregate records hashes only for selected splits. The CUDA and BF16
+requirements are unchanged. After verifying the pinned local model-file hashes and
+preparing the one-GPU environment, a future train-only invocation is:
+
+```sh
+python scripts/encode_fed_qwen_chunks.py \
+  --model-dir "$QWEN_MODEL_DIR" \
+  --text-dir "$FROZEN_TEXT_DIR" \
+  --out "$NEW_PRIVATE_OUTPUT_DIR" \
+  --model-revision 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3 \
+  --code-commit "$CODE_COMMIT" \
+  --input-policy model-default-v2 --splits train
+```
+
+Run from the repository root with an exact 40-character code commit, the frozen
+training file in `FROZEN_TEXT_DIR`, and an output path that does not exist. This
+option does not itself authorize execution, validate model provenance, or provide
+CPU/MPS support. The cache is training-only and cannot stand in for a completed
+train/validation cache.
