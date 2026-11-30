@@ -1,0 +1,27 @@
+{
+  "id": "calendar-optimization-fresh-v1",
+  "title": "Fresh-input fixed optimization comparison",
+  "owner": "Nicole",
+  "kind": "Experiment",
+  "status": "planned",
+  "question": "Can a bounded optimization recipe improve temporal price MAE beyond the matched fresh reference and fixed train median?",
+  "configuration": "Seven fixed candidates, including a newly trained reference, share a pinned fit/select input cache for SPX-PX6-CAL-GRID5-DEC-v1. Architecture none+Transformer128x4~none~none; fit through 2015 and select 2016\u201317; unchanged per-arm optimization budget.",
+  "finding": "CPU cache and entrypoint preflight prepared; no candidate training or development scoring performed. Pending GPU availability and execution-platform preflight.",
+  "limitations": "Planned work is not an experiment result. Historical reference checkpoint is not reused. The 2018\u2013May 2019 score period was previously inspected and is not independent confirmation; no original validation or final test scored.",
+  "figure": null,
+  "evidence": [
+    {
+      "label": "Fresh-input successor protocol",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/calendar-optimization-v1/README.md#fresh-input-successor-cpu-checked-gpu-execution-pending"
+    },
+    {
+      "label": "Fresh cache runner",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_calendar_optimization_fresh.py"
+    }
+  ],
+  "related": [
+    "calendar-optimization-v1",
+    "calendar-clock-pair-v1"
+  ],
+  "updated_at": "2026-11-30T02:55:18+00:00"
+}

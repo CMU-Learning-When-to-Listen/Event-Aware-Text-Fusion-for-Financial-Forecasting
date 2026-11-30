@@ -151,6 +151,23 @@ incomplete manifest are preparation, not a new forecasting experiment. The
 [full-session quote protocol](docs/TAQ_FULL_SESSION_QUALITY_PROTOCOL.md) extends
 source quality checking; no confirmation score has been read.
 
+## Full-session quote quality and fresh optimization preparation — November29
+
+Nicole's `taq-full-session-quality-v1` extends the fixed source probe to one
+complete SPY session. Streaming checks cover26,336,828 messages; Arca has78/79
+available five-minute boundaries and37/38 complete endpoint windows. Independent
+vectorized recomputation agrees. This is source quality, not NBBO, cash-SPX
+equivalence, event coverage or a forecasting result.
+[Result](results/taq-full-session-quality-v1/summary.md),
+[protocol](docs/TAQ_FULL_SESSION_QUALITY_PROTOCOL.md).
+
+`calendar-optimization-fresh-v1` is planned, not trained. It retains the fixed
+seven-recipe budget, but uses one immutable fit/select cache and a newly trained
+reference in every comparison. Historical fit byte identity remains unresolved;
+the old checkpoint is not silently reused. CPU preparation,15 focused checks
+and an actual audit-only entry point pass. GPU/runtime preflight is pending.
+[Protocol](experiments/calendar-optimization-v1/README.md#fresh-input-successor-cpu-checked-gpu-execution-pending).
+
 ## Entry template for future work
 
 Copy this block into a focused result note linked from the index:

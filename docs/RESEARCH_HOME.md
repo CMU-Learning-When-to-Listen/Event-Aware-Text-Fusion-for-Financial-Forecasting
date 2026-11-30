@@ -8,7 +8,9 @@ The current non-GPU work includes [text content/version evidence](../results/fed
 an executable [confirmation metadata gate](CONFIRMATION_EVALUATION_RULES.md), and
 [generated writing tables](../report/final/evidence-table.md). The confirmation
 template correctly fails readiness: no final candidate or independent cohort is
-frozen. The full-session SPY source probe is submitted for quality checks only.
+frozen. The [full-session SPY source probe](../results/taq-full-session-quality-v1/summary.md)
+completed its quality checks only. A [fresh fixed-input optimization path](../experiments/calendar-optimization-v1/README.md#fresh-input-successor-cpu-checked-gpu-execution-pending)
+is CPU-checked and awaits execution-platform/GPU checks; it trains a new matched reference.
 Two pending aggregate Drive backups were verified complete through the school
 account's upload UI; this is not a full model/prediction backup.
 

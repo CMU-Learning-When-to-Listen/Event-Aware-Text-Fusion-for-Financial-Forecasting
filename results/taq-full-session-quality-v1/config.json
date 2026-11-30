@@ -1,0 +1,15 @@
+{
+  "role": "source_quality_development_only",
+  "instrument": "SPY",
+  "date": "2025-01-02",
+  "timezone": "America/New_York",
+  "start": "09:30:00",
+  "end": "16:00:00",
+  "endpoint_interval_seconds": 300,
+  "past_intervals": 35,
+  "future_endpoints": 6,
+  "chunk_rows": 10000,
+  "max_age_sensitivity_seconds": 60,
+  "quote_reference": "single_exchange_Arca_P",
+  "protocol": "docs/TAQ_FULL_SESSION_QUALITY_PROTOCOL.md"
+}
