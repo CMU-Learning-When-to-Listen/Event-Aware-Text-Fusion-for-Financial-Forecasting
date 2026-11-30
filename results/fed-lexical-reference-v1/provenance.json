@@ -1,0 +1,126 @@
+{
+  "cohort_id": "FED-PX6TX-ALL-CAL-REL5-EMB-v1",
+  "documents": 171,
+  "folds": {
+    "date_blocks": [
+      [
+        "2008-01-30",
+        "2013-01-30",
+        42
+      ],
+      [
+        "2013-03-20",
+        "2016-11-02",
+        41
+      ],
+      [
+        "2016-12-14",
+        "2018-05-23",
+        41
+      ],
+      [
+        "2018-06-13",
+        "2019-05-20",
+        41
+      ]
+    ],
+    "folds": [
+      {
+        "fold": 1,
+        "fit_docs_before_purge": 42,
+        "fit_docs": 42,
+        "development_docs": 42,
+        "purged_event_ids": [],
+        "fit_last_date": "2013-01-30",
+        "development_first_date": "2013-03-20",
+        "development_last_date": "2016-11-02",
+        "fit_instants": 42,
+        "development_instants": 41,
+        "cross_fold_shared_bars": 0
+      },
+      {
+        "fold": 2,
+        "fit_docs_before_purge": 84,
+        "fit_docs": 84,
+        "development_docs": 45,
+        "purged_event_ids": [],
+        "fit_last_date": "2016-11-02",
+        "development_first_date": "2016-12-14",
+        "development_last_date": "2018-05-23",
+        "fit_instants": 83,
+        "development_instants": 42,
+        "cross_fold_shared_bars": 0
+      },
+      {
+        "fold": 3,
+        "fit_docs_before_purge": 129,
+        "fit_docs": 129,
+        "development_docs": 42,
+        "purged_event_ids": [],
+        "fit_last_date": "2018-05-23",
+        "development_first_date": "2018-06-13",
+        "development_last_date": "2019-05-20",
+        "fit_instants": 125,
+        "development_instants": 42,
+        "cross_fold_shared_bars": 0
+      }
+    ]
+  },
+  "qwen_input_policy": "raw-content-v1 (historical cache)",
+  "input_sha256": {
+    "price_audit": "9a0f2a853523c3494b13f3daacb5f8d9c4761bd1c2a13329947373c8adaf8d20",
+    "qwen_aggregate": "e5a12e1dea066f86db507c936b9bdea489cf64223f2e4865e786c9684de61896",
+    "train_jsonl": "7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc5760",
+    "price_train": "30d50d2b954bcec22ef58324c353c1753a2dadb807cde1c77e0cb6a0981dd00d",
+    "qwen_train": "58efc8a8667e82f92c721c0ffc307cd8bb4d129136046185cf5d3d709f1cc0c6"
+  },
+  "source_sha256": {
+    "scripts/fed_reference_training.py": "ee5c5abd3592ac6057dbb303e5b53800db8bd3aeaa23327d7e3771ea8daff711",
+    "scripts/run_fed_price_text_references.py": "94fd06b2fe3bf76347f9616c7ff047d2a4994649e9f9fe01df9e65caae26378f",
+    "scripts/run_fed_text_information.py": "d8c9827f99af715b99ce79251adb41f911e58c75f0260167d533662b26816378",
+    "scripts/audit_fed_text_semantics.py": "0d4878e4b8b0815631a80f550dcff3dcd24299983d2e3eda82712649b0836970",
+    "scripts/encode_fed_qwen_chunks.py": "ffddc5dbd268723c2a2aa130744c4a06e0d0ead78afbd01b368addd94c6d2047"
+  },
+  "target_sha256": "4bbab3b0f564f903687e3eede285d09f9037c5671dfc249ec4dbb2df0467f0b3",
+  "novelty_with_previous": 112,
+  "validation_opened": false,
+  "test_opened": false,
+  "protocol_sha256": "f6b72f4281b4bfc61534bf33262e8526ff8e1d02c8973a8746d453b53cd82ab9",
+  "train_reference_sha256": "4ba29c4ffe0faa16ec6d3cc278fbbcb118b02e67a9b7d831fac24f37cd7e8fa6",
+  "frozen_protocol_sha256": "f6b72f4281b4bfc61534bf33262e8526ff8e1d02c8973a8746d453b53cd82ab9",
+  "historical_public_metrics_scope_note": "Prior manual inspection displayed previously public validation summary from the public combined metrics file; no validation examples, labels or predictions were accessed. This run used a train-only reference extract. The helper parsed mixed-split cache metadata files to obtain train hashes and cohort ID; no validation split NPZ or JSONL was opened.",
+  "runtime_versions": {
+    "python": "3.11.11",
+    "numpy": "1.24.3",
+    "scipy": "1.15.3",
+    "scikit_learn": "1.8.0"
+  },
+  "parity": "TrainMedian and PriceMetadata all folds and horizons and pooled: passed absolute tolerance 1e-9 bp; fold/purge audit exact",
+  "source_commit": "Not asserted; exact execution source hashes in source_sha256.",
+  "independent_recomputation": {
+    "metrics_identical_excluding_runtime": true,
+    "first_runtime_seconds": 2.056305667036213,
+    "recompute_runtime_seconds": 4.240755666047335,
+    "first_protocol_sha256": "f6b72f4281b4bfc61534bf33262e8526ff8e1d02c8973a8746d453b53cd82ab9",
+    "recompute_protocol_sha256": "918d06d7f79f8f274e4e161f971cfdb11ef84ea8a90f4ec27f819e6ae5d7aa85",
+    "source_difference": "Only one trailing blank line removed from scripts/fed_reference_training.py; appending one newline reproduces original SHA256.",
+    "first_source_sha256": {
+      "scripts/fed_reference_training.py": "ee5c5abd3592ac6057dbb303e5b53800db8bd3aeaa23327d7e3771ea8daff711",
+      "scripts/run_fed_price_text_references.py": "94fd06b2fe3bf76347f9616c7ff047d2a4994649e9f9fe01df9e65caae26378f",
+      "scripts/run_fed_text_information.py": "d8c9827f99af715b99ce79251adb41f911e58c75f0260167d533662b26816378",
+      "scripts/audit_fed_text_semantics.py": "0d4878e4b8b0815631a80f550dcff3dcd24299983d2e3eda82712649b0836970",
+      "scripts/encode_fed_qwen_chunks.py": "ffddc5dbd268723c2a2aa130744c4a06e0d0ead78afbd01b368addd94c6d2047"
+    },
+    "recompute_source_sha256": {
+      "scripts/fed_reference_training.py": "7b908a5c44d521b3b220ea1ed4fc462b4632ee4cafab9dec4a0b707364da171a",
+      "scripts/run_fed_price_text_references.py": "94fd06b2fe3bf76347f9616c7ff047d2a4994649e9f9fe01df9e65caae26378f",
+      "scripts/run_fed_text_information.py": "d8c9827f99af715b99ce79251adb41f911e58c75f0260167d533662b26816378",
+      "scripts/audit_fed_text_semantics.py": "0d4878e4b8b0815631a80f550dcff3dcd24299983d2e3eda82712649b0836970",
+      "scripts/encode_fed_qwen_chunks.py": "ffddc5dbd268723c2a2aa130744c4a06e0d0ead78afbd01b368addd94c6d2047"
+    },
+    "recompute_commit": "4c7e2548ec713ef89f6b8d3d0eb6cc62c70030d9",
+    "first_commit": "not asserted",
+    "method": "all metrics JSON values compared exactly after removing runtime_seconds"
+  },
+  "source_commit_scope": "Repository HEAD at recomputation; the shared helper was committed there. The lexical runner itself was uncommitted and is identified by its exact execution SHA-256, included in this integration."
+}

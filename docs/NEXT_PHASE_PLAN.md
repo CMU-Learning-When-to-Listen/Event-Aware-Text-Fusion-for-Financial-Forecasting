@@ -1,11 +1,40 @@
 # Current priority: diagnose and rebuild the forecasting experiment
 
-Updated November 28, 2026. This section supersedes the older next-step list below.
+Updated November 29, 2026. This section supersedes the older next-step list below.
 Owner: Nicole's research agent. Status: **diagnosis advanced; primary research success unestablished**.
 The user authorizes autonomous follow-up experiments and **two concurrent single-GPU jobs** on
 Nicole's personal GPU resource. The earlier one-GPU restriction is superseded.
 Use bounded batches with decisions between them, without asking the user to specify each experiment.
 GPU availability does not remove the need to control model-call/token cost.
+
+## November29: execute high-value CPU work before the next GPU campaign
+
+GPU unavailability blocks the next dense-price fit and full corrected embedding cache,
+not the research workflow. Further manual WRDS exports are paused: existing data suffice
+for the next development diagnostics, and new confirmation data are a later dependency.
+No user page action is required. Independent confirmation remains mandatory for a
+confirmed predictive claim.
+
+Immediate work (the bounded MAE and lexical CPU references are now completed):
+1. Audit and repair optimization candidate identity, shared fit/select support, settings,
+   checkpoint fingerprints and score-once recovery before any score prices are loaded.
+2. Test a convex, MAE-aligned text/price readout on CPU. Freeze the protocol and solver
+   checks before real fitting; use the same purged chronological training folds, fit-only
+   preprocessing and declared regularization grid. Verify optimization with primal/dual
+   evidence. Historical Qwen caches remain explicitly `raw-content-v1`; this diagnostic
+   cannot stand in for a corrected-cache or independent market result.
+3. Finish the final-refit and evaluation contract. The inherited price checkpoint is a
+   deliberately early frozen diagnostic. A final fit on all permitted training dates must
+   follow locking price/head selection, never precede selection on a later subperiod.
+4. Execute the prepared GPU recipes and corrected text cache only after resource recovery;
+   then run the matched evaluation fixed by the contract. Do not add depth/head sweeps.
+
+The [input-policy audit](../results/qwen-input-policy-probe-v1/summary.md) found that the
+old cache bypassed the pinned tokenizer default marker. D02 is therefore **PARTIAL** until
+model-default encoding and its accounting are verified on the real corpus. Existing numeric
+results remain valid for the historical custom protocol. The task ledger is now11 bounded
+acceptances complete,15 partial and7 unexecuted; counts are not a success percentage.
+Routine agent work uses GPT-6.1-Terra under the latest token-budget preference.
 
 ## November28 outcome review and current decisions
 
@@ -14,7 +43,7 @@ prediction has been established.** Repairs and functioning code are supporting p
 not completion of that goal. The current work is late diagnosis and experiment redesign;
 the decisive price/text comparison and independent confirmation remain open.
 
-The33 tasks now have12 bounded acceptances completed,14 partly completed and7 not yet
+The33 tasks now have11 bounded acceptances completed,15 partly completed and7 not yet
 executed. This is a checklist count, not36% research success or an estimate of time left.
 Partial tasks retain their missing acceptance criteria. E03/E05/F03 are conditional;
 executing them just to check a box would violate the decision gates.
@@ -193,7 +222,7 @@ independent text test; consider richer covariates or asset coverage rather than 
 | ID | Task | Acceptance / next decision |
 |---|---|---|
 | D01 PARTIAL | Audit document type, release/availability time, exact version, boilerplate, duplicates and omitted sections for all current train/validation texts. | Reuse existing timing evidence; inspect unresolved rows rather than redoing the entire archive. Separate speeches, statements, minutes and administrative releases. |
-| D02 DONE | Compare full-document paragraph encoding with existing 2,048-token head truncation using a pinned Qwen3-Embedding-0.6B encoder. | Preserve paragraph order, masks, timestamps and token accounting; no unreported tail loss. Use official embedding pooling, cache once per content/model hash. |
+| D02 PARTIAL | Compare full-document paragraph encoding with existing 2,048-token head truncation using a pinned Qwen3-Embedding-0.6B encoder. | Preserve paragraph order, masks, timestamps and token accounting; no unreported tail loss. Use official embedding pooling, cache once per content/model hash. The historical cache omits model-default input framing; corrected real-corpus encoding remains pending. |
 | D03 PARTIAL | Build a low-capacity TF-IDF reference and probes for known document categories, numbers and policy-language changes. | Demonstrate that representations retain relevant distinctions; semantic probe success does not establish return predictability. Training vocabulary and projections are fold-local. |
 | D04 DONE | Construct changes relative to previous same-kind releases using only previously public documents; separate repeated language from new content. | Call these textual changes/novelty, not measured monetary surprise unless expectations are observed. No future-document retrieval. |
 | D05 DONE | Compare text-only, metadata-only and price+metadata predictions on identical events. | Bounded [text-only/metadata](../results/fed-text-information-v1/summary.md), [price+metadata/text-change](../results/fed-price-text-references-v1/summary.md) and [reader](../results/fed-joint-reader-pilot-v1/summary.md) references completed on the same171/149 documents and unchanged20/30minute labels. No resolved text benefit; this does not clear the final E-stage gate. |

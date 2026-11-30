@@ -1,5 +1,8 @@
 # Project instructions for coding agents
 
+Use English for commit messages. Push meaningful progress to the project GitHub;
+record negative findings with their evidence and limitations.
+
 When starting, resuming, or wrapping up a GS-Fuse session, use the shared
 [gs-fuse-continuity](.agents/skills/gs-fuse-continuity/SKILL.md) skill. It is
 available to contributors working from this repository. If your client does

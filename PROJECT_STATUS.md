@@ -1,3 +1,20 @@
+# November29 CPU reference diagnostics completed
+
+Two completed training-only diagnostics now complement the GPU-dependent work:
+[lexical Ridge](results/fed-lexical-reference-v1/summary.md) and
+[certified MAE+L2 linear readouts](results/fed-convex-mae-reference-v1/summary.md).
+Neither improves the fixed matched price/metadata reference on the same folds used
+for selection. All72 MAE+L2 solves pass independent primal-dual checks. These are
+reused development comparisons, not independent predictive claims. Historical Qwen
+framing remains raw-content-v1. No raw validation/test NPZ or JSONL was opened.
+Original training text was recovered byte-exactly from the existing private archive.
+Optimization scoring now validates candidate identity/configuration/checkpoints and
+has a campaign-local once-only guard. Actual CPU preflight reveals historical
+numeric-target fingerprints differ at the last bits; select equivalence is measured,
+fit-array equivalence is not certified, and strict gating remains. No GPU jobs ran.
+D02 is downgraded to partial until corrected real-corpus encoding is verified:
+11 bounded acceptances complete,15 partial and7 unexecuted, not a success percentage.
+
 # November 29 input-policy audit and source probe
 
 A [fixed synthetic input-policy audit](results/qwen-input-policy-probe-v1/summary.md)
