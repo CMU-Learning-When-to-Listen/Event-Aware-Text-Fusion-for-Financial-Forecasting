@@ -74,11 +74,11 @@ def run_probe(model, tokenizer, train, test, seed, device):
     return clf.predict(scaler.transform(test_features)), {"selected_C": best[1], "dev_macro_f1": float(best[0])}
 
 
-def run_lora(base, tokenizer, train, test, seed, device, rank, epochs, lr, batch):
+def run_lora(base, tokenizer, train, test, seed, device, rank, epochs, lr, batch, targets=("q_proj", "v_proj")):
     from peft import LoraConfig, get_peft_model
     torch.manual_seed(seed)
     model = get_peft_model(base, LoraConfig(r=rank, lora_alpha=2 * rank, lora_dropout=0.05,
-                                            target_modules=["q_proj", "v_proj"]))
+                                            target_modules=list(targets)))
     head = torch.nn.Linear(base.config.hidden_size, 3).to(device)
     params = [{"params": [p for p in model.parameters() if p.requires_grad], "lr": lr},
               {"params": head.parameters(), "lr": 1e-3}]
