@@ -1,0 +1,25 @@
+{
+  "run_id": "calendar-multiscale-reference-v1",
+  "owner": "Nicole",
+  "source_sha256": {
+    "scripts/run_calendar_multiscale_reference.py": "430480d19798606cbb6d7a4492fdf1dd38920be85a1ca4129ba04f8f3d276940",
+    "scripts/run_calendar_expanding_price.py": "9b9286d6685ba618ed44c245e51ff7a92028f05d023c5e428a4f99edd9005661",
+    "scripts/run_calendar_price_features.py": "5ee3620c7f54f4e4c1eae5da0291de6763cf433730f729d86c3bba7f7c233aa4",
+    "scripts/run_calendar_price_baselines.py": "c20a3c7fae4e11730358da260033183385f4942e4feb071e5cde22a06a17fe43",
+    "data/decision_price_endpoints.py": "8952c2d4d6a0ca73a586fb6cd0941c3ba800470de15883cddb1f2714a641da73",
+    "data/dense_price_endpoints.py": "520d89476efcac457cf3c87716e76b67c44b30b55c2218497fbbdea5073a2842"
+  },
+  "price_sha256": "6a873b1d72d27f9188c6bf12acb756775916be8ed9ff42d9e9dd98028f68de2a",
+  "protocol_sha256": "a5fcfe233e557acdbac65e1d35a91d18a53ad87b63af8be213ec7981246b2af9",
+  "runtime_seconds": 14.80080795288086,
+  "execution": "four thread cap; private namespace stub for unrelated model package initialization",
+  "verification": "two synthetic boundary/missingness/no-future tests passed; zero full support overlaps enforced at runtime; frozen protocol written before price loading",
+  "original_validation_and_test_numeric": false,
+  "source_snapshot": "working tree source hash; not yet committed",
+  "parent_verification": {
+    "all_fold_metrics_exact": true,
+    "recomputation_runtime_seconds": 17.002531051635742,
+    "recomputation_source_commit": "001ce2ae9d22fd245935ef7fe4e34f9b67a6248f",
+    "note": "Original run is identified by its recorded source hashes; exact commit refers to the later independent recomputation."
+  }
+}

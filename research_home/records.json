@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
   "overview": "仍未建立可靠的文本预测收益。本轮在CPU完成两项真实训练期对照：简单词汇参考和优化状态可核查的绝对误差线性读头均未优于既有价格加事件信息参考。它们补齐了失败诊断，不能代替修正文本编码后的神经网络或独立确认。手工补数暂停；继续完成已有数据上的受控实验与验收。",
-  "updated_at": "2026-11-30T01:54:59+00:00",
+  "updated_at": "2026-11-30T02:01:34+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -42,14 +42,48 @@
   ],
   "experiments": [
     {
+      "id": "calendar-multiscale-reference-v1",
+      "title": "Longer price history yields small inconsistent Ridge gains",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Does a fixed multiscale price feature package improve short-history Ridge on matching 20-session support across three development periods?",
+      "configuration": "Three old-train XNYS calendar decision folds; short167 vs short167 plus nine 1/5/20-session features; Ridge inner-select-only alpha; long support and target purge; fit-only median and calendar median.",
+      "finding": "Multiscale vs short gains +0.01242/+0.00456/−0.00240 bp; both arms trail TrainMedian in all folds.",
+      "limitations": "Previously exposed development, not independent tests; complete 20-session support excludes missing and boundary windows; inferred bar times; SPX cash single series; package comparison, not component attribution.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-multiscale-reference-v1/paired-gains.png",
+        "alt": "Three development periods of paired 10-date-block multiscale versus short Ridge MAE gains."
+      },
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-multiscale-reference-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-multiscale-reference-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-multiscale-reference-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "calendar-price-features-v1",
+        "calendar-price-expanding-v1"
+      ],
+      "updated_at": "2026-11-30T01:51:27.465796+00:00"
+    },
+    {
       "id": "pretrained-price-reference-v1",
       "title": "Pinned tiny pretrained price reference on CPU",
       "owner": "Nicole",
       "kind": "Analysis",
-      "status": "planned",
+      "status": "running",
       "question": "Does a fixed pretrained price reference change six-horizon development MAE on a matched long-history cohort?",
       "configuration": "One pinned Chronos-Bolt tiny checkpoint; 35 and512 Close contexts, common512-bar support; three exposed old-train forward periods; CPU two threads; no finetuning.",
-      "finding": "Synthetic interface and shared-anchor/target checks pass; real pretrained forecasts not yet executed.",
+      "finding": "All baseline anchors and permitted old-train targets match; the fixed two-context CPU inference is running. No completed forecasting finding yet.",
       "limitations": "Unknown historical pretraining contamination; information and training differ from OHLC baselines; exposed development periods, no independent confirmation.",
       "figure": null,
       "evidence": [
@@ -61,7 +95,7 @@
       "related": [
         "calendar-price-expanding-v1"
       ],
-      "updated_at": "2026-11-30T01:54:59.186037+00:00"
+      "updated_at": "2026-11-30T02:01:34.011143+00:00"
     },
     {
       "id": "fed-lexical-reference-v1",
