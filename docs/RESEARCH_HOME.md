@@ -19,7 +19,7 @@ an executable [confirmation metadata gate](CONFIRMATION_EVALUATION_RULES.md), an
 template correctly fails readiness: no final candidate or independent cohort is
 frozen. The [full-session SPY source probe](../results/taq-full-session-quality-v1/summary.md)
 completed its quality checks only. A [fresh fixed-input optimization path](../experiments/calendar-optimization-v1/README.md#fresh-input-successor-cpu-checked-gpu-execution-pending)
-is now executing as the live attempt above; it trains a new matched reference.
+completed in the linked attempt above with a newly trained matched reference.
 Two pending aggregate Drive backups were verified complete through the school
 account's upload UI; this is not a full model/prediction backup.
 
@@ -30,7 +30,7 @@ The corrected [quote source probe](../results/taq-quote-source-probe-v2/summary.
 and [31-event official-source audit](../results/fed-recent-source-audit-v1/summary.md)
 advance data readiness without certifying independent confirmation. The
 [selection/refit contract](FINAL_MODEL_SELECTION_CONTRACT.md) fixes the remaining
-ordering. Current task ledger:13 bounded acceptances complete,14 partial,6 unexecuted;
+ordering. Current task ledger:14 bounded acceptances complete,15 partial,4 unexecuted;
 not a success percentage. Earlier dated checkpoints below remain historical.
 
 The November29 [MAE-aligned convex reference](../results/fed-convex-mae-reference-v1/summary.md)
@@ -57,7 +57,7 @@ The [November 27 research reset plan](NEXT_PHASE_PLAN.md) is the current priorit
 diagnose the information clock, trainability, objective, effective event coverage and text conditioning
 before expanding architecture search. It records 33 tasks, decision gates, two-GPU authorization,
 and GPT-6.1-Sol delegation for routine verification. Completed diagnostic campaigns
-are linked there; the prepared price-optimization campaign has not been submitted.
+are linked there; the price-optimization campaign subsequently completed as reported above.
 
 The [November28 client decision brief](RESEARCH_DECISION_BRIEF.md) states the
 current outcome: useful incremental text forecasting remains unestablished.
