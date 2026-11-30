@@ -1,0 +1,12 @@
+{
+  "source_commit": "d0beaac5d2700b0c255ecdc67531a937e9ee541c",
+  "python": "3.11.4",
+  "inputs_sha256": {
+    "prices": "6a873b1d72d27f9188c6bf12acb756775916be8ed9ff42d9e9dd98028f68de2a",
+    "catalog": "56157fe018beeba6f051f765e0f9d6763e839324b9d95ebbf49f15ec47c9d939",
+    "alignment": "0ab047bf9f918d798bd1c4f4eac8c6d59e0317c8d36fcb25c81a6801cfee0270"
+  },
+  "script_sha256": "da66b27339f865bb262e3c14edf4d472fc7fd7a51a3168a411c48901f8cea30c",
+  "test_rows_read": 0,
+  "model_selection_on_validation": false
+}

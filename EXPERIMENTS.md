@@ -198,3 +198,7 @@ owner handoffs and how these feed the paper and presentation.
 ## Separate Fed/Treasury cross-attention and gate pilot
 
 **Completed, validation only:** [Fed/Treasury cross-attention × gate pilot](results/compact-treasury-crossattention-v1/summary.md). No change had the lowest MAE; attention worsened the matched pooling comparison with and without the gate. Not an intraday SPX or screened C1 result.
+
+## Post-release move size (realized volatility) — completed, validation only
+
+**Completed, price-only, exploratory:** [Post-release RV forecast](results/fed-spx-post-release-vol-v1/summary.md). On `FED-PX-REL5-v1` (978 train / 207 validation), the 20/30-minute realized volatility after the decision Close is forecastable from pre-release volatility (R² of log RV 0.42–0.46) and not from clock time; event type adds no resolved gain, and a model fit on 150,311 ordinary-day windows predicts as well as or better than one fit on the releases. FOMC statements and minutes show the largest premium over ordinary windows (18 and 17 validation rows). No text arm and no test row used.

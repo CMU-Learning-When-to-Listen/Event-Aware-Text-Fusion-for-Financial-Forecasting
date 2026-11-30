@@ -1,0 +1,752 @@
+{
+  "horizons": {
+    "20": {
+      "contrasts": {
+        "Ridge[clock+pre] minus Ridge[clock+pre+type]": {
+          "mae_gain_bp": 0.15986231403971393,
+          "interval_10d": [
+            -0.633585803216249,
+            1.0996084035611384
+          ],
+          "interval_5d": [
+            -0.6682233724171145,
+            1.1333915116288915
+          ]
+        },
+        "OrdinaryDayRidge[clock+pre] minus Ridge[clock+pre]": {
+          "mae_gain_bp": -0.5618058583511952,
+          "interval_10d": [
+            -1.5891642542618503,
+            0.20060087187780823
+          ],
+          "interval_5d": [
+            -1.468126896884571,
+            0.20049699590762698
+          ]
+        },
+        "OrdinaryDayRidge[clock+pre] minus Ridge[clock+pre+type]": {
+          "mae_gain_bp": -0.4019435443114814,
+          "interval_10d": [
+            -1.2789909210633554,
+            0.298600979576434
+          ],
+          "interval_5d": [
+            -1.2926630185796544,
+            0.36416047435750537
+          ]
+        },
+        "OrdinaryDayRidge[clock+pre] minus OrdinaryDayRidge+TypeOffset": {
+          "mae_gain_bp": -0.18676273134093424,
+          "interval_10d": [
+            -1.2343738338679036,
+            1.0377034689676292
+          ],
+          "interval_5d": [
+            -1.3023463550587748,
+            1.1472552400132663
+          ]
+        },
+        "Ridge[clock+pre+type] minus OrdinaryDayRidge+TypeOffset": {
+          "mae_gain_bp": 0.21518081297054714,
+          "interval_10d": [
+            -0.4710747184274542,
+            1.3128261508601848
+          ],
+          "interval_5d": [
+            -0.44688654120135335,
+            1.2236022989293138
+          ]
+        }
+      },
+      "event_premium_vs_ordinary_day_model": {
+        "all": {
+          "rows": 207,
+          "mean_log_ratio": 0.12823130869940438,
+          "interval_10d": [
+            0.05275445961072068,
+            0.2091935184498507
+          ],
+          "interval_5d": [
+            0.04949710355521548,
+            0.21093175800965902
+          ]
+        },
+        "fed_board_monetary_release": {
+          "rows": 55,
+          "mean_log_ratio": 0.1552677846135209,
+          "interval_10d": [
+            0.0072863606104268805,
+            0.3189041440840374
+          ]
+        },
+        "fed_speech": {
+          "rows": 95,
+          "mean_log_ratio": 0.03470613965808795,
+          "interval_10d": [
+            -0.09651091836793646,
+            0.16664627827729717
+          ]
+        },
+        "fed_testimony": {
+          "rows": 21,
+          "mean_log_ratio": -0.11795322817025775,
+          "interval_10d": null
+        },
+        "fomc_minutes": {
+          "rows": 17,
+          "mean_log_ratio": 0.5091244226172701,
+          "interval_10d": null
+        },
+        "fomc_other_policy_release": {
+          "rows": 1,
+          "mean_log_ratio": -0.1302167633516116,
+          "interval_10d": null
+        },
+        "fomc_statement": {
+          "rows": 18,
+          "mean_log_ratio": 0.6507849826167245,
+          "interval_10d": null
+        }
+      },
+      "validation_mean_rv_bp": 18.849962502568584,
+      "train_mean_rv_bp": 20.565180916064037,
+      "forecasts": {
+        "TrainMedian": {
+          "mae_bp": 11.575342362358697,
+          "rmse_log": 0.862019690088894,
+          "r2_vs_train_log_mean": -0.01188573048678676
+        },
+        "OrdinaryClockMedian": {
+          "mae_bp": 11.459970923566999,
+          "rmse_log": 0.8614715594008501,
+          "r2_vs_train_log_mean": -0.010599288222502112
+        },
+        "Ridge[clock]": {
+          "mae_bp": 11.47111987090488,
+          "rmse_log": 0.8314847364564083,
+          "r2_vs_train_log_mean": 0.05853178542171489
+        },
+        "Ridge[clock+pre]": {
+          "mae_bp": 9.23358937611622,
+          "rmse_log": 0.6766623605889607,
+          "r2_vs_train_log_mean": 0.3764932800564288
+        },
+        "Ridge[clock+pre+type]": {
+          "mae_bp": 9.073727062076506,
+          "rmse_log": 0.658262701073252,
+          "r2_vs_train_log_mean": 0.4099407885399263
+        },
+        "OrdinaryDayRidge[clock+pre]": {
+          "mae_bp": 8.671783517765027,
+          "rmse_log": 0.6637566260246194,
+          "r2_vs_train_log_mean": 0.4000503026797776
+        },
+        "OrdinaryDayRidge+TypeOffset": {
+          "mae_bp": 8.85854624910596,
+          "rmse_log": 0.6520528944280447,
+          "r2_vs_train_log_mean": 0.42102107752502604
+        }
+      },
+      "paired_vs_ordinary_clock": {
+        "TrainMedian": {
+          "gain_vs_OrdinaryClockMedian_bp": -0.11537143879169864,
+          "interval_10d": [
+            -1.2291671653945049,
+            0.9999441792626357
+          ],
+          "interval_5d": [
+            -1.1076686090371959,
+            0.8368305995583035
+          ]
+        },
+        "Ridge[clock]": {
+          "gain_vs_OrdinaryClockMedian_bp": -0.011148947337884074,
+          "interval_10d": [
+            -1.1618502235648547,
+            1.134353422320154
+          ],
+          "interval_5d": [
+            -0.9751809694632153,
+            0.9324140042273968
+          ]
+        },
+        "Ridge[clock+pre]": {
+          "gain_vs_OrdinaryClockMedian_bp": 2.2263815474507784,
+          "interval_10d": [
+            0.49386734616027755,
+            4.975429568600904
+          ],
+          "interval_5d": [
+            0.5654339688022081,
+            4.604866034874118
+          ]
+        },
+        "Ridge[clock+pre+type]": {
+          "gain_vs_OrdinaryClockMedian_bp": 2.386243861490493,
+          "interval_10d": [
+            0.37323164750220755,
+            5.708129604397998
+          ],
+          "interval_5d": [
+            0.3966097013851008,
+            5.351277875537522
+          ]
+        },
+        "OrdinaryDayRidge[clock+pre]": {
+          "gain_vs_OrdinaryClockMedian_bp": 2.788187405801974,
+          "interval_10d": [
+            0.5722661573366218,
+            6.524942943631095
+          ],
+          "interval_5d": [
+            0.7206866133033891,
+            5.795251166740435
+          ]
+        },
+        "OrdinaryDayRidge+TypeOffset": {
+          "gain_vs_OrdinaryClockMedian_bp": 2.601424674461039,
+          "interval_10d": [
+            0.07394703704354424,
+            6.9852075168898144
+          ],
+          "interval_5d": [
+            0.08331933450875614,
+            6.560387401604037
+          ]
+        }
+      },
+      "paired_vs_train_median": {
+        "OrdinaryClockMedian": {
+          "gain_vs_TrainMedian_bp": 0.11537143879169864,
+          "interval_10d": [
+            -0.9999441792626365,
+            1.229167165394503
+          ],
+          "interval_5d": [
+            -0.8368305995583041,
+            1.1076686090371952
+          ]
+        },
+        "Ridge[clock]": {
+          "gain_vs_TrainMedian_bp": 0.10422249145381451,
+          "interval_10d": [
+            -0.30315163700008263,
+            0.5170979101338846
+          ],
+          "interval_5d": [
+            -0.3287741609782962,
+            0.5344561246488277
+          ]
+        },
+        "Ridge[clock+pre]": {
+          "gain_vs_TrainMedian_bp": 2.341752986242477,
+          "interval_10d": [
+            0.8053449857635924,
+            4.5695942245432235
+          ],
+          "interval_5d": [
+            0.9494907395938077,
+            4.366309055197586
+          ]
+        },
+        "Ridge[clock+pre+type]": {
+          "gain_vs_TrainMedian_bp": 2.501615300282191,
+          "interval_10d": [
+            0.5264454888537736,
+            5.399624224312238
+          ],
+          "interval_5d": [
+            0.6452882643500366,
+            5.1088921451281175
+          ]
+        },
+        "OrdinaryDayRidge[clock+pre]": {
+          "gain_vs_TrainMedian_bp": 2.903558844593673,
+          "interval_10d": [
+            0.7908283007463824,
+            6.0957184080434175
+          ],
+          "interval_5d": [
+            0.9880950860348559,
+            5.5528754241271105
+          ]
+        },
+        "OrdinaryDayRidge+TypeOffset": {
+          "gain_vs_TrainMedian_bp": 2.7167961132527387,
+          "interval_10d": [
+            0.19211001455314705,
+            6.6506734987627345
+          ],
+          "interval_5d": [
+            0.3066731854721951,
+            6.353499176628951
+          ]
+        }
+      },
+      "by_event_type": {
+        "fed_board_monetary_release": {
+          "rows": 55,
+          "mean_rv_bp": 25.46602953504323,
+          "TrainMedian": 17.01720261095544,
+          "OrdinaryClockMedian": 17.474984404221004,
+          "Ridge[clock]": 16.484016222726527,
+          "Ridge[clock+pre]": 13.44822789342949,
+          "Ridge[clock+pre+type]": 12.435637672113021,
+          "OrdinaryDayRidge[clock+pre]": 11.542101540930132,
+          "OrdinaryDayRidge+TypeOffset": 11.458415485163268
+        },
+        "fed_speech": {
+          "rows": 95,
+          "mean_rv_bp": 15.284473444508317,
+          "TrainMedian": 9.365380083654244,
+          "OrdinaryClockMedian": 8.642532213581307,
+          "Ridge[clock]": 9.2631850108137,
+          "Ridge[clock+pre]": 7.188144890320967,
+          "Ridge[clock+pre+type]": 6.554899922950688,
+          "OrdinaryDayRidge[clock+pre]": 6.460070177565106,
+          "OrdinaryDayRidge+TypeOffset": 6.497408856801501
+        },
+        "fed_testimony": {
+          "rows": 21,
+          "mean_rv_bp": 17.54276997013611,
+          "TrainMedian": 7.50552492099447,
+          "OrdinaryClockMedian": 8.61624512246362,
+          "Ridge[clock]": 9.09364908746168,
+          "Ridge[clock+pre]": 6.160676144916506,
+          "Ridge[clock+pre+type]": 6.781484509139342,
+          "OrdinaryDayRidge[clock+pre]": 8.000112504259139,
+          "OrdinaryDayRidge+TypeOffset": 8.921898545745735
+        },
+        "fomc_minutes": {
+          "rows": 17,
+          "mean_rv_bp": 16.667015394450235,
+          "TrainMedian": 10.071393602477553,
+          "OrdinaryClockMedian": 9.393004041298218,
+          "Ridge[clock]": 9.421573882486774,
+          "Ridge[clock+pre]": 8.67868644050166,
+          "Ridge[clock+pre+type]": 11.50231072195233,
+          "OrdinaryDayRidge[clock+pre]": 8.973083787350005,
+          "OrdinaryDayRidge+TypeOffset": 11.614436455486615
+        },
+        "fomc_other_policy_release": {
+          "rows": 1,
+          "mean_rv_bp": 8.402707164614718,
+          "TrainMedian": 6.756212265082528,
+          "OrdinaryClockMedian": 2.742654009647275,
+          "Ridge[clock]": 7.623592731455005,
+          "Ridge[clock+pre]": 0.07248805308991102,
+          "Ridge[clock+pre+type]": 4.057038189429338,
+          "OrdinaryDayRidge[clock+pre]": 1.1686087368834652,
+          "OrdinaryDayRidge+TypeOffset": 3.6743787878352023
+        },
+        "fomc_statement": {
+          "rows": 18,
+          "mean_rv_bp": 26.25793582064656,
+          "TrainMedian": 16.595337045553837,
+          "OrdinaryClockMedian": 17.86087374052968,
+          "Ridge[clock]": 15.92353865620982,
+          "Ridge[clock+pre]": 15.130994076210033,
+          "Ridge[clock+pre+type]": 16.085293639478675,
+          "OrdinaryDayRidge[clock+pre]": 15.648108724238082,
+          "OrdinaryDayRidge+TypeOffset": 13.151340886059751
+        }
+      }
+    },
+    "30": {
+      "contrasts": {
+        "Ridge[clock+pre] minus Ridge[clock+pre+type]": {
+          "mae_gain_bp": 0.43999025557770444,
+          "interval_10d": [
+            -0.3798973188259579,
+            1.4613854633539347
+          ],
+          "interval_5d": [
+            -0.4782890999753794,
+            1.535756673952158
+          ]
+        },
+        "OrdinaryDayRidge[clock+pre] minus Ridge[clock+pre]": {
+          "mae_gain_bp": -1.1358331108503743,
+          "interval_10d": [
+            -2.3434197375211117,
+            -0.27543632348540625
+          ],
+          "interval_5d": [
+            -2.2102442495585564,
+            -0.2573534026324789
+          ]
+        },
+        "OrdinaryDayRidge[clock+pre] minus Ridge[clock+pre+type]": {
+          "mae_gain_bp": -0.6958428552726695,
+          "interval_10d": [
+            -1.7465033834602002,
+            0.12481096950027755
+          ],
+          "interval_5d": [
+            -1.7434819617740347,
+            0.23366572292277996
+          ]
+        },
+        "OrdinaryDayRidge[clock+pre] minus OrdinaryDayRidge+TypeOffset": {
+          "mae_gain_bp": -0.5110323331370453,
+          "interval_10d": [
+            -1.6382206275722506,
+            0.47988997124384825
+          ],
+          "interval_5d": [
+            -1.6860901104281607,
+            0.6975052700798751
+          ]
+        },
+        "Ridge[clock+pre+type] minus OrdinaryDayRidge+TypeOffset": {
+          "mae_gain_bp": 0.1848105221356243,
+          "interval_10d": [
+            -0.3264533909027663,
+            0.9757649062045146
+          ],
+          "interval_5d": [
+            -0.3149481727897016,
+            0.8960777049118815
+          ]
+        }
+      },
+      "event_premium_vs_ordinary_day_model": {
+        "all": {
+          "rows": 207,
+          "mean_log_ratio": 0.1278740405286187,
+          "interval_10d": [
+            0.06984427238032366,
+            0.1950531702674475
+          ],
+          "interval_5d": [
+            0.054744151814324044,
+            0.20032287383733158
+          ]
+        },
+        "fed_board_monetary_release": {
+          "rows": 55,
+          "mean_log_ratio": 0.15150184195277713,
+          "interval_10d": [
+            0.02710449955817819,
+            0.2929786453872327
+          ]
+        },
+        "fed_speech": {
+          "rows": 95,
+          "mean_log_ratio": 0.04042997886150415,
+          "interval_10d": [
+            -0.07239803022949012,
+            0.1570297864216804
+          ]
+        },
+        "fed_testimony": {
+          "rows": 21,
+          "mean_log_ratio": -0.0016161090442409684,
+          "interval_10d": null
+        },
+        "fomc_minutes": {
+          "rows": 17,
+          "mean_log_ratio": 0.39637257633236156,
+          "interval_10d": null
+        },
+        "fomc_other_policy_release": {
+          "rows": 1,
+          "mean_log_ratio": 0.08986906191440847,
+          "interval_10d": null
+        },
+        "fomc_statement": {
+          "rows": 18,
+          "mean_log_ratio": 0.5548541154245129,
+          "interval_10d": null
+        }
+      },
+      "validation_mean_rv_bp": 23.113273608482917,
+      "train_mean_rv_bp": 24.941927153702004,
+      "forecasts": {
+        "TrainMedian": {
+          "mae_bp": 13.511359651358127,
+          "rmse_log": 0.7926537815939552,
+          "r2_vs_train_log_mean": -0.002588591603289281
+        },
+        "OrdinaryClockMedian": {
+          "mae_bp": 13.38612171457846,
+          "rmse_log": 0.7986008417440569,
+          "r2_vs_train_log_mean": -0.017689313042716925
+        },
+        "Ridge[clock]": {
+          "mae_bp": 12.990181986069432,
+          "rmse_log": 0.7582615478471976,
+          "r2_vs_train_log_mean": 0.08252602733230885
+        },
+        "Ridge[clock+pre]": {
+          "mae_bp": 10.578789403606407,
+          "rmse_log": 0.6018863809085603,
+          "r2_vs_train_log_mean": 0.4219242920683308
+        },
+        "Ridge[clock+pre+type]": {
+          "mae_bp": 10.138799148028703,
+          "rmse_log": 0.5864312945358766,
+          "r2_vs_train_log_mean": 0.45123050361465233
+        },
+        "OrdinaryDayRidge[clock+pre]": {
+          "mae_bp": 9.442956292756035,
+          "rmse_log": 0.5806798071678673,
+          "r2_vs_train_log_mean": 0.4619419484903706
+        },
+        "OrdinaryDayRidge+TypeOffset": {
+          "mae_bp": 9.95398862589308,
+          "rmse_log": 0.5776302568052678,
+          "r2_vs_train_log_mean": 0.46757853694111773
+        }
+      },
+      "paired_vs_ordinary_clock": {
+        "TrainMedian": {
+          "gain_vs_OrdinaryClockMedian_bp": -0.12523793677966566,
+          "interval_10d": [
+            -1.3214774065526078,
+            1.1193627185999007
+          ],
+          "interval_5d": [
+            -1.2059727193877612,
+            0.9049783843111708
+          ]
+        },
+        "Ridge[clock]": {
+          "gain_vs_OrdinaryClockMedian_bp": 0.3959397285090285,
+          "interval_10d": [
+            -1.0252291418339843,
+            1.76299234590247
+          ],
+          "interval_5d": [
+            -0.8217041636007641,
+            1.5320585733347092
+          ]
+        },
+        "Ridge[clock+pre]": {
+          "gain_vs_OrdinaryClockMedian_bp": 2.8073323109720536,
+          "interval_10d": [
+            0.7105927181880823,
+            6.142907998294331
+          ],
+          "interval_5d": [
+            0.7941633840104249,
+            5.635182814428752
+          ]
+        },
+        "Ridge[clock+pre+type]": {
+          "gain_vs_OrdinaryClockMedian_bp": 3.2473225665497583,
+          "interval_10d": [
+            0.7992258406744825,
+            7.228520941868643
+          ],
+          "interval_5d": [
+            0.8892852401694998,
+            6.761912256770289
+          ]
+        },
+        "OrdinaryDayRidge[clock+pre]": {
+          "gain_vs_OrdinaryClockMedian_bp": 3.943165421822428,
+          "interval_10d": [
+            1.209122246275838,
+            8.346458144607404
+          ],
+          "interval_5d": [
+            1.4846661689012772,
+            7.566046473866905
+          ]
+        },
+        "OrdinaryDayRidge+TypeOffset": {
+          "gain_vs_OrdinaryClockMedian_bp": 3.4321330886853816,
+          "interval_10d": [
+            0.6359982500324715,
+            8.169340052505618
+          ],
+          "interval_5d": [
+            0.723377968912962,
+            7.701746529318648
+          ]
+        }
+      },
+      "paired_vs_train_median": {
+        "OrdinaryClockMedian": {
+          "gain_vs_TrainMedian_bp": 0.12523793677966566,
+          "interval_10d": [
+            -1.1193627185999007,
+            1.3214774065526074
+          ],
+          "interval_5d": [
+            -0.9049783843111708,
+            1.2059727193877599
+          ]
+        },
+        "Ridge[clock]": {
+          "gain_vs_TrainMedian_bp": 0.521177665288694,
+          "interval_10d": [
+            -0.011731724854019345,
+            1.0240280689281334
+          ],
+          "interval_5d": [
+            0.02063261553438164,
+            1.0375122752886328
+          ]
+        },
+        "Ridge[clock+pre]": {
+          "gain_vs_TrainMedian_bp": 2.9325702477517193,
+          "interval_10d": [
+            1.0700711016183162,
+            5.596224515874374
+          ],
+          "interval_5d": [
+            1.296463781907408,
+            5.423042768011341
+          ]
+        },
+        "Ridge[clock+pre+type]": {
+          "gain_vs_TrainMedian_bp": 3.372560503329423,
+          "interval_10d": [
+            1.0887496805073287,
+            6.811322732865913
+          ],
+          "interval_5d": [
+            1.2197608042111245,
+            6.58942440035217
+          ]
+        },
+        "OrdinaryDayRidge[clock+pre]": {
+          "gain_vs_TrainMedian_bp": 4.068403358602094,
+          "interval_10d": [
+            1.5981265732243168,
+            7.7805321850301885
+          ],
+          "interval_5d": [
+            1.849572976155919,
+            7.326643262563359
+          ]
+        },
+        "OrdinaryDayRidge+TypeOffset": {
+          "gain_vs_TrainMedian_bp": 3.557371025465048,
+          "interval_10d": [
+            0.8388364730265717,
+            7.806186636317764
+          ],
+          "interval_5d": [
+            0.9939216795342,
+            7.490045196726114
+          ]
+        }
+      },
+      "by_event_type": {
+        "fed_board_monetary_release": {
+          "rows": 55,
+          "mean_rv_bp": 30.56829426783081,
+          "TrainMedian": 20.047875978338812,
+          "OrdinaryClockMedian": 20.501273267532273,
+          "Ridge[clock]": 19.39045735118473,
+          "Ridge[clock+pre]": 14.451289420958874,
+          "Ridge[clock+pre+type]": 13.226636203738238,
+          "OrdinaryDayRidge[clock+pre]": 12.221255712033017,
+          "OrdinaryDayRidge+TypeOffset": 12.262604240701698
+        },
+        "fed_speech": {
+          "rows": 95,
+          "mean_rv_bp": 19.137865361929222,
+          "TrainMedian": 10.95730285417887,
+          "OrdinaryClockMedian": 10.218037361739194,
+          "Ridge[clock]": 10.481825611436703,
+          "Ridge[clock+pre]": 8.538860649089763,
+          "Ridge[clock+pre+type]": 7.635657692759615,
+          "OrdinaryDayRidge[clock+pre]": 7.440268048355818,
+          "OrdinaryDayRidge+TypeOffset": 7.509894452795659
+        },
+        "fed_testimony": {
+          "rows": 21,
+          "mean_rv_bp": 23.83654117127326,
+          "TrainMedian": 9.662748239198386,
+          "OrdinaryClockMedian": 11.204131675335054,
+          "Ridge[clock]": 9.721586420873358,
+          "Ridge[clock+pre]": 7.773773879531128,
+          "Ridge[clock+pre+type]": 8.18109006415563,
+          "OrdinaryDayRidge[clock+pre]": 8.51227877780289,
+          "OrdinaryDayRidge+TypeOffset": 9.900065117936599
+        },
+        "fomc_minutes": {
+          "rows": 17,
+          "mean_rv_bp": 18.873706922216652,
+          "TrainMedian": 11.000753446897303,
+          "OrdinaryClockMedian": 9.90917214688109,
+          "Ridge[clock]": 10.215468433149647,
+          "Ridge[clock+pre]": 10.381479545209631,
+          "Ridge[clock+pre+type]": 13.244641784643102,
+          "OrdinaryDayRidge[clock+pre]": 8.865143398053416,
+          "OrdinaryDayRidge+TypeOffset": 13.282702339713861
+        },
+        "fomc_other_policy_release": {
+          "rows": 1,
+          "mean_rv_bp": 13.415067120513639,
+          "TrainMedian": 5.133215715816155,
+          "OrdinaryClockMedian": 0.5582025168281728,
+          "Ridge[clock]": 6.417436607357095,
+          "Ridge[clock+pre]": 2.321740404323153,
+          "Ridge[clock+pre+type]": 2.6043072612769738,
+          "OrdinaryDayRidge[clock+pre]": 1.1530134618485732,
+          "OrdinaryDayRidge+TypeOffset": 1.6593565895870235
+        },
+        "fomc_statement": {
+          "rows": 18,
+          "mean_rv_bp": 29.663687312037805,
+          "TrainMedian": 18.175184875782104,
+          "OrdinaryClockMedian": 19.30789827927531,
+          "Ridge[clock]": 17.059827508559454,
+          "Ridge[clock+pre]": 16.742797562863736,
+          "Ridge[clock+pre+type]": 16.791210709746018,
+          "OrdinaryDayRidge[clock+pre]": 16.92336788415375,
+          "OrdinaryDayRidge+TypeOffset": 15.68364920875498
+        }
+      }
+    }
+  },
+  "train_type_offsets_log": {
+    "20": {
+      "overall": 0.2325392355233175,
+      "fomc_statement": 1.2441000247312568,
+      "fomc_minutes": 0.7671078983653506,
+      "fed_speech": 0.059300260596399416,
+      "fed_testimony": 0.19250352541299112,
+      "fed_board_monetary_release": 0.04797651982038035
+    },
+    "30": {
+      "overall": 0.20649008835343496,
+      "fomc_statement": 1.1463043143708886,
+      "fomc_minutes": 0.6820932816544821,
+      "fed_speech": 0.03625993135916889,
+      "fed_testimony": 0.18786232848050816,
+      "fed_board_monetary_release": 0.04106705917051204
+    }
+  },
+  "counts": {
+    "train": {
+      "main_input_rows": 1013,
+      "eligible_rows": 978,
+      "distinct_instants": 929,
+      "dates": 787,
+      "excluded": {
+        "outside_xnys_session": 35
+      }
+    },
+    "val": {
+      "main_input_rows": 215,
+      "eligible_rows": 207,
+      "distinct_instants": 192,
+      "dates": 165,
+      "excluded": {
+        "outside_xnys_session": 8
+      }
+    }
+  },
+  "ordinary_windows": {
+    "rows": 148265,
+    "flat_windows_dropped": 29,
+    "min_per_clock": 2046
+  },
+  "ridge_alpha": 1.0
+}
