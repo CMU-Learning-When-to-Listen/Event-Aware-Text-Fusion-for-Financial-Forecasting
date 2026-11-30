@@ -1,0 +1,234 @@
+{
+  "selection": {
+    "official": {
+      "lora": "lora_r8_lr2e-4_qv",
+      "qformer": "qf_q1_lr3e-4",
+      "lora_table": {
+        "common_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mean_dev_macro_f1": {
+          "lora_r16_lr1e-4_qv": 0.6749867208925074,
+          "lora_r16_lr5e-4_qv": 0.6704108536902502,
+          "lora_r32_lr1e-4_qv": 0.670393898470353,
+          "lora_r32_lr5e-4_qv": 0.6486386522707573,
+          "lora_r4_lr1e-4_qv": 0.6742049287649596,
+          "lora_r4_lr5e-4_qv": 0.6657292551010884,
+          "lora_r8_lr2e-4_all": 0.6872474761949716,
+          "lora_r8_lr2e-4_qv": 0.6924103906231327
+        }
+      },
+      "qformer_table": {
+        "common_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mean_dev_macro_f1": {
+          "qf_q16_lr1e-3": 0.610293504305526,
+          "qf_q16_lr3e-4": 0.6221838597053254,
+          "qf_q1_lr1e-3": 0.591184239777684,
+          "qf_q1_lr3e-4": 0.6261269607206585,
+          "qf_q4_lr1e-3": 0.6201644471254477,
+          "qf_q4_lr3e-4": 0.6223346955190541
+        }
+      }
+    },
+    "temporal": {
+      "lora": "lora_r8_lr2e-4_all",
+      "qformer": "qf_q16_lr3e-4",
+      "lora_table": {
+        "common_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mean_dev_macro_f1": {
+          "lora_r16_lr1e-4_qv": 0.6856418844163702,
+          "lora_r16_lr5e-4_qv": 0.6845887738181184,
+          "lora_r32_lr1e-4_qv": 0.6901869795070699,
+          "lora_r32_lr5e-4_qv": 0.670626831885076,
+          "lora_r4_lr1e-4_qv": 0.6756842006079898,
+          "lora_r4_lr5e-4_qv": 0.6881749090634212,
+          "lora_r8_lr2e-4_all": 0.7095754282202975,
+          "lora_r8_lr2e-4_qv": 0.6929623449217046
+        }
+      },
+      "qformer_table": {
+        "common_seeds": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "mean_dev_macro_f1": {
+          "qf_q16_lr1e-3": 0.62700977616188,
+          "qf_q16_lr3e-4": 0.6325940217502458,
+          "qf_q1_lr1e-3": 0.6030625066691832,
+          "qf_q1_lr3e-4": 0.6148657750695563,
+          "qf_q4_lr1e-3": 0.624297347546036,
+          "qf_q4_lr3e-4": 0.6309470433722151
+        }
+      }
+    }
+  },
+  "splits": {
+    "official": {
+      "test_rows": 496,
+      "majority_accuracy": 0.49798387096774194,
+      "arms": {
+        "probe": {
+          "config": "probe",
+          "seeds": 10,
+          "accuracy_mean": 0.6163306451612903,
+          "accuracy_std": 0.025085215069607227,
+          "macro_f1_mean": 0.5750309942287422,
+          "vote_accuracy": 0.6350806451612904
+        },
+        "lora": {
+          "config": "lora_r8_lr2e-4_qv",
+          "seeds": 10,
+          "accuracy_mean": 0.6594758064516129,
+          "accuracy_std": 0.01207827887157271,
+          "macro_f1_mean": 0.634889762546071,
+          "vote_accuracy": 0.6834677419354839
+        },
+        "qformer": {
+          "config": "qf_q1_lr3e-4",
+          "seeds": 10,
+          "accuracy_mean": 0.6086693548387097,
+          "accuracy_std": 0.009895476767587112,
+          "macro_f1_mean": 0.5747039812378396,
+          "vote_accuracy": 0.6532258064516129
+        }
+      },
+      "vote_accuracy_interval_95": {
+        "probe": [
+          0.592741935483871,
+          0.6774193548387096
+        ],
+        "lora": [
+          0.6431451612903226,
+          0.7237903225806451
+        ],
+        "qformer": [
+          0.6108366935483871,
+          0.6935483870967742
+        ]
+      },
+      "paired_vote_accuracy_difference": {
+        "lora_minus_probe": {
+          "mean": 0.04838709677419355,
+          "interval_95": [
+            0.014112903225806451,
+            0.08266129032258064
+          ]
+        },
+        "qformer_minus_probe": {
+          "mean": 0.018145161290322582,
+          "interval_95": [
+            -0.022227822580645158,
+            0.06048387096774194
+          ]
+        },
+        "lora_minus_qformer": {
+          "mean": 0.03024193548387097,
+          "interval_95": [
+            -0.008064516129032258,
+            0.06854838709677419
+          ]
+        }
+      }
+    },
+    "temporal": {
+      "test_rows": 808,
+      "majority_accuracy": 0.5086633663366337,
+      "arms": {
+        "probe": {
+          "config": "probe",
+          "seeds": 10,
+          "accuracy_mean": 0.6030940594059406,
+          "accuracy_std": 0.0157334061665305,
+          "macro_f1_mean": 0.5471311680635969,
+          "vote_accuracy": 0.6076732673267327
+        },
+        "lora": {
+          "config": "lora_r8_lr2e-4_all",
+          "seeds": 10,
+          "accuracy_mean": 0.6626237623762377,
+          "accuracy_std": 0.011559697454292701,
+          "macro_f1_mean": 0.6274634705318954,
+          "vote_accuracy": 0.6844059405940595
+        },
+        "qformer": {
+          "config": "qf_q16_lr3e-4",
+          "seeds": 10,
+          "accuracy_mean": 0.5819306930693069,
+          "accuracy_std": 0.012570261312469912,
+          "macro_f1_mean": 0.5442064188507828,
+          "vote_accuracy": 0.620049504950495
+        }
+      },
+      "vote_accuracy_interval_95": {
+        "probe": [
+          0.573019801980198,
+          0.6410891089108911
+        ],
+        "lora": [
+          0.6522277227722773,
+          0.7165841584158416
+        ],
+        "qformer": [
+          0.5866336633663366,
+          0.6534653465346535
+        ]
+      },
+      "paired_vote_accuracy_difference": {
+        "lora_minus_probe": {
+          "mean": 0.07673267326732673,
+          "interval_95": [
+            0.04826732673267327,
+            0.10643564356435643
+          ]
+        },
+        "qformer_minus_probe": {
+          "mean": 0.012376237623762377,
+          "interval_95": [
+            -0.02103960396039604,
+            0.04702970297029703
+          ]
+        },
+        "lora_minus_qformer": {
+          "mean": 0.06435643564356436,
+          "interval_95": [
+            0.03341584158415842,
+            0.0952970297029703
+          ]
+        }
+      }
+    }
+  },
+  "partial": false,
+  "hours": 5.59
+}
