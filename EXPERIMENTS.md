@@ -135,6 +135,22 @@ an independent16-calculation numerical review pass. [Protocol](docs/FED_EVENT_PR
 [result](results/fed-event-precision-v1/summary.md),
 [source audit](results/fed-event-precision-v1/source-feasibility.json).
 
+## Current official text content and version audit — November29
+
+Nicole's `fed-text-version-information-v1` verifies 31 existing official HTML
+snapshot hashes and extracts paragraph/content counts and statement policy fields.
+Fixed earliest/latest statement and minutes PDFs supply partial cross-format
+checks; archived capture evidence is separately qualified by capture time.
+No embeddings, original-model truncation or return outcomes are measured.
+[Protocol](docs/FED_TEXT_VERSION_INFORMATION_AUDIT.md),
+[result](results/fed-text-version-information-v1/summary.md),
+[provenance](results/fed-text-version-information-v1/provenance.json).
+
+The [confirmation rules](docs/CONFIRMATION_EVALUATION_RULES.md) and intentionally
+incomplete manifest are preparation, not a new forecasting experiment. The
+[full-session quote protocol](docs/TAQ_FULL_SESSION_QUALITY_PROTOCOL.md) extends
+source quality checking; no confirmation score has been read.
+
 ## Entry template for future work
 
 Copy this block into a focused result note linked from the index:

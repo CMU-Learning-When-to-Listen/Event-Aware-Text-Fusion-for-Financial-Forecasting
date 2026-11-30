@@ -1,0 +1,5 @@
+{
+  "docs/FED_TEXT_VERSION_INFORMATION_AUDIT.md": "2ee62f44955d9961e42a79c2d2904727cb3c22d629b1dea0f93ce6bcbcc4c68e",
+  "scripts/audit_fed_text_versions.py": "adc42a521527f1171f9576f8da4e474eff43f0e2a889c502763958b0bea7a7c4",
+  "results/fed-recent-source-audit-v1/metadata.csv": "dc71becc1ac30aa1b9e2498265784451c7887403498890996790e494f2093bcc"
+}

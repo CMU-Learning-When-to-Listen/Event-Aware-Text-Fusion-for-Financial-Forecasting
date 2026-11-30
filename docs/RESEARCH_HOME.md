@@ -4,6 +4,14 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
+The current non-GPU work includes [text content/version evidence](../results/fed-text-version-information-v1/summary.md),
+an executable [confirmation metadata gate](CONFIRMATION_EVALUATION_RULES.md), and
+[generated writing tables](../report/final/evidence-table.md). The confirmation
+template correctly fails readiness: no final candidate or independent cohort is
+frozen. The full-session SPY source probe is submitted for quality checks only.
+Two pending aggregate Drive backups were verified complete through the school
+account's upload UI; this is not a full model/prediction backup.
+
 The latest November29 [multiscale price](../results/calendar-multiscale-reference-v1/summary.md)
 and [pretrained CPU](../results/pretrained-price-reference-v1/summary.md) comparisons
 are complete. Neither supplies a stable advantage over simple matched baselines.

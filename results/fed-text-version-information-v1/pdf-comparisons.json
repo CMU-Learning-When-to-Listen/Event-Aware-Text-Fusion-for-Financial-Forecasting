@@ -1,0 +1,58 @@
+[
+  {
+    "type": "fomc_statement",
+    "date": "2025-01-29",
+    "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20250129a1.pdf",
+    "status": 200,
+    "last_modified": "Wed, 29 Jan 2025 19:00:13 GMT",
+    "pdf_sha256": "fbb886257e82c1ef1c21b34f235dfe9435eefc902c04d53356874784d6691a21",
+    "normalized_word_similarity": 0.569,
+    "html_number_occurrences": 4,
+    "html_number_occurrences_in_pdf": 4,
+    "pdf_number_occurrences": 34,
+    "scope_note": "Statement PDF includes implementation note after first page",
+    "first_page_normalized_word_similarity": 0.8726,
+    "first_page_html_number_occurrences_in_pdf": 4
+  },
+  {
+    "type": "fomc_statement",
+    "date": "2026-10-28",
+    "url": "https://www.federalreserve.gov/monetarypolicy/files/monetary20261028a1.pdf",
+    "status": 200,
+    "last_modified": "Wed, 28 Oct 2026 18:00:18 GMT",
+    "pdf_sha256": "5e03c8dc9e8a52eea6d3e81b6802eef64769b31210e74b8641b338bbcc4142cc",
+    "normalized_word_similarity": 0.4758,
+    "html_number_occurrences": 7,
+    "html_number_occurrences_in_pdf": 7,
+    "pdf_number_occurrences": 33,
+    "scope_note": "Statement PDF includes implementation note after first page",
+    "first_page_normalized_word_similarity": 0.9247,
+    "first_page_html_number_occurrences_in_pdf": 7
+  },
+  {
+    "type": "fomc_minutes",
+    "date": "2025-01-08",
+    "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20241218.pdf",
+    "status": 200,
+    "last_modified": "Wed, 08 Jan 2025 19:00:15 GMT",
+    "pdf_sha256": "8f54176d6db3681f0005f9b585564a7ad70b946c2950994606cbb5bc6e13d805",
+    "normalized_word_similarity": 0.9401,
+    "html_number_occurrences": 130,
+    "html_number_occurrences_in_pdf": 118,
+    "pdf_number_occurrences": 176,
+    "scope_note": "Minutes PDF includes pagination and formatting differences; separate SEP not included"
+  },
+  {
+    "type": "fomc_minutes",
+    "date": "2026-11-18",
+    "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20261028.pdf",
+    "status": 200,
+    "last_modified": "Wed, 18 Nov 2026 19:00:12 GMT",
+    "pdf_sha256": "5ff3c6abd23cc375ccf8e50c0f8d72e343a65fd4a8cc1e752db2700ceda3bc57",
+    "normalized_word_similarity": 0.9617,
+    "html_number_occurrences": 100,
+    "html_number_occurrences_in_pdf": 97,
+    "pdf_number_occurrences": 141,
+    "scope_note": "Minutes PDF includes pagination and formatting differences; separate SEP not included"
+  }
+]
