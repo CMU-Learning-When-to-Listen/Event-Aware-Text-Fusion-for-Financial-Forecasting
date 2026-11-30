@@ -8,6 +8,25 @@ name the architecture ID, the training cohort and the scoring cohort.
 New IDs are added to the tables here in the same PR that first uses them. Never change what an
 existing ID means; create a new version instead.
 
+## November 29 CPU reference packages
+
+These IDs describe development comparisons, not new certified market benchmarks.
+
+| ID | Definition |
+|---|---|
+| `SPX-PX6-CAL-GRID5-DEC-MS20S-v1` | DEC six-target windows with complete current-plus19-prior-XNYS-session support, purged at all fit/select/score boundaries; used by `calendar-multiscale-reference-v1`. |
+| `SPX-PX6-CAL-GRID5-DEC-CTX512-v1` | Existing DEC score anchors restricted to512 consecutive legal observed Close bars plus six same-session targets, entirely within each exposed score period; used by `pretrained-price-reference-v1`. |
+| `none+ChronosBoltTiny(frozen)~none~none` | One pinned pretrained Close-only quantile forecaster; report35/512 context explicitly, fixed0.5 quantile and six cumulative-return conversion. Its weights postdate the historical development eras; training contamination is unresolved. |
+
+Short167 and Multiscale in the multiscale result pack are two feature packages
+of `none+Ridge~none~none`, with separately fit scalers and inner-select alpha.
+They share the MS20S cohort. The pretrained comparison's Ridge and TrainMedian
+reuse earlier fixed fits, restricted to exactly CTX512 anchors; the pretrained
+forecaster has no project-specific fitting cohort. Input information and training
+history differ, so a score contrast cannot isolate a pretraining effect. The
+earlier planned `none+Chronos2(frozen)~none~none` is a different architecture and
+was not executed in this batch.
+
 ## 1. Cohort IDs (which releases)
 
 Format: `<SOURCE>-<CONTENT>[-<EVIDENCE>]-<CLOCK>-v<N>`

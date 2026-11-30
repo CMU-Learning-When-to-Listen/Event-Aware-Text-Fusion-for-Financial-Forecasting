@@ -1,0 +1,98 @@
+{
+  "rows": 388257,
+  "columns": [
+    "DATE",
+    "TIME_M",
+    "EX",
+    "BID",
+    "BIDSIZ",
+    "ASK",
+    "ASKSIZ",
+    "QU_COND",
+    "QU_SEQNUM",
+    "NATBBO_IND",
+    "QU_CANCEL",
+    "QU_SOURCE",
+    "SYM_ROOT",
+    "SYM_SUFFIX"
+  ],
+  "date_counts": {
+    "2025-01-02": 388257
+  },
+  "root_counts": {
+    "SPY": 388257
+  },
+  "suffix_counts": {
+    "<blank>": 388257
+  },
+  "exchange_counts": {
+    "P": 69529,
+    "T": 51552,
+    "K": 43354,
+    "Z": 36220,
+    "U": 25134,
+    "Y": 24328,
+    "N": 20195,
+    "J": 17916,
+    "V": 17600,
+    "H": 17573,
+    "C": 17236,
+    "X": 15922,
+    "L": 15355,
+    "B": 14184,
+    "A": 1601,
+    "M": 558
+  },
+  "condition_counts": {
+    "R": 388257
+  },
+  "cancel_counts": {
+    "<blank>": 388257
+  },
+  "source_counts": {
+    "C": 388257
+  },
+  "national_bbo_indicator_counts": {
+    "A": 307751,
+    "U": 62343,
+    "G": 18163
+  },
+  "clock": {
+    "min_ns_of_day": 34200000794368,
+    "max_ns_of_day": 34499999993088,
+    "outside_requested_inclusive": 0,
+    "timestamp_decreases": 0,
+    "same_timestamp_adjacent": 34918,
+    "sequence_decreases_adjacent": 0,
+    "duplicate_sequence_rows": 0,
+    "duplicate_time_sequence_rows": 0,
+    "same_time_sequence_decreases": 0,
+    "fractional_ns_divisible_by_1000": 3175,
+    "fractional_ns_divisible_by_256": 388257
+  },
+  "quality": {
+    "missing_or_nonnumeric": {
+      "BID": 0,
+      "ASK": 0,
+      "BIDSIZ": 0,
+      "ASKSIZ": 0
+    },
+    "nonpositive": {
+      "BID": 10902,
+      "ASK": 10390,
+      "BIDSIZ": 10902,
+      "ASKSIZ": 10390
+    },
+    "crossed": 3600,
+    "locked": 6790
+  },
+  "arca_replay": {
+    "rows": 69529,
+    "valid_updates": 69529,
+    "invalidating_updates": 0,
+    "initial_unknown_ns": 3781376,
+    "valid_state_ns": 299996218624,
+    "invalid_state_ns": 0,
+    "interval_ns": 300000000000
+  }
+}

@@ -1,6 +1,12 @@
-# Proposed pretrained price reference: C04
+# Pinned pretrained price reference: C04
 
-Status: synthetic CPU interface verified; **no financial forecasts or new labels**. This is a proposed package, not a completed comparison. Owner Nicole. The existing `SPX-PX6-CAL-GRID5-DEC-v1` expanding development comparison has 36,073, 36,032 and 24,855 score windows in 2014–15, 2016–17 and 2018–May 2019 respectively; these counts are upper bounds, not counts for the longer-history package. All dates have already been exposed to development.
+Status: **completed CPU development comparison**, with results in
+[pretrained-price-reference-v1](../results/pretrained-price-reference-v1/summary.md).
+There are94,760 matched windows in three previously exposed periods. The512-context
+arm improves over35 within this checkpoint, but both lose to Persistence, TrainMedian
+and Ridge. No clean-vintage or independent-confirmation claim follows. The sections
+below retain the chronology of the frozen proposal and readiness checks; the source
+was committed before real inference and all results are now reported.
 
 ## One candidate and provenance
 

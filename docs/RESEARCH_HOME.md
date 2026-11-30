@@ -4,6 +4,16 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
+The latest November29 [multiscale price](../results/calendar-multiscale-reference-v1/summary.md)
+and [pretrained CPU](../results/pretrained-price-reference-v1/summary.md) comparisons
+are complete. Neither supplies a stable advantage over simple matched baselines.
+The corrected [quote source probe](../results/taq-quote-source-probe-v2/summary.md)
+and [31-event official-source audit](../results/fed-recent-source-audit-v1/summary.md)
+advance data readiness without certifying independent confirmation. The
+[selection/refit contract](FINAL_MODEL_SELECTION_CONTRACT.md) fixes the remaining
+ordering. Current task ledger:13 bounded acceptances complete,14 partial,6 unexecuted;
+not a success percentage. Earlier dated checkpoints below remain historical.
+
 The November29 [MAE-aligned convex reference](../results/fed-convex-mae-reference-v1/summary.md)
 and [lexical reference](../results/fed-lexical-reference-v1/summary.md) are completed
 CPU training-period diagnostics. Neither improves the matched price/metadata reference

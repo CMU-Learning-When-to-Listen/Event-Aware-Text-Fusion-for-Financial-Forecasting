@@ -1,0 +1,31 @@
+{
+  "id": "fed-recent-source-audit-v1",
+  "title": "Federal Reserve release times supported for 31 recent candidates",
+  "owner": "Nicole",
+  "kind": "Analysis",
+  "status": "completed",
+  "question": "Do official pages substantiate dates and times for the 31 recent FOMC candidates?",
+  "configuration": "Frozen 53-row metadata; official press index and 31 FOMC candidates; exact minutes meeting-link joins; private content hashes.",
+  "finding": "All 31 candidates have matching official release dates and times; 24 dates after June 6, 2025 and 10 after April 20, 2026.",
+  "limitations": "Current official bytes are not certified release-day versions; counts are candidate upper bounds, not training cutoffs or final samples; price coverage unverified.",
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-recent-source-audit-v1/figure.png",
+    "alt": "Counts of statements and minutes with official dated and timed release evidence."
+  },
+  "evidence": [
+    {
+      "label": "Summary",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-recent-source-audit-v1/summary.md"
+    },
+    {
+      "label": "Metrics",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-recent-source-audit-v1/metrics.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-recent-source-audit-v1/provenance.json"
+    }
+  ],
+  "related": [],
+  "updated_at": "2026-11-30T02:02:00.467Z"
+}

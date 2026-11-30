@@ -21,5 +21,7 @@
     "recomputation_runtime_seconds": 17.002531051635742,
     "recomputation_source_commit": "001ce2ae9d22fd245935ef7fe4e34f9b67a6248f",
     "note": "Original run is identified by its recorded source hashes; exact commit refers to the later independent recomputation."
-  }
+  },
+  "cohort_id": "SPX-PX6-CAL-GRID5-DEC-MS20S-v1",
+  "cohort_label_note": "Name assigned at result integration; membership/support and all original input/source hashes are unchanged."
 }

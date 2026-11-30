@@ -1,5 +1,8 @@
 # Longer history gives small, inconsistent Ridge improvements
 
+Scoring cohort: `SPX-PX6-CAL-GRID5-DEC-MS20S-v1`; the integration label does not change the frozen membership or support.
+
+
 On the same strictly purged 20-session support, the multiscale feature package
 improves short167 Ridge by 0.01242 and 0.00456 bp in the first two development
 periods; the third estimate is −0.00240 bp and its interval includes zero. Both

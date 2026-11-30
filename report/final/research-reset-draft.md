@@ -71,6 +71,27 @@ corrected model-default Qwen embeddings. All source timing and sample limitation
 
 ## Evidence, scope and confirmation
 
+Two subsequent CPU price checks test specific remaining explanations without
+expanding depth search. A [matched multiscale Ridge package](../../results/calendar-multiscale-reference-v1/summary.md)
+adds nine1/5/20-session features while recomputing both arms on full20-session
+support. Gains over the35-bar feature reference are +0.01242/+0.00456/−0.00240bp
+across the three exposed periods; both arms trail the fit-only median. A
+[pinned Chronos-Bolt tiny reference](../../results/pretrained-price-reference-v1/summary.md)
+uses35/512 Close contexts on94,760 shared512-support windows. Longer context
+improves this checkpoint, but both variants trail Persistence, TrainMedian and
+Ridge. Input information differs and pretrained financial-history contamination
+is unresolved; this cannot identify a causal benefit or failure of pretraining.
+
+The [corrected quote-source probe](../../results/taq-quote-source-probe-v2/summary.md)
+checks one five-minute SPY development extract, not a new forecasting dataset or
+NBBO reconstruction. The [recent FOMC source audit](../../results/fed-recent-source-audit-v1/summary.md)
+verifies official release dates/times for31 statements/minutes,24 strictly after
+the encoding-artifact-date scenario. Price-window coverage and release-day text
+version identity remain unverified. Neither the ETF source probe nor these
+metadata counts clear independent confirmation. The [selection/refit contract](../../docs/FINAL_MODEL_SELECTION_CONTRACT.md)
+requires locking price and reader choices before final refitting and forbids
+price-pretraining labels from entering the reader-development period.
+
 | Claim | Evidence | Scope / remaining gap |
 |---|---|---|
 | Latest-bar clock advantage is unresolved | Matched clock comparison above | One training run per arm; exposed development era; bar convention inferred. |
