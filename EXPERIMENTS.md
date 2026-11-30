@@ -1,3 +1,7 @@
+## November30 fixed-input price optimization - completed
+
+Seven predeclared recipes share the same native fit/select cache and newly trained reference. The selected MAE recipe scored10.433961bp on exposed development versus10.435478 for the fresh reference and10.439788 for TrainMedian. Differences are small, with no paired interval or independent confirmation. Finite logs and checkpoints were verified; unequal update counts and continued training movement preclude a general convergence claim. [Results, curves and provenance](results/calendar-optimization-colab-v1/summary.md).
+
 ## November 27 controlled Transformer depth comparison — completed
 
 Nicole completed depths4/8/12 with identical width, data, six-target loss, full batch204,694, 1,000 updates and optimizer recipe. Depths8/12 shared one H200; the canceled sequential attempt is excluded. Selected validation MAE11.689790/11.692259/11.687593 bp gives no clear depth benefit: all paired primary mean-MAE intervals span zero. Deeper fits lower training loss but worsen late validation. [Result and provenance](results/transformer-depth-sweep-v2/summary.md).

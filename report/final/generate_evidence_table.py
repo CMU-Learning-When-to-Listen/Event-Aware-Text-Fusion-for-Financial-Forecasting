@@ -11,6 +11,7 @@ lex = read('fed-lexical-reference-v1')
 val = read('fed-price-text-references-v1')
 pilot = read('fed-joint-reader-pilot-v1')
 versions = read('fed-text-version-information-v1')
+price = read('calendar-optimization-colab-v1')['development']
 def selected(name):
     alpha = lex['selected_alpha'][name]
     return next(x['pooled_mae_bp'] for x in lex['selection'][name] if x['alpha'] == alpha)
@@ -18,8 +19,15 @@ gain = val['paired_gain']['PriceMetadataDelta_vs_PriceMetadata']['10']
 lines = [
     '# Evidence table — generated from saved aggregate metrics',
     '',
-    'Run `python report/final/generate_evidence_table.py` from the repository root to regenerate. The rows answer different questions; do not rank scores across sections. MAE is the release-instant-weighted mean of 20- and 30-minute return errors in basis points, lower is better.',
+    'Run `python report/final/generate_evidence_table.py` from the repository root to regenerate. The rows answer different questions; do not rank scores across sections. Event MAE is release-instant-weighted over20/30 minutes; the dense price table is window-weighted over six5-minute horizons. All errors are in basis points, lower is better.',
     '',
+    '## Dense price optimization - exposed development', '',
+    '| Frozen forecast | Mean six-horizon MAE (bp) |', '|---|---:|',
+    f"| Selected aligned-MAE Transformer | {price['winner_mae_bp']:.6f} |",
+    f"| Fresh SmoothL1 Transformer | {price['reference_mae_bp']:.6f} |",
+    f"| TrainMedian | {price['train_median_mae_bp']:.6f} |",
+    f"| Persistence | {price['persistence_mae_bp']:.6f} |", '',
+    'Seven candidates were chosen using a separate earlier selection fold. The small differences have no new paired uncertainty interval and are not independent confirmation. Source: [price metrics](../../results/calendar-optimization-colab-v1/metrics.json).', '',
     '## Original-training chronological folds — recipe selection',
     '',
     '| Fixed Ridge reference | Selected pooled MAE (bp) |', '|---|---:|',

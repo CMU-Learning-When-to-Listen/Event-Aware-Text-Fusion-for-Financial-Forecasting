@@ -1,0 +1,14 @@
+{
+  "campaign": "gsf-colab-20261130-l4-v1",
+  "code_commit": "bef0b4a58f855611965e5b90f91ee5ab438b1a2a",
+  "manifest_sha256": "dadec491cf43ff4345d2b02cf6fe783220eaa09dcc72b42b8e406560ff84e567",
+  "recipes": [
+    "b2048-lr3e4",
+    "b2048-lr1e3",
+    "b8192-lr3e4",
+    "b8192-lr1e3",
+    "b144244-lr3e4",
+    "b144244-lr1e3",
+    "b2048-lr3e4-mae"
+  ]
+}

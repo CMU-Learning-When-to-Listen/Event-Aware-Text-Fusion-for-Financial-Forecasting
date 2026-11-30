@@ -1,6 +1,6 @@
 # Research reset: testing incremental language information in intraday returns
 
-**DRAFT — development-only evidence. The main hypothesis is unestablished; GPU optimization and independent confirmation are pending.** This is a research narrative for review, not a final paper or a new certified benchmark.
+**DRAFT — development-only evidence. The main hypothesis is unestablished; the fixed price-optimization comparison is complete, while corrected text evaluation and independent confirmation are pending.** This is a research narrative for review, not a final paper or a new certified benchmark.
 
 ## Question and falsifiable explanation
 
@@ -41,6 +41,23 @@ Under the historical policy, the past-change gain over price plus metadata is 0.
 The [joint reader pilot](../../results/fed-joint-reader-pilot-v1/metrics.json), `selected_updates`, selected zero updates for all five residual reader arms after chronological development selection. Their identical validation forecasts and language-intervention predictions follow algebraically from zero residuals; they cannot measure whether text carries information. Fitting error fell in some arms while development error worsened, leaving sample size, temporal shift, optimization and representation suitability unresolved.
 
 Separately, on the same strict-calendar price development score period, fixed quantile `none+GBDT~none~none` improves mean .1/.5/.9 pinball loss over `PastRMSQuantiles` by 0.050222 bp (10-date-block interval [0.034988, 0.067187]); see [risk metrics](../../results/calendar-risk-quantiles-v1/metrics.json), `paired_score_raw_pinball`. This price-only distributional diagnostic is not signed-return MAE or evidence for text value.
+
+## Fixed price-optimization comparison
+
+The completed [fresh-input comparison](../../results/calendar-optimization-colab-v1/analysis.md) tests seven predeclared batch/rate/loss recipes on one L4. All use the same 144,244 fit and 36,032 selection windows and a newly trained `none+Transformer128x4~none~none` reference. The full-batch arms stopped after 24/29 updates, batch8,192 after324/342, and batch2,048 after1,065/1,349. All stopped under the same selection-patience rule, so exposure differs; this is not a pure batch-size effect.
+
+The aligned-MAE recipe was selected before the previously exposed 24,855-window score period was opened. Its comparison is:
+
+| Frozen forecast | Development MAE (bp) |
+|---|---:|
+| Selected aligned-MAE Transformer | 10.433961 |
+| Fresh SmoothL1 Transformer reference | 10.435478 |
+| Fit-only TrainMedian | 10.439788 |
+| Persistence | 10.449489 |
+
+The selected recipe improves over the fresh reference by0.001517bp and over TrainMedian by0.005828bp (0.0558%). These are small descriptive differences, with no paired uncertainty interval or independent confirmation. They do not establish useful forecasting advantage. The [complete curves and diagnostics](../../results/calendar-optimization-colab-v1/metrics.json) show finite logged losses and gradients. Training error continued to fall after the selected epoch in minibatch arms while selection error increased; the high-rate full-batch arm was clipped in21 of24 updates. Stopping occurred with rates still60%-89% of their observed peaks, so this screen cannot certify convergence or behavior after a large learning-rate reduction. It does show that simply increasing update counts did not produce a material development improvement in these fixed recipes.
+
+Further batch/depth expansion is not prioritized from this result. The next independent task is a matched training-text framing check: identical Qwen weights, text membership, chunking, batching and hardware, changing only the previously omitted terminal marker. Source-version and independent-confirmation limitations remain.
 
 ## CPU objective and lexical checks
 
@@ -97,8 +114,8 @@ price-pretraining labels from entering the reader-development period.
 | Latest-bar clock advantage is unresolved | Matched clock comparison above | One training run per arm; exposed development era; bar convention inferred. |
 | Incremental language MAE benefit is unestablished | Matched Fed Ridge contrasts; zero-update reader pilot | Limited event sample and recipes; no selected nonzero reader tested independently. |
 | Reserved Fed period is not an independent price holdout | [Exposure audit](../../results/research-reset-audit-v1/holdout-exposure.json), `exact_timestamp_support_audit` | 166 of 172 reserved documents reuse at least one direct Close-label bar in previously scored C1 price support; four metadata-nonoverlap candidates are not a powered confirmation set. |
-| Optimized joint forecasting remains open | [Pilot protocol](../../docs/FED_JOINT_READER_PILOT.md) and metrics | Prepared dense-price GPU optimization has not been run for this confirmation; independent evaluation remains pending. |
+| Optimized joint forecasting remains open | [Pilot protocol](../../docs/FED_JOINT_READER_PILOT.md) and metrics | The fixed price optimization is complete on exposed development; corrected text/joint-reader evaluation and independent confirmation remain pending. |
 
 The [current text-version audit](../../results/fed-text-version-information-v1/summary.md) checked 31 current official HTML documents and four partial PDF comparisons. One of 31 sources has a verified same-day archive capture 608 seconds after release; its normalized paragraphs and numeric multiset match the current minutes, but this is not byte equality. No release-time or five-minute version was verified, and the other 30 sources have no verified capture in this audit. Current official HTML remains conditional evidence about release-time wording. Differences in document scope and extraction remain unresolved. The audit excludes neither a useful text signal nor all timing errors; it narrows what can be claimed about the source.
 
-Next, verify the supplier’s bar semantics and investigate archived release-time versions and expectation information. Audit a candidate-dependent precision target using independent release-date clusters, not a promised fixed sample size. Freeze a prospective chronology and full-support exclusion against prior scored campaigns; specify the primary signed-return MAE contrast, checkpoint selection and date-block uncertainty before labels are accessed. The [confirmation rules and metadata gate](../../docs/CONFIRMATION_EVALUATION_RULES.md) are prepared but the candidate and independent cohort remain unready. See the [generated evidence table](evidence-table.md) for the separate training-fold, validation and confirmation statuses. When GPU resources return, complete the prepared dense-price optimization and corrected text encoding, then compare matched price/metadata and text readers with identical inputs, selection and evaluation, including past-only interventions. Preserve pinball as a separately declared secondary question. Independent confirmation requires a justified new cohort and exposure audit, not reuse of the reserved 172 as an untouched test.
+Next, verify the supplier’s bar semantics and investigate archived release-time versions and expectation information. Audit a candidate-dependent precision target using independent release-date clusters, not a promised fixed sample size. Freeze a prospective chronology and full-support exclusion against prior scored campaigns; specify the primary signed-return MAE contrast, checkpoint selection and date-block uncertainty before labels are accessed. The [confirmation rules and metadata gate](../../docs/CONFIRMATION_EVALUATION_RULES.md) are prepared but the candidate and independent cohort remain unready. See the [generated evidence table](evidence-table.md) for the separate training-fold, validation and confirmation statuses. With the fixed price comparison complete, verify corrected text encoding and then compare matched price/metadata and text readers with identical inputs, selection and evaluation, including past-only interventions. Preserve pinball as a separately declared secondary question. Independent confirmation requires a justified new cohort and exposure audit, not reuse of the reserved 172 as an untouched test.

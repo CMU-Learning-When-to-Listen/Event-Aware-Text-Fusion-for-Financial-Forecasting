@@ -4,15 +4,14 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
-The [live fixed-input attempt](../results/calendar-optimization-colab-v1/summary.md) has passed native input and GPU execution checks and started training. W&B stores durable experiment records; no forecasting result is claimed yet.
-
-The [pinned hardware notebook](../notebooks/colab_research_preflight.ipynb)
-verified a single L4 GPU and native BF16 support. W&B artifact readback, native
-cache validation and GPU smoke now pass; formal training is running and
-forecasting gains remain unverified.
-The [migration checks](COLAB_RESEARCH_PREFLIGHT.md) remain applicable. The current
-[development draft PDF](../output/pdf/gs-fuse-research-reset-draft.pdf) is rendered
-from the existing narrative, with confirmation explicitly pending.
+The [completed fixed-input comparison](../results/calendar-optimization-colab-v1/summary.md)
+selected an aligned-MAE Transformer and scored10.433961bp on previously exposed
+development, versus10.439788 for TrainMedian. The small0.0558% difference does
+not establish reliable predictive advantage. All seven recipes, logs and
+provenance are retained; one checkpoint was independently downloaded and loaded.
+Corrected text encoding and independent confirmation remain pending. Current
+ledger:14 DONE,15 PARTIAL,4 unexecuted, which is task coverage, not research success.
+The [development PDF](../output/pdf/gs-fuse-research-reset-draft.pdf) remains a draft.
 
 The current non-GPU work includes [text content/version evidence](../results/fed-text-version-information-v1/summary.md),
 an executable [confirmation metadata gate](CONFIRMATION_EVALUATION_RULES.md), and
@@ -20,7 +19,7 @@ an executable [confirmation metadata gate](CONFIRMATION_EVALUATION_RULES.md), an
 template correctly fails readiness: no final candidate or independent cohort is
 frozen. The [full-session SPY source probe](../results/taq-full-session-quality-v1/summary.md)
 completed its quality checks only. A [fresh fixed-input optimization path](../experiments/calendar-optimization-v1/README.md#fresh-input-successor-cpu-checked-gpu-execution-pending)
-is now executing as the live attempt above; it trains a new matched reference.
+completed in the linked attempt above with a newly trained matched reference.
 Two pending aggregate Drive backups were verified complete through the school
 account's upload UI; this is not a full model/prediction backup.
 
@@ -31,7 +30,7 @@ The corrected [quote source probe](../results/taq-quote-source-probe-v2/summary.
 and [31-event official-source audit](../results/fed-recent-source-audit-v1/summary.md)
 advance data readiness without certifying independent confirmation. The
 [selection/refit contract](FINAL_MODEL_SELECTION_CONTRACT.md) fixes the remaining
-ordering. Current task ledger:13 bounded acceptances complete,14 partial,6 unexecuted;
+ordering. Current task ledger:14 bounded acceptances complete,15 partial,4 unexecuted;
 not a success percentage. Earlier dated checkpoints below remain historical.
 
 The November29 [MAE-aligned convex reference](../results/fed-convex-mae-reference-v1/summary.md)
@@ -58,7 +57,7 @@ The [November 27 research reset plan](NEXT_PHASE_PLAN.md) is the current priorit
 diagnose the information clock, trainability, objective, effective event coverage and text conditioning
 before expanding architecture search. It records 33 tasks, decision gates, two-GPU authorization,
 and GPT-6.1-Sol delegation for routine verification. Completed diagnostic campaigns
-are linked there; the prepared price-optimization campaign has not been submitted.
+are linked there; the price-optimization campaign subsequently completed as reported above.
 
 The [November28 client decision brief](RESEARCH_DECISION_BRIEF.md) states the
 current outcome: useful incremental text forecasting remains unestablished.

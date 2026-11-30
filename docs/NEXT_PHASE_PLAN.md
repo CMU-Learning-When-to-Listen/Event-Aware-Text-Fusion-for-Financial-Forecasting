@@ -1,13 +1,34 @@
 # Current priority: diagnose and rebuild the forecasting experiment
 
-Updated November 29, 2026. This section supersedes the older next-step list below.
+Updated November 30, 2026. This section supersedes the older next-step list below.
 Owner: Nicole's research agent. Status: **diagnosis advanced; primary research success unestablished**.
 The user authorizes autonomous follow-up experiments and **two concurrent single-GPU jobs** on
 Nicole's personal GPU resource. The earlier one-GPU restriction is superseded.
 Use bounded batches with decisions between them, without asking the user to specify each experiment.
 GPU availability does not remove the need to control model-call/token cost.
 
-## November29: execute high-value CPU work before the next GPU campaign
+## November30: fixed price comparison completed
+
+The seven predeclared recipes completed on one L4 with a common native input
+cache and a newly trained reference. The selected aligned-MAE recipe scored
+10.433961bp, versus10.435478 for the fresh reference and10.439788 for TrainMedian
+on the previously exposed development period. The small differences do not
+establish useful predictive gain or independent confirmation.
+See the [complete aggregate evidence and curves](../results/calendar-optimization-colab-v1/analysis.md).
+
+B04 is complete within its bounded comparison. B05 is partial: loss/gradient
+scale and clipping were measured, but individual outlier influence is unresolved.
+B06 remains partial; stopping preceded substantial learning-rate reduction and
+does not prove convergence. Current ledger: **14 DONE,15 PARTIAL,4 unexecuted**.
+These counts are task coverage, not research success.
+
+Next: the prepared same-device raw/default text-framing comparison, keeping
+all training documents, model weights and batching fixed. Only training text
+is permitted in this stage. The updated notebook supervisor retains the
+credit/time boundary and preserves other coursework sessions. Historical
+November29 notes below describe what was pending at that time.
+
+## Historical November29: CPU work before the next GPU campaign
 
 Colab is now an additional execution route to assess.
 The [hardware preflight](COLAB_RESEARCH_PREFLIGHT.md) is CPU-checked but has not
@@ -39,8 +60,8 @@ completed397.62s of CPU inference, with94,760 matched windows and no baseline wi
 The [official source audit](../results/fed-recent-source-audit-v1/summary.md) verifies
 release dates/times for31 FOMC candidates,24 after the encoding-artifact-date scenario;
 release-day text versions and price coverage remain unresolved. The quote probe is
-only source development, not confirmation data. Current ledger is13 DONE,14 PARTIAL,
-6 unexecuted; neither these counts nor the completed diagnostics establish text benefit.
+only source development, not confirmation data. Current ledger is14 DONE,15 PARTIAL,
+4 unexecuted; neither these counts nor the completed diagnostics establish text benefit.
 
 The [selection/refit contract](FINAL_MODEL_SELECTION_CONTRACT.md) fixes the remaining
 ordering; neither final refitting nor independent confirmation has run.
@@ -230,9 +251,9 @@ another depth run.
 | B01 DONE | On 32–64 distinct training windows, disable regularization and fit the six targets; test known synthetic price signals and a synthetic price×text interaction. | Substantial loss reduction approaching the finite-sample interpolation floor; finite nonzero gradients in intended modules. Failure diagnoses implementation/optimization before real-market conclusions. |
 | B02 DONE | Audit input sensitivity, embeddings, hidden-feature variance/rank, gradients per block, prediction-token differences and output changes under history perturbation. | Separate output shrinkage from inaccessible inputs, dead paths or genuinely invariant representations. Attention plots alone do not count as explanation. |
 | B03 DONE | Compare original embargo and last-completed-bar inputs at identical anchors/labels; keep text latency unchanged. | Completed matched calendar-clock development pair: [result](../results/calendar-clock-pair-v1/summary.md). No resolved DEC/EMB difference; improvement over TrainMedian uncertain. Bounded diagnostic, not causal root identification. |
-| B04 | Compare full-batch with 2,048 and 8,192 examples/update and two learning rates on inner development data. | Curves against updates, examples and GPU time; avoid attributing recipe differences to batch alone. Do not repeat full d4/d8/d12 sweep. |
-| B05 | Compare current normalized SmoothL1 with MAE in bp divided by one fixed global scale. | Same horizon weighting at training/selection for the aligned arm; assess gradient scale and outlier behavior explicitly. |
-| B06 PARTIAL | Track train objective against corresponding constant predictors, train/validation gap, clipping fraction and progress after learning-rate reduction. | Clock-pair and reader curves exist; the pending B04/B05 optimization package and its complete diagnostics remain unverified. Convergence is measured, not inferred from count. |
+| B04 DONE | Compare full-batch with 2,048 and 8,192 examples/update and two learning rates on inner development data. | The seven fixed recipes and update/example/optimizer-time curves are verified in [the Colab result](../results/calendar-optimization-colab-v1/analysis.md). Unequal update counts and stopping exposure remain explicit; no pure batch effect or convergence is claimed. Do not repeat full d4/d8/d12 sweep. |
+| B05 PARTIAL | Compare current normalized SmoothL1 with MAE in bp divided by one fixed global scale. | The aligned-MAE arm and whole-run gradient/clipping comparison are complete. Per-example outlier influence is not isolated; the loss comparison does not settle that mechanism, so this task remains partial. |
+| B06 PARTIAL | Track train objective against corresponding constant predictors, train/validation gap, clipping fraction and progress after learning-rate reduction. | Fixed-price curves, constant references and clipping diagnostics are now available. Rates remained60%-89% of peak at stopping; substantial late-rate-reduction behavior and convergence remain unresolved. Convergence is measured, not inferred from count. |
 
 **Gate B:** identify a functioning training recipe and whether the information restriction matters.
 If training cannot learn synthetic/finite-sample targets, stop market fits and fix that path. If training
