@@ -6,6 +6,11 @@ import json
 import re
 from pathlib import Path
 
+if __package__:
+    from .qwen_input_policy import POLICIES, RAW, frame_sequences, validate_tokenizer_policy
+else:
+    from qwen_input_policy import POLICIES, RAW, frame_sequences, validate_tokenizer_policy
+
 EXPECTED = {'train': '7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc5760',
             'val': 'b2e52208741d3b1a4f32d55e5cd06292b275eaa92028b81b1d4aff8abd0495be'}
 EXCLUDE = {'stmt_20081029a', 'stmt_20140430a'}
@@ -58,6 +63,8 @@ def main():
     p.add_argument('--code-commit', required=True)
     p.add_argument('--chunk-tokens', type=int, default=1024)
     p.add_argument('--batch-size', type=int, default=8)
+    p.add_argument('--input-policy', choices=POLICIES, default=RAW,
+                   help='raw-content-v1 preserves historical inputs; explicitly choose model-default-v2 for tokenizer framing')
     a = p.parse_args()
     if not re.fullmatch(r'[0-9a-f]{40}', a.model_revision):
         raise ValueError('Use an exact 40-character model revision SHA')
@@ -78,7 +85,9 @@ def main():
     model = AutoModel.from_pretrained(a.model_dir, local_files_only=True, torch_dtype=torch.bfloat16).cuda().eval()
     if model.config.model_type != 'qwen3' or model.config.hidden_size != 1024:
         raise ValueError('Expected Qwen3-Embedding-0.6B with hidden dimension 1024')
-    if max(a.chunk_tokens, 2048) > model.config.max_position_embeddings:
+    terminal_id = validate_tokenizer_policy(tokenizer, a.input_policy)
+    framing_tokens = int(terminal_id is not None)
+    if max(a.chunk_tokens, 2048) + framing_tokens > model.config.max_position_embeddings:
         raise ValueError('Requested token length exceeds model context')
     model_files = {f.relative_to(a.model_dir).as_posix(): sha(f)
                    for f in sorted(a.model_dir.rglob('*')) if f.is_file()}
@@ -88,8 +97,10 @@ def main():
               'revision_provenance': 'Caller-supplied fixed local revision; file hashes identify actual local artifacts. No remote revision lookup performed.',
               'model_source_file_sha256': model_files, 'source_jsonl_sha256': EXPECTED,
               'chunk_tokens': a.chunk_tokens, 'batch_size': a.batch_size, 'dtype': 'bfloat16',
+              'input_policy': a.input_policy, 'terminal_token_id': terminal_id,
+              'input_policy_helper_sha256': sha(Path(__file__).with_name('qwen_input_policy.py')),
               'pooling': 'last nonpadding hidden state then float32 L2 normalization',
-              'segmentation': 'continuous nonoverlapping tokenizer IDs; not original paragraphs; no special tokens',
+              'segmentation': 'continuous nonoverlapping content IDs; not original paragraphs; framing follows input_policy',
               'first2048_comparison': 'First 2048 Qwen tokenizer IDs, not necessarily the same content as first 2048 Llama tokenizer IDs.',
               'test_opened': False, 'torch': torch.__version__, 'splits': {}, 'private_file_sha256': {}}
 
@@ -118,21 +129,29 @@ def main():
             offsets.append(len(sequences))
         lengths = np.asarray(list(map(len, token_lists)), dtype=np.int64)
         assert sum(counts) == int(lengths.sum())
-        chunk_vectors = encode(sequences)
-        first_vectors = encode([tokens[:2048] for tokens in token_lists])
+        chunk_inputs = frame_sequences(sequences, a.input_policy, model.config.max_position_embeddings)
+        first_content = [tokens[:2048] for tokens in token_lists]
+        first_inputs = frame_sequences(first_content, a.input_policy, model.config.max_position_embeddings)
+        chunk_vectors = encode(chunk_inputs)
+        first_vectors = encode(first_inputs)
         assert chunk_vectors.shape == (len(sequences), 1024)
         assert first_vectors.shape == (len(rows[split]), 1024)
         target = a.out / (split + '.npz')
         np.savez_compressed(target, chunk_embeddings=chunk_vectors, doc_offsets=np.asarray(offsets, dtype=np.int64),
                             chunk_token_counts=np.asarray(counts, dtype=np.int64),
+                            chunk_model_input_token_counts=np.asarray(list(map(len, chunk_inputs)), dtype=np.int64),
                             event_ids=np.asarray([r['event_id'] for r in rows[split]]),
                             doc_token_counts=lengths, first2048_embeddings=first_vectors,
-                            first2048_token_counts=np.minimum(lengths, 2048))
+                            first2048_token_counts=np.minimum(lengths, 2048),
+                            first2048_model_input_token_counts=np.asarray(list(map(len, first_inputs)), dtype=np.int64))
         report['private_file_sha256'][target.name] = sha(target)
         report['splits'][split] = {'docs': len(rows[split]), 'full_tokens': int(lengths.sum()),
             'max_tokens': int(lengths.max()), 'token_percentiles': {str(q): float(np.percentile(lengths, q)) for q in (0,25,50,75,90,95,100)},
             'chunks': len(sequences), 'chunks_per_doc_percentiles': {str(q): float(np.percentile(np.diff(offsets), q)) for q in (0,50,90,100)},
-            'chunk_tokens_sum': sum(counts), 'tokens_lost': 0, 'nonfinite_values': 0}
+            'chunk_tokens_sum': sum(counts),
+            'chunk_model_input_tokens_sum': sum(map(len, chunk_inputs)),
+            'first2048_model_input_tokens_sum': sum(map(len, first_inputs)),
+            'tokens_lost': 0, 'nonfinite_values': 0}
     (a.out / 'aggregate.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
     print('Encoded train/val only; aggregate.json and private NPZ files saved.')
 

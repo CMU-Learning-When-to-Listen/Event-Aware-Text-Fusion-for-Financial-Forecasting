@@ -1,5 +1,8 @@
 # Direct price and text-change references have no resolved incremental MAE gain
 
+**November 29 input-policy qualification:** the historical Qwen cache uses custom `raw-content-v1` framing without the pinned tokenizer default terminal marker. The numeric results below remain the observed results for that custom protocol. They do not evaluate the corrected model-default cache; see [the input-policy audit](../qwen-input-policy-probe-v1/summary.md) and [corrected cache protocol](../../docs/FED_QWEN_INPUT_POLICY.md). No corrected market result is available yet.
+
+
 Completed, owner Nicole, source `deb41c897b8fac321d4df037b79d2a5063e9ccce`.
 This CPU D05/D04 comparison uses identical171 train/149 validation documents of
 `FED-PX6TX-ALL-CAL-REL5-EMB-v1`, with167/139 instants and165/125 dates.

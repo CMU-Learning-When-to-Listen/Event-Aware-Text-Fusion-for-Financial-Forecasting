@@ -1,5 +1,8 @@
 # Fixed text references show no resolved development MAE advantage
 
+**November 29 input-policy qualification:** the historical Qwen cache uses custom `raw-content-v1` framing without the pinned tokenizer default terminal marker. The numeric results below remain the observed results for that custom protocol. They do not evaluate the corrected model-default cache; see [the input-policy audit](../qwen-input-policy-probe-v1/summary.md) and [corrected cache protocol](../../docs/FED_QWEN_INPUT_POLICY.md). No corrected market result is available yet.
+
+
 Completed, owner Nicole, runtime source `5288e66ce5826123e9f3abc754947a17bd4cc99d`.
 The fixed TF-IDF and frozen Qwen Ridge references do not establish a text-only
 advantage over release metadata on the existing `FED-PXTX-ALL-REL5-v2` validation

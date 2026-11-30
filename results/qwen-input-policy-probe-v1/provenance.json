@@ -1,0 +1,42 @@
+{
+  "automatic_last_token_id": 151643,
+  "batch_size": 4,
+  "device": "cpu",
+  "dtype": "float32",
+  "eos_token_id": 151645,
+  "identical_to_legacy_plus_151643_count": 24,
+  "inference_seconds": 9.226547332946211,
+  "last_token_mask_one_verified_count": 24,
+  "legacy_vectors_sha256": "8a637eb25571d404a0c086719b33e28ee1aa496a7bd53572005a43cca307d1ac",
+  "max_l2_norm_error": 1.1920928955078125e-07,
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "model_files_sha256": {
+    "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+    "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+    "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "new_vectors_sha256": "17728fcff8a501b2545ba1c1b8da878098a6856dfcd64713206bd9c8eeed1b00",
+  "original_comparison_inference_script_sha256": "ea79d6b2fa969a3232f7d7e1e352eff2a5d58dcdeb6ea3b839b2944f5239c27d",
+  "original_comparison_protocol_sha256": "e07ca7f8190d20f00880f3ec359d4801c3f5c07b23c11f463145baf4436c370f",
+  "original_legacy_inference_script_sha256": "52dc2ff33e52f67a5404c8681e39f7e7bc3bb2802d78c3c790dd3e8ad8d36ff7",
+  "original_legacy_protocol_sha256": "977c62e78e7f3669195171907a6b8bebf2f8e8197f8117175a59a25c2c61382c",
+  "original_source_commit": "not recorded",
+  "pad_token_id": 151643,
+  "peak_rss_sampled_bytes": 1827504128,
+  "public_recompute_script_sha256": "b3d3b65151dbc367b5ec901ebd912545a7b5322e139d30fcb5ff11b1a1676ac0",
+  "public_script_role": "Recomputes aggregate metrics from the original cached vectors; did not perform the original inference.",
+  "recomputation": "Original metrics matched exactly in the pinned Python dependency environment, excluding non-published per-sentence distances.",
+  "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "source_sentences_sha256": "c8779dc0e4f6f023b4b89881e96c27dd13b828ed3ace1d07923770b5e1d60e2a",
+  "threads": 4,
+  "versions": {
+    "numpy": "1.24.3",
+    "sklearn": "1.8.0",
+    "tokenizers": "0.21.4",
+    "torch": "2.5.1",
+    "transformers": "4.51.3"
+  }
+}

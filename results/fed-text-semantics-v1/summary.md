@@ -1,5 +1,8 @@
 # Qwen preserves category distinctions; source and model-text scopes differ
 
+**November 29 input-policy qualification:** the historical Qwen cache uses custom `raw-content-v1` framing without the pinned tokenizer default terminal marker. The numeric results below remain the observed results for that custom protocol. They do not evaluate the corrected model-default cache; see [the input-policy audit](../qwen-input-policy-probe-v1/summary.md) and [corrected cache protocol](../../docs/FED_QWEN_INPUT_POLICY.md). No corrected market result is available yet.
+
+
 Completed bounded train-only diagnostic, owner Nicole, runtime source
 `6616900a1ae16b67839fe99f94b84b4b9972f764`. The frozen Qwen representations
 support document-category classification above the majority reference. This

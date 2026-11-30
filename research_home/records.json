@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
-  "overview": "文本能否改善未来收益预测仍未证实。训练期精度分析显示，已检查方案对小幅改善的辨别力偏弱，且随时期变化。当前数据保留作探索，停止继续堆叠读取头；先核实学校分钟行情资源与新增独立事件。价格训练验收和最终独立确认仍未完成。",
-  "updated_at": "2026-11-29T02:29:17+00:00",
+  "overview": "文本是否改善未来收益预测仍未证实。已修复文本编码与模型默认输入不一致的问题，旧结果保留并注明其自定义编码方式。保存预测的检查也未发现跨年份和事件类型一致的文本优势。当前优先完成已有数据的诊断与固定实验准备，暂停反复手工导出新行情；资源恢复后执行价格训练验收和修正编码的配对比较。独立确认仍未完成。",
+  "updated_at": "2026-11-30T01:03:43+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,19 +28,86 @@
   ],
   "next": [
     {
-      "title": "核实学校分钟行情权限，先做一个交易日的来源检查",
-      "reason": "当前固定方案的精度规划不支持强有力的小幅收益确认；公告整段反应数据又不匹配预测目标。先核实WRDS/TAQ实际权限、字段和时钟，再冻结新增数据方案。"
+      "title": "完成已有数据的诊断与修正编码实验准备",
+      "reason": "文本输入路径已修复；用固定协议生成独立缓存并做同条件对照。已有开发期结果不支持继续堆叠读取头或挑选有利子集。"
     },
     {
-      "title": "补齐价格预测的训练验收",
-      "reason": "资源恢复后执行已准备的有限训练方案比较，依据开发期结果选择；停止重复加深网络和增加读取头复杂度。"
+      "title": "资源恢复后执行有限价格训练验收",
+      "reason": "沿用已有全时段价格数据与预定方案，依据训练和开发曲线判断优化是否充分；不重复加深网络搜索。"
     },
     {
-      "title": "通过前置验收后，再做最终文本比较",
-      "reason": "用同条件的价格与事件信息参考、信息充分的对照和锁定的确认数据检验。没有可靠改善就报告证据边界，不替换主目标。"
+      "title": "候选通过开发验收后推进独立确认来源",
+      "reason": "新行情最终用于独立验证，但反复手工试导出目前成本过高。暂停这条人工路线，已有样本私有保留；后续结合候选及冻结协议解决确认数据。"
     }
   ],
   "experiments": [
+    {
+      "id": "fed-development-influence-v1",
+      "title": "Saved development gains vary across years and event types",
+      "owner": "Nicole",
+      "kind": "Analysis",
+      "status": "completed",
+      "question": "Are fixed full-text and text-change paired MAE differences driven by a few dates, and directionally consistent across years and types?",
+      "configuration": "Saved 149 validation forecasts; original instant document weights; whole-date deletion and all ID-defined types and years fixed before calculation.",
+      "finding": "All 125 single-date deletions retain global gain signs; Delta absolute contributions concentrate 19.95%/55.91%/76.17% in top 1/5/10 dates. Both contrasts vary in direction across years and event types.",
+      "limitations": "Repeatedly reused development set, small and overlapping groups, multiple comparisons, no independence or retuning; date diagnostics private. Historical custom raw-content-v1 encoding; corrected-cache results remain pending.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-development-influence-v1/figure.png",
+        "alt": "Ranges of paired gain after removing each whole date, and full-cohort gains."
+      },
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-development-influence-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-development-influence-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-development-influence-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "fed-price-text-references-v1"
+      ],
+      "updated_at": "2026-11-30T00:59:55.061809+00:00"
+    },
+    {
+      "id": "qwen-input-policy-probe-v1",
+      "title": "Synthetic probe compares Qwen input framing",
+      "owner": "Nicole",
+      "kind": "Analysis",
+      "status": "completed",
+      "question": "How does Qwen tokenizer framing change representations and synthetic policy-word probes?",
+      "configuration": "24 synthetic sentences; fit A/B (12), evaluate C/D (6 each); Ridge and RidgeClassifier alpha 1; fixed baselines; CPU FP32.",
+      "finding": "Synthetic direction accuracy was 100% on C and D for both policies. Magnitude MAE in basis points was 11.22 and 6.88 for legacy versus 6.85 and 5.35 for default; constant 50 bp was 16.67 on each.",
+      "limitations": "Tiny fixed synthetic probe; not representative of announcements, forecasting tasks, or market returns. Legacy no-special-token framing was custom. Corrected framing does not guarantee market improvement.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/qwen-input-policy-probe-v1/figure.png",
+        "alt": "Synthetic policy magnitude MAE for held-out templates C and D under two input policies and a constant 50 bp baseline."
+      },
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/qwen-input-policy-probe-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/qwen-input-policy-probe-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/qwen-input-policy-probe-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "fed-qwen-coverage-v1",
+        "fed-price-text-references-v1"
+      ],
+      "updated_at": "2026-11-30T00:57:01.284752+00:00"
+    },
     {
       "id": "fed-event-precision-v1",
       "title": "Current event precision limits small-effect confirmation; school data route identified",
@@ -88,7 +155,7 @@
       "question": "Can nonlinear price-conditioned paragraph features improve20/30minute MAE beyond matched metadata readers?",
       "configuration": "Frozen128d/depth4 price backbone;171train/149val;114inner-fit/57inner-dev;5fixed MAE-trained readers;up to1000full-pass updates;train-only duration choice.",
       "finding": "All5arms execute250full-batch updates. MLP-Text fit MAE27.10531→11.60094bp, dev13.87548→19.72887bp;all select update0. Final validation18.479602bp equals inherited forecast; no language effect identified.",
-      "limitations": "171training documents;inherited checkpoint;prior development exposure;reused validation. All final corrections zero, so zero contrasts do not establish absence of language information. No independent test.",
+      "limitations": "171training documents;inherited checkpoint;prior development exposure;reused validation. All final corrections zero, so zero contrasts do not establish absence of language information. No independent test. Subsequent input audit: Qwen caches used custom raw-content-v1 without the pinned tokenizer default terminal marker; these are not model-default encoding results. Corrected-cache market comparison is pending.",
       "figure": {
         "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-joint-reader-pilot-v1/reader-curves.png",
         "alt": "Training MAE decreases but temporal development MAE stays above the inherited forecast; all selected heads use zero updates."
@@ -112,7 +179,7 @@
         "fed-calendar-price-parity-v1",
         "fed-price-text-references-v1"
       ],
-      "updated_at": "2026-11-28T18:58:02.628303+00:00"
+      "updated_at": "2026-11-30T00:59:16.207190+00:00"
     },
     {
       "id": "fed-price-text-references-v1",
@@ -123,7 +190,7 @@
       "question": "Does full or strictly past-change text improve20/30minute return MAE beyond the same price and metadata inputs?",
       "configuration": "Strict Fed171/149documents;12pastpricefeatures;fixedRidge alpha1/100/10000 selected on3purged chronological train folds;instant weights;full/past-change1024dQwen.",
       "finding": "Price+metadata18.338819bp;full18.457273;change18.266538. Change gain0.072281bp,10-dateCI[-0.061149,0.210708];all fixed paired contrasts unresolved.",
-      "limitations": "Reused validation, small shifted event coverage, squared fit/MAE selection, strong regularization, linear interactions and encoder vintage/scope. No independent test or nonlinear text-value conclusion.",
+      "limitations": "Reused validation, small shifted event coverage, squared fit/MAE selection, strong regularization, linear interactions and encoder vintage/scope. No independent test or nonlinear text-value conclusion. Subsequent input audit: Qwen caches used custom raw-content-v1 without the pinned tokenizer default terminal marker; these are not model-default encoding results. Corrected-cache market comparison is pending.",
       "figure": {
         "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-price-text-references-v1/reference-comparison.png",
         "alt": "Same-event reference MAEs and paired text contrasts with intervals crossing zero."
@@ -147,7 +214,7 @@
         "fed-text-information-v1",
         "fed-text-semantics-v1"
       ],
-      "updated_at": "2026-11-28T18:33:11.956646+00:00"
+      "updated_at": "2026-11-30T00:59:16.207190+00:00"
     },
     {
       "id": "forecast-text-adapter-check-v1",
@@ -324,7 +391,7 @@
       "question": "Do frozen text representations retain document-category distinctions, and can strictly past same-kind text-difference features be prepared without future inputs?",
       "configuration": "171 train documents only; fixed alpha100 RidgeClassifier, three expanding date folds, instant weights; majority/TF-IDF/Qwen prefix/full; statement/minutes strict-past differences; source6616900. No return targets or validation text.",
       "finding": "Held-forward training-document category accuracy: majority/TF-IDF0.376, Qwen prefix0.776, Qwen full0.808; fixed-five-type macroF1 0.1093/0.1093/0.6058/0.6299. 112/114 statement/minutes documents have valid prior texts. Source/model strings identical97/171; extra source-PDF numeric content remains after format normalization, concentrated in minutes appendices.",
-      "limitations": "Category separability does not establish number/policy-surprise retention or return value. Speech/testimony classes appear before training examples in later folds. Nearest prior is limited to the archive. Difference features only prepared, no return model. Full token coverage applies to frozen model_text, not every source-PDF appendix; novelty/availability of extra PDF material is unresolved.",
+      "limitations": "Category separability does not establish number/policy-surprise retention or return value. Speech/testimony classes appear before training examples in later folds. Nearest prior is limited to the archive. Difference features only prepared, no return model. Full token coverage applies to frozen model_text, not every source-PDF appendix; novelty/availability of extra PDF material is unresolved. Subsequent input audit: Qwen caches used custom raw-content-v1 without the pinned tokenizer default terminal marker; these are not model-default encoding results. Corrected-cache market comparison is pending.",
       "figure": {
         "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-semantics-v1/category-and-history.png",
         "alt": "Train-only category accuracy/macroF1 for four fixed forecasts and strict-past predecessor availability for87 statements and27 minutes. Category discrimination is a limited probe, not financial forecasting evidence."
@@ -351,7 +418,7 @@
         "fed-text-information-v1",
         "fed-qwen-coverage-v1"
       ],
-      "updated_at": "2026-11-28T12:40:10.977412-05:00"
+      "updated_at": "2026-11-30T00:59:16.207190+00:00"
     },
     {
       "id": "calendar-price-expanding-v1",
@@ -442,7 +509,7 @@
       "question": "Do fixed low-capacity text representations improve the original Fed endpoint task beyond release metadata and training-fitted medians?",
       "configuration": "FED-PXTX-ALL-REL5-v2,171 train/149 reused validation documents; +20/+30min returns; instant weights; three date-grouped full-support-purged expanding training folds; alpha1/100/10000; frozen Qwen prefix/full and TF-IDF Ridge. Runtime source5288e66.",
       "finding": "Mean MAE(bp): TrainMedian18.302051, metadata18.293886, TFIDF18.293621, Qwen first2048 18.382404, Qwen full18.402560. Full versus prefix gain-0.020155bp, ten-date95%CI[-0.279987,0.237144]. No resolved text advantage over metadata.",
-      "limitations": "Reused exploratory validation; small event counts and category shift; every Ridge selected the strongest fixed regularization; squared-loss fit/MAE selection; pooled chunks lose order; pretrained knowledge may postdate historical targets. This does not evaluate joint conditional text value or semantic quality. No final test.",
+      "limitations": "Reused exploratory validation; small event counts and category shift; every Ridge selected the strongest fixed regularization; squared-loss fit/MAE selection; pooled chunks lose order; pretrained knowledge may postdate historical targets. This does not evaluate joint conditional text value or semantic quality. No final test. Subsequent input audit: Qwen caches used custom raw-content-v1 without the pinned tokenizer default terminal marker; these are not model-default encoding results. Corrected-cache market comparison is pending.",
       "figure": {
         "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-information-v1/text-reference-mae.png",
         "alt": "Six forecasts on139 validation release instants and paired text-versus-metadata MAE gains. All ten-date block text-gain intervals cross zero; MAE axis is zoomed."
@@ -468,7 +535,7 @@
       "related": [
         "fed-qwen-coverage-v1"
       ],
-      "updated_at": "2026-11-28T12:32:12.843960-05:00"
+      "updated_at": "2026-11-30T00:59:16.207190+00:00"
     },
     {
       "id": "calendar-representation-diagnostics-v1",
@@ -650,7 +717,7 @@
       "question": "Can frozen Qwen3-Embedding-0.6B features cover every token of the retained FED-PXTX-ALL-REL5-v2 train/validation documents?",
       "configuration": "Pinned Qwen3-Embedding-0.6B; BF16 offline inference, batch8, continuous nonoverlapping 1024-token chunks, last nonpadding token pooling and float32 L2 normalization; 171 train/149 validation; separate first2048 Qwen-token embeddings.",
       "finding": "Feature extraction completed: 935946 tokens, 1089 chunks, 1024 dimensions, zero lost tokens and zero nonfinite values. Three collected artifact checksums matched. No forecasting accuracy was measured.",
-      "limitations": "Successful extraction does not establish semantic quality or forecasting value. Chunks are tokenizer blocks, not original paragraphs. First2048 Qwen tokens need not match Llama prefixes. Two incomplete training statements remain excluded; test unopened. Pretraining may contain later historical knowledge.",
+      "limitations": "Successful extraction does not establish semantic quality or forecasting value. Chunks are tokenizer blocks, not original paragraphs. First2048 Qwen tokens need not match Llama prefixes. Two incomplete training statements remain excluded; test unopened. Pretraining may contain later historical knowledge. Subsequent input audit: Qwen caches used custom raw-content-v1 without the pinned tokenizer default terminal marker; these are not model-default encoding results. Corrected-cache market comparison is pending.",
       "figure": {
         "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-coverage-v1/token-coverage.png",
         "alt": "Actual full-document Qwen token counts for 171 train and 149 validation documents, using common 1024-token histogram bins. Dashed line marks the Qwen 2048-token comparison prefix, not the original Llama token cap."
@@ -674,7 +741,7 @@
         }
       ],
       "related": [],
-      "updated_at": "2026-11-28T05:40:50.663098+00:00"
+      "updated_at": "2026-11-30T00:59:16.207190+00:00"
     },
     {
       "id": "transformer-depth-sweep-v2",

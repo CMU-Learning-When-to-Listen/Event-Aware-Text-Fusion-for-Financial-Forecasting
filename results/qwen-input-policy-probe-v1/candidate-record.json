@@ -1,0 +1,34 @@
+{
+  "id": "qwen-input-policy-probe-v1",
+  "title": "Synthetic probe compares Qwen input framing",
+  "owner": "Nicole",
+  "kind": "Analysis",
+  "status": "completed",
+  "question": "How does Qwen tokenizer framing change representations and synthetic policy-word probes?",
+  "configuration": "24 synthetic sentences; fit A/B (12), evaluate C/D (6 each); Ridge and RidgeClassifier alpha 1; fixed baselines; CPU FP32.",
+  "finding": "Synthetic direction accuracy was 100% on C and D for both policies. Magnitude MAE in basis points was 11.22 and 6.88 for legacy versus 6.85 and 5.35 for default; constant 50 bp was 16.67 on each.",
+  "limitations": "Tiny fixed synthetic probe; not representative of announcements, forecasting tasks, or market returns. Legacy no-special-token framing was custom. Corrected framing does not guarantee market improvement.",
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/qwen-input-policy-probe-v1/figure.png",
+    "alt": "Synthetic policy magnitude MAE for held-out templates C and D under two input policies and a constant 50 bp baseline."
+  },
+  "evidence": [
+    {
+      "label": "Summary",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/qwen-input-policy-probe-v1/summary.md"
+    },
+    {
+      "label": "Metrics",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/qwen-input-policy-probe-v1/metrics.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/qwen-input-policy-probe-v1/provenance.json"
+    }
+  ],
+  "related": [
+    "fed-qwen-coverage-v1",
+    "fed-price-text-references-v1"
+  ],
+  "updated_at": "2026-11-30T00:57:01.284752+00:00"
+}
