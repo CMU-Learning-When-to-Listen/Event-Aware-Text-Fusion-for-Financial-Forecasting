@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
   "overview": "文本是否改善未来收益预测仍未证实。已修复文本编码与模型默认输入不一致的问题，旧结果保留并注明其自定义编码方式。保存预测的检查也未发现跨年份和事件类型一致的文本优势。当前优先完成已有数据的诊断与固定实验准备，暂停反复手工导出新行情；资源恢复后执行价格训练验收和修正编码的配对比较。独立确认仍未完成。",
-  "updated_at": "2026-11-30T01:03:43+00:00",
+  "updated_at": "2026-11-30T01:23:39+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -41,6 +41,29 @@
     }
   ],
   "experiments": [
+    {
+      "id": "fed-convex-mae-reference-v1",
+      "title": "CPU MAE-aligned convex reference with optimization certificates",
+      "owner": "Nicole",
+      "kind": "Analysis",
+      "status": "planned",
+      "question": "Does a MAE-aligned, certifiably optimized linear readout change the training-period price/text comparison?",
+      "configuration": "Original171 training documents, three purged chronological folds, four fixed feature recipes, alpha1/100/10000, Clarabel0.9.0; no new validation/test evaluation.",
+      "finding": "Solver synthetic checks passed; real training-period CV has not yet been run.",
+      "limitations": "Legacy raw-content-v1 embeddings; model selection on reused training folds is exploratory. No independent forecasting claim.",
+      "figure": null,
+      "evidence": [
+        {
+          "label": "Frozen protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/FED_CONVEX_MAE_REFERENCE.md"
+        }
+      ],
+      "related": [
+        "fed-price-text-references-v1",
+        "qwen-input-policy-probe-v1"
+      ],
+      "updated_at": "2026-11-30T01:23:39.132872+00:00"
+    },
     {
       "id": "fed-development-influence-v1",
       "title": "Saved development gains vary across years and event types",

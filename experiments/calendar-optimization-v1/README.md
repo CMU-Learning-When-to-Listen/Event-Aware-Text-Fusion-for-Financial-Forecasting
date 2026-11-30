@@ -34,3 +34,25 @@ That reused development period is not an independent final test. Report all
 candidates and conditional selection limits. No original validation or final
 test labels enter this screen. At most two concurrent single-H200 jobs;
 one finite sequential recipe list per GPU, not DDP or an adaptive search loop.
+
+## Scoring preflight and final-refit boundary
+
+The scorer requires all seven complete candidate records and checkpoints, including
+the original DEC reference metrics and checkpoint bytes pinned by SHA-256. It
+checks recipe identity, settings, common fit/select folds, scales, price and
+source hashes, and checkpoint metadata before selecting. A mismatch, missing
+field, failed or unfinished arm stops the screen; do not omit or replace an arm
+after seeing results. Supply the original per-run reference directory, not the
+public combined aggregate. The scorer freezes the full candidate fingerprint
+manifest in the new output and exclusively creates `score-started.json` at the
+screen root before any new score access. Reuse the same fixed screen root for
+the campaign. This receipt prevents accidental repeats, not deliberate copying,
+deletion or tampering; preserve it even if scoring fails, and investigate rather
+than silently retry. Reference scoring was already performed in the prior study.
+
+The through-2015 fit and 2016–17 selection are deliberate for this diagnostic.
+A later all-permitted-training price refit is a separate final-candidate phase:
+freeze the price recipe and fusion-head architecture and stopping rule first.
+Do not fit the backbone through 2019 and then use 2018 labels to select a head,
+because that leaks selection-period labels into price training. Do not reuse
+the refitted backbone to claim the current development score.
