@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
-  "overview": "文本预测收益仍未证实。整日报价质量、31份官方文本与评估门禁已完成限定检查；独立确认的版本、覆盖和候选条件仍未落实。Colab硬件检查本已准备但尚未分配或使用资源；三页开发报告已从现有证据生成，主结论与确认仍待完成。",
-  "updated_at": "2026-11-30T03:22:49+00:00",
+  "overview": "文本预测收益仍未证实。固定输入的七组价格训练已在单卡L4启动，训练窗口144,244个，W&B文件回读和本地checkpoint重载已验证；最终比较尚未完成。文本来源审计补充了原始出处索引，独立确认的版本、覆盖和候选条件仍未落实。",
+  "updated_at": "2026-11-30T07:20:54.565376+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -32,8 +32,8 @@
       "reason": "整日报价质量已检查，但SPY与cash SPX不同，事件覆盖和历史文本版本仍未核定。候选尚未锁定，不提前读取新确认结果。"
     },
     {
-      "title": "检查Colab资源并执行固定输入比较",
-      "reason": "专用Colab硬件检查本已准备，实际GPU、可用额度和执行仍待核验。七个方案和新参考共用固定输入，精度改变需统一重跑，继续保留单卡限制。"
+      "title": "收集固定价格对照与训练曲线",
+      "reason": "七组预先规定的优化方案共用原生固定输入和新价格参考；全部通过后才进行一次开发集比较，结果与收敛状态均待核验。"
     },
     {
       "title": "按锁定顺序完成最终重训与独立确认",
@@ -42,6 +42,36 @@
   ],
   "experiments": [
     {
+      "id": "calendar-optimization-colab-v1",
+      "title": "Fixed-input price optimization: live Colab attempt",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "running",
+      "question": "Can a bounded optimization recipe improve temporal price MAE beyond the matched fresh reference and fixed train median?",
+      "configuration": "Seven fixed candidates, including a newly trained reference, share a pinned fit/select input cache for SPX-PX6-CAL-GRID5-DEC-v1. Architecture none+Transformer128x4~none~none; fit through 2015 and select 2016–17; unchanged per-arm optimization budget.",
+      "finding": "One L4/native BF16, private W&B artifact roundtrip, native cache (144,244 fit / 36,032 select windows), finite-gradient smoke and exact checkpoint reload passed. Formal fresh-reference training started; epoch curves and final forecasting results pending.",
+      "limitations": "This is execution evidence, not convergence or predictive success. Seven fixed candidates must all validate before development scoring. The 2018–May2019 score period is exposed development, not independent confirmation. No original validation or final test scored.",
+      "figure": null,
+      "evidence": [
+        {
+          "label": "Execution evidence and limitations",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-optimization-colab-v1/summary.md"
+        },
+        {
+          "label": "Bounded execution protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/COLAB_RESEARCH_CAMPAIGN.md"
+        },
+        {
+          "label": "Private W&B session",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/a1faf87d466451e79a046b51"
+        }
+      ],
+      "related": [
+        "calendar-optimization-fresh-v1"
+      ],
+      "updated_at": "2026-11-30T07:20:54.565376+00:00"
+    },
+    {
       "id": "calendar-optimization-fresh-v1",
       "title": "Fresh-input fixed optimization comparison",
       "owner": "Nicole",
@@ -49,7 +79,7 @@
       "status": "planned",
       "question": "Can a bounded optimization recipe improve temporal price MAE beyond the matched fresh reference and fixed train median?",
       "configuration": "Seven fixed candidates, including a newly trained reference, share a pinned fit/select input cache for SPX-PX6-CAL-GRID5-DEC-v1. Architecture none+Transformer128x4~none~none; fit through 2015 and select 2016–17; unchanged per-arm optimization budget.",
-      "finding": "CPU cache and entrypoint preflight prepared; no candidate training or development scoring performed. Pending GPU availability and execution-platform preflight.",
+      "finding": "The protocol is now executing in calendar-optimization-colab-v1 after native cache and GPU smoke checks. This parent record is not a completed result.",
       "limitations": "Planned work is not an experiment result. Historical reference checkpoint is not reused. The 2018–May 2019 score period was previously inspected and is not independent confirmation; no original validation or final test scored.",
       "figure": null,
       "evidence": [
@@ -62,15 +92,16 @@
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_calendar_optimization_fresh.py"
         },
         {
-          "label": "Colab hardware preflight (GPU execution unverified)",
+          "label": "Colab hardware preflight",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/notebooks/colab_research_preflight.ipynb"
         }
       ],
       "related": [
         "calendar-optimization-v1",
-        "calendar-clock-pair-v1"
+        "calendar-clock-pair-v1",
+        "calendar-optimization-colab-v1"
       ],
-      "updated_at": "2026-11-30T03:22:49+00:00"
+      "updated_at": "2026-11-30T07:20:54.565376+00:00"
     },
     {
       "id": "taq-full-session-quality-v1",
@@ -687,7 +718,7 @@
       "question": "Do frozen text representations retain document-category distinctions, and can strictly past same-kind text-difference features be prepared without future inputs?",
       "configuration": "171 train documents only; fixed alpha100 RidgeClassifier, three expanding date folds, instant weights; majority/TF-IDF/Qwen prefix/full; statement/minutes strict-past differences; source6616900. No return targets or validation text.",
       "finding": "Held-forward training-document category accuracy: majority/TF-IDF0.376, Qwen prefix0.776, Qwen full0.808; fixed-five-type macroF1 0.1093/0.1093/0.6058/0.6299. 112/114 statement/minutes documents have valid prior texts. Source/model strings identical97/171; extra source-PDF numeric content remains after format normalization, concentrated in minutes appendices.",
-      "limitations": "Category separability does not establish number/policy-surprise retention or return value. Speech/testimony classes appear before training examples in later folds. Nearest prior is limited to the archive. Difference features only prepared, no return model. Full token coverage applies to frozen model_text, not every source-PDF appendix; novelty/availability of extra PDF material is unresolved. Subsequent input audit: Qwen caches used custom raw-content-v1 without the pinned tokenizer default terminal marker; these are not model-default encoding results. Corrected-cache market comparison is pending.",
+      "limitations": "Category separability does not establish number/policy-surprise retention or return value. Speech/testimony classes appear before training examples in later folds. Nearest prior is limited to the archive. Difference features only prepared, no return model. Full token coverage applies to frozen model_text, not every source-PDF appendix; novelty/availability of extra PDF material is unresolved. Subsequent input audit: Qwen caches used custom raw-content-v1 without the pinned tokenizer default terminal marker; these are not model-default encoding results. Corrected-cache market comparison is pending. D01 remains partial: recorded URLs and timestamps are not a new availability or version check.",
       "figure": {
         "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-semantics-v1/category-and-history.png",
         "alt": "Train-only category accuracy/macroF1 for four fixed forecasts and strict-past predecessor availability for87 statements and27 minutes. Category discrimination is a limited probe, not financial forecasting evidence."
@@ -708,6 +739,10 @@
         {
           "label": "Protocol",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-text-semantics-v1/README.md"
+        },
+        {
+          "label": "Original training-source readiness inventory",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-semantics-v1/original-source-readiness.md"
         }
       ],
       "related": [

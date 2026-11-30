@@ -4,9 +4,13 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
-An additional Colab route has a [pinned hardware notebook](../notebooks/colab_research_preflight.ipynb)
-and [migration checks](COLAB_RESEARCH_PREFLIGHT.md) are available; allocation,
-credits, GPU execution and forecasting gains remain unverified. The current
+The [live fixed-input attempt](../results/calendar-optimization-colab-v1/summary.md) has passed native input and GPU execution checks and started training. W&B stores durable experiment records; no forecasting result is claimed yet.
+
+The [pinned hardware notebook](../notebooks/colab_research_preflight.ipynb)
+verified a single L4 GPU and native BF16 support. W&B artifact readback, native
+cache validation and GPU smoke now pass; formal training is running and
+forecasting gains remain unverified.
+The [migration checks](COLAB_RESEARCH_PREFLIGHT.md) remain applicable. The current
 [development draft PDF](../output/pdf/gs-fuse-research-reset-draft.pdf) is rendered
 from the existing narrative, with confirmation explicitly pending.
 
@@ -16,7 +20,7 @@ an executable [confirmation metadata gate](CONFIRMATION_EVALUATION_RULES.md), an
 template correctly fails readiness: no final candidate or independent cohort is
 frozen. The [full-session SPY source probe](../results/taq-full-session-quality-v1/summary.md)
 completed its quality checks only. A [fresh fixed-input optimization path](../experiments/calendar-optimization-v1/README.md#fresh-input-successor-cpu-checked-gpu-execution-pending)
-is CPU-checked and awaits execution-platform/GPU checks; it trains a new matched reference.
+is now executing as the live attempt above; it trains a new matched reference.
 Two pending aggregate Drive backups were verified complete through the school
 account's upload UI; this is not a full model/prediction backup.
 

@@ -1,12 +1,14 @@
+# November30 fixed price comparison started
+
+The [live fixed-input attempt](results/calendar-optimization-colab-v1/summary.md) has passed native input and GPU execution checks and started training. W&B stores durable experiment records; no forecasting result is claimed yet.
+
 # November29 Colab option and development report
 
-An additional Colab execution route is being assessed. The dedicated
-[hardware notebook](notebooks/colab_research_preflight.ipynb) pins the actual
-width128/depth4 backbone, verifies its source and reports the single-GPU/native
-BF16 requirement. It is CPU-checked only; no Colab allocation, credit balance,
-GPU benchmark or model training has been verified. Existing coursework sessions
-are preserved. The [execution note](docs/COLAB_RESEARCH_PREFLIGHT.md) distinguishes
-this probe from a complete campaign and lists unresolved non-GPU work.
+The [hardware notebook](notebooks/colab_research_preflight.ipynb) verified a
+single L4 GPU and native BF16 support for the pinned width128/depth4 backbone
+preflight. Market training remains pending the W&B connection and native cache
+checks; no new forecasting result is claimed. The [execution note](docs/COLAB_RESEARCH_PREFLIGHT.md)
+distinguishes this preflight from a complete campaign.
 
 A [three-page development PDF](output/pdf/gs-fuse-research-reset-draft.pdf) now
 renders the canonical narrative with22 pinned evidence links and explicit
