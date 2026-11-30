@@ -1,0 +1,22 @@
+{
+  "id": "pretrained-price-reference-v1",
+  "title": "Pinned tiny pretrained price reference on CPU",
+  "owner": "Nicole",
+  "kind": "Analysis",
+  "status": "planned",
+  "question": "Does a fixed pretrained price reference change six-horizon development MAE on a matched long-history cohort?",
+  "configuration": "One pinned Chronos-Bolt tiny checkpoint; 35 and512 Close contexts, common512-bar support; three exposed old-train forward periods; CPU two threads; no finetuning.",
+  "finding": "Synthetic interface and shared-anchor/target checks pass; real pretrained forecasts not yet executed.",
+  "limitations": "Unknown historical pretraining contamination; information and training differ from OHLC baselines; exposed development periods, no independent confirmation.",
+  "figure": null,
+  "evidence": [
+    {
+      "label": "Protocol",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/PRETRAINED_PRICE_REFERENCE.md"
+    }
+  ],
+  "related": [
+    "calendar-price-expanding-v1"
+  ],
+  "updated_at": "2026-11-30T01:54:59.186037+00:00"
+}
