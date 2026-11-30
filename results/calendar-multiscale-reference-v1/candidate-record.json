@@ -1,0 +1,34 @@
+{
+  "id": "calendar-multiscale-reference-v1",
+  "title": "Longer price history yields small inconsistent Ridge gains",
+  "owner": "Nicole",
+  "kind": "Experiment",
+  "status": "completed",
+  "question": "Does a fixed multiscale price feature package improve short-history Ridge on matching 20-session support across three development periods?",
+  "configuration": "Three old-train XNYS calendar decision folds; short167 vs short167 plus nine 1/5/20-session features; Ridge inner-select-only alpha; long support and target purge; fit-only median and calendar median.",
+  "finding": "Multiscale vs short gains +0.01242/+0.00456/\u22120.00240 bp; both arms trail TrainMedian in all folds.",
+  "limitations": "Previously exposed development, not independent tests; complete 20-session support excludes missing and boundary windows; inferred bar times; SPX cash single series; package comparison, not component attribution.",
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-multiscale-reference-v1/paired-gains.png",
+    "alt": "Three development periods of paired 10-date-block multiscale versus short Ridge MAE gains."
+  },
+  "evidence": [
+    {
+      "label": "Summary",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-multiscale-reference-v1/summary.md"
+    },
+    {
+      "label": "Metrics",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-multiscale-reference-v1/metrics.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-multiscale-reference-v1/provenance.json"
+    }
+  ],
+  "related": [
+    "calendar-price-features-v1",
+    "calendar-price-expanding-v1"
+  ],
+  "updated_at": "2026-11-30T01:51:27.465796+00:00"
+}

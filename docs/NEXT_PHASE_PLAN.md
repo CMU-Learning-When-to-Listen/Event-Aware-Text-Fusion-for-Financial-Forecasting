@@ -9,6 +9,25 @@ GPU availability does not remove the need to control model-call/token cost.
 
 ## November29: execute high-value CPU work before the next GPU campaign
 
+Latest completed batch: C02 and C04 now have bounded acceptance evidence. The
+[pinned pretrained reference](../results/pretrained-price-reference-v1/summary.md)
+completed397.62s of CPU inference, with94,760 matched windows and no baseline win.
+The [official source audit](../results/fed-recent-source-audit-v1/summary.md) verifies
+release dates/times for31 FOMC candidates,24 after the encoding-artifact-date scenario;
+release-day text versions and price coverage remain unresolved. The quote probe is
+only source development, not confirmation data. Current ledger is13 DONE,14 PARTIAL,
+6 unexecuted; neither these counts nor the completed diagnostics establish text benefit.
+
+Resume checkpoint: the [multiscale price reference](../results/calendar-multiscale-reference-v1/summary.md)
+completes the bounded C02 package, with same-cohort comparisons and no stable advantage
+over a fit-only median. The pinned [CPU pretrained reference](PRETRAINED_PRICE_REFERENCE.md)
+is running on three exposed development periods; it is not a completed result yet.
+The corrected WRDS quote export has been acquired and source checks are in progress.
+Further input work is agent-operated under renewed computer-use authorization.
+The [selection/refit contract](FINAL_MODEL_SELECTION_CONTRACT.md) fixes the remaining
+ordering; neither final refitting nor independent confirmation has run.
+Current ledger:12 bounded acceptances complete,14 partial,7 unexecuted, not a success rate.
+
 GPU unavailability blocks the next dense-price fit and full corrected embedding cache,
 not the research workflow. Further manual WRDS exports are paused: existing data suffice
 for the next development diagnostics, and new confirmation data are a later dependency.
@@ -32,8 +51,8 @@ Immediate work (the bounded MAE and lexical CPU references are now completed):
 The [input-policy audit](../results/qwen-input-policy-probe-v1/summary.md) found that the
 old cache bypassed the pinned tokenizer default marker. D02 is therefore **PARTIAL** until
 model-default encoding and its accounting are verified on the real corpus. Existing numeric
-results remain valid for the historical custom protocol. The task ledger is now11 bounded
-acceptances complete,15 partial and7 unexecuted; counts are not a success percentage.
+results remain valid for the historical custom protocol. The task ledger is now12 bounded
+acceptances complete,14 partial and7 unexecuted; counts are not a success percentage.
 Routine agent work uses GPT-6.1-Terra under the latest token-budget preference.
 
 ## November28 outcome review and current decisions
@@ -208,9 +227,9 @@ fits well but future periods fail, shift effort to information/generalization ra
 | ID | Task | Acceptance / next decision |
 |---|---|---|
 | C01 DONE | Train comparable Ridge, GBDT and existing width128/depth4 references on all permitted price windows. | Same information clock, targets, split and feature-availability policy; event-only Ridge is not a dense-data reference. |
-| C02 PARTIAL | Add controlled known-at-decision features: time of day, overnight gap, lagged return/range/volatility; then one multiscale history package. | Train-only preprocessing. Any gain is assigned to a named feature package before escalating architecture. |
+| C02 DONE | Add controlled known-at-decision features: time of day, overnight gap, lagged return/range/volatility; then one multiscale history package. | Train-only preprocessing. The bounded [1/5/20-session Ridge package](../results/calendar-multiscale-reference-v1/summary.md) is complete on matched long support; small inconsistent gains over short-history Ridge do not establish an advantage over TrainMedian. |
 | C03 DONE | Run expanding chronological development evaluations, with full history+target support purged at boundaries. Fit all scalers/heads inside each training fold. | Start with 2014–15, 2016–17 and 2018–May2019 forward blocks within the old training era, subject to metadata checks. Inner stopping; aggregate outer folds once per frozen candidate set. These are development backtests, not untouched final tests. |
-| C04 | Compare one pinned pretrained forecasting reference, initially inference-only, only after input/parity checks. | Use a suitable long history and record information differences; audit checkpoint/data vintage. Do not assume a generic foundation model should win. |
+| C04 DONE | Compare one pinned pretrained forecasting reference, initially inference-only, only after input/parity checks. | The [fixed Chronos-Bolt tiny CPU reference](../results/pretrained-price-reference-v1/summary.md) reports both35/512 contexts on common512 support, all three periods and matched baseline predictions. Longer history helps this checkpoint but neither arm beats the baselines; historical contamination and input differences remain limitations. |
 | C05 DONE | Probe both signed-return and volatility/quantile information with separately declared objectives. | Distinguish directional/median predictability from conditional-risk information; score distributions with proper scores and historical-volatility references. Do not replace a failed primary endpoint post hoc. |
 
 **Gate C:** select at most two price candidates with temporal evidence. If multiple adequately fitted

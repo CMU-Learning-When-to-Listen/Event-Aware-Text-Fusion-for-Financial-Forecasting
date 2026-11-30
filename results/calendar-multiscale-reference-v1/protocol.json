@@ -1,0 +1,42 @@
+{
+  "run_id": "calendar-multiscale-reference-v1",
+  "source_sha256": {
+    "scripts/run_calendar_multiscale_reference.py": "430480d19798606cbb6d7a4492fdf1dd38920be85a1ca4129ba04f8f3d276940",
+    "scripts/run_calendar_expanding_price.py": "9b9286d6685ba618ed44c245e51ff7a92028f05d023c5e428a4f99edd9005661",
+    "scripts/run_calendar_price_features.py": "5ee3620c7f54f4e4c1eae5da0291de6763cf433730f729d86c3bba7f7c233aa4",
+    "scripts/run_calendar_price_baselines.py": "c20a3c7fae4e11730358da260033183385f4942e4feb071e5cde22a06a17fe43",
+    "data/decision_price_endpoints.py": "8952c2d4d6a0ca73a586fb6cd0941c3ba800470de15883cddb1f2714a641da73",
+    "data/dense_price_endpoints.py": "520d89476efcac457cf3c87716e76b67c44b30b55c2218497fbbdea5073a2842"
+  },
+  "price_sha256": "6a873b1d72d27f9188c6bf12acb756775916be8ed9ff42d9e9dd98028f68de2a",
+  "folds": {
+    "outer2014_15": [
+      "2012-01-01",
+      "2014-01-01",
+      "2016-01-01"
+    ],
+    "outer2016_17": [
+      "2014-01-01",
+      "2016-01-01",
+      "2018-01-01"
+    ],
+    "outer2018_19": [
+      "2016-01-01",
+      "2018-01-01",
+      "2019-05-22T14:05:00"
+    ]
+  },
+  "definition": "XNYS session boundaries, 1/5/20 sessions including current through decision anchor; 20-session full ordinal continuity through six intraday target bars; full support purged at every boundary. Short167 vs short167 plus 9 multiscale features: log close/first open bp, RMS consecutive close changes bp excluding incoming edge, high-low log range bp per horizon. Both have same calendar features.",
+  "ridge_alphas": [
+    1,
+    100,
+    10000
+  ],
+  "selection": "fit-only scaler, select-only MAE, no refit; fixed original recipe",
+  "references": "fit-only per-horizon median and weekday x 30-minute CalendarMedian with fallback, zero",
+  "paired": "date circular blocks 5 and 10, seed23, 2000 replicates, equal windows",
+  "threads": 4,
+  "original_validation_and_test_numeric": false,
+  "sklearn": "1.8.0",
+  "numpy": "1.24.3"
+}

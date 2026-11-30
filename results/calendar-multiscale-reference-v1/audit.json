@@ -1,0 +1,103 @@
+{
+  "cleaning": {
+    "permitted_rows_before_calendar_filter": 231403,
+    "inherited_regular_rows": 225719,
+    "calendar_illegal_rows_in_inherited_regular": 2996,
+    "calendar_excluded_rows": 8680,
+    "expected_calendar_bars": 222739,
+    "duplicate_calendar_rows_removed": 156,
+    "retained_calendar_bars": 222567,
+    "missing_expected_calendar_bars": 172,
+    "observed_ordinal_discontinuities": 4
+  },
+  "folds": {
+    "outer2014_15": {
+      "fit": {
+        "candidate_bounded_intraday": 70945,
+        "rejected_missing_support": 2797,
+        "retained": 68148,
+        "dates": 950,
+        "anchor_sha256": "11469d20f1f6f056fa03d22386f6172ca4af2349fe7aeb0855afa7ef76bb2fd2",
+        "first_anchor": "2008-01-30T09:30:00.000000000",
+        "last_anchor": "2011-12-30T15:25:00.000000000"
+      },
+      "select": {
+        "candidate_bounded_intraday": 34560,
+        "rejected_missing_support": 0,
+        "retained": 34560,
+        "dates": 483,
+        "anchor_sha256": "dd7220b891f42d5f3f8cbdb874cceb59ab3123f72cd184a8bcff3bba965b9629",
+        "first_anchor": "2012-01-31T09:30:00.000000000",
+        "last_anchor": "2013-12-31T15:25:00.000000000"
+      },
+      "score": {
+        "candidate_bounded_intraday": 34740,
+        "rejected_missing_support": 0,
+        "retained": 34740,
+        "dates": 485,
+        "anchor_sha256": "3d2b25a1af568afccf452457f0569974ddbe5ac5a6cfc5462cdcda1b0cd81d8c",
+        "first_anchor": "2014-01-30T09:30:00.000000000",
+        "last_anchor": "2015-12-31T15:25:00.000000000"
+      }
+    },
+    "outer2016_17": {
+      "fit": {
+        "candidate_bounded_intraday": 106873,
+        "rejected_missing_support": 2797,
+        "retained": 104076,
+        "dates": 1452,
+        "anchor_sha256": "bb34a030a357ab7298410d4d74768d8afcf99b7001bd33e716c405803b9d1f4f",
+        "first_anchor": "2008-01-30T09:30:00.000000000",
+        "last_anchor": "2013-12-31T15:25:00.000000000"
+      },
+      "select": {
+        "candidate_bounded_intraday": 34740,
+        "rejected_missing_support": 0,
+        "retained": 34740,
+        "dates": 485,
+        "anchor_sha256": "3d2b25a1af568afccf452457f0569974ddbe5ac5a6cfc5462cdcda1b0cd81d8c",
+        "first_anchor": "2014-01-30T09:30:00.000000000",
+        "last_anchor": "2015-12-31T15:25:00.000000000"
+      },
+      "score": {
+        "candidate_bounded_intraday": 34734,
+        "rejected_missing_support": 1434,
+        "retained": 33300,
+        "dates": 464,
+        "anchor_sha256": "20d03523ec7c6d831d7a4995467f90cfa2903e8d0ae31b725937c895f692835e",
+        "first_anchor": "2016-02-01T09:30:00.000000000",
+        "last_anchor": "2017-12-29T15:25:00.000000000"
+      }
+    },
+    "outer2018_19": {
+      "fit": {
+        "candidate_bounded_intraday": 142981,
+        "rejected_missing_support": 2797,
+        "retained": 140184,
+        "dates": 1956,
+        "anchor_sha256": "200922e61be33d5c8df4b0eaee963d17f9e578131ef928d0a701034ac71af813",
+        "first_anchor": "2008-01-30T09:30:00.000000000",
+        "last_anchor": "2015-12-31T15:25:00.000000000"
+      },
+      "select": {
+        "candidate_bounded_intraday": 34734,
+        "rejected_missing_support": 1434,
+        "retained": 33300,
+        "dates": 464,
+        "anchor_sha256": "20d03523ec7c6d831d7a4995467f90cfa2903e8d0ae31b725937c895f692835e",
+        "first_anchor": "2016-02-01T09:30:00.000000000",
+        "last_anchor": "2017-12-29T15:25:00.000000000"
+      },
+      "score": {
+        "candidate_bounded_intraday": 23557,
+        "rejected_missing_support": 1368,
+        "retained": 22189,
+        "dates": 310,
+        "anchor_sha256": "2f8532d11ea3225797ea6162dac24bf023a7670c1c0029e68684c8e93c08f9ff",
+        "first_anchor": "2018-01-30T09:30:00.000000000",
+        "last_anchor": "2019-05-22T13:30:00.000000000"
+      }
+    }
+  },
+  "cross_split_and_score_support_overlap": 0
+}

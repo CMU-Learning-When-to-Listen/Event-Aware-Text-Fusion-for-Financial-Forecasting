@@ -1,0 +1,61 @@
+{
+  "input_rows": 53,
+  "input_sha256": "664d17bd456eec49fff8fbe5b38dd600e1b7aef3099a8b718e4ce8656778cc0c",
+  "selection": "31 FOMC statements and minutes; 22 JOLTS excluded",
+  "retrieval_protocol": "listed official source URLs only, maximum two concurrent requests, 20 seconds timeout",
+  "frozen_script_sha256": "9bc255d19fa8a31dbfe59cf1523216db8c73772f3f15b6545083ab699a610df4",
+  "post_retrieval_parser_sha256": "ede6bcda03e73c3459c7ba39cfefc1fde749012eb80b5d100ea78511b41cc35e",
+  "post_retrieval": "source-format assertions applied offline to already retrieved snapshots; no new retrieval",
+  "version_limitation": "Current official snapshots, not release-day archived bytes",
+  "cutoff_semantics": "strictly after dates; metadata candidate upper bounds, not training cutoffs",
+  "attempt_v2": {
+    "entry_url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
+    "entry_sha256": "7f121936f6217f436307a19192f6849ab8dc555dc88ceea348057f31d881494a",
+    "indexes": [
+      {
+        "year": "2025",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/2025-press.htm",
+        "status": 200,
+        "sha256": "3a89808b9aa8024f9a65c082be2b308860d457f9899d21bfcfbafd14ae49d523"
+      },
+      {
+        "year": "2026",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/2026-press.htm",
+        "status": 200,
+        "sha256": "e08d581a283fa237fe310ce34ac262180c98e0a2d5dc748c34fdf73c7afb7498"
+      }
+    ],
+    "navigation_note": "Two additional FOMC-only indexes were inspected first but did not list minutes; yearly general press indexes supplied actual release links.",
+    "fomc_only_indexes": [
+      {
+        "year": "2025",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/2025-press-fomc.htm",
+        "status": 200,
+        "sha256": "555830ac7304864861357fb05801af1b48e6b29605e6e5dfae21e05a6b7fb33a"
+      },
+      {
+        "year": "2026",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/2026-press-fomc.htm",
+        "status": 200,
+        "sha256": "3fc285ea0c7798d4a7acad55609f637bca6c368525fe27239f22b401573ee2c4"
+      }
+    ],
+    "release_pages": 16,
+    "pre_fetch_script_sha256": "8b30700bee6cda3f76e81a035d013afc3dee246751f2bb833df3e05e5dd881fa",
+    "post_fetch_parser_sha256": "804667ff7285ffa68c9bf260bc194ab747161df57fb4066b468889e60e9839d8",
+    "mapping": "Exact meeting-page href in release body matched uniquely to frozen candidate URL; release date/time from explicit body fields.",
+    "release_day_archived_bytes": "not verified"
+  },
+  "offline_verification": {
+    "verifier_sha256": "3c049dc556c8c1986d1d268524980623e0572f456db1b8b37575a7c5bd33e684",
+    "parser_sha256": "804667ff7285ffa68c9bf260bc194ab747161df57fb4066b468889e60e9839d8",
+    "metadata_sha256": "19c81657fea283266ae56e12faf53b9484536c833d1e2f28b666371dfa857c65",
+    "result": "31 of 31 source and release evidence snapshots hash-checked and parsed; aggregate verification keys match published metrics exactly",
+    "scope": "offline verification of retrieved bytes only; not proof of current internet availability or release-day archived bytes"
+  },
+  "public_metadata_format": {
+    "newline": "LF",
+    "normalization": "Line endings normalized from CSV writer CRLF at integration; rows and field values unchanged. Original input53-row CSV and downloaded snapshots unchanged.",
+    "public_csv_sha256": "dc71becc1ac30aa1b9e2498265784451c7887403498890996790e494f2093bcc"
+  }
+}

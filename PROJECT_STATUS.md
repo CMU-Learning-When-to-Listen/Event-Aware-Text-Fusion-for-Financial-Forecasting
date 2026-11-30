@@ -1,3 +1,29 @@
+# November29 resumed non-GPU research: matched price references and new-source evidence
+
+The [multiscale Ridge package](results/calendar-multiscale-reference-v1/summary.md)
+adds1/5/20-session features on common purged support. Small gains over short-history
+Ridge are inconsistent across eras; both trail TrainMedian. The [pinned pretrained
+CPU reference](results/pretrained-price-reference-v1/summary.md) evaluates35/512 Close
+contexts on94,760 matched windows. Longer history helps this checkpoint in all three
+periods, but neither context beats Persistence, TrainMedian or Ridge. No fine-tuning,
+new original validation/test scoring or independent predictive success is claimed.
+
+A corrected WRDS export now contains quote prices and status fields. Its [bounded
+source audit](results/taq-quote-source-probe-v2/summary.md) supports a conservative
+Arca state diagnostic, not certified real-time reconstruction or NBBO. The [recent
+FOMC source audit](results/fed-recent-source-audit-v1/summary.md) verifies official
+release dates/times for31 statements/minutes,24 after the encoding-artifact-date
+scenario. Current snapshots do not prove release-day byte identity; event-window
+price coverage and independent confirmation are unresolved. Raw data stay private.
+
+The [selection/refit contract](docs/FINAL_MODEL_SELECTION_CONTRACT.md) fixes the order
+of price selection, joint-reader development, final all-permitted-training refit and
+confirmation. C02/C04 bounded tasks now complete:13 DONE,14 PARTIAL,6 unexecuted;
+counts are not research success. Primary incremental text benefit is unestablished.
+English progress commits are pushed; resource unavailability does not block these
+CPU/source tasks. A follow-up full-session quote query has not been submitted while
+the user is using other Chrome windows; the corrected five-minute download is done.
+
 # November29 CPU reference diagnostics completed
 
 Two completed training-only diagnostics now complement the GPU-dependent work:

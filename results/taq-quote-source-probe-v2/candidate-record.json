@@ -1,0 +1,31 @@
+{
+  "id": "taq-quote-source-probe-v2",
+  "title": "Five-minute quote probe supports conditional Arca state diagnostic",
+  "owner": "Nicole",
+  "kind": "Analysis",
+  "status": "completed",
+  "question": "Can a bounded quote extract support a conservative exchange-state diagnostic?",
+  "configuration": "SPY January 2, 2025, 09:30–09:35, CTA quote extract; SIP time and sequence; immediate invalidation on ineligible updates.",
+  "finding": "388,257 rows, 69,529 Arca updates; all Arca updates pass the conservative rule; initial state unknown for 3.781376 ms.",
+  "limitations": "Development sample only; not NBBO or certified real-time replay; 256 ns timestamp quantization, initial state and historical corrections unverified.",
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/taq-quote-source-probe-v2/figure.png",
+    "alt": "Counts of all participant and Arca quote messages in the five-minute development probe."
+  },
+  "evidence": [
+    {
+      "label": "Summary",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/taq-quote-source-probe-v2/summary.md"
+    },
+    {
+      "label": "Metrics",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/taq-quote-source-probe-v2/metrics.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/taq-quote-source-probe-v2/provenance.json"
+    }
+  ],
+  "related": [],
+  "updated_at": "2026-11-30T02:02:00.467Z"
+}
