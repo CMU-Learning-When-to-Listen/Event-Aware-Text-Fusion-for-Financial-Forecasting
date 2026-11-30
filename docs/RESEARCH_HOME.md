@@ -4,15 +4,14 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
-The [live fixed-input attempt](../results/calendar-optimization-colab-v1/summary.md) has passed native input and GPU execution checks and started training. W&B stores durable experiment records; no forecasting result is claimed yet.
-
-The [pinned hardware notebook](../notebooks/colab_research_preflight.ipynb)
-verified a single L4 GPU and native BF16 support. W&B artifact readback, native
-cache validation and GPU smoke now pass; formal training is running and
-forecasting gains remain unverified.
-The [migration checks](COLAB_RESEARCH_PREFLIGHT.md) remain applicable. The current
-[development draft PDF](../output/pdf/gs-fuse-research-reset-draft.pdf) is rendered
-from the existing narrative, with confirmation explicitly pending.
+The [completed fixed-input comparison](../results/calendar-optimization-colab-v1/summary.md)
+selected an aligned-MAE Transformer and scored10.433961bp on previously exposed
+development, versus10.439788 for TrainMedian. The small0.0558% difference does
+not establish reliable predictive advantage. All seven recipes, logs and
+provenance are retained; one checkpoint was independently downloaded and loaded.
+Corrected text encoding and independent confirmation remain pending. Current
+ledger:14 DONE,15 PARTIAL,4 unexecuted, which is task coverage, not research success.
+The [development PDF](../output/pdf/gs-fuse-research-reset-draft.pdf) remains a draft.
 
 The current non-GPU work includes [text content/version evidence](../results/fed-text-version-information-v1/summary.md),
 an executable [confirmation metadata gate](CONFIRMATION_EVALUATION_RULES.md), and

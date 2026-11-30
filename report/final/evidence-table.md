@@ -1,6 +1,17 @@
 # Evidence table — generated from saved aggregate metrics
 
-Run `python report/final/generate_evidence_table.py` from the repository root to regenerate. The rows answer different questions; do not rank scores across sections. MAE is the release-instant-weighted mean of 20- and 30-minute return errors in basis points, lower is better.
+Run `python report/final/generate_evidence_table.py` from the repository root to regenerate. The rows answer different questions; do not rank scores across sections. Event MAE is release-instant-weighted over20/30 minutes; the dense price table is window-weighted over six5-minute horizons. All errors are in basis points, lower is better.
+
+## Dense price optimization - exposed development
+
+| Frozen forecast | Mean six-horizon MAE (bp) |
+|---|---:|
+| Selected aligned-MAE Transformer | 10.433961 |
+| Fresh SmoothL1 Transformer | 10.435478 |
+| TrainMedian | 10.439788 |
+| Persistence | 10.449489 |
+
+Seven candidates were chosen using a separate earlier selection fold. The small differences have no new paired uncertainty interval and are not independent confirmation. Source: [price metrics](../../results/calendar-optimization-colab-v1/metrics.json).
 
 ## Original-training chronological folds — recipe selection
 

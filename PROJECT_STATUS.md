@@ -1,6 +1,6 @@
-# November30 fixed price comparison started
+# November30 fixed price comparison completed
 
-The [live fixed-input attempt](results/calendar-optimization-colab-v1/summary.md) has passed native input and GPU execution checks and started training. W&B stores durable experiment records; no forecasting result is claimed yet.
+The [seven-recipe comparison](results/calendar-optimization-colab-v1/summary.md) completed and was recovered from private W&B. The select-chosen MAE recipe scored10.433961bp on exposed development, versus10.439788 for TrainMedian; the small0.0558% difference does not establish useful predictive gain. Training curves and checkpoints are retained. B04 is complete within scope; B05/B06 remain partial for outlier/convergence questions. Current ledger14 DONE/15 PARTIAL/4 unexecuted. Corrected text encoding and independent confirmation remain pending.
 
 # November29 Colab option and development report
 

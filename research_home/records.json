@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
-  "overview": "文本预测收益仍未证实。固定输入的七组价格训练已在单卡L4启动，训练窗口144,244个，W&B文件回读和本地checkpoint重载已验证；最终比较尚未完成。文本来源审计补充了原始出处索引，独立确认的版本、覆盖和候选条件仍未落实。",
-  "updated_at": "2026-11-30T07:20:54.565376+00:00",
+  "overview": "固定七组价格训练已完成。所选方案在开发期只比训练中位数降低约0.056%的误差，尚未建立可靠预测优势。训练曲线、梯度和checkpoint均有记录；下一项是固定条件的文本处理对照。独立确认仍未完成。",
+  "updated_at": "2026-11-30T08:12:39.891546+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -32,8 +32,8 @@
       "reason": "整日报价质量已检查，但SPY与cash SPX不同，事件覆盖和历史文本版本仍未核定。候选尚未锁定，不提前读取新确认结果。"
     },
     {
-      "title": "收集固定价格对照与训练曲线",
-      "reason": "七组预先规定的优化方案共用原生固定输入和新价格参考；全部通过后才进行一次开发集比较，结果与收敛状态均待核验。"
+      "title": "完成同设备文本处理对照",
+      "reason": "训练文本与模型权重固定，比较旧处理和默认结尾标记；先核验覆盖、数值和信息保留，不能把表示变化直接当成预测增益。"
     },
     {
       "title": "按锁定顺序完成最终重训与独立确认",
@@ -43,23 +43,30 @@
   "experiments": [
     {
       "id": "calendar-optimization-colab-v1",
-      "title": "Fixed-input price optimization: live Colab attempt",
+      "title": "Fixed-input price optimization on Colab",
       "owner": "Nicole",
       "kind": "Experiment",
-      "status": "running",
+      "status": "completed",
       "question": "Can a bounded optimization recipe improve temporal price MAE beyond the matched fresh reference and fixed train median?",
       "configuration": "Seven fixed candidates, including a newly trained reference, share a pinned fit/select input cache for SPX-PX6-CAL-GRID5-DEC-v1. Architecture none+Transformer128x4~none~none; fit through 2015 and select 2016–17; unchanged per-arm optimization budget.",
-      "finding": "One L4/native BF16, private W&B artifact roundtrip, native cache (144,244 fit / 36,032 select windows), finite-gradient smoke and exact checkpoint reload passed. Formal fresh-reference training started; epoch curves and final forecasting results pending.",
-      "limitations": "This is execution evidence, not convergence or predictive success. Seven fixed candidates must all validate before development scoring. The 2018–May2019 score period is exposed development, not independent confirmation. No original validation or final test scored.",
-      "figure": null,
+      "finding": "Seven fixed recipes completed. The select-chosen MAE recipe scored 10.433961bp on exposed development, versus fresh reference10.435478, TrainMedian10.439788 and Persistence10.449489. The 0.005828bp gain over TrainMedian is small and lacks paired uncertainty or independent confirmation.",
+      "limitations": "Exposed development only, no original validation/test evaluation and no paired confidence intervals. Full-batch received24/29 updates versus324–1349 minibatch updates; all stopped by select patience. Finite logs and checkpoints do not prove convergence or useful predictive advantage.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-optimization-colab-v1/selection-and-development.png",
+        "alt": "Seven selection recipes and the frozen development contrast shown as MAE differences from TrainMedian in basis points. Differences are small; no confidence intervals or independent confirmation."
+      },
       "evidence": [
         {
-          "label": "Execution evidence and limitations",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-optimization-colab-v1/summary.md"
+          "label": "Complete results and training diagnosis",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-optimization-colab-v1/analysis.md"
         },
         {
-          "label": "Bounded execution protocol",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/COLAB_RESEARCH_CAMPAIGN.md"
+          "label": "Aggregate metrics and provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-optimization-colab-v1/metrics.json"
+        },
+        {
+          "label": "Reproducible JSON/CSV evidence",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/tree/main/results/calendar-optimization-colab-v1/evidence"
         },
         {
           "label": "Private W&B session",
@@ -69,31 +76,38 @@
       "related": [
         "calendar-optimization-fresh-v1"
       ],
-      "updated_at": "2026-11-30T07:20:54.565376+00:00"
+      "updated_at": "2026-11-30T08:12:39.891546+00:00"
     },
     {
       "id": "calendar-optimization-fresh-v1",
       "title": "Fresh-input fixed optimization comparison",
       "owner": "Nicole",
       "kind": "Experiment",
-      "status": "planned",
+      "status": "completed",
       "question": "Can a bounded optimization recipe improve temporal price MAE beyond the matched fresh reference and fixed train median?",
       "configuration": "Seven fixed candidates, including a newly trained reference, share a pinned fit/select input cache for SPX-PX6-CAL-GRID5-DEC-v1. Architecture none+Transformer128x4~none~none; fit through 2015 and select 2016–17; unchanged per-arm optimization budget.",
-      "finding": "The protocol is now executing in calendar-optimization-colab-v1 after native cache and GPU smoke checks. This parent record is not a completed result.",
-      "limitations": "Planned work is not an experiment result. Historical reference checkpoint is not reused. The 2018–May 2019 score period was previously inspected and is not independent confirmation; no original validation or final test scored.",
-      "figure": null,
+      "finding": "Protocol completed through calendar-optimization-colab-v1; this is the same measurement, not an independent replicate. Seven fixed recipes completed. The select-chosen MAE recipe scored 10.433961bp on exposed development, versus fresh reference10.435478, TrainMedian10.439788 and Persistence10.449489. The 0.005828bp gain over TrainMedian is small and lacks paired uncertainty or independent confirmation.",
+      "limitations": "Exposed development only, no original validation/test evaluation and no paired confidence intervals. Full-batch received24/29 updates versus324–1349 minibatch updates; all stopped by select patience. Finite logs and checkpoints do not prove convergence or useful predictive advantage.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-optimization-colab-v1/selection-and-development.png",
+        "alt": "Seven selection recipes and the frozen development contrast shown as MAE differences from TrainMedian in basis points. Differences are small; no confidence intervals or independent confirmation."
+      },
       "evidence": [
         {
-          "label": "Fresh-input successor protocol",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/calendar-optimization-v1/README.md#fresh-input-successor-cpu-checked-gpu-execution-pending"
+          "label": "Complete results and training diagnosis",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-optimization-colab-v1/analysis.md"
         },
         {
-          "label": "Fresh cache runner",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_calendar_optimization_fresh.py"
+          "label": "Aggregate metrics and provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-optimization-colab-v1/metrics.json"
         },
         {
-          "label": "Colab hardware preflight",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/notebooks/colab_research_preflight.ipynb"
+          "label": "Reproducible JSON/CSV evidence",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/tree/main/results/calendar-optimization-colab-v1/evidence"
+        },
+        {
+          "label": "Private W&B session",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/a1faf87d466451e79a046b51"
         }
       ],
       "related": [
@@ -101,7 +115,7 @@
         "calendar-clock-pair-v1",
         "calendar-optimization-colab-v1"
       ],
-      "updated_at": "2026-11-30T07:20:54.565376+00:00"
+      "updated_at": "2026-11-30T08:12:39.891546+00:00"
     },
     {
       "id": "taq-full-session-quality-v1",
