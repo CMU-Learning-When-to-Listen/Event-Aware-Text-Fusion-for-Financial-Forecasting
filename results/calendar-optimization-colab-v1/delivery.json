@@ -1,0 +1,9 @@
+{
+  "main_with_result": "7f67f6e2a909c2c311341270dab0ccb232fe1db3",
+  "drive_file_id": "14QxQZm1LZGXEb-AEYu07ymhieDa8LhhH",
+  "drive_url": "https://drive.google.com/file/d/14QxQZm1LZGXEb-AEYu07ymhieDa8LhhH/view",
+  "archive_bytes": 889060,
+  "archive_sha256": "018ae150af853a86180646e5f4f7f2b54b36c221068607019e6c22457616559f",
+  "byte_exact_download_verified": true,
+  "scope": "Aggregate result evidence, source and development-report PDF; excludes raw data, embeddings, predictions and weights."
+}

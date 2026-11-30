@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
   "overview": "固定七组价格训练已完成。所选方案在开发期只比训练中位数降低约0.056%的误差，尚未建立可靠预测优势。训练曲线、梯度和checkpoint均有记录；下一项是固定条件的文本处理对照。独立确认仍未完成。",
-  "updated_at": "2026-11-30T08:12:39.891546+00:00",
+  "updated_at": "2026-11-30T08:23:37+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -71,12 +71,16 @@
         {
           "label": "Private W&B session",
           "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/a1faf87d466451e79a046b51"
+        },
+        {
+          "label": "Verified aggregate Drive backup",
+          "url": "https://drive.google.com/file/d/14QxQZm1LZGXEb-AEYu07ymhieDa8LhhH/view"
         }
       ],
       "related": [
         "calendar-optimization-fresh-v1"
       ],
-      "updated_at": "2026-11-30T08:12:39.891546+00:00"
+      "updated_at": "2026-11-30T08:23:37.703088+00:00"
     },
     {
       "id": "calendar-optimization-fresh-v1",
@@ -647,13 +651,17 @@
         {
           "label": "Timestamp counts, source hashes and limits",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/research-reset-audit-v1/holdout-exposure.json"
+        },
+        {
+          "label": "Original archive lineage and unresolved vendor clock",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/research-reset-audit-v1/price-provenance-followup.md"
         }
       ],
       "related": [
         "calendar-clock-pair-v1",
         "fed-text-information-v1"
       ],
-      "updated_at": "2026-11-28T17:58:52.046865+00:00"
+      "updated_at": "2026-11-30T08:23:37.627535+00:00"
     },
     {
       "id": "fed-reaction-timing-v1",
