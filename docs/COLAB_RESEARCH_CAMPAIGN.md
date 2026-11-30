@@ -33,6 +33,11 @@ versions must finish before they are called durable. A sudden runtime loss can
 roll back to the latest completed upload. Local checkpoints remain additional
 copies, not a promise that Colab storage survives disconnection.
 
+The execution environment pins W&B 0.24.2, matching the tested Python SDK
+interfaces. W&B 0.31.2 changed its internal GraphQL interface and failed the
+connection check before training; it is not used for this attempt. Install
+dependencies in an isolated environment and reuse Colab's existing CUDA PyTorch.
+
 Each collected attempt updates Research Home and the GitHub evidence registry;
 reviewed aggregate results and export manifests are backed up in the existing
 Drive Results folder. Keep the W&B run and artifact URLs with the same attempt

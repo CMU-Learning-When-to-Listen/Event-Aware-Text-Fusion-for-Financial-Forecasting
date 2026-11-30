@@ -24,19 +24,21 @@ def main():
         raise FileExistsError('New receipt directory required')
     import wandb
     from wandb_gql import gql
-    from wandb.apis._generated import CREATE_PROJECT_GQL, GET_PROJECT_GQL, UpsertModelInput
+    from wandb.apis._generated import CREATE_PROJECT_GQL, UpsertModelInput
     wandb.login(key=os.environ['WANDB_API_KEY'], verify=True)
     api = wandb.Api(timeout=45)
     entity = api.default_entity
     if not entity:
         raise RuntimeError('No verified W&B entity')
     variables = {'name': args.project, 'entity': entity}
-    result = api.client.execute(gql(GET_PROJECT_GQL), variables)
+    # The SDK's generic GetProject fragment omits access; request it explicitly.
+    project_query = gql('query($name: String!, $entity: String!) { project(name: $name, entityName: $entity) { name access } }')
+    result = api.client.execute(project_query, variables)
     project = result.get('project')
     if not project:
         value = UpsertModelInput(name=args.project, entity_name=entity, access='PRIVATE')
         api.client.execute(gql(CREATE_PROJECT_GQL), {'input': value.model_dump(by_alias=True, exclude_none=True)})
-        project = api.client.execute(gql(GET_PROJECT_GQL), variables).get('project')
+        project = api.client.execute(project_query, variables).get('project')
     if not project or str(project.get('access', '')).lower() != 'private':
         raise RuntimeError('Destination is not verified private')
     hardware = json.loads(args.hardware_report.read_text())
