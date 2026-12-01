@@ -75,6 +75,51 @@ Gain versus PriceMetadata: 0.003694 bp; exploratory 5-date 95% interval [-0.3348
 
 These are selected and scored on the same training folds. Full versus prefix also changes chunking and pooling, so it is a package comparison. Source: [prefix/full metrics](../../results/fed-qwen-truncation-train-v1/aggregate/metrics.json).
 
+## Matched paragraph and single-pass prefix — 128 training-fold events
+
+| Fixed representation | Selected pooled MAE (bp) |
+|---|---:|
+| Price + metadata | 15.502094 |
+| Continuous full | 17.166111 |
+| Full paragraph | 16.876695 |
+| Paragraph prefix 2048 | 17.036800 |
+| Single-pass First2048 (post-result supplement) | 17.312674 |
+
+All 170 eligible documents share the same three original-fold intersections and 128 OOF events. The single-pass arm was specified after the other outcomes; coverage, tokenization and pooling differ. The same folds select and report alpha, with no independent conclusion. Sources: [four-arm metrics](../../results/fed-qwen-paragraph-comparison-v1/metrics.json), [supplement metrics](../../results/fed-qwen-paragraph-prefix-supplement-v1/metrics.json).
+
+## Literal-paragraph reader — 56 selection documents
+
+| Fixed reader | Selected updates | Selected MAE (bp) |
+|---|---:|---:|
+| PriceOnly | 125 | 13.504908 |
+| MLP-Metadata | 0 | 13.581364 |
+| MLP-Text | 0 | 13.581364 |
+| Attn-Metadata | 0 | 13.581364 |
+| Attn-Text | 0 | 13.581364 |
+
+Both text readers and matched metadata partners select zero; their identical predictions are algebraic, not zero uncertainty about text. These 56 original-training documents select the checkpoints. Source: [reader metrics](../../results/fed-paragraph-reader-train-v1/metrics.json).
+
+## Synthetic semantic trainability — fit only, no market labels
+
+| Condition | Best normalized synthetic MAE |
+|---|---:|
+| Metadata | 1.000000 |
+| TextNative | 0.064395 |
+| TextStd32 | 0.043230 |
+
+At initialization the semantic-to-structural token RMS ratio is 0.798% at scale 1 and 25.52% at scale 32. Both text scales fit the artificial signal; this unlabeled geometry and synthetic fit do not establish a cause of the market outcome. Sources: [scale preflight](../../results/event-semantic-scale-preflight-v1/aggregate.json), [synthetic provenance](../../results/event-semantic-trainability-v1/provenance.json).
+
+## Paragraph event-token arms — same 56 selection documents
+
+| Arm | Selected pass | Median MAE (bp) | Mean pinball (bp) |
+|---|---:|---:|---:|
+| Price | 0 | 13.486282 | 4.262210 |
+| Metadata | 10 | 13.457913 | 4.519149 |
+| TextNative | 10 | 13.458012 | 4.518426 |
+| TextStd32 | 0 | 13.486282 | 4.262210 |
+
+Primary TextStd32 gain over Metadata (Metadata MAE minus TextStd32 MAE): -0.028369 bp; 5-date interval [-0.459021, 0.407393] and 10-date [-0.354483, 0.306372]. Native versus Metadata gain: -0.000098 bp; 5-date interval [-0.013233, 0.011212], 10-date [-0.009246, 0.008701]. Intervals are exploratory and unadjusted; these same 56 documents selected each checkpoint. TextStd32 selects zero and equals Price by construction. Pinball is secondary and cannot replace the primary MAE outcome. Source: [paragraph event metrics](../../results/event-distribution-paragraph-train-v1/metrics.json).
+
 ## Integrated event-token forecasting — reused development
 
 | Foundation | Event input | 20/30-minute MAE (bp) |
@@ -106,6 +151,15 @@ Primary joint Text versus Metadata gain: +0.166052 bp; exploratory 5-date 95% in
 Constant references: Persistence 18.319422 bp; full-price-training median 18.297646 bp; event-training weighted median 18.302051 bp. Both price foundations' paired 5/10-date intervals against all three constants cross zero, so no reliable price advantage is established.
 
 The verified 205,201 full-training price windows include 70 outside the earlier 205,131-window purged-fold union (35 at each of the 2016 and 2018 internal boundaries). Fixed joint/detached foundation passes are 9/19; event passes are 20/20/30/40 on all 171 documents. Coverage, scaling and replay all change together versus the early-foundation package.
+
+## Full-refit semantic interventions — reused 149 development documents
+
+| Contrast | Matched documents | Real-text gain (bp) | 10-date 95% interval |
+|---|---:|---:|---|
+| Real versus semantic zero | 149 | -0.028570 | [-0.070204, 0.012641] |
+| Real versus earlier donor | 142 | -0.011220 | [-0.035632, 0.013168] |
+
+The separately trained no-price Metadata and Text+Metadata references score 18.313757 and 18.973935 bp; text gain -0.660178 bp with 10-date interval [-1.251268, -0.046456]. Text+Metadata is not pure text; linear and neural models do not isolate a price-backbone cause. These 149 outcomes were repeatedly exposed, and the donor contrast uses only its 142 matched rows. Intervals are exploratory and unadjusted. Sources: [intervention metrics](../../results/event-distribution-full-content-controls-v1/metrics.json), [no-price metrics](../../results/fed-text-only-corrected-ridge-v1/metrics.json).
 
 ## Historical stored text scope
 

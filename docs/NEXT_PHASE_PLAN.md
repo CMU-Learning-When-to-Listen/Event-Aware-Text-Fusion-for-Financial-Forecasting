@@ -20,14 +20,22 @@ trained [no-price text-plus-metadata reference](../results/fed-text-only-correct
 scores18.9739bp versus18.3138bp for metadata alone on those reused149 events;
 its exploratory paired intervals exclude zero in the negative direction. These
 bounded controls complete E04, not independent confirmation or a general claim
-that text has no information. The new three-arm paragraph event model remains
-planned; it has no training results.
+that text has no information. The new three-arm paragraph event experiment
+has [completed all three fits](../results/event-distribution-paragraph-train-v1/summary.md).
+Primary TextStd32-versus-Metadata gain is−0.028369bp; both5/10-date intervals
+cross zero on the same56 checkpoint-selection documents. Native text is also
+unresolved versus metadata. All arms fit the synthetic signal, while market
+fitting improves without later-period predictive improvement. This does not
+identify a cause or certify absence of text information.
 
 The [170-document paragraph comparison](../results/fed-qwen-paragraph-comparison-v1/summary.md)
 compares full paragraphs with a paragraph-chunk-pooled 2048-token prefix, but the
-old single-embedding First2048 comparison used171 documents. D02 remains partial
-until the existing single-pass First2048 is compared on the same170 cohort.
-The current ledger is22 DONE/8 PARTIAL/3 unexecuted; F02 remains an unexecuted
+old single-embedding First2048 comparison used171 documents. The
+[post-result supplement](../results/fed-qwen-paragraph-prefix-supplement-v1/summary.md)
+now completes that same170-document comparison:17.312674bp for single-pass
+First2048 versus16.876695 for full paragraphs and15.502094 for PriceMetadata.
+D02 meets bounded acceptance; this selected-fold result is not independent confirmation.
+The current ledger is23 DONE/7 PARTIAL/3 unexecuted; F02 remains an unexecuted
 independent-confirmation gate. These counts are not a research-success measure.
 
 ## Earlier December1 decision: full-price-period refit completed
@@ -409,7 +417,7 @@ independent text test; consider richer covariates or asset coverage rather than 
 | ID | Task | Acceptance / next decision |
 |---|---|---|
 | D01 PARTIAL | Audit document type, release/availability time, exact version, boilerplate, duplicates and omitted sections for all current train/validation texts. | The [320-document stored-corpus audit](../results/fed-text-corpus-scope-v1/summary.md) verifies stored fingerprints, token accounting and joins to existing evidence. Original-builder single-newline boundaries are recovered for312/320 documents (170/171 train); eight PDF-line fallbacks remain unknown. Historical source bytes and actual first availability remain unresolved; do not treat recorded cutoff fields or current-page hashes as certification. |
-| D02 PARTIAL | Compare full-document paragraph encoding with existing 2,048-token head truncation using a pinned Qwen3-Embedding-0.6B encoder. | The [paragraph comparison](../results/fed-qwen-paragraph-comparison-v1/summary.md) evaluates 170 documents and 128 out-of-fold events with full-paragraph and paragraph-prefix-2048 pooled representations; neither improves PriceMetadata. The older [single-embedding first-2048 reference](../results/fed-qwen-truncation-train-v1/summary.md) was evaluated on 171 documents, so it is not a same-cohort direct comparison with the new full-paragraph reference. Builder boundaries and source availability remain conditional under D01. |
+| D02 DONE | Compare full-document paragraph encoding with existing 2,048-token head truncation using a pinned Qwen3-Embedding-0.6B encoder. | The [paragraph comparison](../results/fed-qwen-paragraph-comparison-v1/summary.md) evaluates 170 documents and 128 out-of-fold events with full-paragraph and paragraph-prefix-2048 pooled representations; neither improves PriceMetadata. The [post-result same-cohort single-pass First2048 supplement](../results/fed-qwen-paragraph-prefix-supplement-v1/summary.md) completes the literal comparison on the same170 documents/128 OOF events:17.312674bp versus full paragraph16.876695 and PriceMetadata15.502094. Fold direction is inconsistent; this is a selection-biased representation-package comparison, not independent evidence. Builder boundaries and source availability remain conditional under D01. |
 | D03 DONE | Build a low-capacity TF-IDF reference and probes for known document categories, numbers and policy-language changes. | Bounded [lexical](../results/fed-lexical-reference-v1/summary.md), [category](../results/fed-qwen-framing-train-h200-v2/summary.md), [numeric](../results/fed-numeric-content-probe-v1/summary.md), and [past-only policy-change](../results/fed-parsed-policy-return-v1/summary.md) analyses are complete. The numeric probe has only11 later statements and strong era confounding; the change comparison does not establish reliable semantic decoding. Completion does not require a positive result or imply return predictability. |
 | D04 DONE | Construct changes relative to previous same-kind releases using only previously public documents; separate repeated language from new content. | Call these textual changes/novelty, not measured monetary surprise unless expectations are observed. No future-document retrieval. |
 | D05 DONE | Compare text-only, metadata-only and price+metadata predictions on identical events. | Bounded [text-only/metadata](../results/fed-text-information-v1/summary.md), [price+metadata/text-change](../results/fed-price-text-references-v1/summary.md) and [reader](../results/fed-joint-reader-pilot-v1/summary.md) references completed on the same171/149 documents and unchanged20/30minute labels. No resolved text benefit; this does not clear the final E-stage gate. |

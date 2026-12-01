@@ -12,15 +12,18 @@ show no resolved real-text advantage over semantic-zero or past-only reassignmen
 on previously exposed development. The separately trained [no-price corrected
 text-plus-metadata reference](../results/fed-text-only-corrected-ridge-v1/summary.md)
 scores18.9739bp versus metadata18.3138bp on the reused149 events. E01/E04 meet
-their bounded task acceptance, not independent confirmation. The planned
-three-arm paragraph event experiment has no training result.
+their bounded task acceptance, not independent confirmation. The
+[three-arm paragraph event experiment](../experiments/event-distribution-paragraph-train-v1/README.md)
+[completed all three H200 fits](../results/event-distribution-paragraph-train-v1/summary.md).
+Primary gain is−0.028369bp with both5/10-date intervals crossing zero; no
+reliable text advantage is established on the same56 selection documents.
 
 The [paragraph representation comparison](../results/fed-qwen-paragraph-comparison-v1/summary.md)
 tests full and 2048-token paragraph-pooled representations on170 training
 documents, but the prior single-pass First2048 reference was tested on171.
-D02 stays PARTIAL pending its comparison on the same170 documents. F02 remains
+The post-result [single-pass prefix supplement](../results/fed-qwen-paragraph-prefix-supplement-v1/summary.md) completes D02 on those same170 documents; full paragraphs do not beat PriceMetadata. F02 remains
 unexecuted; no independent-confirmation cohort is cleared. Current task
-acceptance is22 DONE/8 PARTIAL/3 unexecuted, not a research-success percentage.
+acceptance is23 DONE/7 PARTIAL/3 unexecuted, not a research-success percentage.
 
 The [same-architecture frozen-tail control](../results/event-distribution-frozen-tail-v1/summary.md) completed with no resolved difference on the reused57-document selection set; E03 is done within its bounded acceptance.
 
