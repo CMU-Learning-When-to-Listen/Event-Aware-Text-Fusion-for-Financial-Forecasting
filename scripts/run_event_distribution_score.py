@@ -162,7 +162,7 @@ def predict(a):
                 ix = indices[start:start+32]
                 with torch.autocast('cuda', dtype=torch.bfloat16):
                     out = forward_event(model, d, ix, device, input_scale, arm == 'Metadata')
-                    price = model.price_only(torch.as_tensor(d['history'][ix] / input_scale, device=device, dtype=torch.float32), torch.as_tensor(d['minutes'][ix], device=device, dtype=torch.float32))
+                    price = model.price_only(torch.as_tensor(d['history'][ix], device=device, dtype=torch.float32) / input_scale, torch.as_tensor(d['minutes'][ix], device=device, dtype=torch.float32))
                 points.append(out['median'].float().cpu().numpy()); qs.append(out['quantiles'].float().cpu().numpy())
                 price_points.append(price['median'].float().cpu().numpy()); price_qs.append(price['quantiles'].float().cpu().numpy())
         predictions[name], quantiles[name] = np.concatenate(points), np.concatenate(qs)
