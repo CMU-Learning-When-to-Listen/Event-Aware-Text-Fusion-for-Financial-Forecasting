@@ -252,3 +252,7 @@ compares raw/default Full and Delta text arms using training-only selection,
 then requires frozen heads before one score on the previously exposed validation
 events. Actual downstream preparation, fitting, replay and scoring are pending;
 this preparation is not an independent test or a predictive finding.
+
+## Integrated distribution-aware event-token model
+
+`event-distribution-fusion-v1` is a new, finite [2x2 package](experiments/event-distribution-fusion-v1/README.md): auxiliary risk gradients to the price state versus detached width calibration, crossed with metadata-matched semantic-zero versus real text. It uses an immutable dense foundation, copied two-block early-fusion tail and dense replay. CPU mechanism/provenance tests pass; real CUDA smoke and training remain pending. Primary signed-return MAE and the33-task evaluation framework are retained; no predicted success is claimed.

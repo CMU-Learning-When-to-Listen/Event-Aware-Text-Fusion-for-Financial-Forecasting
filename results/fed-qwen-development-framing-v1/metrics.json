@@ -1,0 +1,173 @@
+{
+  "dates": 125,
+  "documents": 149,
+  "frozen_sha256": "0bcaad6bccc51fa7fc914483f37558a56473c2fddae508b8bb68a74df1810f37",
+  "limitation": "Previously exposed validation outcomes; no independent confirmation.",
+  "metrics": {
+    "PriceMetadata": {
+      "mae_by_horizon_bp": {
+        "20": 16.174267359389702,
+        "30": 20.503370715006923
+      },
+      "mean_mae_bp": 18.338819037198313
+    },
+    "TrainMedian": {
+      "mae_by_horizon_bp": {
+        "20": 16.15002280710827,
+        "30": 20.4540790605476
+      },
+      "mean_mae_bp": 18.302050933827935
+    },
+    "model-default-v2-Delta": {
+      "mae_by_horizon_bp": {
+        "20": 16.209484913656393,
+        "30": 20.460765070513926
+      },
+      "mean_mae_bp": 18.33512499208516
+    },
+    "model-default-v2-Full": {
+      "mae_by_horizon_bp": {
+        "20": 16.511049953559287,
+        "30": 21.460121338750582
+      },
+      "mean_mae_bp": 18.985585646154934
+    },
+    "raw-content-v1-Delta": {
+      "mae_by_horizon_bp": {
+        "20": 16.093490700624233,
+        "30": 20.439585818079124
+      },
+      "mean_mae_bp": 18.266538259351677
+    },
+    "raw-content-v1-Full": {
+      "mae_by_horizon_bp": {
+        "20": 16.100323335896615,
+        "30": 20.814222575656455
+      },
+      "mean_mae_bp": 18.457272955776535
+    }
+  },
+  "paired_gain": {
+    "model-default-v2-Delta_vs_PriceMetadata": {
+      "10": {
+        "ci95_bp": [
+          -0.3136200186978583,
+          0.2793953055501987
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.0036940451131470195,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.33487743381009955,
+          0.31234927777681976
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.0036940451131470195,
+        "resamples": 2000
+      }
+    },
+    "model-default-v2-Delta_vs_raw-content-v1-Delta": {
+      "10": {
+        "ci95_bp": [
+          -0.4675847695692111,
+          0.2593050410369121
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.06858673273348387,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.5113580056731575,
+          0.3023792924904165
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.06858673273348387,
+        "resamples": 2000
+      }
+    },
+    "model-default-v2-Full_vs_PriceMetadata": {
+      "10": {
+        "ci95_bp": [
+          -1.2260554364740517,
+          -0.04324276657358771
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.6467666089566321,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -1.2531849184814932,
+          -0.01890626565185868
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.6467666089566321,
+        "resamples": 2000
+      }
+    },
+    "model-default-v2-Full_vs_raw-content-v1-Full": {
+      "10": {
+        "ci95_bp": [
+          -1.2592617433491704,
+          0.2675652105711158
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.5283126903784071,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -1.2071753351279124,
+          0.1567771303466595
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.5283126903784071,
+        "resamples": 2000
+      }
+    },
+    "raw-content-v1-Delta_vs_PriceMetadata": {
+      "10": {
+        "ci95_bp": [
+          -0.061148944091494226,
+          0.210708108974517
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.07228077784663088,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.06790714848011327,
+          0.23193355072455307
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.07228077784663088,
+        "resamples": 2000
+      }
+    },
+    "raw-content-v1-Full_vs_PriceMetadata": {
+      "10": {
+        "ci95_bp": [
+          -0.6976518424966112,
+          0.44195127483208685
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.11845391857822511,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.6690292608413462,
+          0.39798280280625836
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.11845391857822511,
+        "resamples": 2000
+      }
+    }
+  },
+  "status": "completed_exploratory"
+}
