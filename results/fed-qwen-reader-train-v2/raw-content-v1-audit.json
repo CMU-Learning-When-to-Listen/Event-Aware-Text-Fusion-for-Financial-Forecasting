@@ -1,0 +1,101 @@
+{
+  "arms": [
+    "PriceOnly",
+    "MLP-Metadata",
+    "MLP-Text",
+    "Attn-Metadata",
+    "Attn-Text"
+  ],
+  "backbone_fit": {
+    "anchor_digest": "d7c35969024bcc434152c515771baffc74e9fc9e6ba30b5f33536292a8e04060",
+    "bounded_intraday_candidate_windows": 144314,
+    "dates": 2014,
+    "first_anchor": "2008-01-02T12:25:00.000000000",
+    "first_support_start": "2008-01-02T09:30:00.000000000",
+    "last_anchor": "2015-12-31T15:25:00.000000000",
+    "last_support_end": "2015-12-31T16:00:00.000000000",
+    "lower_bar_start_inclusive": "2008-01-02T09:30:00.000000000",
+    "rejected_missing_calendar_support_windows": 70,
+    "retained_windows": 144244,
+    "target_digest": "709f05ba08cbe7461a4c329f2b9d4ecc8b12e16eec1fe7251d5e86b2357f613d",
+    "upper_bar_end_inclusive": "2016-01-01"
+  },
+  "backbone_select": {
+    "anchor_digest": "d7563bce07b0026043672ebaba95a0d9855157efc110ef738b6bf367ba94d33e",
+    "bounded_intraday_candidate_windows": 36067,
+    "dates": 503,
+    "first_anchor": "2016-01-04T12:25:00.000000000",
+    "first_support_start": "2016-01-04T09:30:00.000000000",
+    "last_anchor": "2017-12-29T15:25:00.000000000",
+    "last_support_end": "2017-12-29T16:00:00.000000000",
+    "lower_bar_start_inclusive": "2016-01-01",
+    "rejected_missing_calendar_support_windows": 35,
+    "retained_windows": 36032,
+    "target_digest": "b7d7e09e91154680f5924e66799af45ee0bf461348b4e082c1be491c891232b1",
+    "upper_bar_end_inclusive": "2018-01-01"
+  },
+  "checkpoint_selected_epoch": 19,
+  "checkpoint_sha256": "861c4c06d69bad815d6cf6b6cb79b12ed1f1319961262f021b847722addbb3c6",
+  "checkpoint_source_commit": "67691df6bd28b951e1fb42db64d392d0acbb82ee",
+  "chronology": {
+    "boundary": "2018-01-01",
+    "cross_shared_bar_endpoints": 0,
+    "dev_boundary_excluded_documents": 0,
+    "dev_dates": 55,
+    "dev_documents": 57,
+    "dev_ids_sha256": "3b255e197f1c2fd32d684358debc67f8237ccbadbed0689ec47528099cb24254",
+    "fit_dates": 110,
+    "fit_documents": 114,
+    "fit_ids_sha256": "25a5296dbe20a436e219fc3ffa1f4eae0a1ed06bc2cf1ee9c0831135fdfa9b39",
+    "fit_purged_documents": 0
+  },
+  "code_commit": "9d6a5765f33f6ddc3287e587b45ff23aa4e51f29",
+  "cohort_id": "FED-PX6TX-ALL-CAL-REL5-EMB-v1",
+  "correction_scale_bp": 20.54299097825078,
+  "cross_split_shared_bar_endpoints": null,
+  "final_fit": "not performed in selection-only mode",
+  "future_positions": 6,
+  "head_selection": "original-train only; post2018 dev; equal-instant raw20/30MAE; earliest minimum including update0",
+  "input_policy": "raw-content-v1",
+  "input_sha256": {
+    "train_price": "30d50d2b954bcec22ef58324c353c1753a2dadb807cde1c77e0cb6a0981dd00d",
+    "train_text": "b0e6fe4afa0eaf964bf0080a086d834bc12d79c42c4dc3abfa3666651ea1bda9"
+  },
+  "market_test_scored": false,
+  "metadata_features": 15,
+  "original_validation_labels_accessed": false,
+  "paired_design": "same module shapes/initial weights/metadata/structure; language channels zero in separately trained metadata arm",
+  "precision": "CPU FP32; inherited backbone originally BF16 autocast",
+  "run_id": "fed-qwen-reader-train-v2-raw-content-v1",
+  "selection_only": true,
+  "settings": {
+    "check_every": 25,
+    "clip_norm": 1.0,
+    "dropout": 0.1,
+    "hidden_width": 32,
+    "language_scale": 32.0,
+    "lr": 0.001,
+    "max_arm_seconds": 600,
+    "max_updates": 1000,
+    "min_updates": 250,
+    "patience_updates": 250,
+    "weight_decay": 0.01
+  },
+  "source_sha256": {
+    "model/compact_return.py": "3cf8ca67a373c2fbaf85f9dad463cec17bdf877e580dd1c4fdb8ca224188fd3e",
+    "model/forecast_text_adapter.py": "689d6c6983e6bc6f49ed23047d480743c49d6b77d3a54943bb2fb2584bc53654",
+    "model/prediction_token_transformer.py": "4ca79cfc25c7f09564906fae230b9cd39a182676eef16082aebb918eee95c032",
+    "scripts/audit_fed_text_semantics.py": "0d4878e4b8b0815631a80f550dcff3dcd24299983d2e3eda82712649b0836970",
+    "scripts/encode_fed_qwen_chunks.py": "458f89ef033529db0e456e46f5f623bacb24e558d9a3d78d5ece8449a337f231",
+    "scripts/run_fed_joint_reader_pilot.py": "5b10f5273c892a40119f717aa24abe236b2e5e98c18fd5ed9d3c24bc43c59dc5",
+    "scripts/run_fed_price_text_references.py": "94fd06b2fe3bf76347f9616c7ff047d2a4994649e9f9fe01df9e65caae26378f",
+    "scripts/run_fed_text_information.py": "d8c9827f99af715b99ce79251adb41f911e58c75f0260167d533662b26816378"
+  },
+  "split_documents": {
+    "train": 171
+  },
+  "supervised_minutes": [
+    20,
+    30
+  ]
+}
