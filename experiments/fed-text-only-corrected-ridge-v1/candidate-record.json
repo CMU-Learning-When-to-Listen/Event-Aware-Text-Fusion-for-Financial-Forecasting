@@ -1,0 +1,31 @@
+{
+  "id": "fed-text-only-corrected-ridge-v1",
+  "kind": "Experiment",
+  "title": "Corrected text and event metadata without price inputs",
+  "owner": "Nicole",
+  "status": "planned",
+  "question": "Does corrected full-document text add predictive information beyond event metadata in an independently fitted reference with no price predictors?",
+  "configuration": "Two no-price Ridge references, MetadataAvailability and FullText+MetadataAvailability; original171 training documents, three purged folds, alpha1/100/10000 and full171 refits, then frozen149 exposed-development predictions before separate guarded scoring. Exact original full-refit development weights retained.",
+  "finding": "Fixed protocol and six synthetic CPU checks pass; independent review required exact reference-weight preservation, now implemented. No real-data fitting or scores are yet verified.",
+  "limitations": "Text reference includes known metadata, not pure text. Reused development, modern encoder and historical timing/version assumptions. Different capacity and selection from neural paths preclude a fusion causal claim.",
+  "related": [
+    "event-distribution-full-refit-v1",
+    "event-distribution-full-content-controls-v1"
+  ],
+  "evidence": [
+    {
+      "label": "Fixed protocol",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-text-only-corrected-ridge-v1/README.md"
+    },
+    {
+      "label": "Training-fold fit and frozen prediction",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/fed_text_only_corrected_ridge.py"
+    },
+    {
+      "label": "Separate guarded development score",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/score_fed_text_only_corrected_ridge.py"
+    }
+  ],
+  "figure": null,
+  "updated_at": "2026-12-01T21:32:00.675710+00:00"
+}

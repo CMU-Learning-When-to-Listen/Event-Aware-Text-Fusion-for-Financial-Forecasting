@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "完整重训与开发评估完成；文本预测收益尚未证实",
   "overview": "已完成205,201个价格窗口的完整训练期重训、171篇公告的联合适配，以及149篇旧开发样本的冻结评分。主要文本增益为0.166基点，误差区间包含零；价格预测相对简单常数也未建立可靠优势。320篇文本的来源范围核对已完成，但历史时点、版本与独立确认仍有缺口。33项清单为20项限定验收完成、10项部分完成、3项条件未满足。",
-  "updated_at": "2026-12-01T21:13:17+00:00",
+  "updated_at": "2026-12-01T21:32:00+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -41,6 +41,37 @@
     }
   ],
   "experiments": [
+    {
+      "id": "fed-text-only-corrected-ridge-v1",
+      "kind": "Experiment",
+      "title": "Corrected text and event metadata without price inputs",
+      "owner": "Nicole",
+      "status": "planned",
+      "question": "Does corrected full-document text add predictive information beyond event metadata in an independently fitted reference with no price predictors?",
+      "configuration": "Two no-price Ridge references, MetadataAvailability and FullText+MetadataAvailability; original171 training documents, three purged folds, alpha1/100/10000 and full171 refits, then frozen149 exposed-development predictions before separate guarded scoring. Exact original full-refit development weights retained.",
+      "finding": "Fixed protocol and six synthetic CPU checks pass; independent review required exact reference-weight preservation, now implemented. No real-data fitting or scores are yet verified.",
+      "limitations": "Text reference includes known metadata, not pure text. Reused development, modern encoder and historical timing/version assumptions. Different capacity and selection from neural paths preclude a fusion causal claim.",
+      "related": [
+        "event-distribution-full-refit-v1",
+        "event-distribution-full-content-controls-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Fixed protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-text-only-corrected-ridge-v1/README.md"
+        },
+        {
+          "label": "Training-fold fit and frozen prediction",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/fed_text_only_corrected_ridge.py"
+        },
+        {
+          "label": "Separate guarded development score",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/score_fed_text_only_corrected_ridge.py"
+        }
+      ],
+      "figure": null,
+      "updated_at": "2026-12-01T21:32:00.675710+00:00"
+    },
     {
       "id": "fed-qwen-paragraph-train-v1",
       "kind": "Experiment",
