@@ -165,7 +165,11 @@ All four complete refits, tensor/checkpoint/source fingerprints and the common
 scaler are required before building the149-event DEC development inputs. Verify
 IDs, anchors and20/30 targets against the existing EMB reference and disjoint
 full physical support; never substitute EMB history for DEC history. Keep
-development outcomes separate from feature-only arrays. Strictly earlier
+development outcomes separate from feature-only arrays. The trusted preparer
+constructs and checks those labels only after all four models are frozen;
+the prediction process never reads them. The later scoring marker gates the
+scorer process first label access, not the preparer or historical project
+exposure. This is an operational boundary, not an OS isolation guarantee. Strictly earlier
 same-kind donors may come from original-training or already released development
 documents; no future outcomes or documents enter a forecast.
 
