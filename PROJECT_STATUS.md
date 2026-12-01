@@ -1,10 +1,20 @@
+# December1 safe pause after completed paragraph batch
+
+All three H200 paragraph training arms and the fixed policy-paragraph inference
+completed with verified outputs. No project GPU jobs remain running or queued.
+E05 PhaseA is verified but full semantic-counterfactual acceptance remains partial.
+Current ledger:23 DONE/8 PARTIAL/2 unexecuted. Latest12 W&B records and59
+artifact entries are cloud-verified. The report source and editable v6 deck are
+updated; the earlier PDF export remains stale. Continue the original acceptance
+gates on resumption without repeating depth sweeps or completed diagnostics.
+
 # December1: paragraph and content diagnostics completed; joint training prepared
 
 The [literal paragraph readers](results/fed-paragraph-reader-train-v1/summary.md)
 and [full-refit content interventions](results/event-distribution-full-content-controls-v1/summary.md)
 completed bounded negative comparisons. Corrected no-price Text+Metadata also
 trails Metadata on reused development. E01 and E04 are done within their stated
-scope; current acceptance is23 DONE/7 PARTIAL/3 unexecuted, not scientific success.
+scope; current acceptance is23 DONE/8 PARTIAL/2 unexecuted, not scientific success.
 D02 now includes a completed post-result single-pass First2048 comparison on
 the same170-document paragraph cohort; all text representations trail PriceMetadata. The next [three-arm paragraph event experiment](experiments/event-distribution-paragraph-train-v1/README.md)
 completed all three H200 fits and the fixed synthetic functional gate. Primary

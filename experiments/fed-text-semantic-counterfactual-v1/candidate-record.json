@@ -3,11 +3,11 @@
   "kind": "Experiment",
   "title": "Fit-only policy-paragraph content interventions",
   "owner": "Nicole",
-  "status": "planned",
+  "status": "completed",
   "question": "How do the locked paragraph predictors respond to policy-paragraph semantic removal and a matched within-document control?",
   "configuration": "PhaseA only:60 policy-clause fit documents and13 same-document controls within10% of cached Qwen token count; current-slot semantic zero and swap, original Metadata/Native/Std32 selected states, fixed layout and past context. No fitting or outcome scoring.",
-  "finding": "Four non-GPU tests and source review are prepared; H200 inference and output verification are pending. Numeric and directional edits have not passed their separate validity gates.",
-  "limitations": "Fit-only descriptive sensitivity, not predictive or causal evidence. Slot zeroing is artificial; different paragraphs and positions need not have equal information. The trusted weight extractor materializes previously exposed saved development objects without using them; inference uses only exported weights and non-target input fields. E05 can at most advance to partial acceptance in this phase.",
+  "finding": "PhaseA fixed-weight inference completed: policy-slot semantic zero changes Native 20/30 median predictions by mean0.008374bp over60 fit documents. The13 matched subset shows mean0.008548/0.005932/0.001819bp changes for policy zero/control zero/swap. Metadata and zero-head Std32 are exactly invariant. E05 remains PARTIAL; numeric/directional edits are not executed.",
+  "limitations": "Fit-only descriptive sensitivity, not predictive or causal evidence. Slot zeroing is artificial; different paragraphs and positions need not have equal information. The trusted weight extractor materializes previously exposed saved development objects without using them; inference uses only exported weights and non-target input fields. E05 can at most advance to partial acceptance in this phase. All18 literal edits retain tokenizer counts but none pass the conservative context/ambiguity gates; rejection is not proof all are contradictory. No edited embeddings or market forecasts were evaluated.",
   "related": [
     "event-distribution-paragraph-train-v1",
     "fed-paragraph-reader-train-v1",
@@ -15,10 +15,25 @@
   ],
   "evidence": [
     {
-      "label": "Frozen PhaseA and deferred edit gates",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-text-semantic-counterfactual-v1/PROTOCOL-DRAFT.md"
+      "label": "PhaseA findings and limitations",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-semantic-counterfactual-v1/summary.md"
+    },
+    {
+      "label": "Aggregate sensitivity",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-semantic-counterfactual-v1/metrics.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-semantic-counterfactual-v1/provenance.json"
+    },
+    {
+      "label": "Deferred numeric/directional edit feasibility",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-policy-edit-feasibility-v1/summary.md"
     }
   ],
-  "figure": null,
-  "updated_at": "2026-12-01T22:40:41.484318+00:00"
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-semantic-counterfactual-v1/figure.png",
+    "alt": "Fit-only Native fixed-slot sensitivity, with60 policy events and13 controls matched within10% of cached token length."
+  },
+  "updated_at": "2026-12-01T22:58:07.939222+00:00"
 }

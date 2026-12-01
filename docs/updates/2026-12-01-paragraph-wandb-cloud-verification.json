@@ -1,0 +1,19 @@
+{
+  "schema": "paragraph-evidence-cloud-verification-v1",
+  "verified_runs": 12,
+  "original_offline_runs": 3,
+  "post_execution_evidence_imports": 9,
+  "finished_states_verified": 12,
+  "artifact_entries_downloaded_sha256_equal_to_source": 59,
+  "source_and_cloud_curve_rows": 663,
+  "source_numeric_history_values_compared": 6364,
+  "history_rtol": 1e-06,
+  "history_atol": 1e-08,
+  "aggregate_summary_only_runs": 4,
+  "history_excludes": "system timing, nonnumeric fields and summaries; the four aggregate imports have no fabricated history",
+  "source_receipt_sha256": {
+    "evidence_import": "a37b527ffc3e586ebe9b0c23beac7fb66e9ac8fe6c9880bc8e5000678d371563",
+    "original_paragraph": "aaadb386fd0d5bb04fbf68c12bac1934681894508e9a22c33ddece6027f7be38"
+  },
+  "old_frozen_tail_state_limitation": "Separate older2 run-state API queries remain HTTP500; their source/cloud history and artifact bytes/associations were verified. They are excluded from this12-run count."
+}

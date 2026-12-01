@@ -1,0 +1,31 @@
+{
+  "analysis_script_sha256": "ba3e97ee86733a9102c6541dd4764d4a412abb5f267565e7153457607661425f",
+  "code_commit": "a9ba7ccd87ef1a6a980fbdd1f108129e87314f4b",
+  "event_audit_sha256": "285eb1c0b0a4e26eaa1f86d8df3ef7fb76dcb1a8443738415bab2b11a5c6ec14",
+  "event_pack_sha256": "f7fcc81875ed31bc7ce5e0b4c8711b120cd06db0b1557de789297c6a8a13e6c0",
+  "private_inference_receipt_sha256": "9dfb195c769d1289941da9e58c2392788e4ccf02fad1256009b3c271cd2b5e8d",
+  "private_map_sha256": "95776a1939797d5c4e3e144d3945dd989276eb1670588c1e667470e49513c495",
+  "private_predictions_sha256": {
+    "metadata": "0ae456e2391d6c8bf4f4e9388141e98eacdbeb87dac094fbce7f17a19470b2de",
+    "text-native": "b730e0e5773105a6b32051a7ca08527361a79958adf618d2775e4891b0b8790c",
+    "text-std32": "59e2f9ac41ff8f097a16391859af2abf13991524dfd8331e799a6f47afd46d1e"
+  },
+  "private_states_receipt_sha256": "99b3158007d3f73f38656eff1a13b967d2fb12fbab071b7aea1930a39c15176a",
+  "runtime": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA H200",
+    "precision": "FP32 parameters; H200 BF16 autocast",
+    "torch": "2.8.0+cu128"
+  },
+  "schema": "event-paragraph-intervention-provenance-v1",
+  "selection_scope": "Existing checkpoint extraction materialized previously stored development predictions and optimizer, without using them; inference did not load outcomes.",
+  "source_sha256": {
+    "model/event_distribution_fusion.py": "3b9ef777cdb3312f0e48ada0b6486dda121c1b1f6d2678a9729b864641548af0",
+    "model/prediction_token_transformer.py": "4ca79cfc25c7f09564906fae230b9cd39a182676eef16082aebb918eee95c032",
+    "scripts/audit_event_paragraph_interventions.py": "b714c2801522d7fbba095fcfca2749319d9387e3daebe5d235feb3105a875807",
+    "scripts/prepare_event_distribution_inputs.py": "f174b4b8bf00bcf6112a15498bf4f7a10a4775697fd62e2de5927c81e6263642",
+    "scripts/prepare_event_distribution_paragraph.py": "0855ea9a39e9509d18406da8249e0dcc96256f5aa5c8dd63363ddc1a4de2a255",
+    "scripts/run_event_distribution_paragraph.py": "7f4f314167fdfbfa7abe2bf4715044ec6e809aa70842425637a0f21dd73f8a36",
+    "scripts/run_event_paragraph_interventions.py": "720c43c25fad8da7f504a56d0fda53a0bd66829a1bfbdd3fdd886ad70b43166c"
+  }
+}
