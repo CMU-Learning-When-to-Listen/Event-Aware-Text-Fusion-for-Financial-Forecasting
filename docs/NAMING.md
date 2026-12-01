@@ -302,3 +302,14 @@ the one document with unknown PDF-line boundaries is excluded in advance.
 and `Qwen3-Embedding-0.6B(frozen)+PriceFeatures~ParagraphPrefix2048~Ridge`
 name the proposed full and prefix paragraph representations with the same price
 and metadata inputs. [Protocol](../experiments/fed-qwen-paragraph-train-v1/README.md).
+
+## Selected DEC original-training paragraph readers
+
+`FED-PX6TX-ALL-CAL-REL5-DEC-train-PARA170-v1` is the original171-document
+DEC training cohort intersected with170 verified builder-paragraph documents,
+excluding the one PDF-line fallback before fitting. The original114/57
+fit/development membership is intersected rather than repartitioned; the
+expected114/56 support and donor audit must pass. `fed-paragraph-reader-train-v1`
+uses the existing frozen selected-DEC price states and the five previously
+defined PriceOnly/MLP/attention architecture IDs. New paragraph content and
+changed membership are a package relative to the older171-document chunk pilot.
