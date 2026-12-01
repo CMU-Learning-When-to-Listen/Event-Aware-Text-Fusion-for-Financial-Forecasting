@@ -174,6 +174,17 @@ and an actual audit-only entry point pass. GPU/runtime preflight is pending.
 
 ## Entry template for future work
 
+## Finish the original dense-price schedule — December 1
+
+`calendar-full-schedule-v1` continues the verified epoch25 cosine checkpoint
+through its originally specified epoch60 schedule. Model, fit/select inputs,
+optimizer, shuffle/RNG state and learning-rate trajectory are preserved. This
+is a continuation, not a new hyperparameter candidate. One H200 is requested
+on Nicole's personal GPU resource. No 2018–2019 score or final outcomes are
+opened. The epoch25 checkpoint is still improving; neither a completed run nor
+convergence is asserted at preparation. See the
+[pinned protocol](experiments/calendar-full-schedule-v1/README.md).
+
 Copy this block into a focused result note linked from the index:
 
 ```text

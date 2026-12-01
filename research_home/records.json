@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
   "overview": "固定七组价格训练已完成。所选方案在开发期只比训练中位数降低约0.056%的误差，尚未建立可靠预测优势。训练曲线、梯度和checkpoint均有记录；下一项是固定条件的文本处理对照。独立确认仍未完成。",
-  "updated_at": "2026-12-01T07:01:49+00:00",
+  "updated_at": "2026-12-01T07:05:29+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -41,6 +41,28 @@
     }
   ],
   "experiments": [
+    {
+      "id": "calendar-full-schedule-v1",
+      "title": "Finish the original dense-price cosine schedule",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "planned",
+      "question": "Does the dense-price reference stabilize when its original 60-epoch schedule is actually completed?",
+      "configuration": "Continue the verified epoch25 cosine checkpoint to epoch60 on one H200. Same model, fit/select cache, optimizer, order, RNG and original learning-rate schedule; no new candidate. Fit2008–2015, select2016–2017 only.",
+      "finding": "The epoch25 parent is still improving; execution of the remaining35 epochs is prepared and has not yet produced a result.",
+      "limitations": "Diagnostic fit/select trajectory; no independent forecast result or convergence claim. Do not compare epoch60 causally with the reduced-rate epoch25 branch.",
+      "figure": null,
+      "evidence": [
+        {
+          "label": "Frozen continuation protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/calendar-full-schedule-v1/README.md"
+        }
+      ],
+      "related": [
+        "calendar-lr-continuation-v1"
+      ],
+      "updated_at": "2026-12-01T07:05:29+00:00"
+    },
     {
       "id": "calendar-lr-continuation-v1",
       "title": "Late learning-rate response from a shared dense-price prefix",

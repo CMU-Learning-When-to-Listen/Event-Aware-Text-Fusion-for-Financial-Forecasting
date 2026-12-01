@@ -120,7 +120,7 @@ def restore_prefix(state, model, optimizer, generator):
     torch.cuda.set_rng_state_all(state['cuda_rng_states'])
 
 
-def do_work(a):
+def do_work(a, *, continuation=None):
     import numpy as np
     import torch
     from scripts import run_calendar_optimization as base
@@ -134,8 +134,14 @@ def do_work(a):
     if len(folds['fit'].history) != 144244 or len(folds['select'].history) != 36032:
         raise ValueError('unexpected fit/select window counts')
     ident = dict(identity(a.manifest_sha256), code_commit=a.code_commit)
+    if continuation is not None:
+        ident.update(protocol='calendar-full-schedule-v1', prefix_epochs=25, end_epochs=60)
     config = {'identity': ident, 'mode': a.mode, 'code_commit': a.code_commit,
               'prefix_sha256': a.prefix_sha256, 'audit': audit, 'wall_seconds': a.wall_seconds}
+    if continuation is not None:
+        if a.mode != 'cosine':
+            raise ValueError('continuation only permits the original cosine schedule')
+        config['continuation'] = continuation['lineage']
     write_json(a.out / 'config.json', config)
     if torch.cuda.device_count() != 1:
         raise RuntimeError('exactly one GPU is required')
@@ -157,17 +163,20 @@ def do_work(a):
     curves = []; best_model = None; best_epoch = None
     order = torch.randperm(len(x), generator=generator)
     if a.mode != 'prefix':
-        state = verify_prefix(a.prefix_checkpoint, a.prefix_sha256, ident)
+        state = (verify_prefix(a.prefix_checkpoint, a.prefix_sha256, ident) if continuation is None else
+                 continuation['verify'](a.prefix_checkpoint, a.prefix_sha256))
+        prefix_epoch = PREFIX_EPOCH if continuation is None else 25
         if state.get('runtime') != runtime:
             raise ValueError('prefix runtime differs from branch runtime')
-        if (state['examples'] != PREFIX_EPOCH * len(x) or
-                state['updates'] != PREFIX_EPOCH * math.ceil(len(x) / BATCH) or
+        if (state['examples'] != prefix_epoch * len(x) or
+                state['updates'] != prefix_epoch * math.ceil(len(x) / BATCH) or
                 not torch.equal(torch.sort(state['order']).values, torch.arange(len(x)))):
             raise ValueError('prefix exposure or next-epoch order mismatch')
         restore_prefix(state, model, opt, generator)
         epoch, examples, updates = (state[k] for k in ('epoch', 'examples', 'updates'))
         curves, best_model, best_epoch, order = (state[k] for k in ('curves', 'best_model', 'best_epoch', 'order'))
-    last_epoch = PREFIX_EPOCH if a.mode == 'prefix' else END_EPOCH
+    last_epoch = (60 if continuation is not None else
+                  PREFIX_EPOCH if a.mode == 'prefix' else END_EPOCH)
     with (a.out / 'optimizer-steps.csv').open('x', newline='') as stream:
         writer = csv.writer(stream)
         writer.writerow(['update', 'epoch', 'examples_seen', 'batch_size', 'objective', 'gradient_norm_before_clip', 'learning_rate', 'step_seconds'])
