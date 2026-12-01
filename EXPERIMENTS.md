@@ -244,3 +244,11 @@ owner handoffs and how these feed the paper and presentation.
 ## Separate Fed/Treasury cross-attention and gate pilot
 
 **Completed, validation only:** [Fed/Treasury cross-attention × gate pilot](results/compact-treasury-crossattention-v1/summary.md). No change had the lowest MAE; attention worsened the matched pooling comparison with and without the gate. Not an intraday SPX or screened C1 result.
+
+`fed-qwen-development-framing-v1` has a reviewed [staged downstream Ridge
+protocol](experiments/qwen-framing-frozen-ridge-v1/README.md) and passing
+synthetic ordering and parity tests. It fixes common price/metadata features and
+compares raw/default Full and Delta text arms using training-only selection,
+then requires frozen heads before one score on the previously exposed validation
+events. Actual downstream preparation, fitting, replay and scoring are pending;
+this preparation is not an independent test or a predictive finding.
