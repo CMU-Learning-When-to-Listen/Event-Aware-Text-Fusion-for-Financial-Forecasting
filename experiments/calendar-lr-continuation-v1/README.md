@@ -1,6 +1,6 @@
 # B06: fixed-prefix learning-rate continuation
 
-Status: **implementation prepared; no training or outcome in this record.** This is a bounded diagnostic of `none+Transformer128x4~none~none @ train:SPX-PX6-CAL-GRID5-DEC-v1`, not a claim of convergence or forecast improvement. The completed seven-recipe screen is not repeated.
+Status: **completed; see [the verified comparison](../../results/calendar-lr-continuation-v1/summary.md).** This is a bounded diagnostic of `none+Transformer128x4~none~none @ train:SPX-PX6-CAL-GRID5-DEC-v1`, not a claim of convergence or forecast improvement. The completed seven-recipe screen is not repeated.
 
 ## Predeclared comparison
 
