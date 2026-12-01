@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "完整重训与开发评估完成；文本预测收益尚未证实",
   "overview": "已完成205,201个价格窗口的完整训练期重训、171篇公告的联合适配，以及149篇旧开发样本的冻结评分。主要文本增益为0.166基点，误差区间包含零；价格预测相对简单常数也未建立可靠优势。320篇文本的来源范围核对已完成，但历史时点、版本与独立确认仍有缺口。33项清单为19项限定验收完成、11项部分完成、3项条件未满足。",
-  "updated_at": "2026-12-01T21:03:09+00:00",
+  "updated_at": "2026-12-01T21:03:44+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -41,6 +41,37 @@
     }
   ],
   "experiments": [
+    {
+      "id": "event-distribution-full-content-controls-v1",
+      "kind": "Experiment",
+      "title": "Frozen full-refit text-content controls",
+      "owner": "Nicole",
+      "status": "planned",
+      "question": "Do the fixed full-refit Text forecasts depend usefully on current semantics rather than the same token structure and strictly prior same-kind content?",
+      "configuration": "Joint Text and Metadata weights fixed; real replay, all149 semantic-zero and142 predetermined same-kind/same-chunk strictly prior donor current-branch replacements. Predictions freeze before separate repeated-development scoring.",
+      "finding": "A target-free donor mapping is fixed with142 matches and7 unmatched rows. Independent source review and five CPU checks passed; actual BF16 replay, counterfactual predictions and scoring have not yet run.",
+      "limitations": "Reused development, counterfactual semantic replacements, historical availability/version assumptions, date-block exploratory intervals and campaign-local scoring guard. No new candidate selection or independent confirmation.",
+      "related": [
+        "event-distribution-full-refit-v1",
+        "event-distribution-fusion-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Fixed protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-full-content-controls-v1/README.md"
+        },
+        {
+          "label": "Target-free mapping and prediction",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/event_distribution_full_content_controls.py"
+        },
+        {
+          "label": "Separate guarded score",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/score_event_distribution_full_content_controls.py"
+        }
+      ],
+      "figure": null,
+      "updated_at": "2026-12-01T21:03:44.719990+00:00"
+    },
     {
       "id": "event-distribution-frozen-tail-v1",
       "kind": "Experiment",
