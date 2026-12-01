@@ -1,0 +1,179 @@
+{
+  "project_visibility": "PRIVATE",
+  "runs": [
+    {
+      "artifact_payload_hashes_verified": 5,
+      "artifacts": [
+        {
+          "files_read_back": 5,
+          "name": "calendar-full-schedule-v1-checkpoint:v0",
+          "state": "COMMITTED"
+        }
+      ],
+      "expected_artifact_payloads": 5,
+      "history_sample_rows": 1,
+      "run_id": "calendar-full-schedule-v1",
+      "state": "finished",
+      "summary_keys": 34,
+      "sync_exit_code": 0,
+      "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/calendar-full-schedule-v1"
+    },
+    {
+      "artifact_payload_hashes_verified": 5,
+      "artifacts": [
+        {
+          "files_read_back": 5,
+          "name": "calendar-lr-prefix-checkpoint-v1:v0",
+          "state": "COMMITTED"
+        }
+      ],
+      "expected_artifact_payloads": 5,
+      "history_sample_rows": 1,
+      "run_id": "calendar-lr-prefix-v1",
+      "state": "finished",
+      "summary_keys": 24,
+      "sync_exit_code": 0,
+      "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/calendar-lr-prefix-v1"
+    },
+    {
+      "artifact_payload_hashes_verified": 5,
+      "artifacts": [
+        {
+          "files_read_back": 5,
+          "name": "calendar-lr-cosine-checkpoint-v1:v0",
+          "state": "COMMITTED"
+        }
+      ],
+      "expected_artifact_payloads": 5,
+      "history_sample_rows": 1,
+      "run_id": "calendar-lr-cosine-v1",
+      "state": "finished",
+      "summary_keys": 24,
+      "sync_exit_code": 0,
+      "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/calendar-lr-cosine-v1"
+    },
+    {
+      "artifact_payload_hashes_verified": 5,
+      "artifacts": [
+        {
+          "files_read_back": 5,
+          "name": "calendar-lr-reduced-checkpoint-v1:v0",
+          "state": "COMMITTED"
+        }
+      ],
+      "expected_artifact_payloads": 5,
+      "history_sample_rows": 1,
+      "run_id": "calendar-lr-reduced-v1",
+      "state": "finished",
+      "summary_keys": 24,
+      "sync_exit_code": 0,
+      "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/calendar-lr-reduced-v1"
+    },
+    {
+      "artifact_payload_hashes_verified": 16,
+      "artifacts": [
+        {
+          "files_read_back": 19,
+          "name": "fed-dec-reader-train-v1-selection:v0",
+          "state": "COMMITTED"
+        }
+      ],
+      "expected_artifact_payloads": 16,
+      "history_sample_rows": 1,
+      "run_id": "fed-dec-reader-train-v1",
+      "state": "finished",
+      "summary_keys": 29,
+      "sync_exit_code": 0,
+      "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/fed-dec-reader-train-v1"
+    },
+    {
+      "artifact_payload_hashes_verified": 6,
+      "artifacts": [
+        {
+          "files_read_back": 6,
+          "name": "fed-qwen-framing-train-h200-v2-cache:v0",
+          "state": "COMMITTED"
+        }
+      ],
+      "expected_artifact_payloads": 6,
+      "history_sample_rows": 1,
+      "run_id": "fed-qwen-framing-train-h200-v2",
+      "state": "finished",
+      "summary_keys": 5,
+      "sync_exit_code": 0,
+      "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/fed-qwen-framing-train-h200-v2"
+    },
+    {
+      "artifact_payload_hashes_verified": 4,
+      "artifacts": [
+        {
+          "files_read_back": 4,
+          "name": "fed-qwen-reader-train-v2-selection:v0",
+          "state": "COMMITTED"
+        }
+      ],
+      "expected_artifact_payloads": 4,
+      "history_sample_rows": 1,
+      "run_id": "fed-qwen-reader-train-v2",
+      "state": "finished",
+      "summary_keys": 33,
+      "sync_exit_code": 0,
+      "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/fed-qwen-reader-train-v2"
+    },
+    {
+      "artifact_payload_hashes_verified": 7,
+      "artifacts": [
+        {
+          "files_read_back": 7,
+          "name": "fed-numeric-content-probe-v1-verified-aggregates:v0",
+          "state": "COMMITTED"
+        }
+      ],
+      "expected_artifact_payloads": 7,
+      "history_sample_rows": 1,
+      "run_id": "fed-numeric-content-probe-v1",
+      "state": "finished",
+      "summary_keys": 30,
+      "sync_exit_code": 0,
+      "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/fed-numeric-content-probe-v1"
+    },
+    {
+      "artifact_payload_hashes_verified": 7,
+      "artifacts": [
+        {
+          "files_read_back": 7,
+          "name": "fed-parsed-policy-return-v1-verified-aggregates:v0",
+          "state": "COMMITTED"
+        }
+      ],
+      "expected_artifact_payloads": 7,
+      "history_sample_rows": 1,
+      "run_id": "fed-parsed-policy-return-v1",
+      "state": "finished",
+      "summary_keys": 26,
+      "sync_exit_code": 0,
+      "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/fed-parsed-policy-return-v1"
+    },
+    {
+      "artifact_payload_hashes_verified": 6,
+      "artifacts": [
+        {
+          "files_read_back": 6,
+          "name": "price-loss-influence-v1-verified-aggregates:v0",
+          "state": "COMMITTED"
+        }
+      ],
+      "expected_artifact_payloads": 6,
+      "history_sample_rows": 1,
+      "run_id": "price-loss-influence-v1",
+      "state": "finished",
+      "summary_keys": 736,
+      "sync_exit_code": 0,
+      "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/price-loss-influence-v1"
+    }
+  ],
+  "scope": "Ten completed December1 original offline runs; no new training or retrospective metric selection",
+  "status": "verified",
+  "sync_mode": "SDK0.28.1 legacy compatibility mode for SDK0.23.1 original logs",
+  "verification": "Run state and nonempty metric summaries/history read back; every expected artifact content hash recovered from service downloads"
+}

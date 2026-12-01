@@ -27,8 +27,11 @@ B05's [fit-only gradient diagnostic](../results/price-loss-influence-v1/summary.
 is also complete: SmoothL1 emphasizes large moves more strongly, but the
 largest1% contribute2.38% of summed readout norms (1.30% under MAE), not most
 of the mass. Norm sums do not identify net optimizer influence or causation.
-B05/B06 are complete within their bounded acceptances. Current ledger:16 DONE,13 PARTIAL,
-4 unexecuted. These are task acceptances, not a success percentage.
+B05/B06 are complete within their bounded acceptances. The [matched calendar and
+residual diagnostic](../results/fed-dec-calendar-diagnostic-v1/summary.md) also
+completes A04; D03 has its bounded lexical, category, numeric and policy-change
+probes. Current ledger:18 DONE,11 PARTIAL,4 unexecuted. Those items depend on prerequisites or conditional gates; these
+counts describe task acceptance, not research success.
 The subsequent [selected-DEC reader comparison](../results/fed-dec-reader-train-v1/summary.md)
 also completed. PriceOnly selects125 updates; both text and both metadata heads
 select0. No original validation/test was opened. The price-only gain is small
@@ -39,8 +42,10 @@ capacity is justified by these results.
 The [same-device raw/default framing pair](../results/fed-qwen-framing-train-h200-v2/summary.md)
 completed on one H200, followed by CPU category probes. All171 training documents
 and579 chunks matched; both cache hashes and category metrics were verified.
-The category evidence is mixed, not a market forecasting result. D02/D03 remain
-partial pending the corresponding predictive/semantic acceptances. The subsequent training-only paired reader selection is also complete: all ten
+The category evidence is mixed, not a market forecasting result. D02 remains
+partial pending its matched predictive comparison; D03 is complete as a bounded
+probe, without establishing reliable semantic recovery. The subsequent training-only
+paired reader selection is also complete: all ten
 arms retain the zero-update reference despite lower fitting error. No final
 refit or historical validation was opened. The subsequent DEC comparison
 rebuilt its matched event cache and reached the same zero-correction outcome
@@ -275,7 +280,7 @@ names in [NAMING](NAMING.md) are not runnable or completed experiments.
 | A01 DONE | Read actual CNN/Transformer/text forwards, dense loader, loss, batch and saved curves. | Distinguish executed code from proposal; findings above link to sources. |
 | A02 DONE | Recompute prediction amplitude, correlation and MAE from all three saved selected validation forecasts. | Same 40,548 times/targets; SHA fingerprints and reproducible aggregate output; no test labels. |
 | A03 PARTIAL | Audit price bar clock, close availability, early-close/16:00 handling, missing bars, overnight support and all horizons on hand-worked examples. | Calendar-valid support, exact expected labels and no cross-split bar sharing; a defect blocks dependent fits until fixed/versioned. |
-| A04 PARTIAL | Compare against training-fitted zero/median/calendar baselines; inspect residuals and error by year, time of day, lagged volatility and event type. | Separate improvements from constant drift and price-dependent information. All bins use information available at the decision time. |
+| A04 DONE | Compare against training-fitted zero/median/calendar baselines; inspect residuals and error by year, time of day, lagged volatility and event type. | [Matched calendar replay and event diagnostics](../results/fed-dec-calendar-diagnostic-v1/summary.md), together with the [dense baseline analysis](../results/calendar-price-baselines-v1/summary.md), complete this bounded comparison. Bins use decision-time information; release availability and bar labels remain inferred. Reused development and small groups prevent independent or subgroup claims. |
 | A05 PARTIAL | Measure temporal precision and sample concentration: unique dates/releases, shared instants, overlap and regime coverage. Audit prior exposure of proposed holdout dates across earlier project campaigns. | No claim of independent test merely because a new script has not loaded those labels. Report detectable effect before increasing model complexity. |
 | A06 PARTIAL | Build the evidence-to-hypothesis table and freeze primary metrics, development folds, selection rule and stopping criteria. | Multiple run protocols are frozen and the failure map is updated; campaign-wide meaningful effect, precision and confirmation decisions remain open. Existing validation remains exploratory. |
 
@@ -318,7 +323,7 @@ independent text test; consider richer covariates or asset coverage rather than 
 |---|---|---|
 | D01 PARTIAL | Audit document type, release/availability time, exact version, boilerplate, duplicates and omitted sections for all current train/validation texts. | Reuse existing timing evidence; inspect unresolved rows rather than redoing the entire archive. Separate speeches, statements, minutes and administrative releases. |
 | D02 PARTIAL | Compare full-document paragraph encoding with existing 2,048-token head truncation using a pinned Qwen3-Embedding-0.6B encoder. | Preserve paragraph order, masks, timestamps and token accounting; no unreported tail loss. Use official embedding pooling, cache once per content/model hash. The historical cache omits model-default input framing; corrected training-corpus encoding is complete, while its matched predictive evaluation and any later authorized validation encoding remain pending. |
-| D03 PARTIAL | Build a low-capacity TF-IDF reference and probes for known document categories, numbers and policy-language changes. | Category, lexical and [explicit-number probes](../results/fed-numeric-content-probe-v1/summary.md) are complete within bounded coverage. The number probe has only11 later statements and strong era confounding; faithful recovery of relevant policy changes remains unestablished. No numeric probe score is a return-predictability claim. |
+| D03 DONE | Build a low-capacity TF-IDF reference and probes for known document categories, numbers and policy-language changes. | Bounded [lexical](../results/fed-lexical-reference-v1/summary.md), [category](../results/fed-qwen-framing-train-h200-v2/summary.md), [numeric](../results/fed-numeric-content-probe-v1/summary.md), and [past-only policy-change](../results/fed-parsed-policy-return-v1/summary.md) analyses are complete. The numeric probe has only11 later statements and strong era confounding; the change comparison does not establish reliable semantic decoding. Completion does not require a positive result or imply return predictability. |
 | D04 DONE | Construct changes relative to previous same-kind releases using only previously public documents; separate repeated language from new content. | Call these textual changes/novelty, not measured monetary surprise unless expectations are observed. No future-document retrieval. |
 | D05 DONE | Compare text-only, metadata-only and price+metadata predictions on identical events. | Bounded [text-only/metadata](../results/fed-text-information-v1/summary.md), [price+metadata/text-change](../results/fed-price-text-references-v1/summary.md) and [reader](../results/fed-joint-reader-pilot-v1/summary.md) references completed on the same171/149 documents and unchanged20/30minute labels. No resolved text benefit; this does not clear the final E-stage gate. |
 | D06 DONE | Examine the release-to-decision first reaction separately from the subsequent 5–30-minute target. | Use post-release prices only as diagnostic outcomes. A contemporaneous explanatory result is not a tradable forecast. No selecting windows/events because realized returns were large. |
