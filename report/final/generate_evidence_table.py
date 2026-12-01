@@ -12,6 +12,7 @@ val = read('fed-price-text-references-v1')
 pilot = read('fed-joint-reader-pilot-v1')
 versions = read('fed-text-version-information-v1')
 price = read('calendar-optimization-colab-v1')['development']
+full_schedule = read('calendar-full-schedule-v1')
 def selected(name):
     alpha = lex['selected_alpha'][name]
     return next(x['pooled_mae_bp'] for x in lex['selection'][name] if x['alpha'] == alpha)
@@ -28,6 +29,11 @@ lines = [
     f"| TrainMedian | {price['train_median_mae_bp']:.6f} |",
     f"| Persistence | {price['persistence_mae_bp']:.6f} |", '',
     'Seven candidates were chosen using a separate earlier selection fold. The small differences have no new paired uncertainty interval and are not independent confirmation. Source: [price metrics](../../results/calendar-optimization-colab-v1/metrics.json).', '',
+    '## Original price schedule — fit and selection only', '',
+    '| Checkpoint | Fit MAE (bp) | Selection MAE (bp) |', '|---|---:|---:|',
+    f"| Selected epoch25 | {full_schedule['selection_best']['train_mae_bp']:.6f} | {full_schedule['selection_best']['select_mae_bp']:.6f} |",
+    f"| Final epoch60 | {full_schedule['snapshots']['60']['train_mae_bp']:.6f} | {full_schedule['snapshots']['60']['select_mae_bp']:.6f} |", '',
+    'Continued fitting does not improve the selected forecast. No2018–2019 score or independent outcomes were opened. This does not certify global convergence. Source: [full-schedule metrics](../../results/calendar-full-schedule-v1/metrics.json).', '',
     '## Original-training chronological folds — recipe selection',
     '',
     '| Fixed Ridge reference | Selected pooled MAE (bp) |', '|---|---:|',

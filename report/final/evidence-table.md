@@ -13,6 +13,15 @@ Run `python report/final/generate_evidence_table.py` from the repository root to
 
 Seven candidates were chosen using a separate earlier selection fold. The small differences have no new paired uncertainty interval and are not independent confirmation. Source: [price metrics](../../results/calendar-optimization-colab-v1/metrics.json).
 
+## Original price schedule — fit and selection only
+
+| Checkpoint | Fit MAE (bp) | Selection MAE (bp) |
+|---|---:|---:|
+| Selected epoch25 | 12.445185 | 6.609677 |
+| Final epoch60 | 11.659571 | 6.676368 |
+
+Continued fitting does not improve the selected forecast. No2018–2019 score or independent outcomes were opened. This does not certify global convergence. Source: [full-schedule metrics](../../results/calendar-full-schedule-v1/metrics.json).
+
 ## Original-training chronological folds — recipe selection
 
 | Fixed Ridge reference | Selected pooled MAE (bp) |

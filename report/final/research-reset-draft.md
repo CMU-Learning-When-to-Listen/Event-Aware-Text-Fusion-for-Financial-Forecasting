@@ -61,6 +61,31 @@ The selected recipe improves over the fresh reference by0.001517bp and over Trai
 
 Further batch/depth expansion is not prioritized from this result. The [matched training-text framing check](../../results/fed-qwen-framing-train-h200-v2/summary.md) is now complete with identical Qwen weights, text membership, chunking, batching and hardware. All171 training documents and579 chunks match. Default framing raises prefix category accuracy from77.6% to81.6%, but full-content macro F1 falls from62.99% to59.95%; this mixed category evidence is not a forecasting result. Source-version and independent-confirmation limitations remain.
 
+## Completing the original optimization schedule
+
+The [matched late-rate diagnostic](../../results/calendar-lr-continuation-v1/summary.md)
+forked the same epoch15 state into two ten-epoch continuations. The original cosine
+schedule had lower fit/select MAE than an immediate fixed3e-5 rate at epoch25.
+Because it was still improving, that exact cosine trajectory then completed its
+originally specified60 epochs, with no new hyperparameter candidate or score access.
+
+| Same cosine trajectory | Fit MAE (bp) | 2016–2017 selection MAE (bp) |
+|---|---:|---:|
+| Selected epoch25 | 12.445185 | 6.609677 |
+| Final epoch60 | 11.659571 | 6.676368 |
+| Fixed training-median reference | 12.591160 | 6.626303 |
+
+The [verified continuation](../../results/calendar-full-schedule-v1/summary.md)
+contains4,260 total updates; its selected weights remain exactly those of epoch25.
+Fit MAE continues falling, including0.101052bp over the final ten epochs, so global
+optimization convergence is not certified. Nevertheless, additional training along
+this trajectory did not improve selection performance. This distinguishes ongoing
+fitting from transferable improvement. Absolute fit/select error levels refer to
+different market periods and should not themselves be interpreted as an overfitting
+gap. No independent outcomes were opened. The next reader comparison requires a new
+DEC event cache matched to these selected weights; historical EMB hidden states are
+not interchangeable.
+
 ## CPU objective and lexical checks
 
 Two additional diagnostics reuse the three support-purged chronological training folds,
@@ -120,4 +145,4 @@ price-pretraining labels from entering the reader-development period.
 
 The [current text-version audit](../../results/fed-text-version-information-v1/summary.md) checked 31 current official HTML documents and four partial PDF comparisons. One of 31 sources has a verified same-day archive capture 608 seconds after release; its normalized paragraphs and numeric multiset match the current minutes, but this is not byte equality. No release-time or five-minute version was verified, and the other 30 sources have no verified capture in this audit. Current official HTML remains conditional evidence about release-time wording. Differences in document scope and extraction remain unresolved. The audit excludes neither a useful text signal nor all timing errors; it narrows what can be claimed about the source.
 
-Next, verify the supplier’s bar semantics and investigate archived release-time versions and expectation information. Audit a candidate-dependent precision target using independent release-date clusters, not a promised fixed sample size. Freeze a prospective chronology and full-support exclusion against prior scored campaigns; specify the primary signed-return MAE contrast, checkpoint selection and date-block uncertainty before labels are accessed. The [confirmation rules and metadata gate](../../docs/CONFIRMATION_EVALUATION_RULES.md) are prepared but the candidate and independent cohort remain unready. See the [generated evidence table](evidence-table.md) for the separate training-fold, validation and confirmation statuses. With the fixed price comparison, corrected training encoding and bounded inherited-reader comparison complete, diagnose the remaining late-learning-rate response and source limitations before final matched joint evaluation. Do not repeat uninformative language interventions on zero-correction readers. Preserve pinball as a separately declared secondary question. Independent confirmation requires a justified new cohort and exposure audit, not reuse of the reserved 172 as an untouched test.
+Next, verify the supplier’s bar semantics and investigate archived release-time versions and expectation information. Audit a candidate-dependent precision target using independent release-date clusters, not a promised fixed sample size. Freeze a prospective chronology and full-support exclusion against prior scored campaigns; specify the primary signed-return MAE contrast, checkpoint selection and date-block uncertainty before labels are accessed. The [confirmation rules and metadata gate](../../docs/CONFIRMATION_EVALUATION_RULES.md) are prepared but the candidate and independent cohort remain unready. See the [generated evidence table](evidence-table.md) for the separate training-fold, validation and confirmation statuses. With the fixed price comparison, full original schedule, corrected training encoding and bounded inherited-reader comparison complete, use the selected price weights and matching event inputs for the next train-only joint comparison. Do not repeat uninformative language interventions on zero-correction readers. Preserve pinball as a separately declared secondary question. Independent confirmation requires a justified new cohort and exposure audit, not reuse of the reserved 172 as an untouched test.
