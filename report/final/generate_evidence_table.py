@@ -14,6 +14,9 @@ versions = read('fed-text-version-information-v1')
 price = read('calendar-optimization-colab-v1')['development']
 full_schedule = read('calendar-full-schedule-v1')
 dec_reader = read('fed-dec-reader-train-v1')
+framing = read('fed-qwen-development-framing-v1')
+truncation = json.loads((ROOT / 'results/fed-qwen-truncation-train-v1/aggregate/metrics.json').read_text())
+fusion = json.loads((ROOT / 'results/event-distribution-fusion-v1/final-metrics.json').read_text())
 def selected(name):
     alpha = lex['selected_alpha'][name]
     return next(x['pooled_mae_bp'] for x in lex['selection'][name] if x['alpha'] == alpha)
@@ -53,8 +56,30 @@ lines = [
 for label, key in [('Price + metadata', 'PriceMetadata'), ('Price + metadata + full text', 'PriceMetadataFull'), ('Price + metadata + past text change', 'PriceMetadataDelta')]:
     lines.append(f"| {label} | {val['validation'][key]['mean_mae_bp']:.6f} |")
 lines += ['', f"Past-change gain over price + metadata: {gain['gain_bp']:.6f} bp; exploratory 10-date-block 95% interval [{gain['ci95_bp'][0]:.6f}, {gain['ci95_bp'][1]:.6f}]. Historical custom Qwen input policy; the interval does not establish an advantage. Source: [Fed reference metrics](../../results/fed-price-text-references-v1/metrics.json).", '',
-          f"The separately trained joint-reader pilot selected zero updates in all {len(pilot['selected_updates'])} arms, so identical forecasts do not test a nonzero text contribution. Source: [pilot metrics](../../results/fed-joint-reader-pilot-v1/metrics.json).", '',
-          '## Source version audit — metadata, not forecasting', '',
+          f"The separately trained joint-reader pilot selected zero updates in all {len(pilot['selected_updates'])} arms, so identical forecasts do not test a nonzero text contribution. Source: [pilot metrics](../../results/fed-joint-reader-pilot-v1/metrics.json).", '']
+lines += ['', '## Corrected framing — reused development', '',
+          '| Fixed reference on the same 149 documents | MAE (bp) |', '|---|---:|']
+for label, key in [('Price + metadata', 'PriceMetadata'), ('Model-default text change', 'model-default-v2-Delta')]:
+    lines.append(f"| {label} | {framing['metrics'][key]['mean_mae_bp']:.6f} |")
+fg = framing['paired_gain']['model-default-v2-Delta_vs_PriceMetadata']
+lines += ['', f"Gain versus PriceMetadata: {fg['10']['gain_bp']:.6f} bp; exploratory 5-date 95% interval [{fg['5']['ci95_bp'][0]:.6f}, {fg['5']['ci95_bp'][1]:.6f}] and 10-date interval [{fg['10']['ci95_bp'][0]:.6f}, {fg['10']['ci95_bp'][1]:.6f}]. Both cross zero. Source: [framing metrics](../../results/fed-qwen-development-framing-v1/metrics.json).", '',
+          '## Corrected prefix/full — original-training folds', '',
+          '| Fixed reference | Selected pooled MAE (bp) |', '|---|---:|']
+for label, key in [('Price + metadata', 'PriceMetadata'), ('Corrected prefix 2,048', 'CorrectedPrefix2048'), ('Corrected full content', 'CorrectedFull')]:
+    alpha = truncation['selected_alpha'][key]
+    value = next(v['pooled_mae_bp'] for v in truncation['arms'][key] if v['alpha'] == alpha)
+    lines.append(f'| {label} | {value:.6f} |')
+lines += ['', 'These are selected and scored on the same training folds. Full versus prefix also changes chunking and pooling, so it is a package comparison. Source: [prefix/full metrics](../../results/fed-qwen-truncation-train-v1/aggregate/metrics.json).', '',
+          '## Integrated event-token forecasting — reused development', '',
+          '| Foundation | Event input | 20/30-minute MAE (bp) |', '|---|---|---:|']
+for foundation in ('joint', 'detached'):
+    for input_name in ('Price', 'Metadata', 'Text'):
+        key = f'{foundation}-{input_name}'
+        lines.append(f"| {foundation} | {input_name} | {fusion['metrics'][key]['primary_20_30_mae_bp']:.6f} |")
+primary = fusion['paired_gain']['joint-Text_vs_joint-Metadata']
+lines += ['', f"Primary joint Text versus Metadata gain: {primary['5']['gain_bp']:.6f} bp; exploratory 5-date 95% interval [{primary['5']['ci95_bp'][0]:.6f}, {primary['5']['ci95_bp'][1]:.6f}] and 10-date interval [{primary['10']['ci95_bp'][0]:.6f}, {primary['10']['ci95_bp'][1]:.6f}]. Four event modules were refit on 171 original-training documents using fixed early price foundations and scored on 149 previously exposed development documents. The all-price-training pipeline refit remains planned. The primary result does not establish a text advantage; intervals are percentile date-block bootstrap, 2,000 resamples, unadjusted for multiplicity. Different selected pass budgets and foundations limit component attribution. Source: [fusion metrics](../../results/event-distribution-fusion-v1/final-metrics.json) and [result](../../results/event-distribution-fusion-v1/summary.md).", '',
+          'Joint Text nominal 80% interval coverage is descriptive; its six-horizon pinball loss is higher than joint Price. Neither coverage alone nor cross-foundation differences establish text or risk success.', '']
+lines += [          '## Source version audit — metadata, not forecasting', '',
           f"Current official HTML: {versions['rows']} documents ({versions['statements']} statements, {versions['minutes']} minutes); {versions['pdf_comparisons']} partial PDF cross-format checks; {versions['verified_same_day_archive_captures']} of 31 sources has a verified same-day capture, 608 seconds after release, whose normalized paragraphs and numeric multiset match current text; {versions['verified_release_time_or_5min_versions']} release-time or five-minute versions verified. This is not byte equality; the other 30 sources have no verified capture in this audit. Source: [version metrics](../../results/fed-text-version-information-v1/metrics.json) and [audit](../../results/fed-text-version-information-v1/summary.md).", '',
           '## Independent confirmation — not performed', '',
           'No frozen eligible cohort or candidate and no confirmation score. The repeatedly used validation and exposed reserved Fed period cannot serve as an independent test. See [confirmation rules](../../docs/CONFIRMATION_EVALUATION_RULES.md).', '']

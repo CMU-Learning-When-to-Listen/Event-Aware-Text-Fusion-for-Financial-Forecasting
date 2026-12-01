@@ -3,8 +3,10 @@
 Owner: Nicole. Status: both dense foundations completed60 epochs and passed
 CUDA save/reload checks. All four event adaptations also completed200 passes/800 updates with matched
 initial states, immutable foundations and exact selected-checkpoint replay.
-The final-refit/development pipeline has34 focused CPU checks. Final development
-scoring remains pending; no confirmed text-content benefit is implied. The December1 user instruction authorizes this integrated
+The final-refit/development pipeline has34 focused CPU checks. All four refits
+and frozen149-document development scoring completed; neither text arm improved
+the observed price or metadata forecast. [Results](../../results/event-distribution-fusion-v1/summary.md)
+remain exploratory, with no confirmed text-content benefit. The December1 user instruction authorizes this integrated
 model experiment while retaining the33-task research and evaluation framework.
 It supersedes the earlier requirement to obtain a useful frozen reader before
 trying adapted tail blocks, for this finite package only.

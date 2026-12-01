@@ -1,0 +1,10 @@
+{
+  "checks": {
+    "all_nine_pooled_scores_independently_recomputed_from_private_prediction_arrays": true,
+    "maximum_absolute_recomputed_pooled_mae_delta_bp": 3.552713678800501e-15,
+    "reference_price_metadata_alpha_10000_matches_previous_report_to_displayed_precision": true,
+    "first2048_content_counts_equal_min_document_count_and_2048": true,
+    "original_validation_and_test_opened": false
+  },
+  "scope": "Original-training EMB inputs, model-default-v2 cache and previously exposed chronological development folds; no independent confirmation."
+}

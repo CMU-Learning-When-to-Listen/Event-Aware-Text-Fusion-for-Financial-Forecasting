@@ -1,0 +1,73 @@
+{
+  "analyzer_sha256": "747df7183b45cbeea17c531055cf065cc95a5cd29d68bda7950988fa20648dc6",
+  "cohort_id": "FED-PX6TX-ALL-CAL-REL5-EMB-v1",
+  "documents": 171,
+  "environment": {
+    "numpy": "1.26.4",
+    "python": "3.11.11",
+    "scikit_learn": "1.8.0"
+  },
+  "fold_summary": [
+    {
+      "cross_fold_shared_bars": 0,
+      "development_docs": 42,
+      "development_first_date": "2013-03-20",
+      "development_instants": 41,
+      "development_last_date": "2016-11-02",
+      "fit_docs": 42,
+      "fit_docs_before_purge": 42,
+      "fit_instants": 42,
+      "fit_last_date": "2013-01-30",
+      "fold": 1
+    },
+    {
+      "cross_fold_shared_bars": 0,
+      "development_docs": 45,
+      "development_first_date": "2016-12-14",
+      "development_instants": 42,
+      "development_last_date": "2018-05-23",
+      "fit_docs": 84,
+      "fit_docs_before_purge": 84,
+      "fit_instants": 83,
+      "fit_last_date": "2016-11-02",
+      "fold": 2
+    },
+    {
+      "cross_fold_shared_bars": 0,
+      "development_docs": 42,
+      "development_first_date": "2018-06-13",
+      "development_instants": 42,
+      "development_last_date": "2019-05-20",
+      "fit_docs": 129,
+      "fit_docs_before_purge": 129,
+      "fit_instants": 125,
+      "fit_last_date": "2018-05-23",
+      "fold": 3
+    }
+  ],
+  "input_bytes": {
+    "price": 90224,
+    "qwen": 1947878,
+    "text": 6454200
+  },
+  "input_sha256": {
+    "price": "30d50d2b954bcec22ef58324c353c1753a2dadb807cde1c77e0cb6a0981dd00d",
+    "qwen": "a6984387a100fcd5df0f05d94c682875e846eebdc93930216e6fcd451283abc4",
+    "text": "7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc5760"
+  },
+  "novelty_with_previous": 112,
+  "private_prediction_sha256": "3112bc749366ef26d4755858514dfb2b01e4b5f37169fce6606a77f820ceb1ce",
+  "qwen_input_policy": "model-default-v2",
+  "qwen_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "runtime_seconds": 2.283969582989812,
+  "source_sha256": {
+    "scripts/audit_fed_text_semantics.py": "0d4878e4b8b0815631a80f550dcff3dcd24299983d2e3eda82712649b0836970",
+    "scripts/encode_fed_qwen_chunks.py": "458f89ef033529db0e456e46f5f623bacb24e558d9a3d78d5ece8449a337f231",
+    "scripts/fed_reference_training.py": "7b908a5c44d521b3b220ea1ed4fc462b4632ee4cafab9dec4a0b707364da171a",
+    "scripts/run_fed_price_text_references.py": "94fd06b2fe3bf76347f9616c7ff047d2a4994649e9f9fe01df9e65caae26378f",
+    "scripts/run_fed_text_information.py": "d8c9827f99af715b99ce79251adb41f911e58c75f0260167d533662b26816378"
+  },
+  "target_sha256": "4bbab3b0f564f903687e3eede285d09f9037c5671dfc249ec4dbb2df0467f0b3",
+  "test_opened": false,
+  "validation_opened": false
+}

@@ -4,6 +4,26 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
+The [integrated event-token experiment](../results/event-distribution-fusion-v1/summary.md)
+has completed both dense foundations, four event selections and all171-document event-module
+refits, followed by one frozen149-document development score. The primary
+joint Price/Metadata/Text errors are18.4931/19.3843/19.6428bp. Text did not
+improve the observed price or metadata forecasts; the text-content contrast
+remains statistically unresolved on reused development dates. This design is
+not a successful forecasting improvement.
+
+The [corrected full/prefix training-period comparison](../results/fed-qwen-truncation-train-v1/summary.md)
+and [paired149 framing comparison](../results/fed-qwen-development-framing-v1/summary.md)
+also completed. Full encoding and input correction do not establish text value.
+Current33-task acceptance is19 DONE/11 PARTIAL/3 unexecuted; the scientific
+objective and independent confirmation remain unmet. New10-run W&B cloud
+sync is pending a local upload setting; old10-run cloud verification is complete.
+The content probe completed with exact replay and input sensitivity; this
+is not predictive success. The [full-price-period refit](../experiments/event-distribution-full-refit-v1/README.md)
+remains planned to complete the original all-price training coverage contract.
+
+### Earlier decision history
+
 The [corrected-framing reader selection](../results/fed-qwen-reader-train-v2/summary.md)
 also completed on training data only. All ten arms retain the zero-update
 reference; better fitting does not transfer to the later training-period subset.
