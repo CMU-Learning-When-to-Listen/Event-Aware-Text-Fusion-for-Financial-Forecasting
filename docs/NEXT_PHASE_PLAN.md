@@ -9,6 +9,14 @@ GPU availability does not remove the need to control model-call/token cost.
 
 ## December1: late training and corrected text diagnostics completed
 
+The December1 source-availability check found no new confirmation-ready evidence:
+the owner macro-expansion PR remains an unchanged draft with timestamp-only
+candidates and an unfinished text audit. Scoped project Drive metadata searches
+found no newly verified intraday coverage or release-time archive; empty connector
+folder results are not proof that no file exists. The institutional quote-source
+route remains available, but candidate chronology, text-version assumptions and
+independence still require a separately frozen confirmation cohort.
+
 The subsequent controlled learning-rate comparison and original60-epoch
 continuation are now complete. The same cosine trajectory improves fit MAE
 from12.445185bp at epoch25 to11.659571bp at60, while select MAE worsens from

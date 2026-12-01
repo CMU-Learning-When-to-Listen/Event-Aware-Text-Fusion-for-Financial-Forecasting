@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
   "overview": "原定60轮价格训练、匹配的新文本读头及直接政策数值对照均已完成。追加训练改善拟合，文本及明确政策字段均未建立后期预测增益。当前优先补齐损失影响、信息来源与独立确认数据，主假设仍未证实。",
-  "updated_at": "2026-12-01T07:47:42+00:00",
+  "updated_at": "2026-12-01T07:51:08+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -41,6 +41,29 @@
     }
   ],
   "experiments": [
+    {
+      "id": "price-loss-influence-v1",
+      "title": "Inspect outlier influence under matched frozen price losses",
+      "owner": "Nicole",
+      "kind": "Diagnostic",
+      "status": "planned",
+      "question": "How do SmoothL1 and aligned-MAE per-example gradients differ at the same selected price weights, especially on large-return windows?",
+      "configuration": "Fixed selected128d-depth4 checkpoint; all144244 fit-only windows for analytic readout gradients;1024 metadata-spaced examples for full-parameter norms; FP32 eval, oneH200, no updates or selection arrays.",
+      "finding": "CPU formula/sampling checks pass; the frozen-weight GPU diagnostic is prepared but has not executed.",
+      "limitations": "Local gradients at one checkpoint; summed per-example norms are not net batch influence. Full-parameter sample is not population proof; precision/dropout differ from original training.",
+      "figure": null,
+      "evidence": [
+        {
+          "label": "Frozen loss-influence protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/price-loss-influence-v1/README.md"
+        }
+      ],
+      "related": [
+        "calendar-full-schedule-v1",
+        "calendar-optimization-colab-v1"
+      ],
+      "updated_at": "2026-12-01T07:51:08+00:00"
+    },
     {
       "id": "fed-parsed-policy-return-v1",
       "title": "Test directly parsed policy content in matched return heads",
