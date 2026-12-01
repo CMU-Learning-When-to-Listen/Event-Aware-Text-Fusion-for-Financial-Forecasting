@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
   "overview": "固定七组价格训练已完成。所选方案在开发期只比训练中位数降低约0.056%的误差，尚未建立可靠预测优势。训练曲线、梯度和checkpoint均有记录；下一项是固定条件的文本处理对照。独立确认仍未完成。",
-  "updated_at": "2026-12-01T06:37:51+00:00",
+  "updated_at": "2026-12-01T06:39:21+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -46,10 +46,10 @@
       "title": "Same-device train-only Qwen framing comparison",
       "owner": "Nicole",
       "kind": "Experiment",
-      "status": "planned",
+      "status": "running",
       "question": "How does model-default framing change representations of the same 171 training documents on one hardware/software stack?",
       "configuration": "Two sequential frozen Qwen3-Embedding-0.6B encodings; H200, BF16, batch8, 1024 content-token chunks; train only; existing ten-file pinned model snapshot; 3000-second process budget.",
-      "finding": "Prepared for execution after personal GPU access recovered; no result yet.",
+      "finding": "Scheduler allocation confirmed for the one-H200 train-only framing pair. Encoding completion and output verification are pending.",
       "limitations": "No validation/test or market outcomes opened. Vector changes are not proof of better semantics or forecasts. Offline W&B records require later authenticated synchronization.",
       "figure": null,
       "evidence": [
@@ -70,7 +70,7 @@
         "fed-qwen-coverage-v1",
         "qwen-input-policy-probe-v1"
       ],
-      "updated_at": "2026-12-01T06:37:51.245849+00:00"
+      "updated_at": "2026-12-01T06:39:21.252170+00:00"
     },
     {
       "id": "calendar-optimization-colab-v1",
