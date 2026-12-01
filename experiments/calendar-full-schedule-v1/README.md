@@ -1,6 +1,6 @@
 # Full cosine schedule continuation
 
-Status: **prepared, not executed in this record**. Continue the existing `none+Transformer128x4~none~none @ train:SPX-PX6-CAL-GRID5-DEC-v1` cosine trajectory from complete epoch 25 to complete epoch 60. This uses the already specified two-epoch warmup and 60-epoch cosine schedule, with no new hyperparameter or candidate. Selection patience remains disabled for the diagnostic. No additional reduced-learning-rate branch is planned.
+Status: **completed**; see the [verified result](../../results/calendar-full-schedule-v1/summary.md). The frozen protocol below continues the existing `none+Transformer128x4~none~none @ train:SPX-PX6-CAL-GRID5-DEC-v1` cosine trajectory from complete epoch 25 to complete epoch 60. This uses the already specified two-epoch warmup and 60-epoch cosine schedule, with no new hyperparameter or candidate. Selection patience remains disabled for the diagnostic. No additional reduced-learning-rate branch is planned.
 
 The completed matched 25-epoch diagnostic found that the cosine branch was still improving at its boundary: fit MAE 12.44518469 bp and select MAE 6.60967713 bp at epoch 25, with the selection best at that boundary. Its parent identity is commit `a68402e7b78a1249da94c9a9996b2a077a624eec`, checkpoint SHA-256 `4c4d0a32de75b8dd6d776a5bf545ee0372119383810951f5f3d5d3e259bc556c`, and native cache SHA-256 `5ff111fd1a6e2cb5b75222d3d7f76a344dbd933f7101b0a50da6330a1efc41f4`. This native cache is not asserted identical to the prior L4 cache.
 

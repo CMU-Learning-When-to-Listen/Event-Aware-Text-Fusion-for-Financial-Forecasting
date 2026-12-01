@@ -176,13 +176,15 @@ and an actual audit-only entry point pass. GPU/runtime preflight is pending.
 
 ## Finish the original dense-price schedule — December 1
 
-`calendar-full-schedule-v1` continues the verified epoch25 cosine checkpoint
+`calendar-full-schedule-v1` completed the verified epoch25 cosine checkpoint
 through its originally specified epoch60 schedule. Model, fit/select inputs,
 optimizer, shuffle/RNG state and learning-rate trajectory are preserved. This
-is a continuation, not a new hyperparameter candidate. One H200 is requested
+is a continuation, not a new hyperparameter candidate. One H200 was used
 on Nicole's personal GPU resource. No 2018–2019 score or final outcomes are
-opened. The epoch25 checkpoint is still improving; neither a completed run nor
-convergence is asserted at preparation. See the
+opened. Fit MAE improved to11.659571bp at60, but selection MAE worsened to
+6.676368bp; epoch25 remains the selected minimum. Continued training did not
+improve the selected forecast, and convergence is not certified. See the
+[result](results/calendar-full-schedule-v1/summary.md) and
 [pinned protocol](experiments/calendar-full-schedule-v1/README.md).
 
 Copy this block into a focused result note linked from the index:
