@@ -6,7 +6,7 @@
   "status": "planned",
   "question": "Does the frozen distribution-aware event package behave differently after its price foundations and event modules are refit on all permitted original-training inputs?",
   "configuration": "Expected 205201 raw dense training windows subject to builder verification and reconciliation; from-scratch joint/detached foundation refits at 9/19 full passes under the original 60-pass schedule; four all-171 event refits at 20/20/30/40 passes under the original 200-pass schedule; repeated development scoring only after all six paths and predictions are frozen.",
-  "finding": "Planned only. No full-training foundation, event refit or repeated-development score has been verified for this ID.",
+  "finding": "The full-price cache preparer, fixed-pass foundation/event runner, six-path freeze and repeated-development scorer are implemented.19 focused CPU tests and compilation passed; actual205201-window reconstruction and H200 execution are not yet verified.",
   "limitations": "Expected dense count and 70-window reconciliation require builder evidence. The 149-document period and prior outcome are already exposed; no independent cohort or confirmation score exists. Historical text availability, bar semantics, encoder vintage and project-wide exposure remain unresolved.",
   "related": [
     "event-distribution-fusion-v1"
@@ -15,8 +15,20 @@
     {
       "label": "Frozen full-refit protocol",
       "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-full-refit-v1/README.md"
+    },
+    {
+      "label": "Full-training input builder",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/prepare_event_distribution_full_refit.py"
+    },
+    {
+      "label": "Fixed-pass full-pipeline execution",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_event_distribution_full_refit.py"
+    },
+    {
+      "label": "Frozen repeated-development scoring",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/score_event_distribution_full_refit.py"
     }
   ],
-  "updated_at": "2026-12-01T19:58:35.283120+00:00",
+  "updated_at": "2026-12-01T20:11:25.176196+00:00",
   "figure": null
 }
