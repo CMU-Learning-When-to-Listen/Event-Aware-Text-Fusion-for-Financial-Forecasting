@@ -1,0 +1,70 @@
+{
+  "dates": 55,
+  "documents": 57,
+  "gain_definition": "metadata MAE minus parsed MAE; positive favors parsed arm",
+  "id": "fed-parsed-policy-return-v1",
+  "late_metrics": {
+    "FrozenPrice": {
+      "mae_by_horizon_bp": {
+        "20": 13.074721919800103,
+        "30": 14.697393188057841
+      },
+      "mean_mae_bp": 13.886057553928971
+    },
+    "Persistence": {
+      "mae_by_horizon_bp": {
+        "20": 13.068684578813642,
+        "30": 14.751527062604328
+      },
+      "mean_mae_bp": 13.910105820708985
+    },
+    "metadata": {
+      "mae_by_horizon_bp": {
+        "20": 13.47701465745771,
+        "30": 14.6244706344212
+      },
+      "mean_mae_bp": 14.050742645939454
+    },
+    "parsed": {
+      "mae_by_horizon_bp": {
+        "20": 13.507918273627977,
+        "30": 14.618646218257952
+      },
+      "mean_mae_bp": 14.063282245942965
+    }
+  },
+  "limitations": [
+    "Late original-training dates were previously exposed in project work, so this is not independent confirmation.",
+    "The 2016\u20132017 selection outcomes were also used in price-checkpoint selection.",
+    "Small temporally correlated release sample; date-block intervals condition on the frozen selection and have no multiplicity correction.",
+    "The parsed fields measure explicit available text; target-rate changes are not market surprises.",
+    "This matched comparison does not isolate package changes relative to earlier neural readers."
+  ],
+  "metric": "equal mean of inverse-release-instant-weighted 20/30-minute MAEs, basis points",
+  "parsed_vs_metadata_gain": {
+    "10": {
+      "ci95_bp": [
+        -0.02912858643991223,
+        0.002994409023156817
+      ],
+      "date_block_length": 10,
+      "gain_bp": -0.01253960000350904,
+      "resamples": 2000
+    },
+    "5": {
+      "ci95_bp": [
+        -0.033108585220433216,
+        0.007408769462222928
+      ],
+      "date_block_length": 5,
+      "gain_bp": -0.01253960000350904,
+      "resamples": 2000
+    }
+  },
+  "release_instants": 56,
+  "selected_alpha": {
+    "metadata": 10000.0,
+    "parsed": 10000.0
+  },
+  "status": "completed_original_training_development"
+}

@@ -176,6 +176,14 @@ and an actual audit-only entry point pass. GPU/runtime preflight is pending.
 
 ## Finish the original dense-price schedule — December 1
 
+`fed-parsed-policy-return-v1` completed the separately frozen direct-content
+comparison. Both certified convex heads select10000; later original-training
+MAE is14.050743bp for metadata/masks and14.063282bp with parsed fields added.
+The tiny negative paired gain is unresolved and does not establish the general
+information value of text. All16 solves pass certificates; selection/refit
+finished before the separate late target file was made available.
+[Result](results/fed-parsed-policy-return-v1/summary.md).
+
 `fed-numeric-content-probe-v1` completed a fixed training-text-only probe of
 explicit policy-rate bounds:71 labeled statements,60 fit and11 later training
 statements. Raw/default Qwen Ridge probes have0.661/1.078 percentage-point MAE,
