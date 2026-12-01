@@ -1,0 +1,46 @@
+{
+  "coverage": {
+    "train": {
+      "rows": 171,
+      "with_yield": 130
+    },
+    "val": {
+      "rows": 149,
+      "with_yield": 149
+    }
+  },
+  "tests": {
+    "fomc_statement": {
+      "n": 68,
+      "train": 50,
+      "val": 18,
+      "mean_abs_dy30_bp": 3.1347058823529426,
+      "tone": {
+        "n": 68,
+        "spearman": -0.04964451020787314,
+        "perm_p": 0.686
+      },
+      "tone_change": {
+        "n": 68,
+        "spearman": 0.04220069668189447,
+        "perm_p": 0.7304
+      }
+    },
+    "fomc_minutes": {
+      "n": 36,
+      "train": 25,
+      "val": 11,
+      "mean_abs_dy30_bp": 1.3441666666666683,
+      "tone": {
+        "n": 36,
+        "spearman": -0.21950435639657712,
+        "perm_p": 0.2014
+      },
+      "tone_change": {
+        "n": 36,
+        "spearman": 0.1680077331950341,
+        "perm_p": 0.3314
+      }
+    }
+  }
+}
