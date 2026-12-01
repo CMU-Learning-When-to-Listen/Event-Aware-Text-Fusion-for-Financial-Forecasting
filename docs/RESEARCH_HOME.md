@@ -4,6 +4,13 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
+The December1 [matched train-only Qwen framing comparison](../results/fed-qwen-framing-train-h200-v2/summary.md)
+has completed on restored personal compute. Both caches and the dependent CPU
+category probes passed collection and independent metric checks. Category
+results are mixed: higher accuracy does not consistently improve macro F1.
+No market outcomes were evaluated. The corrected training cache is ready for
+a training-only joint-reader comparison; final predictive value remains open.
+
 The [completed fixed-input comparison](../results/calendar-optimization-colab-v1/summary.md)
 selected an aligned-MAE Transformer and scored10.433961bp on previously exposed
 development, versus10.439788 for TrainMedian. The small0.0558% difference does
