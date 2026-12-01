@@ -1,0 +1,14 @@
+{
+  "best_epoch": 16,
+  "checkpoint_sha256": "87951f4702cc0e1bec10989c5963da423ffbd55668f514f70f847dc934230ce0",
+  "epoch": 25,
+  "limitations": "bounded diagnostic; no convergence or forecast improvement claim",
+  "mode": "reduced",
+  "runtime": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA H200",
+    "torch": "2.8.0+cu128"
+  },
+  "score_evaluations": 0,
+  "status": "complete"
+}
