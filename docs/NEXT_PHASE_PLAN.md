@@ -23,7 +23,11 @@ from12.445185bp at epoch25 to11.659571bp at60, while select MAE worsens from
 6.609677 to6.676368bp; epoch25 remains the selected checkpoint. This resolves
 the bounded late-rate-response diagnostic, not a proof of global convergence.
 See [the full trajectory](../results/calendar-full-schedule-v1/summary.md).
-B06 is complete within that acceptance. Current ledger:15 DONE,14 PARTIAL,
+B05's [fit-only gradient diagnostic](../results/price-loss-influence-v1/summary.md)
+is also complete: SmoothL1 emphasizes large moves more strongly, but the
+largest1% contribute2.38% of summed readout norms (1.30% under MAE), not most
+of the mass. Norm sums do not identify net optimizer influence or causation.
+B05/B06 are complete within their bounded acceptances. Current ledger:16 DONE,13 PARTIAL,
 4 unexecuted. These are task acceptances, not a success percentage.
 The subsequent [selected-DEC reader comparison](../results/fed-dec-reader-train-v1/summary.md)
 also completed. PriceOnly selects125 updates; both text and both metadata heads
@@ -287,7 +291,7 @@ another depth run.
 | B02 DONE | Audit input sensitivity, embeddings, hidden-feature variance/rank, gradients per block, prediction-token differences and output changes under history perturbation. | Separate output shrinkage from inaccessible inputs, dead paths or genuinely invariant representations. Attention plots alone do not count as explanation. |
 | B03 DONE | Compare original embargo and last-completed-bar inputs at identical anchors/labels; keep text latency unchanged. | Completed matched calendar-clock development pair: [result](../results/calendar-clock-pair-v1/summary.md). No resolved DEC/EMB difference; improvement over TrainMedian uncertain. Bounded diagnostic, not causal root identification. |
 | B04 DONE | Compare full-batch with 2,048 and 8,192 examples/update and two learning rates on inner development data. | The seven fixed recipes and update/example/optimizer-time curves are verified in [the Colab result](../results/calendar-optimization-colab-v1/analysis.md). Unequal update counts and stopping exposure remain explicit; no pure batch effect or convergence is claimed. Do not repeat full d4/d8/d12 sweep. |
-| B05 PARTIAL | Compare current normalized SmoothL1 with MAE in bp divided by one fixed global scale. | The aligned-MAE arm and whole-run gradient/clipping comparison are complete. Per-example outlier influence is not isolated; the loss comparison does not settle that mechanism, so this task remains partial. |
+| B05 DONE | Compare current normalized SmoothL1 with MAE in bp divided by one fixed global scale. | The fixed optimization comparison and [per-example gradient diagnostic](../results/price-loss-influence-v1/summary.md) are complete. All-fit readout gradients and1024 sampled full-network gradients quantify relative norm mass at one checkpoint. This does not identify causal training effects or prove forecast improvement. |
 | B06 DONE | Track train objective against corresponding constant predictors, train/validation gap, clipping fraction and progress after learning-rate reduction. | The matched late-rate comparison and original60-epoch continuation are complete: [full trajectory](../results/calendar-full-schedule-v1/summary.md). Fit continues improving while selection worsens; epoch25 remains best. Constant references and clipping are recorded. This is bounded diagnostic acceptance, not a global convergence certificate. |
 
 **Gate B:** identify a functioning training recipe and whether the information restriction matters.

@@ -176,6 +176,11 @@ and an actual audit-only entry point pass. GPU/runtime preflight is pending.
 
 ## Finish the original dense-price schedule — December 1
 
+`price-loss-influence-v1` completed the bounded B05 diagnostic on one frozen
+checkpoint: all144,244 fit readout gradients and1,024 metadata-selected full
+gradients. Large moves carry more norm mass under SmoothL1 than MAE; this is
+not a net-update or causal training claim. [Result](results/price-loss-influence-v1/summary.md).
+
 `fed-parsed-policy-return-v1` completed the separately frozen direct-content
 comparison. Both certified convex heads select10000; later original-training
 MAE is14.050743bp for metadata/masks and14.063282bp with parsed fields added.

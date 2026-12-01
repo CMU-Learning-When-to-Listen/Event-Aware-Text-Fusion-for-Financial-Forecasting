@@ -1,0 +1,26 @@
+{
+  "aggregation_precision": "FP64 CPU recomputation; producer FP32 population-stratum reductions checked within five FP32 eps relative tolerance",
+  "analytic_formula_validation": "Two CPU synthetic tests: per-window readout gradients match autograd and per-year sampling is fixed",
+  "cache_manifest_sha256": "5ff111fd1a6e2cb5b75222d3d7f76a344dbd933f7101b0a50da6330a1efc41f4",
+  "checkpoint_sha256": "3423133b4394d31529152db7730a34d7ad0af20e723f0e450eed336d2c80aa9a",
+  "checkpoint_source_commit": "876531482b5981134c059453b76a742046cf60be",
+  "diagnostic_commit": "ae8cc28f384d022837a526015d1b8dea0ea8ffcd",
+  "diagnostic_source_sha256": "366669b5156fa620bc6d2f082984b0bfd3d97923ca9825e601e8b90cd112580e",
+  "elapsed_seconds": 25.478869723156095,
+  "limitations": "Descriptive gradients at one frozen checkpoint, not training trajectories, causation, or a forecast comparison. Full-parameter statistics describe only the sampled windows. FP32 evaluation without dropout differs from BF16-autocast training with dropout. Cosine uses epsilon 1e-12 for zero norms. Norm mass is a sum of individual magnitudes, not a net batch gradient; cancellation matters. MHA fastpath is disabled, but no-grad and autograd may still use different kernels.",
+  "private_array_artifact_sha256": "c08980f8fca4d4118761fefbe24df33e7fb097ea371eac81f80d6dc62d29185c",
+  "protocol": "price-loss-influence-v1",
+  "runtime": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA H200",
+    "precision": "FP32 eval; TF32 disabled",
+    "torch": "2.8.0+cu128"
+  },
+  "sample_count": 1024,
+  "sample_indices_sha256_int64_le": "562f98de3235509eb9ca98bf8bd0258bc6d3d51ebebd4df83241a5f96bc08c7d",
+  "sample_rule": "128 evenly spaced fit indices within each calendar year, endpoints included; metadata only",
+  "scheduler_exit_code": 0,
+  "scheduler_wall_seconds": 53,
+  "verification": "NPZ and sample hashes, counts, sampling rule, and reported aggregates recomputed on CPU",
+  "whole_worker_elapsed_seconds": 25.478869723156095
+}

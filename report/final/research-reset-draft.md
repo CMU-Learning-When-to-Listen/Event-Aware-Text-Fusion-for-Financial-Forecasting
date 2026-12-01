@@ -99,6 +99,13 @@ information has been excluded precisely. No original validation or test was open
 
 ## CPU objective and lexical checks
 
+The [fit-only loss-influence diagnostic](../../results/price-loss-influence-v1/summary.md)
+evaluates both losses at the same selected weights. The largest-return1% of all144,244
+fit windows contribute2.38% of summed individual readout-gradient norms under SmoothL1
+and1.30% under aligned MAE. A separate1,024-window full-network sample shows the same
+relative weighting direction. Norm sums ignore cancellation and optimizer state; this
+does not establish causal training dominance, convergence or forecast improvement.
+
 Two additional diagnostics reuse the three support-purged chronological training folds,
 not the 149-document validation cohort. The fixed alpha grid is 1/100/10000; each recipe
 selects alpha10000 using these same folds. Pooled mean20/30-minute MAEs below therefore
@@ -125,6 +132,22 @@ it does not clear neural training, establish a pure loss-function effect, or eva
 corrected model-default Qwen embeddings. All source timing and sample limitations remain.
 
 ## Evidence, scope and confirmation
+
+A separate [numeric-content diagnostic](../../results/fed-numeric-content-probe-v1/summary.md)
+extracts explicit policy targets from71 training statements, using60 earlier statements to
+fit fixed linear probes and11 later statements for a small extrapolation check. Raw/default
+Qwen probes have0.661/1.078 percentage-point target-bound MAE, versus0.091 for the previous
+public parsed target. Ten later ranges were unseen in fit, so this does not establish absent
+encoded information or return predictability.
+
+The [direct parsed-policy return comparison](../../results/fed-parsed-policy-return-v1/summary.md)
+bypasses those embeddings for current targets, actions and previous-parseable-target changes.
+Both arms retain the same price queries, metadata and extraction masks. Earlier data select
+the strongest fixed penalty for both; all16 convex fits pass numerical certificates. On57
+later original-training events, adding the fields gives14.063282bp versus14.050743bp for the
+matched control (gain−0.012540bp; exploratory10-date interval[−0.029129,0.002994]). This limits
+an embedding-only explanation for failure of these particular policy fields, while leaving
+other language content, information clocks and generalization questions open.
 
 Two subsequent CPU price checks test specific remaining explanations without
 expanding depth search. A [matched multiscale Ridge package](../../results/calendar-multiscale-reference-v1/summary.md)

@@ -1,6 +1,6 @@
 # B05 fit-only loss-influence diagnostic
 
-**Status:** prepared, not executed. Owner: Nicole. Run on one H200 on Nicole's personal GPU resource with a 15-minute whole-process watchdog. This is a descriptive diagnostic, not a training run, selection procedure, or forecast comparison.
+**Status:** completed; see the [verified result](../../results/price-loss-influence-v1/summary.md). Owner: Nicole. Run on one H200 on Nicole's personal GPU resource with a 15-minute whole-process watchdog. This is a descriptive diagnostic, not a training run, selection procedure, or forecast comparison.
 
 Use the pinned full-60 cosine checkpoint `3423133b4394d31529152db7730a34d7ad0af20e723f0e450eed336d2c80aa9a` (completed epoch 60, selected `best_model` epoch 25, source commit `876531482b5981134c059453b76a742046cf60be`) and native cache manifest `5ff111fd1a6e2cb5b75222d3d7f76a344dbd933f7101b0a50da6330a1efc41f4`. The entrypoint checks these identities and validates only fit files and fit-derived scales; it does not load select arrays or any later cohort. Fit is 144,244 windows in 2008–2015. Supply the committed diagnostic checkout SHA and new output directory:
 
