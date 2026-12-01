@@ -20,6 +20,10 @@
     {
       "label": "Target-free fixed-weight content sensitivity",
       "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/content-sensitivity.json"
+    },
+    {
+      "label": "Cloud verification",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/updates/2026-12-01-event-wandb-cloud-verification.md"
     }
   ],
   "figure": {
@@ -39,5 +43,5 @@
   ],
   "status": "completed",
   "title": "Event distribution fusion on reused development",
-  "updated_at": "2026-12-01T20:40:31.397263+00:00"
+  "updated_at": "2026-12-01T20:49:21.725501+00:00"
 }

@@ -24,8 +24,9 @@ The [320-document stored-corpus audit](../results/fed-text-corpus-scope-v1/summa
 verifies stored fingerprints and token accounting but does not certify exact
 historical bytes or first availability at decision time; D01 remains PARTIAL.
 The ledger remains19 DONE/11 PARTIAL/3 unexecuted, not a success percentage.
-The current ten W&B runs and their attachments were verified in the cloud; the
-six full-refit runs are still being synchronized and checked.
+All16 current W&B runs,36 artifact entries and1,176 history rows are
+[cloud-verified](updates/2026-12-01-event-wandb-cloud-verification.md). The essential
+aggregate backup is241,320bytes, with Drive metadata readback verified.
 
 ## Earlier December1 decision: integrated experiment completed
 

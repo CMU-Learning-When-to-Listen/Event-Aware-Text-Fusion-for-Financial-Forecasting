@@ -18,10 +18,10 @@ The [stored-corpus scope audit](../results/fed-text-corpus-scope-v1/summary.md)
 checks all320 stored texts, cache accounting and existing evidence ledgers. D01
 remains PARTIAL: release-time availability and exact historical source bytes are
 not certified for the cohort. Current33-task acceptance is19 DONE/11 PARTIAL/3
-unexecuted; this is not a research-success percentage. The current ten W&B runs
-have been checked with their attachments; synchronization and verification of
-the six full-refit runs are in progress. Do not claim those six are complete in
-the cloud until verified.
+unexecuted; this is not a research-success percentage. The current16 W&B runs
+and all36 artifact entries are [cloud-verified](updates/2026-12-01-event-wandb-cloud-verification.md),
+including source/cloud history comparison. A241,320-byte essential aggregate
+backup was uploaded and its Drive name, size and destination were read back.
 
 ### Earlier decision history
 

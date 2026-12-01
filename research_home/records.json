@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "完整重训与开发评估完成；文本预测收益尚未证实",
   "overview": "已完成205,201个价格窗口的完整训练期重训、171篇公告的联合适配，以及149篇旧开发样本的冻结评分。主要文本增益为0.166基点，误差区间包含零；价格预测相对简单常数也未建立可靠优势。320篇文本的来源范围核对已完成，但历史时点、版本与独立确认仍有缺口。33项清单为19项限定验收完成、11项部分完成、3项条件未满足。",
-  "updated_at": "2026-12-01T20:40:31+00:00",
+  "updated_at": "2026-12-01T20:49:21+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -90,6 +90,10 @@
         {
           "label": "Provenance",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-refit-v1/provenance.json"
+        },
+        {
+          "label": "Cloud verification",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/updates/2026-12-01-event-wandb-cloud-verification.md"
         }
       ],
       "figure": {
@@ -107,7 +111,7 @@
       ],
       "status": "completed",
       "title": "Full-training event distribution refit",
-      "updated_at": "2026-12-01T20:30:03.179732+00:00"
+      "updated_at": "2026-12-01T20:49:21.724686+00:00"
     },
     {
       "id": "fed-qwen-truncation-train-v1",
@@ -166,6 +170,10 @@
         {
           "label": "Target-free fixed-weight content sensitivity",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/content-sensitivity.json"
+        },
+        {
+          "label": "Cloud verification",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/updates/2026-12-01-event-wandb-cloud-verification.md"
         }
       ],
       "figure": {
@@ -185,7 +193,7 @@
       ],
       "status": "completed",
       "title": "Event distribution fusion on reused development",
-      "updated_at": "2026-12-01T20:40:31.397263+00:00"
+      "updated_at": "2026-12-01T20:49:21.725501+00:00"
     },
     {
       "id": "fed-qwen-development-framing-v1",
