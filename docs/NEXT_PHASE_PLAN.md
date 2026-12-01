@@ -1,11 +1,22 @@
 # Current priority: diagnose and rebuild the forecasting experiment
 
-Updated November 30, 2026. This section supersedes the older next-step list below.
+Updated December 1, 2026. This section supersedes the older next-step list below.
 Owner: Nicole's research agent. Status: **diagnosis advanced; primary research success unestablished**.
 The user authorizes autonomous follow-up experiments and **two concurrent single-GPU jobs** on
 Nicole's personal GPU resource. The earlier one-GPU restriction is superseded.
 Use bounded batches with decisions between them, without asking the user to specify each experiment.
 GPU availability does not remove the need to control model-call/token cost.
+
+## December1: corrected training encodings completed
+
+The [same-device raw/default framing pair](../results/fed-qwen-framing-train-h200-v2/summary.md)
+completed on one H200, followed by CPU category probes. All171 training documents
+and579 chunks matched; both cache hashes and category metrics were verified.
+The category evidence is mixed, not a market forecasting result. D02/D03 remain
+partial pending the corresponding predictive/semantic acceptances. The next
+bounded step is a training-only paired reader selection with the existing
+inherited price checkpoint, without final refit or historical validation access.
+The task ledger remains14 DONE,15 PARTIAL,4 unexecuted.
 
 ## November30: fixed price comparison completed
 

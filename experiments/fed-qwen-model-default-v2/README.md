@@ -26,3 +26,13 @@ price predictability or completion of D02's downstream comparison. Preserve the
 older cache. Further reader selection must remain within original training
 dates under `docs/FINAL_MODEL_SELECTION_CONTRACT.md`; do not run the historical
 pilot's validation/refit stage without a separately frozen protocol.
+
+After both caches pass, run the existing `scripts/audit_fed_text_semantics.py`
+with `--fit-probes` for each policy, using the same previously audited training
+date folds and fixed alpha100. This probes the five document categories using
+fold-local scaling and TF-IDF vocabulary. Majority and TF-IDF references must
+match across the pair. Retain all three chronological folds, including categories
+absent from earlier fit data. The probe reads training texts and embedding files
+only; its forecast-audit input contains fold metadata, not price or return arrays.
+Use CPU scheduling after GPU encoding succeeds. Do not use these category scores
+to select a market-forecast recipe or treat them as evidence of price prediction.
