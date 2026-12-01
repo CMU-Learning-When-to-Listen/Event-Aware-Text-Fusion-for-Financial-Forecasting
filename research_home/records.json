@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
-  "overview": "固定七组价格训练已完成。所选方案在开发期只比训练中位数降低约0.056%的误差，尚未建立可靠预测优势。训练曲线、梯度和checkpoint均有记录；下一项是固定条件的文本处理对照。独立确认仍未完成。",
-  "updated_at": "2026-12-01T07:05:29+00:00",
+  "overview": "价格参考沿原定计划完成60轮：继续训练改善拟合，但没有刷新第25轮的最佳选择期成绩。修正文本处理的配对试验也未建立可靠预测增益。下一步用匹配的新价格表示检验文本；独立确认仍未完成。",
+  "updated_at": "2026-12-01T07:09:51+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,16 +28,16 @@
   ],
   "next": [
     {
+      "title": "用已选择的价格参考检验文本增量",
+      "reason": "第25轮仍是完整60轮轨迹的最佳选择。重新匹配事件输入、权重与文本缓存，比较价格、公告类型和真实文本；不复用旧价格隐藏状态。"
+    },
+    {
       "title": "按明确证据等级核定确认样本",
-      "reason": "整日报价质量已检查，但SPY与cash SPX不同，事件覆盖和历史文本版本仍未核定。候选尚未锁定，不提前读取新确认结果。"
+      "reason": "SPY与cash SPX不同，事件覆盖和历史文本版本仍未核定；不提前读取新确认结果。"
     },
     {
-      "title": "完成同设备文本处理对照",
-      "reason": "训练文本与模型权重固定，比较旧处理和默认结尾标记；先核验覆盖、数值和信息保留，不能把表示变化直接当成预测增益。"
-    },
-    {
-      "title": "按锁定顺序完成最终重训与独立确认",
-      "reason": "已经明确先选方案再用全部允许训练数据重训，避免价格预训练标签进入读取头选择期；无可用非零文本候选或独立样本时不宣称成功。"
+      "title": "有开发证据后锁定最终重训与独立确认",
+      "reason": "仍无通过验收的非零文本候选；按既定规则推进，不能把开发结果当成独立验证。"
     }
   ],
   "experiments": [
@@ -46,22 +46,33 @@
       "title": "Finish the original dense-price cosine schedule",
       "owner": "Nicole",
       "kind": "Experiment",
-      "status": "planned",
+      "status": "completed",
       "question": "Does the dense-price reference stabilize when its original 60-epoch schedule is actually completed?",
       "configuration": "Continue the verified epoch25 cosine checkpoint to epoch60 on one H200. Same model, fit/select cache, optimizer, order, RNG and original learning-rate schedule; no new candidate. Fit2008–2015, select2016–2017 only.",
-      "finding": "The epoch25 parent is still improving; execution of the remaining35 epochs is prepared and has not yet produced a result.",
-      "limitations": "Diagnostic fit/select trajectory; no independent forecast result or convergence claim. Do not compare epoch60 causally with the reduced-rate epoch25 branch.",
-      "figure": null,
+      "finding": "The original60-epoch trajectory lowers fit MAE from12.445185 to11.659571bp after epoch25, but selection MAE worsens from6.609677 to6.676368bp. Epoch25 remains best; continuing this trajectory did not improve the selected forecast.",
+      "limitations": "Fit/select diagnostic only. Training loss still moves; no global convergence certificate or independent forecast claim. Selection is reused; compare neither unequal-exposure LR branches nor absolute error levels across different periods.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-full-schedule-v1/trajectory.png",
+        "alt": "Complete60-epoch fit and selection curves: fitting improves after25 while the selection minimum stays at25."
+      },
       "evidence": [
         {
-          "label": "Frozen continuation protocol",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/calendar-full-schedule-v1/README.md"
+          "label": "Verified complete trajectory",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-full-schedule-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-full-schedule-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-full-schedule-v1/provenance.json"
         }
       ],
       "related": [
         "calendar-lr-continuation-v1"
       ],
-      "updated_at": "2026-12-01T07:05:29+00:00"
+      "updated_at": "2026-12-01T07:09:51+00:00"
     },
     {
       "id": "calendar-lr-continuation-v1",

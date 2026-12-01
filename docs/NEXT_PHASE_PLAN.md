@@ -7,7 +7,18 @@ Nicole's personal GPU resource. The earlier one-GPU restriction is superseded.
 Use bounded batches with decisions between them, without asking the user to specify each experiment.
 GPU availability does not remove the need to control model-call/token cost.
 
-## December1: corrected training encodings completed
+## December1: late training and corrected text diagnostics completed
+
+The subsequent controlled learning-rate comparison and original60-epoch
+continuation are now complete. The same cosine trajectory improves fit MAE
+from12.445185bp at epoch25 to11.659571bp at60, while select MAE worsens from
+6.609677 to6.676368bp; epoch25 remains the selected checkpoint. This resolves
+the bounded late-rate-response diagnostic, not a proof of global convergence.
+See [the full trajectory](../results/calendar-full-schedule-v1/summary.md).
+B06 is complete within that acceptance. Current ledger:15 DONE,14 PARTIAL,
+4 unexecuted. These are task acceptances, not a success percentage.
+Next use the selected price weights with an explicitly matched DEC event cache
+for train-only reader development; keep old EMB results separate.
 
 The [same-device raw/default framing pair](../results/fed-qwen-framing-train-h200-v2/summary.md)
 completed on one H200, followed by CPU category probes. All171 training documents
@@ -15,11 +26,10 @@ and579 chunks matched; both cache hashes and category metrics were verified.
 The category evidence is mixed, not a market forecasting result. D02/D03 remain
 partial pending the corresponding predictive/semantic acceptances. The subsequent training-only paired reader selection is also complete: all ten
 arms retain the zero-update reference despite lower fitting error. No final
-refit or historical validation was opened. The next preparation is a controlled
-late-learning-rate diagnostic for B06; this is not a new architecture sweep.
-The task ledger remains14 DONE,15 PARTIAL,4 unexecuted.
+refit or historical validation was opened. The new DEC price representation
+requires a fresh matched event cache before its reader comparison.
 
-## November30: fixed price comparison completed
+## Historical November30: fixed price comparison completed
 
 The seven predeclared recipes completed on one L4 with a common native input
 cache and a newly trained reference. The selected aligned-MAE recipe scored
@@ -265,7 +275,7 @@ another depth run.
 | B03 DONE | Compare original embargo and last-completed-bar inputs at identical anchors/labels; keep text latency unchanged. | Completed matched calendar-clock development pair: [result](../results/calendar-clock-pair-v1/summary.md). No resolved DEC/EMB difference; improvement over TrainMedian uncertain. Bounded diagnostic, not causal root identification. |
 | B04 DONE | Compare full-batch with 2,048 and 8,192 examples/update and two learning rates on inner development data. | The seven fixed recipes and update/example/optimizer-time curves are verified in [the Colab result](../results/calendar-optimization-colab-v1/analysis.md). Unequal update counts and stopping exposure remain explicit; no pure batch effect or convergence is claimed. Do not repeat full d4/d8/d12 sweep. |
 | B05 PARTIAL | Compare current normalized SmoothL1 with MAE in bp divided by one fixed global scale. | The aligned-MAE arm and whole-run gradient/clipping comparison are complete. Per-example outlier influence is not isolated; the loss comparison does not settle that mechanism, so this task remains partial. |
-| B06 PARTIAL | Track train objective against corresponding constant predictors, train/validation gap, clipping fraction and progress after learning-rate reduction. | Fixed-price curves, constant references and clipping diagnostics are now available. Rates remained60%-89% of peak at stopping; substantial late-rate-reduction behavior and convergence remain unresolved. Convergence is measured, not inferred from count. |
+| B06 DONE | Track train objective against corresponding constant predictors, train/validation gap, clipping fraction and progress after learning-rate reduction. | The matched late-rate comparison and original60-epoch continuation are complete: [full trajectory](../results/calendar-full-schedule-v1/summary.md). Fit continues improving while selection worsens; epoch25 remains best. Constant references and clipping are recorded. This is bounded diagnostic acceptance, not a global convergence certificate. |
 
 **Gate B:** identify a functioning training recipe and whether the information restriction matters.
 If training cannot learn synthetic/finite-sample targets, stop market fits and fix that path. If training
