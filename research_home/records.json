@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
-  "stage": "真实段落对照已完成；继续联合训练，文本收益尚未证实",
-  "overview": "完整价格重训、段落读取器与文本内容干预均已核验，目前仍未建立可靠文本预测优势。真实段落联合模型的三个固定对照已准备，先验收人工信号的可学习性，再使用两张GPU训练。33项清单为23项限定验收完成、7项部分完成、3项条件未满足；独立确认仍有前置缺口。",
-  "updated_at": "2026-12-01T22:26:53+00:00",
+  "stage": "完整段落联合训练已完成；文本预测优势尚未证实",
+  "overview": "完整价格重训、段落读取器、内容干预和新三臂段落联合训练均已核验，仍未建立可靠文本预测优势。新实验原尺度文本与元数据几乎相同，校准尺度选中零修正。清单为23项限定验收完成、7项部分完成、3项尚未执行；正在继续政策段落内容依赖检查，独立确认仍有前置缺口。",
+  "updated_at": "2026-12-01T22:34:58+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,8 +28,8 @@
   ],
   "next": [
     {
-      "title": "执行完整段落联合训练",
-      "reason": "三个固定对照共用初始权重、114拟合/56验证样本与预算；先通过人工信号功能检查，保留原尺度、校准尺度和元数据基线的全部结果。"
+      "title": "检验政策段落的内容依赖",
+      "reason": "在已锁定的权重上进行训练样本内、无收益标签的政策段落遮蔽与匹配对照；数值和方向编辑需要先通过文本一致性检查。"
     },
     {
       "title": "按历史来源核定信息时点与版本",
@@ -89,10 +89,11 @@
       "kind": "Experiment",
       "title": "Event-token training with normalized paragraphs",
       "owner": "Nicole",
-      "status": "running",
-      "question": "Does the fixed paragraph-token event model use corrected text content relative to its matched metadata control on the same training-era chronology?",
-      "configuration": "Three matched arms: Metadata scale 1, TextNative scale 1 and TextStd32 scale 32; primary TextStd32 versus Metadata. Reuse the early joint foundation and 144244-window dense replay; 114 fit / 56 inner development, 200 passes / 800 updates each, selection includes zero.",
-      "limitations": "Repeated training-era development, no independent confirmation. Scale 32 is fixed from unlabeled input geometry and prior pilot, not performance-tuned. Builder-normalized paragraph boundaries and historical availability are not source-certified; model_text may omit appendices. The earlier 171-document experiment changes both membership and segmentation.",
+      "status": "completed",
+      "question": "Does paragraph-token text improve a matched metadata event model on the same original-training chronology?",
+      "configuration": "Three matched Metadata, TextNative and TextStd32 arms; 114 fit/56 repeatedly exposed inner development, original joint foundation and dense replay, 200 passes/800 updates each, checkpoint selection includes zero.",
+      "finding": "Primary TextStd32 versus Metadata 20/30 MAE gain is -0.028369 bp with 5/10-date intervals crossing zero. TextStd32 selected zero and exactly matches the immutable price prediction. Secondary proper pinball contrast is also unresolved.",
+      "limitations": "Same 56 events select and score checkpoints, no independent confirmation or multiplicity correction. Zero TextStd32 versus Price is algebraic equality, not proof of absent text information. Normalized paragraph boundaries and source availability are not fully certified.",
       "related": [
         "event-distribution-fusion-v1",
         "fed-qwen-paragraph-train-v1",
@@ -100,17 +101,23 @@
       ],
       "evidence": [
         {
-          "label": "Fixed three-arm protocol",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-paragraph-train-v1/README.md"
+          "label": "Three-arm result and limits",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-paragraph-train-v1/summary.md"
         },
         {
-          "label": "Fixed synthetic functionality result",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-semantic-trainability-v1/summary.md"
+          "label": "Metrics and training curves",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-paragraph-train-v1/metrics.json"
+        },
+        {
+          "label": "Source and execution provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-paragraph-train-v1/provenance.json"
         }
       ],
-      "figure": null,
-      "updated_at": "2026-12-01T22:26:53.710218+00:00",
-      "finding": "The fixed three-arm synthetic gate passed: Metadata normalized MAE floor1.0, native text best0.064395 and scaled text best0.043230. The actual paragraph cohort has entered H200 training with finite recorded objectives/gradients; final predictive results and replay are pending."
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/event-distribution-paragraph-train-v1/figure.png",
+        "alt": "Paragraph event-arm fit and selection curves, median MAE and secondary pinball on repeated inner development."
+      },
+      "updated_at": "2026-12-01T22:31:15.377988+00:00"
     },
     {
       "configuration": "Frozen selected DEC epoch25 price states; 170 builder-paragraph documents, 114 fit / 56 development; five fixed CPU FP32 readers, zero-correction candidate and original pilot optimizer/stopping rules.",

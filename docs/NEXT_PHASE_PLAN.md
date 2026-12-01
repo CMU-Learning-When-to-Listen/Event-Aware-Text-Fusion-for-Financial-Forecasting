@@ -21,8 +21,12 @@ scores18.9739bp versus18.3138bp for metadata alone on those reused149 events;
 its exploratory paired intervals exclude zero in the negative direction. These
 bounded controls complete E04, not independent confirmation or a general claim
 that text has no information. The new three-arm paragraph event experiment
-has passed its fixed synthetic learnability gate and entered real-data H200
-training; its predictive results have not yet been accepted.
+has [completed all three fits](../results/event-distribution-paragraph-train-v1/summary.md).
+Primary TextStd32-versus-Metadata gain is−0.028369bp; both5/10-date intervals
+cross zero on the same56 checkpoint-selection documents. Native text is also
+unresolved versus metadata. All arms fit the synthetic signal, while market
+fitting improves without later-period predictive improvement. This does not
+identify a cause or certify absence of text information.
 
 The [170-document paragraph comparison](../results/fed-qwen-paragraph-comparison-v1/summary.md)
 compares full paragraphs with a paragraph-chunk-pooled 2048-token prefix, but the

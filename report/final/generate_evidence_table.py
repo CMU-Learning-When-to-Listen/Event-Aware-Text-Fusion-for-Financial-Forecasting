@@ -19,6 +19,14 @@ framing = read('fed-qwen-development-framing-v1')
 truncation = json.loads((ROOT / 'results/fed-qwen-truncation-train-v1/aggregate/metrics.json').read_text())
 fusion = json.loads((ROOT / 'results/event-distribution-fusion-v1/final-metrics.json').read_text())
 full_refit = read('event-distribution-full-refit-v1')
+paragraph = read('fed-qwen-paragraph-comparison-v1')
+prefix_supplement = read('fed-qwen-paragraph-prefix-supplement-v1')
+paragraph_reader = read('fed-paragraph-reader-train-v1')
+content_controls = read('event-distribution-full-content-controls-v1')
+no_price = read('fed-text-only-corrected-ridge-v1')
+paragraph_event = read('event-distribution-paragraph-train-v1')
+scale_probe = json.loads((ROOT / 'results/event-semantic-scale-preflight-v1/aggregate.json').read_text())
+synthetic = json.loads((ROOT / 'results/event-semantic-trainability-v1/provenance.json').read_text())
 def selected(name):
     alpha = lex['selected_alpha'][name]
     return next(x['pooled_mae_bp'] for x in lex['selection'][name] if x['alpha'] == alpha)
@@ -72,6 +80,32 @@ for label, key in [('Price + metadata', 'PriceMetadata'), ('Corrected prefix 2,0
     value = next(v['pooled_mae_bp'] for v in truncation['arms'][key] if v['alpha'] == alpha)
     lines.append(f'| {label} | {value:.6f} |')
 lines += ['', 'These are selected and scored on the same training folds. Full versus prefix also changes chunking and pooling, so it is a package comparison. Source: [prefix/full metrics](../../results/fed-qwen-truncation-train-v1/aggregate/metrics.json).', '',
+          '## Matched paragraph and single-pass prefix — 128 training-fold events', '',
+          '| Fixed representation | Selected pooled MAE (bp) |', '|---|---:|']
+for label, key in [('Price + metadata','PriceMetadata'),('Continuous full','ContinuousFull'),('Full paragraph','FullParagraph'),('Paragraph prefix 2048','ParagraphPrefix2048')]:
+    selected_alpha = paragraph['selected_alpha'][key]
+    lines.append(f"| {label} | {next(x['pooled_mae_bp'] for x in paragraph['arms'][key] if x['alpha']==selected_alpha):.6f} |")
+supplement_value = next(x['pooled_mae_bp'] for x in prefix_supplement['alphas'] if x['alpha']==prefix_supplement['selected_alpha'])
+lines += [f'| Single-pass First2048 (post-result supplement) | {supplement_value:.6f} |', '',
+          'All 170 eligible documents share the same three original-fold intersections and 128 OOF events. The single-pass arm was specified after the other outcomes; coverage, tokenization and pooling differ. The same folds select and report alpha, with no independent conclusion. Sources: [four-arm metrics](../../results/fed-qwen-paragraph-comparison-v1/metrics.json), [supplement metrics](../../results/fed-qwen-paragraph-prefix-supplement-v1/metrics.json).', '',
+          '## Literal-paragraph reader — 56 selection documents', '',
+          '| Fixed reader | Selected updates | Selected MAE (bp) |', '|---|---:|---:|']
+for name in ('PriceOnly','MLP-Metadata','MLP-Text','Attn-Metadata','Attn-Text'):
+    arm=paragraph_reader['arms'][name]
+    lines.append(f"| {name} | {arm['selected_updates']} | {arm['recomputed_dev_mae_bp_float64']:.6f} |")
+lines += ['', 'Both text readers and matched metadata partners select zero; their identical predictions are algebraic, not zero uncertainty about text. These 56 original-training documents select the checkpoints. Source: [reader metrics](../../results/fed-paragraph-reader-train-v1/metrics.json).', '',
+          '## Synthetic semantic trainability — fit only, no market labels', '',
+          '| Condition | Best normalized synthetic MAE |', '|---|---:|']
+for name in ('Metadata','TextNative','TextStd32'):
+    lines.append(f"| {name} | {synthetic['conditions'][name]['best_normalized_mae']:.6f} |")
+lines += ['', f"At initialization the semantic-to-structural token RMS ratio is {100*scale_probe['current']['scale']['1']['semantic_to_zero_token_rms_ratio']:.3f}% at scale 1 and {100*scale_probe['current']['scale']['32']['semantic_to_zero_token_rms_ratio']:.2f}% at scale 32. Both text scales fit the artificial signal; this unlabeled geometry and synthetic fit do not establish a cause of the market outcome. Sources: [scale preflight](../../results/event-semantic-scale-preflight-v1/aggregate.json), [synthetic provenance](../../results/event-semantic-trainability-v1/provenance.json).", '',
+          '## Paragraph event-token arms — same 56 selection documents', '',
+          '| Arm | Selected pass | Median MAE (bp) | Mean pinball (bp) |', '|---|---:|---:|---:|']
+for name in ('Price','Metadata','TextNative','TextStd32'):
+    value=paragraph_event['results'][name]['20_30'];selected_pass=0 if name=='Price' else paragraph_event['runs'][name]['selected_pass']
+    lines.append(f"| {name} | {selected_pass} | {value['mae']:.6f} | {value['pinball_mean']:.6f} |")
+pp=paragraph_event['paired']['TextStd32_vs_Metadata']['20_30']['mae']; pn=paragraph_event['paired']['TextNative_vs_Metadata']['20_30']['mae']
+lines += ['', f"Primary TextStd32 gain over Metadata (Metadata MAE minus TextStd32 MAE): {pp['5']['gain_bp']:+.6f} bp; 5-date interval [{pp['5']['ci95_bp'][0]:.6f}, {pp['5']['ci95_bp'][1]:.6f}] and 10-date [{pp['10']['ci95_bp'][0]:.6f}, {pp['10']['ci95_bp'][1]:.6f}]. Native versus Metadata gain: {pn['5']['gain_bp']:+.6f} bp; 5-date interval [{pn['5']['ci95_bp'][0]:.6f}, {pn['5']['ci95_bp'][1]:.6f}], 10-date [{pn['10']['ci95_bp'][0]:.6f}, {pn['10']['ci95_bp'][1]:.6f}]. Intervals are exploratory and unadjusted; these same 56 documents selected each checkpoint. TextStd32 selects zero and equals Price by construction. Pinball is secondary and cannot replace the primary MAE outcome. Source: [paragraph event metrics](../../results/event-distribution-paragraph-train-v1/metrics.json).", '',
           '## Integrated event-token forecasting — reused development', '',
           '| Foundation | Event input | 20/30-minute MAE (bp) |', '|---|---|---:|']
 for foundation in ('joint', 'detached'):
@@ -93,6 +127,13 @@ constants = full_refit['secondary_constant_baselines']['mae_20_30_bp']
 lines += ['', f"Primary joint Text versus Metadata gain: {full_primary['5']['gain_bp']:+.6f} bp; exploratory 5-date 95% interval [{full_primary['5']['ci95_bp'][0]:.6f}, {full_primary['5']['ci95_bp'][1]:.6f}] and 10-date interval [{full_primary['10']['ci95_bp'][0]:.6f}, {full_primary['10']['ci95_bp'][1]:.6f}]. Both cross zero; joint Text has higher error than joint Price. The 149 documents are reused development, not independent confirmation. Source: [full-refit metrics](../../results/event-distribution-full-refit-v1/metrics.json) and [summary](../../results/event-distribution-full-refit-v1/summary.md).", '',
           f"Constant references: Persistence {constants['Persistence']:.6f} bp; full-price-training median {constants['FullPriceTrainMedian']:.6f} bp; event-training weighted median {constants['EventTrainWeightedMedian']:.6f} bp. Both price foundations' paired 5/10-date intervals against all three constants cross zero, so no reliable price advantage is established.", '',
           'The verified 205,201 full-training price windows include 70 outside the earlier 205,131-window purged-fold union (35 at each of the 2016 and 2018 internal boundaries). Fixed joint/detached foundation passes are 9/19; event passes are 20/20/30/40 on all 171 documents. Coverage, scaling and replay all change together versus the early-foundation package.', '',
+          '## Full-refit semantic interventions — reused 149 development documents', '',
+          '| Contrast | Matched documents | Real-text gain (bp) | 10-date 95% interval |', '|---|---:|---:|---|']
+for label,key in [('Real versus semantic zero','semantic-zero'),('Real versus earlier donor','past-only-donor')]:
+    entry=content_controls['contrasts'][key];interval=entry['date_block_10']
+    lines.append(f"| {label} | {entry['documents']} | {interval['gain_bp']:+.6f} | [{interval['ci95_bp'][0]:.6f}, {interval['ci95_bp'][1]:.6f}] |")
+np_metrics=no_price['metrics'];np_gain=no_price['text_plus_metadata_gain_vs_metadata']['date_block_10']
+lines += ['', f"The separately trained no-price Metadata and Text+Metadata references score {np_metrics['MetadataAvailability']['mean_mae_bp']:.6f} and {np_metrics['FullText+MetadataAvailability']['mean_mae_bp']:.6f} bp; text gain {np_gain['gain_bp']:+.6f} bp with 10-date interval [{np_gain['ci95_bp'][0]:.6f}, {np_gain['ci95_bp'][1]:.6f}]. Text+Metadata is not pure text; linear and neural models do not isolate a price-backbone cause. These 149 outcomes were repeatedly exposed, and the donor contrast uses only its 142 matched rows. Intervals are exploratory and unadjusted. Sources: [intervention metrics](../../results/event-distribution-full-content-controls-v1/metrics.json), [no-price metrics](../../results/fed-text-only-corrected-ridge-v1/metrics.json).", '',
           '## Historical stored text scope', '',
           '| Audited cohort | Stored source = model | More than 2,048 tokens | Overlap with 31 recent candidates |', '|---|---:|---:|---:|',
           f"| {corpus['documents']} training/development documents | {corpus['byte_equal_source_model']} | {corpus['model_content_tokens_gt_2048']} | {corpus['recent_audit_type_date_joins']} |", '',

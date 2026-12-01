@@ -14,8 +14,9 @@ text-plus-metadata reference](../results/fed-text-only-corrected-ridge-v1/summar
 scores18.9739bp versus metadata18.3138bp on the reused149 events. E01/E04 meet
 their bounded task acceptance, not independent confirmation. The
 [three-arm paragraph event experiment](../experiments/event-distribution-paragraph-train-v1/README.md)
-has passed the fixed synthetic learnability gate and is training on H200; no
-predictive result is accepted yet.
+[completed all three H200 fits](../results/event-distribution-paragraph-train-v1/summary.md).
+Primary gain is−0.028369bp with both5/10-date intervals crossing zero; no
+reliable text advantage is established on the same56 selection documents.
 
 The [paragraph representation comparison](../results/fed-qwen-paragraph-comparison-v1/summary.md)
 tests full and 2048-token paragraph-pooled representations on170 training
