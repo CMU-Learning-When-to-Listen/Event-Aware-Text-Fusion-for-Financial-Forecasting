@@ -1,0 +1,51 @@
+# CAMEF event summaries -> daily volatility surprise (exploratory, negative)
+
+Exploratory cohort `CAMEF-C1DS-NEXTRV-v1` (not a team-certified cohort): train and validation events of
+`splits/manifests/purged_split_c1_date_screen_v1.json` (6,160 train events on 2,405 dates; 2,302 validation events on
+974 dates; 7 events from early 2008 lack 22 prior sessions). Test events were never opened. Prices: `SP500.csv`
+5-minute Close bars (2008 on), 4,066 sessions.
+
+## Targets (price only)
+
+- Daily realized volatility `RV_d` = sqrt(sum of squared 5-minute Close log returns in session d, bp).
+- `HAR` reference: ridge of log `RV_{t+1}` on log `RV_t`, log mean `RV` over 5 and 22 sessions, fitted on all sessions
+  up to the last training date (in-sample R2 0.77).
+- `surprise (next)` = log `RV` of the first session after the event date minus the HAR forecast made at the last
+  session on or before the date. The event text has a date but no release time, so this target is after the text.
+- `surprise (same)` = the same for the event date's own session, for event dates that are sessions (train 4,913,
+  validation 1,865); the forecast uses only information before that session. The text may describe news released
+  during the session.
+
+## Method
+
+Text: the first 800 words of each event's `full_summary` (original length kept as a feature; truncation was
+needed because the GPU link was slow). Frozen RoBERTa-large (first three 510-token chunks, token mean-pool) and
+frozen Qwen2.5-7B (first 1,024 tokens, mean-pool), A100, 13 minutes (`scripts/embed_camef_events.py`).
+Reference `base`: event-type dummies + the three price-context terms. Added: `surface` (log words), PCA of the
+embeddings (k in 8/32/128, fitted on train). Ridge alpha and k by date-blocked 5-fold CV on train; validation scored
+once; weights 1/events on the same date; 10-date block bootstrap of the squared-error gain over `base`; control:
+embeddings permuted within event type among train rows (100 draws).
+Scripts: `build_camef_daily_vol_targets.py`, `pack_camef_summaries.py`, `embed_camef_events.py`, `run_camef_text_vol.py`.
+
+## Result (validation; gain > 0 = lower squared error than `base`)
+
+| target | base val MSE (R2 vs train mean) | features | gain | 10-date interval | shuffled-text gain (mean, 5-95%) |
+|---|---|---|---:|---|---|
+| next session | 0.1191 (+0.003) | surface | -0.0000 | [-0.0000, 0.0000] | - |
+| next session | | RoBERTa-large, k=128 | -0.0001 | [-0.0028, +0.0026] | -0.0016 [-0.0033, -0.0001] |
+| next session | | Qwen2.5-7B, k=128 | -0.0021 | [-0.0056, +0.0013] | -0.0018 [-0.0041, -0.0005] |
+| same session | 0.1099 (-0.001) | surface | -0.0000 | [-0.0000, 0.0000] | - |
+| same session | | RoBERTa-large, k=32 | +0.0001 | [-0.0001, +0.0004] | -0.0001 [-0.0002, +0.0001] |
+| same session | | Qwen2.5-7B, k=128 | +0.0002 | [-0.0003, +0.0006] | -0.0001 [-0.0005, +0.0002] |
+
+## Reading
+
+- With 36 times the Fed text sample, frozen RoBERTa-large and Qwen2.5-7B document embeddings add nothing
+  detectable to the volatility surprise: all intervals include zero.
+- The price-only HAR reference already leaves almost nothing to explain: event type and context give validation R2
+  of about zero on the surprise. Cross-validation chose the largest ridge penalty, which shrinks every text
+  coefficient to about zero.
+- Limits: frozen embeddings and a linear readout only (no LoRA, no residual reader here); only the first 800 words;
+  summaries are LLM-generated, not the original releases, and their wording may carry later knowledge; events carry
+  only a date, so the target cannot start at the release; one `HAR` form; one price series (SP500).
+- This does not show that text cannot help; it shows no gain under these settings on this larger set.
