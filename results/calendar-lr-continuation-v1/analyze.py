@@ -31,7 +31,11 @@ def main():
         for row in steps[mode]:
             assert all(np.isfinite(float(row[k])) for k in ('objective','gradient_norm_before_clip','learning_rate','step_seconds'))
         for name in ['status.json','config.json','learning-curves.json','optimizer-steps.csv']:
-            (a.out/(mode+'-'+name)).write_bytes((d/name).read_bytes())
+            target=a.out/(mode+'-'+name)
+            if name.endswith('.csv'):
+                target.write_text((d/name).read_text())  # Canonical LF, same CSV values.
+            else:
+                target.write_bytes((d/name).read_bytes())
     for mode in ('cosine','reduced'):
         assert curves[mode][:15]==curves['prefix']
         assert configs[mode]['identity']==configs['prefix']['identity']
