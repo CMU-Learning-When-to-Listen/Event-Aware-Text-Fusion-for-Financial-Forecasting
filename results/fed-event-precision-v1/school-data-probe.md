@@ -43,3 +43,11 @@ individual WRDS programming account has separate authentication/approval. Never
 infer SQL permission from a web Day Pass, request a paid plan, or send credentials
 to the repository. If authentication is required, only the account holder completes
 that step; the agent handles source inspection, extraction and scientific checks.
+
+## December 1 catalog follow-up
+
+[WRDS Intraday Indicators](https://wrds-www.wharton.upenn.edu/pages/grid-items/wrds-intraday-indicators/) advertises precomputed5-,15-,30-minute trade/quote-derived indicators. This may avoid raw tick exports, but public documentation does not verify SPY inclusion, exact history coverage, five-minute OHLC/endpoint fields, interval timestamp semantics, or the institution's entitlement to this derived product. The [authenticated data page](https://wrds-www.wharton.upenn.edu/pages/get-data/intraday-indicators-wrds/) is the next schema/entitlement check, before requesting any observations. Raw TAQ coverage is not evidence of derived-indicator coverage.
+
+WRDS also documents a [specified event-window extraction macro](https://wrds-www.wharton.upenn.edu/pages/wrds-research/macros/taq_event_windows/), which may restrict tick retrieval to relevant windows but is not a preaggregated OHLC source. Neither route is a confirmed independent benchmark. Preserve the declared instrument difference (SPY versus cash SPX), source/version evidence, candidate chronology and prior-exposure audit.
+
+The contemporaneous owner PR51 remained an unchanged draft with timestamp-only candidates and an incomplete text audit. A scoped project-Drive metadata check identified no new verified source; some folder queries returned no entries, so this is not an exhaustive absence claim. No reserved outcomes were acquired or scored during this follow-up.

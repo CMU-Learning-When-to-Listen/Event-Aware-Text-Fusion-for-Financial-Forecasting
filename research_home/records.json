@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
   "overview": "原定60轮价格训练、匹配的新文本读头及直接政策数值对照均已完成。追加训练改善拟合，文本及明确政策字段均未建立后期预测增益。当前优先补齐损失影响、信息来源与独立确认数据，主假设仍未证实。",
-  "updated_at": "2026-12-01T07:51:08+00:00",
+  "updated_at": "2026-12-01T07:55:45+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -46,23 +46,34 @@
       "title": "Inspect outlier influence under matched frozen price losses",
       "owner": "Nicole",
       "kind": "Diagnostic",
-      "status": "planned",
+      "status": "completed",
       "question": "How do SmoothL1 and aligned-MAE per-example gradients differ at the same selected price weights, especially on large-return windows?",
       "configuration": "Fixed selected128d-depth4 checkpoint; all144244 fit-only windows for analytic readout gradients;1024 metadata-spaced examples for full-parameter norms; FP32 eval, oneH200, no updates or selection arrays.",
-      "finding": "CPU formula/sampling checks pass; the frozen-weight GPU diagnostic is prepared but has not executed.",
-      "limitations": "Local gradients at one checkpoint; summed per-example norms are not net batch influence. Full-parameter sample is not population proof; precision/dropout differ from original training.",
-      "figure": null,
+      "finding": "Across all144244 fit windows, the largest-return1% accounts for2.38% of summed SmoothL1 readout-gradient norms versus1.30% under aligned MAE. A fixed1024-window full-gradient sample shows the same weighting direction; norm sums do not determine the net update.",
+      "limitations": "One frozen checkpoint in FP32 eval; gradient-norm mass ignores cancellation and AdamW dynamics. Full-network observations are a1024-example metadata sample, not allfit. No optimizer, later-cohort or forecasting comparison.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/price-loss-influence-v1/norm-mass.png",
+        "alt": "SmoothL1 concentrates more summed individual gradient norms in higher-return strata; population readout and1024-window full-network sample are separated."
+      },
       "evidence": [
         {
-          "label": "Frozen loss-influence protocol",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/price-loss-influence-v1/README.md"
+          "label": "Loss-influence result",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/price-loss-influence-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/price-loss-influence-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/price-loss-influence-v1/provenance.json"
         }
       ],
       "related": [
         "calendar-full-schedule-v1",
         "calendar-optimization-colab-v1"
       ],
-      "updated_at": "2026-12-01T07:51:08+00:00"
+      "updated_at": "2026-12-01T07:55:45+00:00"
     },
     {
       "id": "fed-parsed-policy-return-v1",
