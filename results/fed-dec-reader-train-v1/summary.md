@@ -32,6 +32,8 @@ The builder retains every original training event in the same order, with identi
 
 The price loader accepts only the pinned full60 checkpoint and native manifest, checks the complete status and original fit/select chronology, and loads `best_model` at25. The original final-epoch model is not used. The new cache includes the final price bar available at the decision; old EMB hidden states are not reused. The Qwen cache has579 contiguous token chunks, not guaranteed linguistic paragraphs, with no token loss in the audited training encoding.
 
+A separate CPU replay reloaded all five selected heads, regenerated their price states and recomputed their development predictions. Every prediction was exactly equal to the saved artifact; see [replay verification](selected-replay.json).
+
 ## Decision and limitations
 
 Do not unfreeze more layers or run content interventions on these zero-correction text heads merely to obtain more experiments. Retain the result and move effort to the remaining information/content and confirmation-data checks. If a later nonzero text candidate is justified, it requires the existing frozen final-selection and independent-confirmation protocol.

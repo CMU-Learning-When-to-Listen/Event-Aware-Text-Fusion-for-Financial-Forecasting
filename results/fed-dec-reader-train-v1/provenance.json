@@ -55,6 +55,32 @@
   "run_id": "fed-dec-reader-train-v1",
   "scheduler_exit_code": 0,
   "scheduler_wall_seconds": 23,
+  "selected_prediction_replay": {
+    "arms": {
+      "Attn-Metadata": {
+        "max_abs_replay_delta_bp": 0.0,
+        "selected_updates": 0
+      },
+      "Attn-Text": {
+        "max_abs_replay_delta_bp": 0.0,
+        "selected_updates": 0
+      },
+      "MLP-Metadata": {
+        "max_abs_replay_delta_bp": 0.0,
+        "selected_updates": 0
+      },
+      "MLP-Text": {
+        "max_abs_replay_delta_bp": 0.0,
+        "selected_updates": 0
+      },
+      "PriceOnly": {
+        "max_abs_replay_delta_bp": 0.0,
+        "selected_updates": 125
+      }
+    },
+    "artifact_sha256": "a510aa7c78997f6ee4c0b00fc1798be37b966940692aa322c08a50dabad5728a",
+    "method": "Reload all selected head weights, recache price states and recompute development predictions with original preprocessing. All predictions match saved values exactly."
+  },
   "wandb": {
     "capture": "posthoc from saved traces and private selected artifacts",
     "mode": "offline",
