@@ -1,0 +1,9 @@
+# Explicit policy-rate content probe (training text only)
+
+Status: prepared, not a forecasting result. Owner: Nicole. This diagnostic asks whether a fixed simple readout of the already cached Qwen embeddings can recover explicitly stated current policy-rate lower/upper bounds. It is separate from signed-return prediction and does not measure monetary-policy surprise.
+
+Use only the frozen original training JSONL (173 source rows,171 eligible). A conservative action clause must explicitly mention the federal funds rate, a raise/lower/keep/maintain action and an unambiguous percentage target. Abstain on other formulations and retain an auditable private label file. Preliminary extraction found71 eligible statements:60 before2018 and11 later original-training statements. Confirm the counts and mixed-fraction conversion in the executable audit before using labels.
+
+Fit once on pre2018 labels and evaluate the later11. Use fixed Ridge alpha100 with fit-only scaling on each existing full-document raw/default Qwen representation. Do not tune alpha, choose a favorable period or add a classifier. Compare fit-median bounds and the previously public labeled statement's target. Report mean absolute lower/upper-bound error in percentage points. The preceding-statement reference may update from an earlier development statement once that statement is public; this is a declared sequential information set.
+
+Ten of the eleven later target ranges did not appear exactly in the fitting set in the preliminary extraction. Most fit examples lie in one near-zero range. Era confounding, narrow template coverage, extrapolation and the very small later set limit interpretation. Failure of this fixed probe does not show that the embeddings omit the numbers; successful recovery would not establish return predictability. No validation/test text or market outcomes are opened, and no new GPU is needed.
