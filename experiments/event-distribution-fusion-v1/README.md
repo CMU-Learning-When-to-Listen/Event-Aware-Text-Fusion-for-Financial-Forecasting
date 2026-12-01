@@ -1,7 +1,9 @@
 # Distribution-aware event-token forecasting: frozen experiment design
 
-Owner: Nicole. Status: implementation and CPU checks prepared; no real training
-result is implied. The December1 user instruction authorizes this integrated
+Owner: Nicole. Status: both dense foundations completed60 epochs and passed
+CUDA save/reload checks. The event-adaptation runner passed20 focused CPU
+checks with the model and preparer; event training is the next execution stage.
+No event text-content result is implied. The December1 user instruction authorizes this integrated
 model experiment while retaining the33-task research and evaluation framework.
 It supersedes the earlier requirement to obtain a useful frozen reader before
 trying adapted tail blocks, for this finite package only.
