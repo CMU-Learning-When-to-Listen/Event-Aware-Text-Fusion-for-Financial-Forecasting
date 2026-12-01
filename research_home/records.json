@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "真实段落对照已完成；继续联合训练，文本收益尚未证实",
   "overview": "完整价格重训、段落读取器与文本内容干预均已核验，目前仍未建立可靠文本预测优势。真实段落联合模型的三个固定对照已准备，先验收人工信号的可学习性，再使用两张GPU训练。33项清单为22项限定验收完成、8项部分完成、3项条件未满足；独立确认仍有前置缺口。",
-  "updated_at": "2026-12-01T22:17:40+00:00",
+  "updated_at": "2026-12-01T22:20:58+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -45,6 +45,30 @@
     }
   ],
   "experiments": [
+    {
+      "id": "fed-qwen-paragraph-prefix-supplement-v1",
+      "kind": "Experiment",
+      "title": "Same-cohort single-pass First2048 supplement",
+      "owner": "Nicole",
+      "status": "planned",
+      "question": "How does the existing single-pass First2048 reference compare with full-paragraph encoding on the same 170 original-training documents?",
+      "configuration": "One additional fixed Ridge arm on the original three support-purged training folds intersected with 170 documents; nine fits using alpha 1/100/10000, original price/metadata/availability and weighted scaling. Original four-arm outputs remain unchanged.",
+      "finding": "Source review and three synthetic checks completed; no actual supplement fit or forecasting result yet.",
+      "limitations": "Specified after the original four-arm outcomes were observed; the same exposed folds select and report alpha. Full paragraphs and the single-pass prefix differ in coverage and tokenization, so the comparison is a representation package, not independent confirmation or an isolated causal estimate.",
+      "related": [
+        "fed-qwen-paragraph-comparison-v1",
+        "fed-qwen-paragraph-train-v1",
+        "fed-qwen-truncation-train-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Post-result supplement protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-qwen-paragraph-prefix-supplement-v1/README.md"
+        }
+      ],
+      "figure": null,
+      "updated_at": "2026-12-01T22:20:44.319496+00:00"
+    },
     {
       "id": "event-distribution-paragraph-train-v1",
       "kind": "Experiment",
