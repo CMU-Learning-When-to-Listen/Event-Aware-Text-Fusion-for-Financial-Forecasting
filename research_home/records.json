@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
   "stage": "完整重训与开发评估完成；文本预测收益尚未证实",
-  "overview": "已完成205,201个价格窗口的完整训练期重训、171篇公告的联合适配，以及149篇旧开发样本的冻结评分。主要文本增益为0.166基点，误差区间包含零；价格预测相对简单常数也未建立可靠优势。320篇文本的来源范围核对已完成，但历史时点、版本与独立确认仍有缺口。33项清单为19项限定验收完成、11项部分完成、3项条件未满足。",
-  "updated_at": "2026-12-01T21:04:13+00:00",
+  "overview": "已完成205,201个价格窗口的完整训练期重训、171篇公告的联合适配，以及149篇旧开发样本的冻结评分。主要文本增益为0.166基点，误差区间包含零；价格预测相对简单常数也未建立可靠优势。320篇文本的来源范围核对已完成，但历史时点、版本与独立确认仍有缺口。33项清单为20项限定验收完成、10项部分完成、3项条件未满足。",
+  "updated_at": "2026-12-01T21:13:17+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -108,27 +108,38 @@
       "kind": "Experiment",
       "title": "Matched frozen versus adapted event-tail mechanism",
       "owner": "Nicole",
-      "status": "planned",
+      "status": "completed",
       "question": "Does adapting the copied price tail explain the fitting or inner-development behavior, compared with the same event-token architecture whose copied tail is frozen?",
-      "configuration": "Two joint-foundation frozen-tail arms, Metadata/Text, with unchanged original114/57 training chronology, original dense replay, full200 passes/800 updates and the same selection including zero. Compare with the completed joint adapted-tail partners.",
-      "finding": "Opt-in implementation and gradient/immutability CPU checks passed; no new GPU run or forecasting result is yet verified. This fills a missing mechanism comparison, not another hyperparameter search.",
-      "limitations": "Repeated inner-development, small independent event count, historical source/clock assumptions. Tail trainability is the changed factor; no149-event scoring, independent confirmation or primary text benefit follows from implementation.",
+      "configuration": "Same joint foundation and114/57 training chronology; Metadata/Text frozen-copy-tail arms completed200 passes/800 updates with56851 new trainable parameters, matched to original adapted-tail counterparts.",
+      "finding": "No resolved frozen-tail advantage on the same57 inner-development documents: frozen Metadata/Text MAE13.657/13.779bp versus adapted13.619/13.621bp. All four paired5/10-date intervals cross zero.",
+      "limitations": "The same57 repeatedly exposed documents select checkpoints and report the comparison; selected durations differ. No independent inference, fixed-duration causal effect or evidence of absent text information. New tracking logs are offline pending the next cloud batch.",
       "related": [
         "event-distribution-fusion-v1",
         "event-distribution-full-refit-v1"
       ],
       "evidence": [
         {
-          "label": "Frozen control protocol",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-frozen-tail-v1/README.md"
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-frozen-tail-v1/summary.md"
         },
         {
-          "label": "Opt-in execution",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_event_distribution_adaptation.py"
+          "label": "Metrics and complete frozen traces",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-frozen-tail-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-frozen-tail-v1/provenance.json"
+        },
+        {
+          "label": "Independent analyzer",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-frozen-tail-v1/analyze.py"
         }
       ],
-      "figure": null,
-      "updated_at": "2026-12-01T20:51:40.096656+00:00"
+      "figure": {
+        "alt": "Frozen-tail selection curves and four selected inner-development MAEs on the same57 documents.",
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/event-distribution-frozen-tail-v1/figure.png"
+      },
+      "updated_at": "2026-12-01T21:13:17.765430+00:00"
     },
     {
       "configuration": "Audit existing 171 training and 149 development text records, pinned Qwen chunk metadata and existing event evidence ledgers; no return labels, new source fetches or model predictions.",

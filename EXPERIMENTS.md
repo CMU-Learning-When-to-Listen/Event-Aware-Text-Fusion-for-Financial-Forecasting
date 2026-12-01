@@ -1,3 +1,9 @@
+## December1 frozen event-tail control — completed internal comparison
+
+The [same-architecture frozen-tail control](results/event-distribution-frozen-tail-v1/summary.md)
+completed200 passes and800 updates per arm. All paired intervals cross zero on
+the reused57-document selection set; the result is not independent confirmation.
+
 ## December1 full-price-period event refit — completed development batch
 
 `event-distribution-full-refit-v1` completed two fixed-pass foundations on all

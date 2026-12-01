@@ -23,7 +23,12 @@ to the earlier fixed-foundation package; do not attribute differences to a singl
 The [320-document stored-corpus audit](../results/fed-text-corpus-scope-v1/summary.md)
 verifies stored fingerprints and token accounting but does not certify exact
 historical bytes or first availability at decision time; D01 remains PARTIAL.
-The ledger remains19 DONE/11 PARTIAL/3 unexecuted, not a success percentage.
+The current ledger is20 DONE/10 PARTIAL/3 unexecuted, not a success percentage.
+The [same-architecture frozen-tail control](../results/event-distribution-frozen-tail-v1/summary.md)
+completed200 passes and800 updates per arm with matched initialization, inputs and recipe.
+The price foundation and copied tail hashes remained fixed; all four paired5/10-date
+intervals on the same57 selection documents cross zero. This does not establish
+generalization or a fixed-duration causal effect; E03 is DONE within its bounded acceptance.
 All16 current W&B runs,36 artifact entries and1,176 history rows are
 [cloud-verified](updates/2026-12-01-event-wandb-cloud-verification.md). The essential
 aggregate backup is241,320bytes, with Drive metadata readback verified.
@@ -42,8 +47,8 @@ improvement; more GPU capacity is not evidence for continuing this recipe.
 E02 now has bounded implementation and evaluation acceptance: six price-conditioned
 queries read ordered/aged semantic chunks through the copied two-block tail.
 This accepts the executed mechanism and negative result, not a positive claim.
-E03 is PARTIAL: top-tail adaptation executed under the user's explicit package
-authorization, but a same-architecture frozen-tail comparison was not isolated.
+At this earlier checkpoint E03 was PARTIAL: top-tail adaptation had executed,
+but the subsequent same-architecture frozen-tail control had not yet been run.
 Current ledger:19 DONE,11 PARTIAL,3 unexecuted. This is task acceptance, not
 research-success percentage. The primary scientific goal remains unachieved.
 
@@ -398,7 +403,7 @@ committing to that separate dataset. More overlapping price windows do not manuf
 |---|---|---|
 | E01 PARTIAL | Use the selected dense-price representation and frozen paragraph embeddings; compare the implemented joint MLP with a small cross-attention residual adapter. | The [matched DEC training-only comparison](../results/fed-dec-reader-train-v1/summary.md) now uses selected price weights and corrected token chunks. Both text heads retain zero correction; final matched evaluation and independent text-value confirmation are not cleared. |
 | E02 DONE | Let six price-conditioned forecast tokens query paragraph vectors projected to128d, carrying order and document age; shared linear residual readout. | The [completed event-token package](../results/event-distribution-fusion-v1/summary.md) preserves one repeated prediction parameter, all ordered/aged token chunks, semantic-zero paired slots and no future text. Full training/refit/frozen development evaluation and replay checks passed. This accepts the bounded mechanism/evaluation; the result is negative and is not a component causal proof or independent text confirmation. |
-| E03 PARTIAL | Compare fully frozen price encoding with top-block adaptation only if the joint adapter shows useful development signal. | The user explicitly authorized the finite adapted-tail package despite the earlier zero-reader gate. Two copied tail blocks and453395 trainable event parameters were tested with dense replay; the immutable full foundation remained fixed. Four-arm development evaluation completed, but a matched frozen-tail ablation was not isolated and no text benefit was established. |
+| E03 DONE | Compare fully frozen price encoding with top-block adaptation only if the joint adapter shows useful development signal. | The user authorized the comparison. The [same-architecture frozen-tail control](../results/event-distribution-frozen-tail-v1/summary.md) completed200 passes and800 updates per arm with matched initialization, data and recipe; base and tail hashes remained fixed. All four paired5/10-date intervals on the same57 selection documents cross zero. This bounded acceptance does not establish generalization or a fixed-duration causal effect. |
 | E04 PARTIAL | Evaluate real text, past-only matched reassignment, removed text, event metadata, and separately trained price-only/text-only references. | The [full-period refit](../results/event-distribution-full-refit-v1/summary.md) completed matched text, metadata and frozen-price comparisons. The earlier fixed-foundation Text paths have a [target-free semantic-removal and order probe](../results/event-distribution-fusion-v1/summary.md); this is not a full-refit intervention or a retrained text-only reference. Final matched reassignment, text-only reference and independent confirmation remain open. |
 | E05 | Check numeric/directional edits and removal of high-content paragraphs, with controlled counterfactuals. | Show that the trained joint predictor responds to relevant changes and not merely length/boilerplate. Explain failures without cherry-picking examples. |
 

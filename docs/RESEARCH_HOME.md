@@ -4,6 +4,8 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
+The [same-architecture frozen-tail control](../results/event-distribution-frozen-tail-v1/summary.md) completed with no resolved difference on the reused57-document selection set; E03 is done within its bounded acceptance.
+
 The [full-price-period refit](../results/event-distribution-full-refit-v1/summary.md)
 completed two foundations on all205,201 permitted original-training price windows,
 four171-document event refits and a frozen comparison on149 previously exposed
@@ -17,7 +19,7 @@ fixed-foundation comparison remains valid within its own scope.
 The [stored-corpus scope audit](../results/fed-text-corpus-scope-v1/summary.md)
 checks all320 stored texts, cache accounting and existing evidence ledgers. D01
 remains PARTIAL: release-time availability and exact historical source bytes are
-not certified for the cohort. Current33-task acceptance is19 DONE/11 PARTIAL/3
+not certified for the cohort. Current33-task acceptance is20 DONE/10 PARTIAL/3
 unexecuted; this is not a research-success percentage. The current16 W&B runs
 and all36 artifact entries are [cloud-verified](updates/2026-12-01-event-wandb-cloud-verification.md),
 including source/cloud history comparison. A241,320-byte essential aggregate

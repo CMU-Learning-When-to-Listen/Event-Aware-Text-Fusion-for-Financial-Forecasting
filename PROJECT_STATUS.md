@@ -1,5 +1,7 @@
 # December1: full-price-period refit completed
 
+The [same-architecture frozen-tail control](results/event-distribution-frozen-tail-v1/summary.md) completed with no resolved difference on the reused57-document selection set; E03 is done within its bounded acceptance.
+
 The [full-period event-distribution refit](results/event-distribution-full-refit-v1/summary.md)
 completed both price foundations on205,201 permitted original-training windows,
 four171-event refits and a frozen149-document reused-development comparison.
@@ -12,7 +14,7 @@ repeated-development results are not independent confirmation.
 The [stored text corpus audit](results/fed-text-corpus-scope-v1/summary.md)
 checks all320 stored documents and their existing evidence, but historical
 source bytes and actual availability remain uncertified. D01 remains PARTIAL;
-the ledger remains19 DONE/11 PARTIAL/3 unexecuted. All16 current W&B runs and36
+the current ledger is20 DONE/10 PARTIAL/3 unexecuted. All16 current W&B runs and36
 artifact entries are [cloud-verified](docs/updates/2026-12-01-event-wandb-cloud-verification.md),
 including1,176 history rows. The241,320-byte essential Drive backup excludes raw
 data, weights, caches and duplicate document exports; metadata readback passed.
