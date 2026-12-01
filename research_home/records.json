@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
   "overview": "价格参考沿原定计划完成60轮：继续训练改善拟合，但没有刷新第25轮的最佳选择期成绩。修正文本处理的配对试验也未建立可靠预测增益。下一步用匹配的新价格表示检验文本；独立确认仍未完成。",
-  "updated_at": "2026-12-01T07:09:51+00:00",
+  "updated_at": "2026-12-01T07:18:14+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -41,6 +41,30 @@
     }
   ],
   "experiments": [
+    {
+      "id": "fed-dec-reader-train-v1",
+      "title": "Train-only joint readers with the selected DEC price representation",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "planned",
+      "question": "Does corrected text add information beyond the selected DEC price reference and event metadata on fixed original-training chronology?",
+      "configuration": "Epoch25 selected price weights from the completed60-epoch trajectory; new matching DEC event inputs; corrected Qwen token chunks; five fixed CPU reader arms,20/30-minute MAE,114fit/57inner-development documents; no original validation/test.",
+      "finding": "Prepared for strict input audit before training. No new reader result yet.",
+      "limitations": "Original-training development with previous project exposure; few release dates, inferred price clock and modern text encoder. Historical EMB comparison changes both clock and price weights.",
+      "figure": null,
+      "evidence": [
+        {
+          "label": "Frozen train-only protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-dec-reader-train-v1/README.md"
+        }
+      ],
+      "related": [
+        "calendar-full-schedule-v1",
+        "fed-qwen-framing-train-h200-v2",
+        "fed-qwen-reader-train-v2"
+      ],
+      "updated_at": "2026-12-01T07:17:29+00:00"
+    },
     {
       "id": "calendar-full-schedule-v1",
       "title": "Finish the original dense-price cosine schedule",

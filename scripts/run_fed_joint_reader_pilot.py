@@ -10,6 +10,8 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import subprocess
+import re
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +34,58 @@ ARMS = ('PriceOnly', 'MLP-Metadata', 'MLP-Text', 'Attn-Metadata', 'Attn-Text')
 SETTINGS = dict(lr=.001, weight_decay=.01, clip_norm=1., max_updates=1000,
     min_updates=250, patience_updates=250, check_every=25, max_arm_seconds=600,
     language_scale=32., hidden_width=32, dropout=.1)
+
+DEC_CHECKPOINT_SHA = '3423133b4394d31529152db7730a34d7ad0af20e723f0e450eed336d2c80aa9a'
+DEC_MANIFEST_SHA = '5ff111fd1a6e2cb5b75222d3d7f76a344dbd933f7101b0a50da6330a1efc41f4'
+DEC_COMMIT = '876531482b5981134c059453b76a742046cf60be'
+
+
+def load_dec_checkpoint(args):
+    """Verify the immutable full-schedule checkpoint and expose only selected weights."""
+    if not getattr(args, 'selection_only', False):
+        raise ValueError('DEC adapter only supports train-only selection')
+    if (not re.fullmatch(r'[0-9a-f]{40}', args.code_commit) or
+            subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip() != args.code_commit):
+        raise ValueError('code-commit must equal checkout HEAD')
+    if args.dec_manifest is None or sha(args.checkpoint) != DEC_CHECKPOINT_SHA or sha(args.dec_manifest) != DEC_MANIFEST_SHA:
+        raise ValueError('DEC checkpoint or input manifest hash mismatch')
+    status = json.loads(args.checkpoint_metrics.read_text())
+    if (status.get('status') != 'complete' or status.get('mode') != 'cosine' or
+            status.get('epoch') != 60 or status.get('best_epoch') != 25 or
+            status.get('checkpoint_sha256') != DEC_CHECKPOINT_SHA):
+        raise ValueError('DEC completion record mismatch')
+    manifest = json.loads(args.dec_manifest.read_text())
+    contract = manifest['contract']
+    if (contract['clock'] != 'decision' or contract['fit_end'] != '2016-01-01' or
+            contract['select_end'] != '2018-01-01' or
+            contract['cohort_id'] != 'SPX-PX6-CAL-GRID5-DEC-v1'):
+        raise ValueError('DEC fit/select contract mismatch')
+    state = torch.load(args.checkpoint, map_location='cpu', weights_only=False)
+    identity = state['identity']
+    if (identity.get('protocol') != 'calendar-full-schedule-v1' or
+            identity.get('cache_manifest_sha256') != DEC_MANIFEST_SHA or
+            identity.get('code_commit') != DEC_COMMIT or
+            identity.get('cohort') != contract['cohort_id'] or
+            state.get('mode') != 'cosine' or state.get('epoch') != 60 or
+            state.get('cursor') != 0 or state.get('best_epoch') != 25):
+        raise ValueError('DEC checkpoint identity mismatch')
+    curves = state['curves']
+    if (len(curves) != 60 or any(row.get('epoch') != i or not row.get('complete_epoch')
+                                 for i, row in enumerate(curves, 1)) or
+            min(curves, key=lambda row: row['select_mean_mae_bp'])['epoch'] != 25):
+        raise ValueError('DEC selected checkpoint mismatch')
+    scales = manifest['scales']
+    target = np.asarray(scales['targets'], dtype=float)
+    if (not np.isfinite(scales['input']) or scales['input'] <= 0 or target.shape != (6,)
+            or not np.isfinite(target).all() or np.any(target <= 0)):
+        raise ValueError('Invalid fit-only scales')
+    # Strict load catches architecture incompatibility, and never uses last-epoch model.
+    model = PredictionTokenTransformer(depth=4, dropout=.1)
+    model.load_state_dict(state['best_model'], strict=True)
+    return dict(state_dict=state['best_model'], input_scale=scales['input'],
+        target_scale=target.tolist(), selected_epoch=25, config=dict(clock='decision',
+        code_commit=DEC_COMMIT, folds={'fit': {'upper_bar_end_inclusive': '2016-01-01'},
+        'select': {'upper_bar_end_inclusive': '2018-01-01'}})), identity
 
 
 class PriceResidual(nn.Module):
@@ -89,13 +143,31 @@ def load_inputs(args):
     pm = json.loads((args.price_cache/'metrics.json').read_text())
     qm = json.loads((args.qwen_cache/'aggregate.json').read_text())
     cm = json.loads(args.checkpoint_metrics.read_text())
-    if sha(args.checkpoint) != cm['best_checkpoint_sha256']:
-        raise ValueError('Checkpoint bytes changed')
-    state = torch.load(args.checkpoint, map_location='cpu', weights_only=False)
+    dec = getattr(args, 'backbone_clock', 'embargo') == 'decision'
+    if dec:
+        state, dec_identity = load_dec_checkpoint(args)
+        if (pm.get('clock') != 'decision' or pm.get('documents') != 171 or
+                pm.get('cohort_id') != 'FED-PX6TX-ALL-CAL-REL5-DEC-train-v1' or
+                pm.get('input_sha256', {}).get('emb_train') !=
+                '30d50d2b954bcec22ef58324c353c1753a2dadb807cde1c77e0cb6a0981dd00d' or
+                pm.get('input_sha256', {}).get('prices') != dec_identity.get('price_sha256',
+                    json.loads(args.dec_manifest.read_text())['contract']['price_sha256'])):
+            raise ValueError('DEC train cache clock/cohort/source mismatch')
+        if (pm.get('input_sha256', {}).get('train_jsonl') != sha(args.text_dir/'train.jsonl') or
+                qm.get('source_jsonl_sha256') != {'train': sha(args.text_dir/'train.jsonl')} or
+                set(qm.get('splits', {})) != {'train'} or
+                qm.get('input_policy') != 'model-default-v2'):
+            raise ValueError('DEC cache/text identity mismatch')
+    else:
+        if sha(args.checkpoint) != cm['best_checkpoint_sha256']:
+            raise ValueError('Checkpoint bytes changed')
+        state = torch.load(args.checkpoint, map_location='cpu', weights_only=False)
     config = state['config']
     source = 'model/prediction_token_transformer.py'
-    if sha(ROOT/source) != config['source_sha256'][source] or config['clock'] != 'embargo':
+    if not dec and (sha(ROOT/source) != config['source_sha256'][source] or config['clock'] != 'embargo'):
         raise ValueError('Backbone source/clock mismatch')
+    if dec and sha(ROOT/source) != dec_identity['sources'][source]:
+        raise ValueError('DEC model source mismatch')
     if config['folds']['select']['upper_bar_end_inclusive'] != '2018-01-01':
         raise ValueError('The predeclared head chronology requires selection ending2018')
     prices, rows, chunks, pooled, lengths, supports, files = {}, [], [], [], [], {}, {}
@@ -120,7 +192,7 @@ def load_inputs(args):
         rows.extend(by_id[x] for x in ids)
         split_counts[split] = len(ids)
         ti = {x:i for i,x in enumerate(t['event_ids'].astype(str))}
-        if set(ti) != set(ids):
+        if set(ti) != set(ids) or len(t['event_ids']) != len(ids):
             raise ValueError('Embedding document membership mismatch')
         order = [ti[x] for x in ids]
         full = full_embeddings(t)
@@ -153,6 +225,11 @@ def load_inputs(args):
         'scripts/encode_fed_qwen_chunks.py']
     audit = dict(run_id=getattr(args, 'run_id', None) or RUN_ID, code_commit=args.code_commit, cohort_id=pm['cohort_id'],
         input_policy=qm.get('input_policy', 'unrecorded'), selection_only=selection_only,
+        backbone_clock='decision' if dec else 'embargo',
+        backbone_manifest_sha256=DEC_MANIFEST_SHA if dec else None,
+        backbone_weight_key='best_model' if dec else 'state_dict',
+        backbone_native_identity=dec_identity if dec else None,
+        backbone_native_manifest_audit=json.loads(args.dec_manifest.read_text())['audit'] if dec else None,
         settings=SETTINGS, arms=list(ARMS), chronology=chronology,
         split_documents=split_counts, cross_split_shared_bar_endpoints=None if selection_only else 0,
         input_sha256=files, checkpoint_sha256=sha(args.checkpoint),
@@ -228,7 +305,7 @@ def objective(pred, truth, weights):
     return ((pred[:,[3,5]]-truth).abs().mean(1)*weights).sum()/weights.sum()
 
 
-def fit_head(template, name, train, dev, scale, out, updates=None):
+def fit_head(template, name, train, dev, scale, out, updates=None, save_selection=False, dev_ids=None):
     """Full-pass updates; dev only selects duration, never optimizer inputs."""
     model = copy.deepcopy(template)
     opt = torch.optim.AdamW(model.parameters(), lr=SETTINGS['lr'], weight_decay=SETTINGS['weight_decay'])
@@ -236,17 +313,23 @@ def fit_head(template, name, train, dev, scale, out, updates=None):
     start = time.monotonic()
     cap = SETTINGS['max_updates'] if updates is None else updates
     last_grad = None
+    selected_state = selected_predictions = None
+    if save_selection and (dev is None or dev_ids is None or len(dev_ids) != len(dev[0])):
+        raise ValueError('Selected artifact requires matching development IDs')
     for step in range(cap+1):
         if step % SETTINGS['check_every'] == 0 or step == cap:
             model.eval()
             with torch.no_grad():
                 train_mae = float(objective(prediction(model,name,*train[:3],scale),train[3],train[4]))
-                dev_mae = (float(objective(prediction(model,name,*dev[:3],scale),dev[3],dev[4]))
-                           if dev is not None else None)
+                dev_prediction = prediction(model,name,*dev[:3],scale) if dev is not None else None
+                dev_mae = float(objective(dev_prediction,dev[3],dev[4])) if dev is not None else None
             records.append(dict(update=step, train_mae_bp=train_mae, dev_mae_bp=dev_mae,
                 gradient_norm_preclip=last_grad, elapsed_seconds=time.monotonic()-start))
             if dev is not None and dev_mae < best:
                 best, chosen = dev_mae, step
+                if save_selection:
+                    selected_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+                    selected_predictions = dev_prediction[:, [3, 5]].detach().cpu().numpy().copy()
             if (dev is not None and step >= SETTINGS['min_updates']
                     and step-chosen >= SETTINGS['patience_updates']):
                 break
@@ -269,6 +352,12 @@ def fit_head(template, name, train, dev, scale, out, updates=None):
         parameters=sum(p.numel() for p in model.parameters()),
         stop_reason=('development_patience' if step < cap else 'fixed_update_cap'))
     write_json(out,result)
+    if save_selection:
+        torch.save({'state_dict': selected_state, 'selected_updates': chosen},
+                   out.with_name(out.stem + '-private-selected.pt'))
+        np.savez_compressed(out.with_name(out.stem + '-private-dev.npz'),
+            predictions=selected_predictions, truth=dev[3].detach().cpu().numpy(),
+            weights=dev[4].detach().cpu().numpy(), event_ids=np.asarray(dev_ids))
     return model, result
 
 
@@ -309,8 +398,11 @@ def run(args):
         dev_features = design(data,dev,inner_scaler,remove_language=language_removed)
         # Paired heads also receive the same dropout realization sequence.
         torch.manual_seed(100)
+        selection_artifacts = (dict(save_selection=True, dev_ids=[data['rows'][i]['event_id'] for i in dev])
+                               if getattr(args, 'backbone_clock', 'embargo') == 'decision' else {})
         _, trace = fit_head(template,name,(q[fit],base[fit],fit_features,truth[fit],weight(fit)),
-            (q[dev],base[dev],dev_features,truth[dev],weight(dev)),scale,args.out/(name+'-inner.json'))
+            (q[dev],base[dev],dev_features,truth[dev],weight(dev)),scale,args.out/(name+'-inner.json'),
+            **selection_artifacts)
         selected[name], inner[name] = trace['selected_updates'], trace
         print(json.dumps(dict(arm=name,phase='inner_complete',selected_updates=selected[name],
             completed_updates=trace['completed_updates'],last_train_mae_bp=trace['curve'][-1]['train_mae_bp'],
@@ -385,5 +477,7 @@ if __name__ == '__main__':
     parser.add_argument('--audit-only',action='store_true')
     parser.add_argument('--selection-only',action='store_true', help='Select using training data only; skip final refit and validation')
     parser.add_argument('--run-id', help='Identifier recorded in the audit')
+    parser.add_argument('--backbone-clock', choices=('embargo', 'decision'), default='embargo')
+    parser.add_argument('--dec-manifest', type=Path)
     parser.add_argument('--reviewed-audit-sha256')
     run(parser.parse_args())
