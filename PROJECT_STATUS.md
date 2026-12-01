@@ -1,3 +1,18 @@
+# December1: integrated event experiment in execution
+
+The [paired corrected-embedding comparison](results/fed-qwen-development-framing-v1/summary.md)
+completed on149 previously exposed validation documents. Default-framed Delta
+is effectively tied with PriceMetadata; its paired interval crosses zero.
+Encoding correction alone has not established a text-content advantage.
+
+The [distribution-aware event-token experiment](experiments/event-distribution-fusion-v1/README.md)
+now has two completed60-epoch/4260-update dense foundations, with CUDA
+save/reload and input/checkpoint verification. Four matched event adaptations
+are the next stage. This is a declared architecture package; no positive result
+or independent confirmation is claimed. Current33-task acceptance ledger is
+18 DONE/11 PARTIAL/4 unexecuted, as detailed in [the plan](docs/NEXT_PHASE_PLAN.md).
+The older dated entries below are historical.
+
 # November30 fixed price comparison completed
 
 The [seven-recipe comparison](results/calendar-optimization-colab-v1/summary.md) completed and was recovered from private W&B. The select-chosen MAE recipe scored10.433961bp on exposed development, versus10.439788 for TrainMedian; the small0.0558% difference does not establish useful predictive gain. Training curves and checkpoints are retained. B04 is complete within scope; B05/B06 remain partial for outlier/convergence questions. Current ledger14 DONE/15 PARTIAL/4 unexecuted. Corrected text encoding and independent confirmation remain pending.

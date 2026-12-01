@@ -255,3 +255,23 @@ event-trained references, not replacements for dense Transformer pretraining.
 language channels. `[language=removed]` and `[language=past-same-kind]` denote
 inference interventions on the same fitted text head. See the
 [frozen pilot protocol](FED_JOINT_READER_PILOT.md).
+
+## Distribution-aware event-token experiment
+
+`event-distribution-fusion-v1` retains the dense
+`SPX-PX6-CAL-GRID5-DEC-v1` and event `FED-PX6TX-ALL-CAL-REL5-DEC-train-v1`
+cohorts. The latter retains the171 original-training documents with35 bars
+through the decision anchor and six future targets, aligned to the pinned
+corrected Qwen cache. Its price foundation ID is
+`none+DistributionTransformer128x4~none~OrderedQuantiles`;
+`[aux=joint]` and `[aux=detached]` specify whether outer-quantile loss gradients
+enter the price representation. Both variants train the same width head.
+
+The event architecture ID is
+`Qwen3-Embedding-0.6B(frozen)+DistributionTransformer128x4(frozen)~EventTokenTail2~BoundedResidualQuantiles`.
+It preserves the full immutable price foundation and adapts a copy of its last
+two blocks with dense replay. `[text=semantic-zero]` denotes the separately
+trained Metadata arm: all semantic channels are zero while token slots,
+masking, ages, order, availability and event metadata match the Text arm.
+This is a matched architecture control, not an event-free price baseline.
+See the [frozen experiment design](../experiments/event-distribution-fusion-v1/README.md).
