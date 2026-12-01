@@ -1,3 +1,22 @@
+## December1 text and content controls — completed development comparisons
+
+The [literal-paragraph reader](results/fed-paragraph-reader-train-v1/summary.md)
+completed its matched MLP/attention comparison with selected DEC price features
+on114 fit/56 inner-development events; both text heads and both metadata
+partners select zero. The [170-document paragraph Ridge comparison](results/fed-qwen-paragraph-comparison-v1/summary.md)
+tests a paragraph-pooled 2048-token prefix but not the old single-pass First2048
+on that same cohort. D02 remains partial pending the latter comparison.
+
+The [full-refit content controls](results/event-distribution-full-content-controls-v1/summary.md)
+evaluate real versus zero semantic inputs on149 exposed development documents
+and past-only matched reassignment on142; neither gain is resolved. The
+[no-price text-plus-metadata reference](results/fed-text-only-corrected-ridge-v1/summary.md)
+scores18.9739bp versus18.3138bp for metadata alone on the same reused149-event
+period. Those results are bounded development evidence, not independent
+confirmation or evidence that all text is uninformative. The separate three-arm
+[paragraph event-token experiment](experiments/event-distribution-paragraph-train-v1/README.md)
+is planned; no training results are available.
+
 ## December1 frozen event-tail control — completed internal comparison
 
 The [same-architecture frozen-tail control](results/event-distribution-frozen-tail-v1/summary.md)

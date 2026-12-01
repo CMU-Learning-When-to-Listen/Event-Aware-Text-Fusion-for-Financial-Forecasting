@@ -3,11 +3,11 @@
   "kind": "Experiment",
   "title": "Matched stored-paragraph coverage comparison",
   "owner": "Nicole",
-  "status": "planned",
+  "status": "completed",
   "question": "Does encoding complete recovered builder paragraphs preserve more useful training-period information than the matched paragraph-prefix budget or old continuous chunks?",
   "configuration": "Pinned model-default Qwen snapshot;170 original-training documents with5359 losslessly recovered builder paragraphs, one unknown PDF-line fallback excluded before encoding; FullParagraph/ParagraphPrefix2048, then fixed original three purged chronological folds with matched PriceMetadata/FullToken references.",
-  "finding": "Source-aware paragraph spans pass source hashes and character-exact reconstruction. Four meaningful CPU checks passed; no new encoding or market fit is yet complete.",
-  "limitations": "Builder-normalized boundaries and stored model text are not a certificate of original PDF layout, complete appendices or historical availability. Separate paragraph tokenization changes boundary token IDs; training-fold selection remains exposed development. No149-event or test outcomes authorized.",
+  "finding": "The pinned encoder completed170 training documents and5359 full builder-paragraph chunks plus61 partial prefix chunks, with exact source reconstruction and independently checked unit vectors/pooling. The linked fixed170-document/128-OOF downstream comparison found no text advantage over PriceMetadata.",
+  "limitations": "One unknown-boundary PDF-line document was excluded before encoding. Builder paragraphs do not certify original PDF layout, complete appendices or release-time bytes. Downstream alpha selection and evaluation reuse the same training-era folds; no149-event/test outcomes were used.",
   "related": [
     "fed-text-corpus-scope-v1",
     "fed-qwen-truncation-train-v1"
@@ -24,8 +24,19 @@
     {
       "label": "Paragraph recovery proof",
       "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-source-paragraph-probe-v1/summary.md"
+    },
+    {
+      "label": "Encoding provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/encoding-provenance.json"
+    },
+    {
+      "label": "Matched downstream result",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/summary.md"
     }
   ],
-  "figure": null,
-  "updated_at": "2026-12-01T21:04:13.080887+00:00"
+  "figure": {
+    "alt": "Completed matched paragraph and continuous-representation comparison on original-training folds.",
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-paragraph-comparison-v1/figure.png"
+  },
+  "updated_at": "2026-12-01T21:42:35.364425+00:00"
 }

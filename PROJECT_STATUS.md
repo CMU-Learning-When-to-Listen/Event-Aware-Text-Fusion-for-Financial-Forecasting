@@ -1,3 +1,15 @@
+# December1: paragraph and content diagnostics completed; joint training prepared
+
+The [literal paragraph readers](results/fed-paragraph-reader-train-v1/summary.md)
+and [full-refit content interventions](results/event-distribution-full-content-controls-v1/summary.md)
+completed bounded negative comparisons. Corrected no-price Text+Metadata also
+trails Metadata on reused development. E01 and E04 are done within their stated
+scope; current acceptance is22 DONE/8 PARTIAL/3 unexecuted, not scientific success.
+D02 still requires the old single-pass First2048 representation on the same170
+paragraph cohort. The next [three-arm paragraph event experiment](experiments/event-distribution-paragraph-train-v1/README.md)
+is source-reviewed and CPU-checked, with a fixed synthetic learnability gate
+before real-data H200 training. No result for this planned batch exists yet.
+
 # December1: full-price-period refit completed
 
 The [same-architecture frozen-tail control](results/event-distribution-frozen-tail-v1/summary.md) completed with no resolved difference on the reused57-document selection set; E03 is done within its bounded acceptance.
@@ -14,7 +26,7 @@ repeated-development results are not independent confirmation.
 The [stored text corpus audit](results/fed-text-corpus-scope-v1/summary.md)
 checks all320 stored documents and their existing evidence, but historical
 source bytes and actual availability remain uncertified. D01 remains PARTIAL;
-the current ledger is20 DONE/10 PARTIAL/3 unexecuted. All16 current W&B runs and36
+the earlier ledger was20 DONE/10 PARTIAL/3 unexecuted. All16 current W&B runs and36
 artifact entries are [cloud-verified](docs/updates/2026-12-01-event-wandb-cloud-verification.md),
 including1,176 history rows. The241,320-byte essential Drive backup excludes raw
 data, weights, caches and duplicate document exports; metadata readback passed.

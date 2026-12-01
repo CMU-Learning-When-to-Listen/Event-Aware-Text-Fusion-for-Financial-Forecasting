@@ -7,7 +7,7 @@
   "question": "Does adapting the copied price tail explain the fitting or inner-development behavior, compared with the same event-token architecture whose copied tail is frozen?",
   "configuration": "Same joint foundation and114/57 training chronology; Metadata/Text frozen-copy-tail arms completed200 passes/800 updates with56851 new trainable parameters, matched to original adapted-tail counterparts.",
   "finding": "No resolved frozen-tail advantage on the same57 inner-development documents: frozen Metadata/Text MAE13.657/13.779bp versus adapted13.619/13.621bp. All four paired5/10-date intervals cross zero.",
-  "limitations": "The same57 repeatedly exposed documents select checkpoints and report the comparison; selected durations differ. No independent inference, fixed-duration causal effect or evidence of absent text information. New tracking logs are offline pending the next cloud batch.",
+  "limitations": "The same57 repeatedly exposed documents select checkpoints and report the comparison; selected durations differ. No independent inference, fixed-duration causal effect or evidence of absent text information. New tracking logs are offline pending the next cloud batch. W&B source/cloud history values and all artifact bytes plus original-run associations were independently verified; the cloud run-state API returns HTTP500, so finished state remains unverified.",
   "related": [
     "event-distribution-fusion-v1",
     "event-distribution-full-refit-v1"
