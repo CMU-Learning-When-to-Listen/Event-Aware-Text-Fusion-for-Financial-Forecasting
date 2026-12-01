@@ -49,3 +49,21 @@ Scripts: `build_camef_daily_vol_targets.py`, `pack_camef_summaries.py`, `embed_c
   summaries are LLM-generated, not the original releases, and their wording may carry later knowledge; events carry
   only a date, so the target cannot start at the release; one `HAR` form; one price series (SP500).
 - This does not show that text cannot help; it shows no gain under these settings on this larger set.
+
+## Addendum: signed returns (same cohort, same protocol)
+
+Targets: close-to-close return (bp) of the next session (`zret_next`) or of the event date's own session (`zret_same`,
+event dates that are sessions), each divided by the HAR volatility forecast so heavy-tailed days do not dominate.
+`base` = event-type dummies + the same price-context terms. Validation, gain = squared-error reduction over `base`.
+
+| target | base val MSE | base direction accuracy | features | gain | 10-date interval | direction accuracy | shuffled-text gain (mean, 5-95%) |
+|---|---:|---:|---|---:|---|---:|---|
+| next session | 2.461 | 0.559 | RoBERTa-large | +0.0093 | [-0.0488, +0.0651] | 0.544 | -0.0677 [-0.1192, -0.0280] |
+| next session | | | Qwen2.5-7B | -0.0340 | [-0.0986, +0.0253] | 0.554 | -0.0716 [-0.1589, -0.0242] |
+| same session | 2.218 | 0.564 | RoBERTa-large | -0.0013 | [-0.0095, +0.0071] | 0.532 | -0.0010 [-0.0035, +0.0022] |
+| same session | | | Qwen2.5-7B | +0.0088 | [-0.0009, +0.0179] | 0.569 | -0.0018 [-0.0074, +0.0055] |
+
+No text feature set beats `base` with an interval above zero. Direction accuracy of `base` (about 0.56) mostly reflects
+the upward drift of the series; text-based accuracy is 0.53-0.57, i.e. not distinguishable from it. The residual reader
+was not run on signed returns. Same limits as above (frozen embeddings and a linear readout, first 800 words,
+LLM-written summaries, date-only events).

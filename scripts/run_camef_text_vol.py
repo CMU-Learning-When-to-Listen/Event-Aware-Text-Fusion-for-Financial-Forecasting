@@ -74,11 +74,12 @@ def main():
     parser.add_argument("--embeddings", required=True)
     parser.add_argument("--out-dir", required=True)
     parser.add_argument("--shuffles", type=int, default=100)
-    parser.add_argument("--target", choices=("next", "same"), default="next",
+    parser.add_argument("--target", choices=("next", "same", "zret_next", "zret_same"), default="next",
                         help="next: next-session surprise; same: surprise of the event date's own session (event dates that are sessions)")
     args = parser.parse_args()
     t = pd.read_csv(args.targets)
-    cols = ("surprise", ["d1", "w5", "m22"]) if args.target == "next" else ("surprise0", ["c1", "c5", "c22"])
+    cols = {"next": ("surprise", ["d1", "w5", "m22"]), "same": ("surprise0", ["c1", "c5", "c22"]),
+            "zret_next": ("zret_next", ["d1", "w5", "m22"]), "zret_same": ("zret_same", ["c1", "c5", "c22"])}[args.target]
     keep = t[cols[0]].notna().to_numpy()
     z = np.load(args.embeddings)
     order = pd.Series(np.arange(len(z["event_id"])), index=z["event_id"].astype(str))
@@ -122,6 +123,7 @@ def main():
     mean_tr = np.average(y[tr], weights=w[tr])
     ref_mse = np.average((y[va] - mean_tr) ** 2, weights=w[va])
     results["base"] = {"mse": float(np.average(err_base, weights=w[va])), "r2_vs_train_mean": float(1 - np.average(err_base, weights=w[va]) / ref_mse), "alpha": alpha_base}
+    print(f"base direction accuracy {float(np.average(np.sign(pred_base) == np.sign(y[va]), weights=w[va])):.3f}")
     print(f"train {len(tr)}  val {len(va)}  val dates {len(np.unique(dates[va]))}   base val MSE {results['base']['mse']:.4f}  R2 vs train mean {results['base']['r2_vs_train_mean']:+.3f}", flush=True)
     for name in ("surface", "roberta", "qwen"):
         dsg = design_for(name)
@@ -132,7 +134,8 @@ def main():
         err = (y[va] - pred) ** 2
         gain = err_base - err
         ci = block_ci(gain, dates[va], w[va])
-        row = {"k": k, "alpha": alpha, "mse": float(np.average(err, weights=w[va])), "gain_vs_base": float(np.average(gain, weights=w[va])), "interval_10d": ci}
+        acc = float(np.average(np.sign(pred) == np.sign(y[va]), weights=w[va]))
+        row = {"direction_accuracy": acc, "k": k, "alpha": alpha, "mse": float(np.average(err, weights=w[va])), "gain_vs_base": float(np.average(gain, weights=w[va])), "interval_10d": ci}
         if name in emb:
             rng = np.random.default_rng(1)
             gains = []
@@ -148,7 +151,7 @@ def main():
             row["shuffled_train_gain_p05_p95"] = [float(np.percentile(gains, 5)), float(np.percentile(gains, 95))]
         results[name] = row
         extra = f"  shuffled mean {row['shuffled_train_gain_mean']:+.4f} 5-95% {np.round(row['shuffled_train_gain_p05_p95'], 4)}" if "shuffled_train_gain_mean" in row else ""
-        print(f"  {name:8s} k={k:<4} alpha={alpha:<8g} gain vs base {row['gain_vs_base']:+.4f}  10d {np.round(ci, 4)}{extra}", flush=True)
+        print(f"  {name:8s} k={k:<4} alpha={alpha:<8g} gain vs base {row['gain_vs_base']:+.4f}  dir-acc {row['direction_accuracy']:.3f}  10d {np.round(ci, 4)}{extra}", flush=True)
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     (out / f"metrics_{args.target}.json").write_text(json.dumps({"rows": {"train": len(tr), "val": len(va)}, "results": results, "test_rows_read": 0}, indent=2) + "\n")
