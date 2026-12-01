@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
   "overview": "原定60轮价格训练、匹配的新文本读头及直接政策数值对照均已完成。追加训练改善拟合，文本及明确政策字段均未建立后期预测增益。当前优先补齐损失影响、信息来源与独立确认数据，主假设仍未证实。",
-  "updated_at": "2026-12-01T18:23:39+00:00",
+  "updated_at": "2026-12-01T18:39:14+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -46,10 +46,10 @@
       "title": "Matched Qwen framing follow-through on reused development",
       "owner": "Nicole",
       "kind": "Experiment",
-      "status": "planned",
+      "status": "queued",
       "question": "Does the corrected model-default input framing improve fixed downstream price/text references when content, hardware and metadata are held fixed?",
       "configuration": "Paired raw/default Qwen3-Embedding-0.6B text-only encoding of149 reused-development documents; same pinned model/H200/BF16/batch8/1024 content-token chunks.171-document training caches retained; fixed train-only Ridge comparison follows a separately reviewed freeze.",
-      "finding": "Encoding protocol and bounded wrapper prepared and reviewed; no new forecast result.",
+      "finding": "The one-H200 paired text encoding is submitted and waiting for scheduler capacity. The reviewed staged Ridge adapter and synthetic ordering/parity tests are complete; actual downstream fitting and scoring have not run.",
       "limitations": "Reused development is not independent confirmation. Source timing, encoder vintage and content scope remain unresolved. Encoding and downstream selection/evaluation are distinct stages.",
       "figure": null,
       "evidence": [
@@ -62,7 +62,7 @@
         "fed-qwen-framing-train-h200-v2",
         "fed-price-text-references-v1"
       ],
-      "updated_at": "2026-12-01T18:23:39.245193+00:00"
+      "updated_at": "2026-12-01T18:39:14.801668+00:00"
     },
     {
       "id": "price-loss-influence-v1",
@@ -90,13 +90,17 @@
         {
           "label": "Provenance",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/price-loss-influence-v1/provenance.json"
+        },
+        {
+          "label": "Verified W&B run",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/price-loss-influence-v1"
         }
       ],
       "related": [
         "calendar-full-schedule-v1",
         "calendar-optimization-colab-v1"
       ],
-      "updated_at": "2026-12-01T07:55:45+00:00"
+      "updated_at": "2026-12-01T18:34:16.434073+00:00"
     },
     {
       "id": "fed-parsed-policy-return-v1",
@@ -124,13 +128,17 @@
         {
           "label": "Frozen selection and certificates",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-parsed-policy-return-v1/selection.json"
+        },
+        {
+          "label": "Verified W&B run",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/fed-parsed-policy-return-v1"
         }
       ],
       "related": [
         "fed-numeric-content-probe-v1",
         "fed-dec-reader-train-v1"
       ],
-      "updated_at": "2026-12-01T07:47:42+00:00"
+      "updated_at": "2026-12-01T18:34:16.369634+00:00"
     },
     {
       "id": "fed-numeric-content-probe-v1",
@@ -158,13 +166,17 @@
         {
           "label": "Provenance",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-numeric-content-probe-v1/provenance.json"
+        },
+        {
+          "label": "Verified W&B run",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/fed-numeric-content-probe-v1"
         }
       ],
       "related": [
         "fed-qwen-framing-train-h200-v2",
         "fed-dec-reader-train-v1"
       ],
-      "updated_at": "2026-12-01T07:37:02+00:00"
+      "updated_at": "2026-12-01T18:34:16.304372+00:00"
     },
     {
       "id": "fed-dec-reader-train-v1",
@@ -192,6 +204,14 @@
         {
           "label": "Provenance",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-dec-reader-train-v1/provenance.json"
+        },
+        {
+          "label": "Verified W&B run",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/fed-dec-reader-train-v1"
+        },
+        {
+          "label": "Matched calendar and residual audit",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-dec-calendar-diagnostic-v1/summary.md"
         }
       ],
       "related": [
@@ -199,7 +219,7 @@
         "fed-qwen-framing-train-h200-v2",
         "fed-qwen-reader-train-v2"
       ],
-      "updated_at": "2026-12-01T07:28:27+00:00"
+      "updated_at": "2026-12-01T18:39:14.682314+00:00"
     },
     {
       "id": "calendar-full-schedule-v1",
@@ -227,12 +247,16 @@
         {
           "label": "Provenance",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-full-schedule-v1/provenance.json"
+        },
+        {
+          "label": "Verified W&B run",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/calendar-full-schedule-v1"
         }
       ],
       "related": [
         "calendar-lr-continuation-v1"
       ],
-      "updated_at": "2026-12-01T07:09:51+00:00"
+      "updated_at": "2026-12-01T18:34:15.972510+00:00"
     },
     {
       "id": "calendar-lr-continuation-v1",
@@ -260,12 +284,24 @@
         {
           "label": "Provenance",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-lr-continuation-v1/provenance.json"
+        },
+        {
+          "label": "W&B prefix",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/calendar-lr-prefix-v1"
+        },
+        {
+          "label": "W&B cosine",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/calendar-lr-cosine-v1"
+        },
+        {
+          "label": "W&B reduced",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/calendar-lr-reduced-v1"
         }
       ],
       "related": [
         "calendar-optimization-colab-v1"
       ],
-      "updated_at": "2026-12-01T07:01:49.554398+00:00"
+      "updated_at": "2026-12-01T18:39:14.607409+00:00"
     },
     {
       "id": "fed-qwen-reader-train-v2",
@@ -293,13 +329,17 @@
         {
           "label": "Provenance",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-reader-train-v2/provenance.json"
+        },
+        {
+          "label": "Verified W&B run",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/fed-qwen-reader-train-v2"
         }
       ],
       "related": [
         "fed-qwen-framing-train-h200-v2",
         "fed-joint-reader-pilot-v1"
       ],
-      "updated_at": "2026-12-01T06:49:55.918447+00:00"
+      "updated_at": "2026-12-01T18:34:16.239427+00:00"
     },
     {
       "id": "fed-qwen-framing-train-h200-v2",
@@ -310,7 +350,7 @@
       "question": "How does model-default framing change representations of the same 171 training documents on one hardware/software stack?",
       "configuration": "Two sequential frozen Qwen3-Embedding-0.6B encodings; H200, BF16, batch8, 1024 content-token chunks; train only; existing ten-file pinned model snapshot; 3000-second process budget.",
       "finding": "Both train-only encodings and category probes completed. Framing substantially changes vectors; prefix accuracy rose from77.6% to81.6%, while full-content macro F1 fell from62.99% to59.95%. No market outcomes were evaluated.",
-      "limitations": "Mixed category results do not establish uniformly better semantics or forecasting. 171 original-training texts; fixed historical chronology; source timing/completeness and encoder vintage remain limits. W&B records are offline pending authenticated synchronization.",
+      "limitations": "Mixed category results do not establish uniformly better semantics or forecasting. 171 original-training texts; fixed historical chronology; source timing/completeness and encoder vintage remain limits.",
       "figure": {
         "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-framing-train-h200-v2/figure.png",
         "alt": "Matched vector similarity and category accuracy/macro F1 for raw and default Qwen framing; no market returns evaluated."
@@ -327,13 +367,17 @@
         {
           "label": "Provenance",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-framing-train-h200-v2/provenance.json"
+        },
+        {
+          "label": "Verified W&B run",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/fed-qwen-framing-train-h200-v2"
         }
       ],
       "related": [
         "fed-qwen-coverage-v1",
         "qwen-input-policy-probe-v1"
       ],
-      "updated_at": "2026-12-01T06:43:31.265936+00:00"
+      "updated_at": "2026-12-01T18:34:16.172449+00:00"
     },
     {
       "id": "calendar-optimization-colab-v1",
@@ -478,12 +522,16 @@
         {
           "label": "Archive comparison",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-version-information-v1/archive-capture-comparison.json"
+        },
+        {
+          "label": "Recent official record comparison",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-recent-statement-record-probe-v1/summary.md"
         }
       ],
       "related": [
         "fed-recent-source-audit-v1"
       ],
-      "updated_at": "2026-11-30T02:44:12+00:00"
+      "updated_at": "2026-12-01T18:39:14.744524+00:00"
     },
     {
       "id": "fed-recent-source-audit-v1",

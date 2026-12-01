@@ -1,0 +1,112 @@
+[
+  {
+    "date": "2026-04-29",
+    "statement_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm",
+    "minutes_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260429.htm",
+    "statement_sha256": "909d2d669ba5cb28044cfc0e419eb1ac5b3bdd4995be046ffc8ad9035018a6f5",
+    "minutes_sha256": "ac11f60688fc8913b56da2dabaef557dc89b7ea00cbf047484e5c4d0545b00a0",
+    "statement_body_sha256": "ecef77f1c52949b343923780b072c1db09b174a39bfe803785ef6f50f86a4ad9",
+    "minutes_body_sha256": "ecef77f1c52949b343923780b072c1db09b174a39bfe803785ef6f50f86a4ad9",
+    "clock": "2:00 p.m.",
+    "layout": "blockquote",
+    "current_paragraphs": 4,
+    "recorded_paragraphs": 4,
+    "paragraph_equal": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "exact_normalized_body": true,
+    "whole_page_matches_prior_statement_sha256": false,
+    "whole_page_matches_prior_minutes_sha256": false
+  },
+  {
+    "date": "2026-06-17",
+    "statement_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+    "minutes_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260617.htm",
+    "statement_sha256": "791bca1090c1c91de10a4317e3b94b5f1d80f3180205402b09a2780f33c734c0",
+    "minutes_sha256": "a3244f79a1e2dae0d7379b70602d46aca5dc6a1d7b445d50baecbd0b501070ca",
+    "statement_body_sha256": "95e2d61080545e3f940066c71af94b0c1047e9b2d1fb4253b76e220e739f9a0c",
+    "minutes_body_sha256": "95e2d61080545e3f940066c71af94b0c1047e9b2d1fb4253b76e220e739f9a0c",
+    "clock": "2:00 p.m.",
+    "layout": "blockquote",
+    "current_paragraphs": 4,
+    "recorded_paragraphs": 4,
+    "paragraph_equal": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "exact_normalized_body": true,
+    "whole_page_matches_prior_statement_sha256": false,
+    "whole_page_matches_prior_minutes_sha256": false
+  },
+  {
+    "date": "2026-07-29",
+    "statement_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+    "minutes_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260729.htm",
+    "statement_sha256": "8fa7ab7c90c4d504b50021b8f3a0fe4ab1d92fb5304557e51e5b1441f7507aa6",
+    "minutes_sha256": "2fa9b93606f6d353669a7ce7c5f9c0c67a1f0c12e0a120754d79868d96102309",
+    "statement_body_sha256": "fe2f2fbc08a2aaac3763e2ef90520fd796eb78102b40b8382ad20c3febd7d8a5",
+    "minutes_body_sha256": "fe2f2fbc08a2aaac3763e2ef90520fd796eb78102b40b8382ad20c3febd7d8a5",
+    "clock": "2:00 p.m.",
+    "layout": "blockquote",
+    "current_paragraphs": 4,
+    "recorded_paragraphs": 4,
+    "paragraph_equal": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "exact_normalized_body": true,
+    "whole_page_matches_prior_statement_sha256": false,
+    "whole_page_matches_prior_minutes_sha256": false
+  },
+  {
+    "date": "2026-09-16",
+    "statement_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+    "minutes_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260916.htm",
+    "statement_sha256": "c66b74fd78b7d43915dd005253e042ba8cd9f3894f6404b975c198cc05dc591e",
+    "minutes_sha256": "ad35f927febd779ac51b7a8705f008759284dc6053e4c4e8a9a3e2df86e456cc",
+    "statement_body_sha256": "e54dfbf21c61a96022a65d45ef326a1bd14562e10a10f08d2f04f5af78962d7e",
+    "minutes_body_sha256": "c9dcc106cd6664fe7ea8f2426c94d0a6fc2dc4788be9bd8250de095a02d33b25",
+    "clock": "2:00 p.m.",
+    "layout": "blockquote",
+    "current_paragraphs": 4,
+    "recorded_paragraphs": 4,
+    "paragraph_equal": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "exact_normalized_body": false,
+    "whole_page_matches_prior_statement_sha256": false,
+    "whole_page_matches_prior_minutes_sha256": false
+  },
+  {
+    "date": "2026-10-28",
+    "statement_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+    "minutes_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm",
+    "statement_sha256": "4143df2e991d0e675c2e75daf736589f29ca5383a1c928a3703c55a58a5165fc",
+    "minutes_sha256": "446683d526715b37220232a65901a9a737b0aeba1a12ac3d7fa3569821ae6308",
+    "statement_body_sha256": "a1d16d59ea227b208188a22cb8e346c0a876963f5e2306dd969b8ea50de0ba2a",
+    "minutes_body_sha256": "148d8c765c384fc745474a7aae607504c280026feec18fe27ef49e165c699afd",
+    "clock": "2:00 p.m.",
+    "layout": "blockquote",
+    "current_paragraphs": 4,
+    "recorded_paragraphs": 4,
+    "paragraph_equal": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "exact_normalized_body": false,
+    "whole_page_matches_prior_statement_sha256": false,
+    "whole_page_matches_prior_minutes_sha256": false
+  }
+]
