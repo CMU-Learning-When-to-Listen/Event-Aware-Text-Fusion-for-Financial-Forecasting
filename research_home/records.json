@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
   "stage": "真实段落对照已完成；继续联合训练，文本收益尚未证实",
-  "overview": "完整价格重训、段落读取器与文本内容干预均已核验，目前仍未建立可靠文本预测优势。真实段落联合模型的三个固定对照已准备，先验收人工信号的可学习性，再使用两张GPU训练。33项清单为22项限定验收完成、8项部分完成、3项条件未满足；独立确认仍有前置缺口。",
-  "updated_at": "2026-12-01T22:20:58+00:00",
+  "overview": "完整价格重训、段落读取器与文本内容干预均已核验，目前仍未建立可靠文本预测优势。真实段落联合模型的三个固定对照已准备，先验收人工信号的可学习性，再使用两张GPU训练。33项清单为23项限定验收完成、7项部分完成、3项条件未满足；独立确认仍有前置缺口。",
+  "updated_at": "2026-12-01T22:26:53+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -50,11 +50,11 @@
       "kind": "Experiment",
       "title": "Same-cohort single-pass First2048 supplement",
       "owner": "Nicole",
-      "status": "planned",
+      "status": "completed",
       "question": "How does the existing single-pass First2048 reference compare with full-paragraph encoding on the same 170 original-training documents?",
-      "configuration": "One additional fixed Ridge arm on the original three support-purged training folds intersected with 170 documents; nine fits using alpha 1/100/10000, original price/metadata/availability and weighted scaling. Original four-arm outputs remain unchanged.",
-      "finding": "Source review and three synthetic checks completed; no actual supplement fit or forecasting result yet.",
-      "limitations": "Specified after the original four-arm outcomes were observed; the same exposed folds select and report alpha. Full paragraphs and the single-pass prefix differ in coverage and tokenization, so the comparison is a representation package, not independent confirmation or an isolated causal estimate.",
+      "configuration": "One post-result fixed Ridge arm on 170 training documents, three support-purged folds and 128 out-of-fold events; nine fits using alpha 1/100/10000 with original price/metadata/availability and weighted scaling. Original four-arm outputs unchanged.",
+      "finding": "Single-pass First2048 selected alpha 10000 and scored 17.3127 bp versus full paragraph 16.8767 and PriceMetadata 15.5021 bp on the same OOF events. Nine certificates and independent saved-prediction aggregation passed.",
+      "limitations": "Specified after the original four-arm outcomes; the same exposed folds select and report alpha. Full paragraphs and single-pass prefix differ in coverage, segmentation and pooling; this is not independent confirmation or an isolated causal estimate.",
       "related": [
         "fed-qwen-paragraph-comparison-v1",
         "fed-qwen-paragraph-train-v1",
@@ -62,19 +62,34 @@
       ],
       "evidence": [
         {
-          "label": "Post-result supplement protocol",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-qwen-paragraph-prefix-supplement-v1/README.md"
+          "label": "Post-result supplement and limits",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/metrics.json"
+        },
+        {
+          "label": "Independent verification",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/verification.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/provenance.json"
         }
       ],
-      "figure": null,
-      "updated_at": "2026-12-01T22:20:44.319496+00:00"
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-paragraph-prefix-supplement-v1/figure.png",
+        "alt": "Five matched selected-alpha training-fold forecasts, including the post-result single-pass prefix supplement."
+      },
+      "updated_at": "2026-12-01T22:23:00.659594+00:00"
     },
     {
       "id": "event-distribution-paragraph-train-v1",
       "kind": "Experiment",
       "title": "Event-token training with normalized paragraphs",
       "owner": "Nicole",
-      "status": "planned",
+      "status": "running",
       "question": "Does the fixed paragraph-token event model use corrected text content relative to its matched metadata control on the same training-era chronology?",
       "configuration": "Three matched arms: Metadata scale 1, TextNative scale 1 and TextStd32 scale 32; primary TextStd32 versus Metadata. Reuse the early joint foundation and 144244-window dense replay; 114 fit / 56 inner development, 200 passes / 800 updates each, selection includes zero.",
       "limitations": "Repeated training-era development, no independent confirmation. Scale 32 is fixed from unlabeled input geometry and prior pilot, not performance-tuned. Builder-normalized paragraph boundaries and historical availability are not source-certified; model_text may omit appendices. The earlier 171-document experiment changes both membership and segmentation.",
@@ -87,11 +102,15 @@
         {
           "label": "Fixed three-arm protocol",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-paragraph-train-v1/README.md"
+        },
+        {
+          "label": "Fixed synthetic functionality result",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-semantic-trainability-v1/summary.md"
         }
       ],
       "figure": null,
-      "updated_at": "2026-12-01T22:03:21.078679+00:00",
-      "finding": "Source and10 non-GPU tests reviewed; actual H200 runtime, padding memory and predictive results are pending. A synthetic semantic learnability check must pass before the three market-data fits."
+      "updated_at": "2026-12-01T22:26:53.710218+00:00",
+      "finding": "The fixed three-arm synthetic gate passed: Metadata normalized MAE floor1.0, native text best0.064395 and scaled text best0.043230. The actual paragraph cohort has entered H200 training with finite recorded objectives/gradients; final predictive results and replay are pending."
     },
     {
       "configuration": "Frozen selected DEC epoch25 price states; 170 builder-paragraph documents, 114 fit / 56 development; five fixed CPU FP32 readers, zero-correction candidate and original pilot optimizer/stopping rules.",

@@ -1,6 +1,8 @@
 # Event-token training with normalized paragraphs
 
-Status: runnable source and CPU preflight for review; no GPU training yet. This
+Status: reviewed source988d87f09f289dfb6959afa3c71aec433971691c; the
+[fixed synthetic functional gate passed](../../results/event-semantic-trainability-v1/summary.md),
+and real-data H200 training has started. No predictive result is accepted yet. This
 finite E02 experiment compares three arms on the same
 `FED-PX6TX-ALL-CAL-REL5-DEC-train-PARA170-v1` original-training cohort. All
 use the existing `Qwen3-Embedding-0.6B(frozen)+DistributionTransformer128x4(frozen)~EventTokenTail2~BoundedResidualQuantiles`

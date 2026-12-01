@@ -4,9 +4,9 @@ The [literal paragraph readers](results/fed-paragraph-reader-train-v1/summary.md
 and [full-refit content interventions](results/event-distribution-full-content-controls-v1/summary.md)
 completed bounded negative comparisons. Corrected no-price Text+Metadata also
 trails Metadata on reused development. E01 and E04 are done within their stated
-scope; current acceptance is22 DONE/8 PARTIAL/3 unexecuted, not scientific success.
-D02 still requires the old single-pass First2048 representation on the same170
-paragraph cohort. The next [three-arm paragraph event experiment](experiments/event-distribution-paragraph-train-v1/README.md)
+scope; current acceptance is23 DONE/7 PARTIAL/3 unexecuted, not scientific success.
+D02 now includes a completed post-result single-pass First2048 comparison on
+the same170-document paragraph cohort; all text representations trail PriceMetadata. The next [three-arm paragraph event experiment](experiments/event-distribution-paragraph-train-v1/README.md)
 is source-reviewed and CPU-checked, with a fixed synthetic learnability gate
 before real-data H200 training. No result for this planned batch exists yet.
 
