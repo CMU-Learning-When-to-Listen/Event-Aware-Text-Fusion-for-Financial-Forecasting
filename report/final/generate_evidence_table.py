@@ -27,6 +27,7 @@ no_price = read('fed-text-only-corrected-ridge-v1')
 paragraph_event = read('event-distribution-paragraph-train-v1')
 scale_probe = json.loads((ROOT / 'results/event-semantic-scale-preflight-v1/aggregate.json').read_text())
 synthetic = json.loads((ROOT / 'results/event-semantic-trainability-v1/provenance.json').read_text())
+policy_sensitivity = read('fed-text-semantic-counterfactual-v1')
 def selected(name):
     alpha = lex['selected_alpha'][name]
     return next(x['pooled_mae_bp'] for x in lex['selection'][name] if x['alpha'] == alpha)
@@ -132,8 +133,15 @@ lines += ['', f"Primary joint Text versus Metadata gain: {full_primary['5']['gai
 for label,key in [('Real versus semantic zero','semantic-zero'),('Real versus earlier donor','past-only-donor')]:
     entry=content_controls['contrasts'][key];interval=entry['date_block_10']
     lines.append(f"| {label} | {entry['documents']} | {interval['gain_bp']:+.6f} | [{interval['ci95_bp'][0]:.6f}, {interval['ci95_bp'][1]:.6f}] |")
+lines += ['', 'These 149 outcomes were repeatedly exposed; the donor contrast uses only its 142 matched rows. Intervals are exploratory and unadjusted. Source: [intervention metrics](../../results/event-distribution-full-content-controls-v1/metrics.json).']
+ps=policy_sensitivity['conditions']['text-native']
+lines += ['', '## Policy-paragraph interventions — original-fit outputs only', '',
+          '| Fixed TextNative intervention | Fit documents | Mean absolute 20/30 prediction change (bp) |', '|---|---:|---:|']
+for label,key in [('Policy paragraph zero','policy_zero60'),('Policy zero, matched subset','policy_zero13'),('Matched paragraph zero','control_zero13'),('Swap policy and matched paragraph','swap13')]:
+    entry=ps[key];lines.append(f"| {label} | {entry['count']} | {entry['mean_absolute_median_delta_bp']:.6f} |")
+lines += ['', 'The 13 control paragraphs have cached original content-token counts within 10% of their corresponding policy paragraphs; they are not exact token-count matches. Zeroing and swapping are artificial slot interventions. Metadata and zero-head TextStd32 median and quantile outputs remain exactly invariant. This fit-only fixed-checkpoint sensitivity has no market-outcome scoring and is not accuracy, semantic correctness or a direction test; numeric and directional edits remain unexecuted and E05 remains partial. Source: [policy paragraph Phase A](../../results/fed-text-semantic-counterfactual-v1/metrics.json).', '']
 np_metrics=no_price['metrics'];np_gain=no_price['text_plus_metadata_gain_vs_metadata']['date_block_10']
-lines += ['', f"The separately trained no-price Metadata and Text+Metadata references score {np_metrics['MetadataAvailability']['mean_mae_bp']:.6f} and {np_metrics['FullText+MetadataAvailability']['mean_mae_bp']:.6f} bp; text gain {np_gain['gain_bp']:+.6f} bp with 10-date interval [{np_gain['ci95_bp'][0]:.6f}, {np_gain['ci95_bp'][1]:.6f}]. Text+Metadata is not pure text; linear and neural models do not isolate a price-backbone cause. These 149 outcomes were repeatedly exposed, and the donor contrast uses only its 142 matched rows. Intervals are exploratory and unadjusted. Sources: [intervention metrics](../../results/event-distribution-full-content-controls-v1/metrics.json), [no-price metrics](../../results/fed-text-only-corrected-ridge-v1/metrics.json).", '',
+lines += ['', '## No-price text reference — reused 149 development documents', '', f"The separately trained no-price Metadata and Text+Metadata references score {np_metrics['MetadataAvailability']['mean_mae_bp']:.6f} and {np_metrics['FullText+MetadataAvailability']['mean_mae_bp']:.6f} bp; text gain {np_gain['gain_bp']:+.6f} bp with 10-date interval [{np_gain['ci95_bp'][0]:.6f}, {np_gain['ci95_bp'][1]:.6f}]. Text+Metadata is not pure text; linear and neural models do not isolate a price-backbone cause. These 149 outcomes were repeatedly exposed. Intervals are exploratory and unadjusted. Source: [no-price metrics](../../results/fed-text-only-corrected-ridge-v1/metrics.json).", '',
           '## Historical stored text scope', '',
           '| Audited cohort | Stored source = model | More than 2,048 tokens | Overlap with 31 recent candidates |', '|---|---:|---:|---:|',
           f"| {corpus['documents']} training/development documents | {corpus['byte_equal_source_model']} | {corpus['model_content_tokens_gt_2048']} | {corpus['recent_audit_type_date_joins']} |", '',

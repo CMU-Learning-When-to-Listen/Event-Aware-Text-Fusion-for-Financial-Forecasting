@@ -4,6 +4,14 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
+The user requested a safe pause. All current project GPU jobs completed; no
+training is running or queued. The latest12 W&B records and59 artifact entries
+are [cloud-verified](updates/2026-12-01-paragraph-wandb-cloud-verification.md).
+[Policy-paragraph sensitivity](../results/fed-text-semantic-counterfactual-v1/summary.md)
+is complete within PhaseA; numeric/directional comparisons remain gated.
+The original33-task framework remains active on resumption.
+
+
 The [literal-paragraph reader](../results/fed-paragraph-reader-train-v1/summary.md)
 completed matched MLP and attention comparisons: both text heads and metadata
 partners select zero on114 fit/56 inner-development events. The [full-refit
@@ -23,7 +31,7 @@ tests full and 2048-token paragraph-pooled representations on170 training
 documents, but the prior single-pass First2048 reference was tested on171.
 The post-result [single-pass prefix supplement](../results/fed-qwen-paragraph-prefix-supplement-v1/summary.md) completes D02 on those same170 documents; full paragraphs do not beat PriceMetadata. F02 remains
 unexecuted; no independent-confirmation cohort is cleared. Current task
-acceptance is23 DONE/7 PARTIAL/3 unexecuted, not a research-success percentage.
+acceptance is23 DONE/8 PARTIAL/2 unexecuted, not a research-success percentage.
 
 The [same-architecture frozen-tail control](../results/event-distribution-frozen-tail-v1/summary.md) completed with no resolved difference on the reused57-document selection set; E03 is done within its bounded acceptance.
 

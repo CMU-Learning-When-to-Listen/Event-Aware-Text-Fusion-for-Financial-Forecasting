@@ -159,7 +159,23 @@ The verified 205,201 full-training price windows include 70 outside the earlier 
 | Real versus semantic zero | 149 | -0.028570 | [-0.070204, 0.012641] |
 | Real versus earlier donor | 142 | -0.011220 | [-0.035632, 0.013168] |
 
-The separately trained no-price Metadata and Text+Metadata references score 18.313757 and 18.973935 bp; text gain -0.660178 bp with 10-date interval [-1.251268, -0.046456]. Text+Metadata is not pure text; linear and neural models do not isolate a price-backbone cause. These 149 outcomes were repeatedly exposed, and the donor contrast uses only its 142 matched rows. Intervals are exploratory and unadjusted. Sources: [intervention metrics](../../results/event-distribution-full-content-controls-v1/metrics.json), [no-price metrics](../../results/fed-text-only-corrected-ridge-v1/metrics.json).
+These 149 outcomes were repeatedly exposed; the donor contrast uses only its 142 matched rows. Intervals are exploratory and unadjusted. Source: [intervention metrics](../../results/event-distribution-full-content-controls-v1/metrics.json).
+
+## Policy-paragraph interventions — original-fit outputs only
+
+| Fixed TextNative intervention | Fit documents | Mean absolute 20/30 prediction change (bp) |
+|---|---:|---:|
+| Policy paragraph zero | 60 | 0.008374 |
+| Policy zero, matched subset | 13 | 0.008548 |
+| Matched paragraph zero | 13 | 0.005932 |
+| Swap policy and matched paragraph | 13 | 0.001819 |
+
+The 13 control paragraphs have cached original content-token counts within 10% of their corresponding policy paragraphs; they are not exact token-count matches. Zeroing and swapping are artificial slot interventions. Metadata and zero-head TextStd32 median and quantile outputs remain exactly invariant. This fit-only fixed-checkpoint sensitivity has no market-outcome scoring and is not accuracy, semantic correctness or a direction test; numeric and directional edits remain unexecuted and E05 remains partial. Source: [policy paragraph Phase A](../../results/fed-text-semantic-counterfactual-v1/metrics.json).
+
+
+## No-price text reference — reused 149 development documents
+
+The separately trained no-price Metadata and Text+Metadata references score 18.313757 and 18.973935 bp; text gain -0.660178 bp with 10-date interval [-1.251268, -0.046456]. Text+Metadata is not pure text; linear and neural models do not isolate a price-backbone cause. These 149 outcomes were repeatedly exposed. Intervals are exploratory and unadjusted. Source: [no-price metrics](../../results/fed-text-only-corrected-ridge-v1/metrics.json).
 
 ## Historical stored text scope
 

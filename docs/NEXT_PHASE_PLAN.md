@@ -35,7 +35,7 @@ old single-embedding First2048 comparison used171 documents. The
 now completes that same170-document comparison:17.312674bp for single-pass
 First2048 versus16.876695 for full paragraphs and15.502094 for PriceMetadata.
 D02 meets bounded acceptance; this selected-fold result is not independent confirmation.
-The current ledger is23 DONE/7 PARTIAL/3 unexecuted; F02 remains an unexecuted
+The current ledger is23 DONE/8 PARTIAL/2 unexecuted; F02 remains an unexecuted
 independent-confirmation gate. These counts are not a research-success measure.
 
 ## Earlier December1 decision: full-price-period refit completed
@@ -436,7 +436,7 @@ committing to that separate dataset. More overlapping price windows do not manuf
 | E02 DONE | Let six price-conditioned forecast tokens query paragraph vectors projected to128d, carrying order and document age; shared linear residual readout. | The [completed event-token package](../results/event-distribution-fusion-v1/summary.md) preserves one repeated prediction parameter, all ordered/aged token chunks, semantic-zero paired slots and no future text. Full training/refit/frozen development evaluation and replay checks passed. This accepts the bounded mechanism/evaluation; the result is negative and is not a component causal proof or independent text confirmation. |
 | E03 DONE | Compare fully frozen price encoding with top-block adaptation only if the joint adapter shows useful development signal. | The user authorized the comparison. The [same-architecture frozen-tail control](../results/event-distribution-frozen-tail-v1/summary.md) completed200 passes and800 updates per arm with matched initialization, data and recipe; base and tail hashes remained fixed. All four paired5/10-date intervals on the same57 selection documents cross zero. This bounded acceptance does not establish generalization or a fixed-duration causal effect. |
 | E04 DONE | Evaluate real text, past-only matched reassignment, removed text, event metadata, and separately trained price-only/text-only references. | The [full-refit controls](../results/event-distribution-full-content-controls-v1/summary.md) evaluate real versus semantic-zero on149 and past-only matched reassignment on142; both paired intervals cross zero. The [no-price corrected text-plus-metadata reference](../results/fed-text-only-corrected-ridge-v1/summary.md) and [earlier pure-text references](../results/fed-text-information-v1/summary.md) complement separately trained price and metadata references. The older pure-text Qwen uses historical custom framing; corrected no-price text includes metadata. These bounded controls do not establish a text benefit, and independent confirmation remains under F02. |
-| E05 | Check numeric/directional edits and removal of high-content paragraphs, with controlled counterfactuals. | Show that the trained joint predictor responds to relevant changes and not merely length/boilerplate. Explain failures without cherry-picking examples. |
+| E05 PARTIAL | Check numeric/directional edits and removal of high-content paragraphs, with controlled counterfactuals. | [PhaseA](../results/fed-text-semantic-counterfactual-v1/summary.md) completes fixed-slot policy removal on60 fit documents and matched removal/swap on13. Native sensitivity is descriptive; Metadata and zero-head Std32 remain exactly invariant. All18 literal edits have equal tokenizer counts but none passes the conservative [context feasibility gate](../results/fed-policy-edit-feasibility-v1/summary.md); no edited embeddings or predictor outputs were evaluated. This does not establish semantic correctness or economic direction. |
 
 **Gate E:** advance only a small frozen candidate set to confirmation. If text encoding is sensible but
 all adequately trained matched approaches fail, report the precision of that negative result and decide
@@ -659,3 +659,22 @@ failure to select useful adaptation. The prepared dense-price optimization remai
 pending resource recovery. In parallel, audit additional timestamped language
 coverage and expectations; preserve owner PR51 and do not call timestamp-only
 macro counts ready language supervision. All current findings remain exploratory.
+
+## December1 safe-pause checkpoint
+
+The three paragraph-event fits, synthetic functional check and policy-paragraph
+PhaseA inference all completed on Nicole's personal GPU resource; no project
+training is left running or queued. E05 is partial, bringing bounded acceptance
+to23 DONE/8 PARTIAL/2 unexecuted. All12 records in the latest
+[W&B batch](updates/2026-12-01-paragraph-wandb-cloud-verification.md) were verified
+finished, with59 source-matched artifact entries. The narrative and editable
+10-slide v6 are updated; the older exported PDF is not yet regenerated.
+
+On resumption, prioritize the original remaining acceptance and research-data
+decisions: A03 price-clock provenance; A05 cohort precision/exposure closure;
+A06 final decision/stop rules; D01 historical version/availability; E05 valid
+semantic contrasts; F01 candidate/cohort freeze; F04 final narrative/export
+acceptance; F05 final evidence delivery. F02 remains unexecuted without an
+eligible independent cohort; F03 remains conditional on an executable instrument
+and costs. Use the original row requirements, not another depth sweep or local
+formatting pass. A completed audit must not be confused with certified inputs.

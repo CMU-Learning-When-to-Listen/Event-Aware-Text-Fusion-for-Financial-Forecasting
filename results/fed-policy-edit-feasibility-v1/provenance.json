@@ -1,0 +1,19 @@
+{
+  "event_pack_sha256": "f7fcc81875ed31bc7ce5e0b4c8711b120cd06db0b1557de789297c6a8a13e6c0",
+  "mapping_sha256": "95776a1939797d5c4e3e144d3945dd989276eb1670588c1e667470e49513c495",
+  "model_manifest_sha256": "91da61ede403d81b93eedb3727369bfefd7373e89ff33e99bc35f891433a9874",
+  "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "paragraph_cache_sha256": "fb78398992f50e609580c54fdc65b51b9cb0547c60e4705a7e2d75a7a593a7dd",
+  "private_rows_sha256": "25de5463338c59859f7ec4d84a01de3e4be307fc631397fd6a7c72bbaaad7f02",
+  "scope": "114 original-training fit docs only; tokenizer only; no model encoding, predictor, returns or validation/test",
+  "script_sha256": "7e2e5333f0fa7d669e6682d348cbdb4595559edb98de89964ce1681a477cbaaa",
+  "source_text_sha256": "7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc5760",
+  "tokenizer_file_sha256": {
+    "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+    "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+    "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0"
+  },
+  "tokenizer_policy_sha256": "c8f05c437c81c1baa4029c3199eaeebb223192d239a9846212967d2feb3d3b78",
+  "tokenizers_version": "0.22.2",
+  "transformers_version": "4.56.1"
+}
