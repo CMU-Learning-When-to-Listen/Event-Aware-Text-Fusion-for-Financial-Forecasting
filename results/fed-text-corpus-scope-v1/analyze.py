@@ -27,6 +27,9 @@ PINS={'train_text':'7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc
 LEDGER='results/fed-spx-news-cohort-v2/merged_evidence_ledger.csv'
 RECENT='results/fed-recent-source-audit-v1/metadata.csv'
 VERSIONS='results/fed-text-version-information-v1/row-metrics.json'
+BUILDER='scripts/build_fed_spx_text_files.py'
+STATEMENT_EXTRACTOR='scripts/verify_fomc_statement_versions.py'
+PDF_EXTRACTOR='scripts/verify_minutes_speech_versions.py'
 
 
 def sha(path):
@@ -75,8 +78,8 @@ def plot(agg, path):
     import matplotlib.pyplot as plt
     all_rows=agg['splits']['all']; n=all_rows['documents']
     fig,(left,right)=plt.subplots(1,2,figsize=(10,4.2),layout='constrained')
-    values=[all_rows['byte_equal_source_model'], n-all_rows['byte_equal_source_model'], all_rows['model_content_tokens_gt_2048']]
-    bars=left.barh(['Same stored text','Different stored text','Over 2,048 content tokens'],values,color=['#4e8395','#d29558','#7c8991'])
+    values=[all_rows['byte_equal_source_model'], n-all_rows['byte_equal_source_model'], all_rows['model_content_tokens_gt_2048'], all_rows['source_aware_line_paragraph_documents'], all_rows['pdf_line_fallback_unknown_documents']]
+    bars=left.barh(['Same stored text','Different stored text','Over 2,048 content tokens','Paragraph-joined texts','PDF line fallback (unknown)'],values,color=['#4e8395','#d29558','#7c8991','#698954','#a67575'])
     left.set_xlim(0,n*1.13);left.invert_yaxis();left.set_xlabel('Documents (n=320)')
     for bar,value in zip(bars,values):left.text(value+3,bar.get_y()+bar.get_height()/2,str(value),va='center',fontsize=9)
     left.set_title('Stored text and token coverage',loc='left')
@@ -107,7 +110,7 @@ def main():
     version=json.loads((ROOT/VERSIONS).read_text())
     recent_keys={(r['type'],r['planned_release_date']) for r in recent}
     version_keys={(r['type'],r['date']) for r in version}
-    private=[]; para_all=[];sources=[];models=[]
+    private=[]; para_all=[];source_para_all=[];sources=[];models=[]
     for row in rows:
         entry=ledger[row['event_id']]
         if (entry['fingerprint_sha256']!=row['fingerprint_sha256'] or entry['event_type']!=row['event_type']
@@ -116,6 +119,14 @@ def main():
         source, model=row['text'],row['model_text']; source_n,model_n=norm(source),norm(model)
         a_counts,b_counts=Counter(source_n.split()),Counter(model_n.split()); overlap=sum((a_counts & b_counts).values())
         pars=paragraphs(model); para_all.extend((row['event_id'],item) for item in pars)
+        source_class=row['model_text_source']
+        if source_class=='web page; every paragraph found in the released PDF': boundary='normalized_web_paragraphs'
+        elif source_class=='same as text' and row['text_source'].startswith(('minutes statement body','release-day archive copy')): boundary='normalized_source_paragraphs'
+        elif source_class=='released PDF, headers removed and hyphenation joined': boundary='pdf_lines_unknown'
+        else: boundary='unknown'
+        lines=model.split('\n')
+        if boundary in ('normalized_web_paragraphs','normalized_source_paragraphs') and (any(not x for x in lines) or '\r' in model or '\n'.join(lines)!=model):
+            raise ValueError('invalid paragraph-joined text')
         capture=entry['wayback_capture_utc'];delta=None
         if capture:
             import pandas as pd
@@ -125,6 +136,8 @@ def main():
         archive_class=entry['evidence_class'] in ('eligible_A_official_record_plus_near_time_capture','eligible_document_release_line_release_day_capture')
         capture_match=entry['wayback_matches_fingerprint'].lower()=='true' or entry['evidence_class']=='eligible_document_release_line_release_day_capture'
         near=bool(delta is not None and 0<=delta<=5 and fp_is_model and archive_class and capture_match)
+        if boundary in ('normalized_web_paragraphs','normalized_source_paragraphs'):
+            source_para_all.extend((row['event_id'],norm(line)) for line in lines if norm(line))
         date=row['market_et'][:10]; rkey=(row['event_type'],date)
         item={'event_id':row['event_id'],'split':row['split'],'event_type':row['event_type'],
           'text_source_class':row['text_source'].split(' (')[0], 'model_text_source_class':row['model_text_source'].split(' (')[0],
@@ -137,6 +150,8 @@ def main():
           'source_normalized_sha256':hashlib.sha256(source_n.encode()).hexdigest(),
           'model_normalized_sha256':hashlib.sha256(model_n.encode()).hexdigest(),
           'paragraphs':len(pars),'duplicate_within_doc_paragraphs':len(pars)-len(set(pars)),
+          'source_boundary_class':boundary,'source_aware_paragraph_count':len(lines) if boundary in ('normalized_web_paragraphs','normalized_source_paragraphs') else None,
+          'source_aware_exact_reassembly':('\n'.join(lines)==model) if boundary in ('normalized_web_paragraphs','normalized_source_paragraphs') else None,
           'recorded_cutoff_present':bool(row['text_cutoff_utc']),'ledger_release_clock_field_present':bool(entry['evidence_release_clock_et']),
           'ledger_capture_minutes_after_cutoff':delta,'ledger_capture_matching_model_normalized_fingerprint_within_5min':near,
           'independent_actual_publication_instant_verified':None,'exact_original_document_bytes_before_decision_certified':None,
@@ -147,6 +162,9 @@ def main():
     bypara={}
     for event,para in para_all:bypara.setdefault(para,set()).add(event)
     cross=sum(1 for event,para in para_all if len(bypara[para])>1)
+    line_docs={}
+    for event,paragraph in source_para_all:line_docs.setdefault(paragraph,set()).add(event)
+    shared_occurrences=sum(1 for event,paragraph in source_para_all if len(line_docs[paragraph])>1)
     def duplicates(key):
         c=Counter(r[key] for r in private);return {'duplicate_groups':sum(v>1 for v in c.values()),'documents_in_duplicate_groups':sum(v for v in c.values() if v>1)}
     def section(group):
@@ -160,6 +178,10 @@ def main():
           'framed_chunk_token_sum':sum(r['framed_chunk_tokens'] for r in group),
           'source_model_normalized_multiset_dice':quantiles([r['normalized_multiset_dice'] for r in group]),
           'model_content_tokens_gt_2048':sum(r['content_tokens']>2048 for r in group),
+          'source_aware_line_paragraph_documents':sum(r['source_aware_paragraph_count'] is not None for r in group),
+          'source_aware_line_paragraphs':sum(r['source_aware_paragraph_count'] or 0 for r in group),
+          'pdf_line_fallback_unknown_documents':sum(r['source_boundary_class']=='pdf_lines_unknown' for r in group),
+          'other_unknown_documents':sum(r['source_boundary_class']=='unknown' for r in group),
           'ledger_release_clock_field_present':sum(r['ledger_release_clock_field_present'] for r in group),
           'ledger_matched_fingerprint_capture_within_5min':sum(r['ledger_capture_matching_model_normalized_fingerprint_within_5min'] for r in group),
           'recent_audit_type_date_joins':sum(r['recent_31_audit_type_date_join'] for r in group),
@@ -168,11 +190,22 @@ def main():
          'splits':{'train':section(private[:171]),'development':section(private[171:]),'all':section(private)},
          'duplicates':{'source_exact':duplicates('text_sha256'),'model_exact':duplicates('model_text_sha256'),
                        'source_normalized':duplicates('source_normalized_sha256'),'model_normalized':duplicates('model_normalized_sha256')},
-         'paragraphs':{'rule':'blank-line-separated model_text blocks; lowercase word normalization; formatting may affect segmentation',
+         'paragraphs':{'rule':'legacy blank-line-separated model_text blocks; this is NOT the source paragraph delimiter; retained for comparison only',
                        'documents_with_only_one_block':sum(r['paragraphs']==1 for r in private),
                        'total_occurrences':len(para_all),'within_doc_duplicate_occurrences':sum(r['duplicate_within_doc_paragraphs'] for r in private),
                        'occurrences_in_repeated_blocks_anywhere':reused,'occurrences_shared_across_documents':cross,
                        'cross_document_fraction':cross/len(para_all) if para_all else None},
+         'source_aware_paragraphs':{'method':'Original builder joins normalized HTML/statement/archived paragraphs with one newline; split on that newline, then join verbatim. PDF clean_text fallback newlines are line breaks and are excluded.',
+            'known_documents':sum(r['source_aware_paragraph_count'] is not None for r in private),
+            'known_paragraphs':sum(r['source_aware_paragraph_count'] or 0 for r in private),
+            'unknown_pdf_fallback_documents':sum(r['source_boundary_class']=='pdf_lines_unknown' for r in private),
+            'other_unknown_documents':sum(r['source_boundary_class']=='unknown' for r in private),
+            'exact_reassembly_documents':sum(r['source_aware_exact_reassembly'] is True for r in private),
+            'normalized_nonempty_paragraphs':len(source_para_all),
+            'normalized_paragraph_occurrences_shared_across_documents':shared_occurrences,
+            'normalized_paragraph_occurrences_shared_across_documents_fraction':shared_occurrences/len(source_para_all) if source_para_all else None,
+            'correction':'Previous blank-line proxy did not recognize builder single-newline separators; this is a method correction, not a text change.',
+            'builder_sha256':sha(ROOT/BUILDER),'statement_extractor_sha256':sha(ROOT/STATEMENT_EXTRACTOR),'pdf_fallback_sha256':sha(ROOT/PDF_EXTRACTOR)},
          'evidence_interpretation':{'ledger_joined_ids':len(private),'fingerprints_match':len(private),
             'scheduled_cutoff_metadata_present':sum(r['recorded_cutoff_present'] for r in private),
             'independent_actual_publication_instant_newly_certified':0,'exact_original_document_bytes_before_decision_newly_certified':0,
@@ -181,7 +214,7 @@ def main():
             'recent_join_rule':'event type plus release date; 31 recent candidate evidence is a separate population, not a blanket certificate.'},
          'analyzer_sha256':sha(Path(__file__)),
          'input_sha256':dict(PINS,merged_ledger=sha(ROOT/LEDGER),recent_metadata=sha(ROOT/RECENT),recent_version_rows=sha(ROOT/VERSIONS)),
-         'limitations':'Most model texts have no preserved blank-line paragraph boundaries; repeat counts cannot characterize boilerplate reliably. Differences and repeated normalized blocks are descriptive, not proof of information leakage, semantic loss, usefulness, or release-time availability. Fingerprints identify different objects across evidence classes; actual historical release time and exact bytes remain incompletely certified.'}
+         'limitations':'The legacy blank-line block proxy is not a paragraph measure; source-aware single-newline boundaries recover builder output, but do not certify original-release structure or availability. Differences and repeated normalized blocks are descriptive, not proof of information leakage, semantic loss, usefulness, or release-time availability. Fingerprints identify different objects across evidence classes; actual historical release time and exact bytes remain incompletely certified.'}
     a.private.mkdir(parents=True,exist_ok=True);a.out.mkdir(parents=True,exist_ok=True)
     with (a.private/'rows.jsonl').open('w') as f:
         for row in private:f.write(json.dumps(row,sort_keys=True,allow_nan=False)+'\n')

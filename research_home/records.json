@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "完整重训与开发评估完成；文本预测收益尚未证实",
   "overview": "已完成205,201个价格窗口的完整训练期重训、171篇公告的联合适配，以及149篇旧开发样本的冻结评分。主要文本增益为0.166基点，误差区间包含零；价格预测相对简单常数也未建立可靠优势。320篇文本的来源范围核对已完成，但历史时点、版本与独立确认仍有缺口。33项清单为19项限定验收完成、11项部分完成、3项条件未满足。",
-  "updated_at": "2026-12-01T20:51:40+00:00",
+  "updated_at": "2026-12-01T21:04:13+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -41,6 +41,68 @@
     }
   ],
   "experiments": [
+    {
+      "id": "fed-qwen-paragraph-train-v1",
+      "kind": "Experiment",
+      "title": "Matched stored-paragraph coverage comparison",
+      "owner": "Nicole",
+      "status": "planned",
+      "question": "Does encoding complete recovered builder paragraphs preserve more useful training-period information than the matched paragraph-prefix budget or old continuous chunks?",
+      "configuration": "Pinned model-default Qwen snapshot;170 original-training documents with5359 losslessly recovered builder paragraphs, one unknown PDF-line fallback excluded before encoding; FullParagraph/ParagraphPrefix2048, then fixed original three purged chronological folds with matched PriceMetadata/FullToken references.",
+      "finding": "Source-aware paragraph spans pass source hashes and character-exact reconstruction. Four meaningful CPU checks passed; no new encoding or market fit is yet complete.",
+      "limitations": "Builder-normalized boundaries and stored model text are not a certificate of original PDF layout, complete appendices or historical availability. Separate paragraph tokenization changes boundary token IDs; training-fold selection remains exposed development. No149-event or test outcomes authorized.",
+      "related": [
+        "fed-text-corpus-scope-v1",
+        "fed-qwen-truncation-train-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Fixed paragraph protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-qwen-paragraph-train-v1/README.md"
+        },
+        {
+          "label": "Hash-pinned paragraph encoder",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/encode_fed_qwen_paragraphs.py"
+        },
+        {
+          "label": "Paragraph recovery proof",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-source-paragraph-probe-v1/summary.md"
+        }
+      ],
+      "figure": null,
+      "updated_at": "2026-12-01T21:04:13.080887+00:00"
+    },
+    {
+      "id": "event-distribution-full-content-controls-v1",
+      "kind": "Experiment",
+      "title": "Frozen full-refit text-content controls",
+      "owner": "Nicole",
+      "status": "planned",
+      "question": "Do the fixed full-refit Text forecasts depend usefully on current semantics rather than the same token structure and strictly prior same-kind content?",
+      "configuration": "Joint Text and Metadata weights fixed; real replay, all149 semantic-zero and142 predetermined same-kind/same-chunk strictly prior donor current-branch replacements. Predictions freeze before separate repeated-development scoring.",
+      "finding": "A target-free donor mapping is fixed with142 matches and7 unmatched rows. Independent source review and five CPU checks passed; actual BF16 replay, counterfactual predictions and scoring have not yet run.",
+      "limitations": "Reused development, counterfactual semantic replacements, historical availability/version assumptions, date-block exploratory intervals and campaign-local scoring guard. No new candidate selection or independent confirmation.",
+      "related": [
+        "event-distribution-full-refit-v1",
+        "event-distribution-fusion-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Fixed protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-full-content-controls-v1/README.md"
+        },
+        {
+          "label": "Target-free mapping and prediction",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/event_distribution_full_content_controls.py"
+        },
+        {
+          "label": "Separate guarded score",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/score_event_distribution_full_content_controls.py"
+        }
+      ],
+      "figure": null,
+      "updated_at": "2026-12-01T21:03:44.719990+00:00"
+    },
     {
       "id": "event-distribution-frozen-tail-v1",
       "kind": "Experiment",
@@ -82,16 +144,20 @@
         {
           "label": "Analyzer",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/analyze.py"
+        },
+        {
+          "label": "Training paragraph recovery and source scope",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-source-paragraph-probe-v1/summary.md"
         }
       ],
       "figure": {
         "alt": "Counts of equal stored source and model texts, token lengths and prior historical evidence classifications.",
         "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-corpus-scope-v1/figure.png"
       },
-      "finding": "All 320 text pairs pass stored SHA checks and ledger fingerprint joins; 148 pairs have identical stored strings and 133 exceed 2,048 content tokens. The 31 recent-candidate timing and version ledgers have no type/date matches in this historical cohort. Existing historical ledger classifications remain distinct.",
+      "finding": "All 320 text pairs pass stored SHA checks and ledger joins; 148 pairs are identical, 133 exceed 2,048 tokens, and original-builder single-newline boundaries recover 312 documents exactly. The 31 recent-candidate timing and version ledgers have no type/date matches in this historical cohort.",
       "id": "fed-text-corpus-scope-v1",
       "kind": "Audit",
-      "limitations": "Prior ledger tiers are not independent certification of exact original bytes or first-publication time. Paragraph segmentation is mostly absent; text differences are descriptive. D01 remains partial and no raw archive bytes were reverified.",
+      "limitations": "The earlier blank-line proxy was incorrect for paragraph boundaries; 8 PDF-line fallback texts remain unresolved. Existing ledger tiers do not independently certify first-publication time or all exact decision-time bytes. D01 remains partial and raw archives were not reverified.",
       "owner": "Nicole",
       "question": "What source/model text scope and historical version evidence exists for the full 320-document cohort?",
       "related": [
@@ -101,7 +167,7 @@
       ],
       "status": "awaiting_evidence",
       "title": "Stored Fed text scope and provenance coverage",
-      "updated_at": "2026-12-01T20:35:35.275254+00:00"
+      "updated_at": "2026-12-01T21:03:09.670209+00:00"
     },
     {
       "configuration": "205201 full-period price windows; joint/detached foundations 9/19 passes; 171 event documents with fixed 20/20/30/40 passes; frozen 149-document reused development comparison.",

@@ -1,0 +1,155 @@
+{
+  "limitations": "PDF content re-fetched from current official URLs and hash-matched to prior evidence. Matching bytes do not independently prove first publication or that appendices were newly public at decision time. Normalized word multiset differences include formatting, repetition and ordering; they are not verified missing facts or model utility. Coordinate blocks are not guaranteed paragraph boundaries.",
+  "samples": [
+    {
+      "event_type": "fomc_minutes",
+      "examined_page": 13,
+      "id": "min_20181219",
+      "model_chars": 56282,
+      "model_normalized_word_occurrences": 8441,
+      "normalized_multiset_dice": 0.6510373279384347,
+      "pdf_pages": 28,
+      "pdf_sha256": "533e2181504e28993e5d6bf08523783126fbb98a9f2c7c5c71db45ec051b1ee9",
+      "pdf_url": "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20181219.pdf",
+      "pymupdf_nonempty_text_blocks": 10,
+      "source_chars": 105146,
+      "source_normalized_word_occurrences": 16768,
+      "term_occurrences": {
+        "economic projections": {
+          "model": 1,
+          "source": 24
+        },
+        "figure": {
+          "model": 0,
+          "source": 28
+        },
+        "median": {
+          "model": 3,
+          "source": 46
+        },
+        "summary of economic projections": {
+          "model": 1,
+          "source": 9
+        },
+        "table": {
+          "model": 6,
+          "source": 27
+        }
+      },
+      "unmatched_source_word_occurrences": 8562
+    },
+    {
+      "event_type": "fomc_minutes",
+      "examined_page": 14,
+      "id": "min_20170315",
+      "model_chars": 59383,
+      "model_normalized_word_occurrences": 9008,
+      "normalized_multiset_dice": 0.6641850571656475,
+      "pdf_pages": 30,
+      "pdf_sha256": "08c5c74847c1c9f83cdc135b9e8805d0cd56ea2878f749066e2cf47d340fcb2b",
+      "pdf_url": "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20170315.pdf",
+      "pymupdf_nonempty_text_blocks": 9,
+      "source_chars": 110429,
+      "source_normalized_word_occurrences": 17319,
+      "term_occurrences": {
+        "economic projections": {
+          "model": 4,
+          "source": 29
+        },
+        "figure": {
+          "model": 0,
+          "source": 36
+        },
+        "median": {
+          "model": 2,
+          "source": 48
+        },
+        "summary of economic projections": {
+          "model": 1,
+          "source": 9
+        },
+        "table": {
+          "model": 3,
+          "source": 26
+        }
+      },
+      "unmatched_source_word_occurrences": 8576
+    },
+    {
+      "event_type": "fed_speech",
+      "examined_page": 18,
+      "id": "speech_powell20181002a",
+      "model_chars": 27826,
+      "model_normalized_word_occurrences": 4484,
+      "normalized_multiset_dice": 0.8416093470272308,
+      "pdf_pages": 26,
+      "pdf_sha256": "49e1bb27e1d08cb5221d340187c0c8397c118d555363b90b93ccc4bcb2109157",
+      "pdf_url": "https://www.federalreserve.gov/newsevents/speech/files/powell20181002a.pdf",
+      "pymupdf_nonempty_text_blocks": 21,
+      "source_chars": 39591,
+      "source_normalized_word_occurrences": 6129,
+      "term_occurrences": {
+        "economic projections": {
+          "model": 0,
+          "source": 4
+        },
+        "figure": {
+          "model": 15,
+          "source": 27
+        },
+        "median": {
+          "model": 2,
+          "source": 3
+        },
+        "summary of economic projections": {
+          "model": 0,
+          "source": 4
+        },
+        "table": {
+          "model": 7,
+          "source": 7
+        }
+      },
+      "unmatched_source_word_occurrences": 1663
+    },
+    {
+      "event_type": "fed_speech",
+      "examined_page": 18,
+      "id": "speech_brainard20181203a",
+      "model_chars": 27720,
+      "model_normalized_word_occurrences": 4361,
+      "normalized_multiset_dice": 0.8965303593556382,
+      "pdf_pages": 25,
+      "pdf_sha256": "8f0aa8716aaff541bc3a6f61c6ff3875b7d1ee0bd21f51f18c7ec702246e5ae6",
+      "pdf_url": "https://www.federalreserve.gov/newsevents/speech/files/brainard20181203a.pdf",
+      "pymupdf_nonempty_text_blocks": 5,
+      "source_chars": 34470,
+      "source_normalized_word_occurrences": 5323,
+      "term_occurrences": {
+        "economic projections": {
+          "model": 0,
+          "source": 0
+        },
+        "figure": {
+          "model": 8,
+          "source": 16
+        },
+        "median": {
+          "model": 0,
+          "source": 0
+        },
+        "summary of economic projections": {
+          "model": 0,
+          "source": 0
+        },
+        "table": {
+          "model": 3,
+          "source": 3
+        }
+      },
+      "unmatched_source_word_occurrences": 982
+    }
+  ],
+  "schema": "fed-source-paragraph-probe-v1",
+  "scope": "four deliberately selected original-training examples; two minutes with large length differences and two speeches with charts/tables; not representative"
+}

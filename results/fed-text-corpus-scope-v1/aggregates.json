@@ -1,5 +1,5 @@
 {
-  "analyzer_sha256": "e496356fd362f972599694d0396e5a432ef4935dcc8ab8af38fe7976631df1d5",
+  "analyzer_sha256": "8339d6b07314909538d630b3621bc75361cf3e34421008ebda79751790963da3",
   "duplicates": {
     "model_exact": {
       "documents_in_duplicate_groups": 0,
@@ -37,19 +37,34 @@
     "val_qwen": "8a55e6fe5fa726f7a902350cb26248fe97c5297460be9340ec375c0b3e47727a",
     "val_text": "b2e52208741d3b1a4f32d55e5cd06292b275eaa92028b81b1d4aff8abd0495be"
   },
-  "limitations": "Most model texts have no preserved blank-line paragraph boundaries; repeat counts cannot characterize boilerplate reliably. Differences and repeated normalized blocks are descriptive, not proof of information leakage, semantic loss, usefulness, or release-time availability. Fingerprints identify different objects across evidence classes; actual historical release time and exact bytes remain incompletely certified.",
+  "limitations": "The legacy blank-line block proxy is not a paragraph measure; source-aware single-newline boundaries recover builder output, but do not certify original-release structure or availability. Differences and repeated normalized blocks are descriptive, not proof of information leakage, semantic loss, usefulness, or release-time availability. Fingerprints identify different objects across evidence classes; actual historical release time and exact bytes remain incompletely certified.",
   "paragraphs": {
     "cross_document_fraction": 0.0,
     "documents_with_only_one_block": 312,
     "occurrences_in_repeated_blocks_anywhere": 2,
     "occurrences_shared_across_documents": 0,
-    "rule": "blank-line-separated model_text blocks; lowercase word normalization; formatting may affect segmentation",
+    "rule": "legacy blank-line-separated model_text blocks; this is NOT the source paragraph delimiter; retained for comparison only",
     "total_occurrences": 435,
     "within_doc_duplicate_occurrences": 1
   },
-  "private_row_audit_sha256": "595ca37dff43016b51e73b491643421ab251926742d23bc2c9654a1e498ecd7d",
+  "private_row_audit_sha256": "9f4c7af812be4482ecce656540e3b5683c3adde087e36c600a4a912f815eada7",
   "schema": "fed-text-corpus-scope-v1",
   "scope": "171 train and 149 previously exposed development documents; no labels or predictions",
+  "source_aware_paragraphs": {
+    "builder_sha256": "82da5eac0df305fa1abc6fb65cbe55a784d870b804cd72d29a1822d312cd8548",
+    "correction": "Previous blank-line proxy did not recognize builder single-newline separators; this is a method correction, not a text change.",
+    "exact_reassembly_documents": 312,
+    "known_documents": 312,
+    "known_paragraphs": 9391,
+    "method": "Original builder joins normalized HTML/statement/archived paragraphs with one newline; split on that newline, then join verbatim. PDF clean_text fallback newlines are line breaks and are excluded.",
+    "normalized_nonempty_paragraphs": 9391,
+    "normalized_paragraph_occurrences_shared_across_documents": 2236,
+    "normalized_paragraph_occurrences_shared_across_documents_fraction": 0.2381003088063039,
+    "other_unknown_documents": 0,
+    "pdf_fallback_sha256": "5fcf26b2eec0b7bd866aa1871a845013986baf5cdfce19a489140c1a2888fd84",
+    "statement_extractor_sha256": "9c349af651dd1dad298e9d7fe30df19de802d65b9053a2afd05afecdc3d4bad8",
+    "unknown_pdf_fallback_documents": 8
+  },
   "splits": {
     "all": {
       "byte_equal_source_model": 148,
@@ -101,8 +116,12 @@
         "web page; every paragraph found in the released PDF": 164
       },
       "normalized_equal_source_model": 149,
+      "other_unknown_documents": 0,
+      "pdf_line_fallback_unknown_documents": 8,
       "recent_audit_type_date_joins": 0,
       "recent_version_type_date_joins": 0,
+      "source_aware_line_paragraph_documents": 312,
+      "source_aware_line_paragraphs": 9391,
       "source_chars": {
         "0": 130.0,
         "100": 120372.0,
@@ -178,8 +197,12 @@
         "web page; every paragraph found in the released PDF": 91
       },
       "normalized_equal_source_model": 52,
+      "other_unknown_documents": 0,
+      "pdf_line_fallback_unknown_documents": 7,
       "recent_audit_type_date_joins": 0,
       "recent_version_type_date_joins": 0,
+      "source_aware_line_paragraph_documents": 142,
+      "source_aware_line_paragraphs": 4032,
       "source_chars": {
         "0": 130.0,
         "100": 120372.0,
@@ -254,8 +277,12 @@
         "web page; every paragraph found in the released PDF": 73
       },
       "normalized_equal_source_model": 97,
+      "other_unknown_documents": 0,
+      "pdf_line_fallback_unknown_documents": 1,
       "recent_audit_type_date_joins": 0,
       "recent_version_type_date_joins": 0,
+      "source_aware_line_paragraph_documents": 170,
+      "source_aware_line_paragraphs": 5359,
       "source_chars": {
         "0": 149.0,
         "100": 110429.0,

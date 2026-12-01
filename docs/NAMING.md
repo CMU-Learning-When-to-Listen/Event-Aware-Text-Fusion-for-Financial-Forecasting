@@ -294,3 +294,11 @@ corrected prefix-plus-price reference in `fed-qwen-truncation-train-v1`. Its
 paired full-content architecture is the existing
 `Qwen3-Embedding-0.6B(frozen)+PriceFeatures~TokenWeightedPool~Ridge`. Both
 retain the same event metadata/availability and original-training EMB folds.
+
+`FED-PX6TX-ALL-CAL-REL5-EMB-train-PARA170-v1` is the original-training EMB
+cohort of 170 documents with recoverable builder-normalized paragraph spans;
+the one document with unknown PDF-line boundaries is excluded in advance.
+`Qwen3-Embedding-0.6B(frozen)+PriceFeatures~ParagraphTokenWeightedPool~Ridge`
+and `Qwen3-Embedding-0.6B(frozen)+PriceFeatures~ParagraphPrefix2048~Ridge`
+name the proposed full and prefix paragraph representations with the same price
+and metadata inputs. [Protocol](../experiments/fed-qwen-paragraph-train-v1/README.md).
