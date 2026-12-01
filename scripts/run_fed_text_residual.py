@@ -50,6 +50,7 @@ A_ARMS = [(e, o) for e in ("frozen", "tuned") for o in OBJECTIVES]
 B_ARMS = ["res", "res+aux", "res+aux+align"]
 CFG_GRID = [{"d": d, "wd": wd} for d in (16, 64) for wd in (1e-2, 1e-1)]
 CKPTS = (10, 20, 40, 80)
+TARGET_COLS = [f"premium{h}" for h in HORIZONS]  # `--target-cols` overrides (two columns = two heads)
 BAG, CAP, LR, DROP, BATCH = 0.5, 256, 2e-3, 0.3, 32
 TAU = 0.2
 PRIMARY = {"A": "tuned/res+aux+align", "B": "res+aux+align"}
@@ -70,7 +71,7 @@ def load_data(work):
     tr, va = np.flatnonzero(split == "train"), np.flatnonzero(split == "val")
     types = t.event_type.to_numpy()
     w = t.weight.to_numpy(float)
-    y = t[[f"premium{h}" for h in HORIZONS]].to_numpy(float)
+    y = t[TARGET_COLS].to_numpy(float)
     base = np.zeros_like(y)
     for ty in set(types):
         m = tr[types[tr] == ty]
@@ -500,6 +501,7 @@ def print_summary(summary):
 
 
 def main():
+    global TARGET_COLS, CKPTS, CFG_GRID
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-dir", required=True, help="dir with targets.csv and sentence_states.npz")
     parser.add_argument("--out-dir", required=True)
@@ -516,7 +518,13 @@ def main():
     parser.add_argument("--e2e-dim", type=int, default=32)
     parser.add_argument("--lora-lr", type=float, default=2e-4)
     parser.add_argument("--deadline-hours", type=float, default=9.5)
+    parser.add_argument("--target-cols", default=",".join(TARGET_COLS), help="two target columns of targets.csv, one per head")
+    parser.add_argument("--ckpts", default=",".join(map(str, CKPTS)), help="Stage A epoch checkpoints")
+    parser.add_argument("--d-grid", default="16,64", help="Stage A reader widths")
     args = parser.parse_args()
+    TARGET_COLS = args.target_cols.split(",")
+    CKPTS = tuple(int(v) for v in args.ckpts.split(","))
+    CFG_GRID = [{"d": int(d), "wd": wd} for d in args.d_grid.split(",") for wd in (1e-2, 1e-1)]
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     state = out / "state.json"
