@@ -12,6 +12,8 @@
 
 ## Stored text and token scope
 
+**Method correction:** the earlier blank-line proxy was not the original paragraph delimiter. The original builder joins normalized source paragraphs with a single newline; the correction recovers those saved boundaries without changing any text. The source builder and extractor hashes are in the aggregates.
+
 | Check | Train | Development | All |
 |---|---:|---:|---:|
 | Documents | 171 | 149 | 320 |
@@ -25,7 +27,9 @@ The 172 unequal source/model strings include 164 recorded web-page extracts pair
 
 The caches contain 935,946 content tokens in 1,089 chunks, and 937,035 tokens after per-chunk model framing; per-document content-token sums and first-2,048 accounting were checked. The >2,048 count identifies where a first-2,048 view omits later content; the full-chunk representation retains all recorded chunks. No tokenizer or encoder was rerun.
 
-There are no exact or normalized duplicate whole source documents or whole model documents. A blank-line-based repeated-block check found 0 cross-document occurrences out of 435 blocks, but 312 documents have just one such block. Paragraph boundaries were largely not preserved, so this is **not a reliable boilerplate estimate** and says nothing about whether repeated text is useful.
+There are no exact or normalized duplicate whole source documents or whole model documents. The source-aware check recovers single-newline-delimited, originally normalized extracted paragraphs in **312 of 320 documents**: 170 of 171 train and 142 of 149 development. All 312 reconstruct their saved `model_text` exactly when rejoined. Eight House PDF-derived fallback texts retain PDF line breaks, so their paragraph boundaries remain unknown. The earlier blank-line result (435 blocks, no cross-document repeated blocks) is retained in the aggregates only as a formatting measurement, not a paragraph measure.
+
+The 312 recoverable documents contain 9,391 nonempty word-normalized paragraph occurrences; 2,236 (23.8%) have an identical normalized paragraph in another document. This strict recurrence is descriptive, includes potentially generic or short text, and is not an estimate of semantic boilerplate or evidence of usefulness. The 8 fallback documents are excluded.
 
 ## What the existing evidence covers
 
