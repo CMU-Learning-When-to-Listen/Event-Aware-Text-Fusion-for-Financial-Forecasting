@@ -11,12 +11,14 @@ lex = read('fed-lexical-reference-v1')
 val = read('fed-price-text-references-v1')
 pilot = read('fed-joint-reader-pilot-v1')
 versions = read('fed-text-version-information-v1')
+corpus = json.loads((ROOT / 'results/fed-text-corpus-scope-v1/aggregates.json').read_text())['splits']['all']
 price = read('calendar-optimization-colab-v1')['development']
 full_schedule = read('calendar-full-schedule-v1')
 dec_reader = read('fed-dec-reader-train-v1')
 framing = read('fed-qwen-development-framing-v1')
 truncation = json.loads((ROOT / 'results/fed-qwen-truncation-train-v1/aggregate/metrics.json').read_text())
 fusion = json.loads((ROOT / 'results/event-distribution-fusion-v1/final-metrics.json').read_text())
+full_refit = read('event-distribution-full-refit-v1')
 def selected(name):
     alpha = lex['selected_alpha'][name]
     return next(x['pooled_mae_bp'] for x in lex['selection'][name] if x['alpha'] == alpha)
@@ -77,9 +79,25 @@ for foundation in ('joint', 'detached'):
         key = f'{foundation}-{input_name}'
         lines.append(f"| {foundation} | {input_name} | {fusion['metrics'][key]['primary_20_30_mae_bp']:.6f} |")
 primary = fusion['paired_gain']['joint-Text_vs_joint-Metadata']
-lines += ['', f"Primary joint Text versus Metadata gain: {primary['5']['gain_bp']:.6f} bp; exploratory 5-date 95% interval [{primary['5']['ci95_bp'][0]:.6f}, {primary['5']['ci95_bp'][1]:.6f}] and 10-date interval [{primary['10']['ci95_bp'][0]:.6f}, {primary['10']['ci95_bp'][1]:.6f}]. Four event modules were refit on 171 original-training documents using fixed early price foundations and scored on 149 previously exposed development documents. The all-price-training pipeline refit remains planned. The primary result does not establish a text advantage; intervals are percentile date-block bootstrap, 2,000 resamples, unadjusted for multiplicity. Different selected pass budgets and foundations limit component attribution. Source: [fusion metrics](../../results/event-distribution-fusion-v1/final-metrics.json) and [result](../../results/event-distribution-fusion-v1/summary.md).", '',
+lines += ['', f"Primary joint Text versus Metadata gain: {primary['5']['gain_bp']:.6f} bp; exploratory 5-date 95% interval [{primary['5']['ci95_bp'][0]:.6f}, {primary['5']['ci95_bp'][1]:.6f}] and 10-date interval [{primary['10']['ci95_bp'][0]:.6f}, {primary['10']['ci95_bp'][1]:.6f}]. Four event modules were refit on 171 original-training documents using fixed early price foundations and scored on 149 previously exposed development documents. The all-price-training refit is reported separately below. The primary result does not establish a text advantage; intervals are percentile date-block bootstrap, 2,000 resamples, unadjusted for multiplicity. Different selected pass budgets and foundations limit component attribution. Source: [fusion metrics](../../results/event-distribution-fusion-v1/final-metrics.json) and [result](../../results/event-distribution-fusion-v1/summary.md).", '',
           'Joint Text nominal 80% interval coverage is descriptive; its six-horizon pinball loss is higher than joint Price. Neither coverage alone nor cross-foundation differences establish text or risk success.', '']
-lines += [          '## Source version audit — metadata, not forecasting', '',
+lines += [          '## Full-training event-token refit — repeated development', '',
+          '| Foundation | Event input | 20/30-minute MAE (bp) |', '|---|---|---:|']
+full_dev = full_refit['development']
+for foundation in ('joint', 'detached'):
+    for input_name in ('Price', 'Metadata', 'Text'):
+        key = f'{foundation}-{input_name}'
+        lines.append(f"| {foundation} | {input_name} | {full_dev['metrics'][key]['primary_20_30_mae_bp']:.6f} |")
+full_primary = full_dev['paired_gain']['joint-Text_vs_joint-Metadata']
+constants = full_refit['secondary_constant_baselines']['mae_20_30_bp']
+lines += ['', f"Primary joint Text versus Metadata gain: {full_primary['5']['gain_bp']:+.6f} bp; exploratory 5-date 95% interval [{full_primary['5']['ci95_bp'][0]:.6f}, {full_primary['5']['ci95_bp'][1]:.6f}] and 10-date interval [{full_primary['10']['ci95_bp'][0]:.6f}, {full_primary['10']['ci95_bp'][1]:.6f}]. Both cross zero; joint Text has higher error than joint Price. The 149 documents are reused development, not independent confirmation. Source: [full-refit metrics](../../results/event-distribution-full-refit-v1/metrics.json) and [summary](../../results/event-distribution-full-refit-v1/summary.md).", '',
+          f"Constant references: Persistence {constants['Persistence']:.6f} bp; full-price-training median {constants['FullPriceTrainMedian']:.6f} bp; event-training weighted median {constants['EventTrainWeightedMedian']:.6f} bp. Both price foundations' paired 5/10-date intervals against all three constants cross zero, so no reliable price advantage is established.", '',
+          'The verified 205,201 full-training price windows include 70 outside the earlier 205,131-window purged-fold union (35 at each of the 2016 and 2018 internal boundaries). Fixed joint/detached foundation passes are 9/19; event passes are 20/20/30/40 on all 171 documents. Coverage, scaling and replay all change together versus the early-foundation package.', '',
+          '## Historical stored text scope', '',
+          '| Audited cohort | Stored source = model | More than 2,048 tokens | Overlap with 31 recent candidates |', '|---|---:|---:|---:|',
+          f"| {corpus['documents']} training/development documents | {corpus['byte_equal_source_model']} | {corpus['model_content_tokens_gt_2048']} | {corpus['recent_audit_type_date_joins']} |", '',
+          'The historical evidence ledger contains tiers of different strength; the recent 31-candidate audit covers a separate population and cannot certify the historical rows. The audit does not newly certify first-publication times or exact bytes at the decision; D01 remains partial. Source: [corpus audit](../../results/fed-text-corpus-scope-v1/summary.md) and [aggregates](../../results/fed-text-corpus-scope-v1/aggregates.json).', '',
+          '## Source version audit — metadata, not forecasting', '',
           f"Current official HTML: {versions['rows']} documents ({versions['statements']} statements, {versions['minutes']} minutes); {versions['pdf_comparisons']} partial PDF cross-format checks; {versions['verified_same_day_archive_captures']} of 31 sources has a verified same-day capture, 608 seconds after release, whose normalized paragraphs and numeric multiset match current text; {versions['verified_release_time_or_5min_versions']} release-time or five-minute versions verified. This is not byte equality; the other 30 sources have no verified capture in this audit. Source: [version metrics](../../results/fed-text-version-information-v1/metrics.json) and [audit](../../results/fed-text-version-information-v1/summary.md).", '',
           '## Independent confirmation — not performed', '',
           'No frozen eligible cohort or candidate and no confirmation score. The repeatedly used validation and exposed reserved Fed period cannot serve as an independent test. See [confirmation rules](../../docs/CONFIRMATION_EVALUATION_RULES.md).', '']

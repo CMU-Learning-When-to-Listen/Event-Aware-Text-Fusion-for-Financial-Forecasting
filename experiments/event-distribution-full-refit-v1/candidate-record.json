@@ -3,11 +3,11 @@
   "kind": "Experiment",
   "title": "Full-training distribution and event refit",
   "owner": "Nicole",
-  "status": "planned",
+  "status": "submitted",
   "question": "Does the frozen distribution-aware event package behave differently after its price foundations and event modules are refit on all permitted original-training inputs?",
   "configuration": "Expected 205201 raw dense training windows subject to builder verification and reconciliation; from-scratch joint/detached foundation refits at 9/19 full passes under the original 60-pass schedule; four all-171 event refits at 20/20/30/40 passes under the original 200-pass schedule; repeated development scoring only after all six paths and predictions are frozen.",
-  "finding": "The full-price cache preparer, fixed-pass foundation/event runner, six-path freeze and repeated-development scorer are implemented.19 focused CPU tests and compilation passed; actual205201-window reconstruction and H200 execution are not yet verified.",
-  "limitations": "Expected dense count and 70-window reconciliation require builder evidence. The 149-document period and prior outcome are already exposed; no independent cohort or confirmation score exists. Historical text availability, bar semantics, encoder vintage and project-wide exposure remain unresolved.",
+  "finding": "The CPU build completed with205201 verified original-training DEC windows; the205131 safe fold union plus70 boundary-crossing windows reconciled exactly. Full-training scales were refit and raw171-event identity checked. Six fixed-pass GPU fits and the subsequent frozen repeated-development score are submitted; no new forecasting result is yet verified.",
+  "limitations": "Native full count and70-window reconciliation passed; source bar semantics and historical text versions remain conditional. GPU fits and scoring are not yet verified complete. The149-document period was already exposed and is not independent confirmation.",
   "related": [
     "event-distribution-fusion-v1"
   ],
@@ -29,6 +29,6 @@
       "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/score_event_distribution_full_refit.py"
     }
   ],
-  "updated_at": "2026-12-01T20:11:25.176196+00:00",
+  "updated_at": "2026-12-01T20:17:49.585408+00:00",
   "figure": null
 }

@@ -4,6 +4,29 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
+The [full-price-period refit](../results/event-distribution-full-refit-v1/summary.md)
+completed two foundations on all205,201 permitted original-training price windows,
+four171-document event refits and a frozen comparison on149 previously exposed
+Fed events. Joint Price/Metadata/Text 20/30-minute MAE is18.295773/20.358044/20.191992bp.
+The predeclared Text-versus-Metadata gain is+0.166052bp, with both5/10-date
+intervals crossing zero. Neither price foundation has a resolved advantage over
+Persistence or the training medians. These are repeated-development results, not
+independent confirmation; no incremental text benefit is established. The earlier
+fixed-foundation comparison remains valid within its own scope.
+
+The [stored-corpus scope audit](../results/fed-text-corpus-scope-v1/summary.md)
+checks all320 stored texts, cache accounting and existing evidence ledgers. D01
+remains PARTIAL: release-time availability and exact historical source bytes are
+not certified for the cohort. Current33-task acceptance is19 DONE/11 PARTIAL/3
+unexecuted; this is not a research-success percentage. The current ten W&B runs
+have been checked with their attachments; synchronization and verification of
+the six full-refit runs are in progress. Do not claim those six are complete in
+the cloud until verified.
+
+### Earlier decision history
+
+#### Earlier December1 checkpoint (historical)
+
 The [integrated event-token experiment](../results/event-distribution-fusion-v1/summary.md)
 has completed both dense foundations, four event selections and all171-document event-module
 refits, followed by one frozen149-document development score. The primary
@@ -21,8 +44,6 @@ sync is pending a local upload setting; old10-run cloud verification is complete
 The content probe completed with exact replay and input sensitivity; this
 is not predictive success. The [full-price-period refit](../experiments/event-distribution-full-refit-v1/README.md)
 remains planned to complete the original all-price training coverage contract.
-
-### Earlier decision history
 
 The [corrected-framing reader selection](../results/fed-qwen-reader-train-v2/summary.md)
 also completed on training data only. All ten arms retain the zero-update

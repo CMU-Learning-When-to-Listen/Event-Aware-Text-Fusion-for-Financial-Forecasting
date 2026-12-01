@@ -86,9 +86,34 @@ These are selected and scored on the same training folds. Full versus prefix als
 | detached | Metadata | 21.523019 |
 | detached | Text | 22.045310 |
 
-Primary joint Text versus Metadata gain: -0.258496 bp; exploratory 5-date 95% interval [-0.738910, 0.320438] and 10-date interval [-0.733024, 0.225542]. Four event modules were refit on 171 original-training documents using fixed early price foundations and scored on 149 previously exposed development documents. The all-price-training pipeline refit remains planned. The primary result does not establish a text advantage; intervals are percentile date-block bootstrap, 2,000 resamples, unadjusted for multiplicity. Different selected pass budgets and foundations limit component attribution. Source: [fusion metrics](../../results/event-distribution-fusion-v1/final-metrics.json) and [result](../../results/event-distribution-fusion-v1/summary.md).
+Primary joint Text versus Metadata gain: -0.258496 bp; exploratory 5-date 95% interval [-0.738910, 0.320438] and 10-date interval [-0.733024, 0.225542]. Four event modules were refit on 171 original-training documents using fixed early price foundations and scored on 149 previously exposed development documents. The all-price-training refit is reported separately below. The primary result does not establish a text advantage; intervals are percentile date-block bootstrap, 2,000 resamples, unadjusted for multiplicity. Different selected pass budgets and foundations limit component attribution. Source: [fusion metrics](../../results/event-distribution-fusion-v1/final-metrics.json) and [result](../../results/event-distribution-fusion-v1/summary.md).
 
 Joint Text nominal 80% interval coverage is descriptive; its six-horizon pinball loss is higher than joint Price. Neither coverage alone nor cross-foundation differences establish text or risk success.
+
+## Full-training event-token refit — repeated development
+
+| Foundation | Event input | 20/30-minute MAE (bp) |
+|---|---|---:|
+| joint | Price | 18.295773 |
+| joint | Metadata | 20.358044 |
+| joint | Text | 20.191992 |
+| detached | Price | 18.212007 |
+| detached | Metadata | 21.446696 |
+| detached | Text | 22.073173 |
+
+Primary joint Text versus Metadata gain: +0.166052 bp; exploratory 5-date 95% interval [-0.287721, 0.544518] and 10-date interval [-0.195945, 0.543360]. Both cross zero; joint Text has higher error than joint Price. The 149 documents are reused development, not independent confirmation. Source: [full-refit metrics](../../results/event-distribution-full-refit-v1/metrics.json) and [summary](../../results/event-distribution-full-refit-v1/summary.md).
+
+Constant references: Persistence 18.319422 bp; full-price-training median 18.297646 bp; event-training weighted median 18.302051 bp. Both price foundations' paired 5/10-date intervals against all three constants cross zero, so no reliable price advantage is established.
+
+The verified 205,201 full-training price windows include 70 outside the earlier 205,131-window purged-fold union (35 at each of the 2016 and 2018 internal boundaries). Fixed joint/detached foundation passes are 9/19; event passes are 20/20/30/40 on all 171 documents. Coverage, scaling and replay all change together versus the early-foundation package.
+
+## Historical stored text scope
+
+| Audited cohort | Stored source = model | More than 2,048 tokens | Overlap with 31 recent candidates |
+|---|---:|---:|---:|
+| 320 training/development documents | 148 | 133 | 0 |
+
+The historical evidence ledger contains tiers of different strength; the recent 31-candidate audit covers a separate population and cannot certify the historical rows. The audit does not newly certify first-publication times or exact bytes at the decision; D01 remains partial. Source: [corpus audit](../../results/fed-text-corpus-scope-v1/summary.md) and [aggregates](../../results/fed-text-corpus-scope-v1/aggregates.json).
 
 ## Source version audit — metadata, not forecasting
 

@@ -1,4 +1,22 @@
-# December1: complete frozen event evaluation, no forecasting gain
+# December1: full-price-period refit completed
+
+The [full-period event-distribution refit](results/event-distribution-full-refit-v1/summary.md)
+completed both price foundations on205,201 permitted original-training windows,
+four171-event refits and a frozen149-document reused-development comparison.
+Joint Price/Metadata/Text 20/30-minute MAE is18.295773/20.358044/20.191992bp;
+Text versus Metadata gains+0.166052bp and both5/10-date intervals cross zero.
+Neither price foundation has a resolved advantage over Persistence or either
+training median. No reliable incremental text benefit is established; these
+repeated-development results are not independent confirmation.
+
+The [stored text corpus audit](results/fed-text-corpus-scope-v1/summary.md)
+checks all320 stored documents and their existing evidence, but historical
+source bytes and actual availability remain uncertified. D01 remains PARTIAL;
+the ledger remains19 DONE/11 PARTIAL/3 unexecuted. The current ten W&B runs and
+their attachments were verified in the cloud; the six full-refit runs are still
+being synchronized and checked.
+
+# Earlier December1: complete frozen event evaluation, no forecasting gain
 
 The [integrated distribution-aware event-token design](results/event-distribution-fusion-v1/summary.md)
 completed two60-epoch foundations, four200-pass selections, all four171-event-module

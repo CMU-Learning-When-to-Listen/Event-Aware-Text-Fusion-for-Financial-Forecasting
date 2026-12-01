@@ -1,5 +1,5 @@
 {
-  "configuration": "Fixed early dense foundations (144244 fit windows;60 training epochs with later dense selection), joint/detached auxiliary gradients, matched semantic-zero/real-text copied-tail adaptation, full171-event-module refits and frozen149-document development scoring. Full-price-period final-pipeline refit is a separate pending stage.",
+  "configuration": "Fixed early dense foundations (144244 fit windows;60 training epochs with later dense selection), joint/detached auxiliary gradients, matched semantic-zero/real-text copied-tail adaptation, full171-event-module refits and frozen149-document development scoring. The distinct full-price-period final-pipeline refit is recorded in event-distribution-full-refit-v1.",
   "evidence": [
     {
       "label": "Summary",
@@ -29,7 +29,7 @@
   "finding": "On 149 reused development documents, joint price/metadata/text MAE 18.493/19.384/19.643 bp; detached price/metadata/text 18.341/21.523/22.045 bp. Text improves neither matched metadata nor price; primary paired intervals cross zero.",
   "id": "event-distribution-fusion-v1",
   "kind": "Experiment",
-  "limitations": "Previously exposed development outcomes; selection and different refit durations, text version and information-clock uncertainty; exploratory intervals lack multiplicity correction. No independent confirmation or causal component attribution. Ten new tracking runs remain pending cloud sync.",
+  "limitations": "Previously exposed development outcomes; selection and different refit durations, text version and information-clock uncertainty; exploratory intervals lack multiplicity correction. No independent confirmation or causal component attribution. All ten source tracking runs and their 30 artifact files have been verified in the private cloud project; this does not change the scientific outcome.",
   "owner": "Nicole",
   "question": "Do joint risk-supervised price representations and event-token fusion improve 20/30-minute forecasts over matched metadata?",
   "related": [
@@ -39,5 +39,5 @@
   ],
   "status": "completed",
   "title": "Event distribution fusion on reused development",
-  "updated_at": "2026-12-01T19:47:23.647359+00:00"
+  "updated_at": "2026-12-01T20:40:31.397263+00:00"
 }

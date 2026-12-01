@@ -37,9 +37,24 @@ def link(match):
     return f'[{match.group(1)}]({BASE}{target.as_posix()})'
 
 
+def wrap_identifier(match):
+    escapes = {
+        '~': r'\textasciitilde{}\allowbreak{}',
+        '+': r'+\allowbreak{}', ')': r')\allowbreak{}',
+        '-': r'-\allowbreak{}', '_': r'\_\allowbreak{}',
+    }
+    text = ''.join(escapes.get(char, char) for char in match.group(1))
+    return r'`\texttt{' + text + r'}`{=latex}'
+
+
 with tempfile.TemporaryDirectory(prefix='gs-fuse-pdf-') as temp:
     temp = Path(temp)
     source = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', link, SOURCE.read_text())
+    # Long architecture IDs must wrap rather than extend beyond the page.
+    # Only simple identifier characters are admitted into the raw TeX span.
+    source = re.sub(
+        r'`([A-Za-z0-9+~()._=-]{71,})`',
+        wrap_identifier, source)
     # PDF engine uses ASCII punctuation; mathematical minus signs remain visible.
     source = source.replace('—', '--').replace('–', '-').replace('‑', '-').replace('−', '-')
     (temp / 'draft.md').write_text(source)

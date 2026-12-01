@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
-  "stage": "关键假设验证中：文本预测收益尚未证实",
-  "overview": "原定60轮价格训练、匹配的新文本读头及直接政策数值对照均已完成。追加训练改善拟合，文本及明确政策字段均未建立后期预测增益。当前优先补齐损失影响、信息来源与独立确认数据，主假设仍未证实。",
-  "updated_at": "2026-12-01T20:11:25+00:00",
+  "stage": "完整重训与开发评估完成；文本预测收益尚未证实",
+  "overview": "已完成205,201个价格窗口的完整训练期重训、171篇公告的联合适配，以及149篇旧开发样本的冻结评分。主要文本增益为0.166基点，误差区间包含零；价格预测相对简单常数也未建立可靠优势。320篇文本的来源范围核对已完成，但历史时点、版本与独立确认仍有缺口。33项清单为19项限定验收完成、11项部分完成、3项条件未满足。",
+  "updated_at": "2026-12-01T20:40:31+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,52 +28,86 @@
   ],
   "next": [
     {
-      "title": "补齐损失影响和数据条件诊断",
-      "reason": "直接政策字段也未改善后期预测。检查极端行情对优化的影响，并核定可用信息与独立事件覆盖。"
+      "title": "按历史来源核定信息时点与版本",
+      "reason": "320篇文档已完成范围和指纹核对，但既有分级证据不能一概认证决策时文本；近期31篇候选与历史语料没有交集。"
     },
     {
-      "title": "按明确证据等级核定确认样本",
-      "reason": "SPY与cash SPX不同，事件覆盖和历史文本版本仍未核定；不提前读取新确认结果。"
+      "title": "落实候选与独立确认的前置条件",
+      "reason": "现有联合方案未建立文本优势；旧149篇与预留172篇不能当作未接触测试。新的确认需要另行冻结候选、时间顺序、价格覆盖和历史暴露排除。"
     },
     {
-      "title": "有开发证据后锁定最终重训与独立确认",
-      "reason": "仍无通过验收的非零文本候选；按既定规则推进，不能把开发结果当成独立验证。"
+      "title": "交付可复核的结论与训练记录",
+      "reason": "保存完整重训、简单常数对照与负面结果，完成云端附件核验和聚合证据备份；不以重复挑选开发集替代独立验证。"
     }
   ],
   "experiments": [
     {
+      "configuration": "Audit existing 171 training and 149 development text records, pinned Qwen chunk metadata and existing event evidence ledgers; no return labels, new source fetches or model predictions.",
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/summary.md"
+        },
+        {
+          "label": "Aggregates",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/aggregates.json"
+        },
+        {
+          "label": "Analyzer",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/analyze.py"
+        }
+      ],
+      "figure": {
+        "alt": "Counts of equal stored source and model texts, token lengths and prior historical evidence classifications.",
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-corpus-scope-v1/figure.png"
+      },
+      "finding": "All 320 text pairs pass stored SHA checks and ledger fingerprint joins; 148 pairs have identical stored strings and 133 exceed 2,048 content tokens. The 31 recent-candidate timing and version ledgers have no type/date matches in this historical cohort. Existing historical ledger classifications remain distinct.",
+      "id": "fed-text-corpus-scope-v1",
+      "kind": "Audit",
+      "limitations": "Prior ledger tiers are not independent certification of exact original bytes or first-publication time. Paragraph segmentation is mostly absent; text differences are descriptive. D01 remains partial and no raw archive bytes were reverified.",
+      "owner": "Nicole",
+      "question": "What source/model text scope and historical version evidence exists for the full 320-document cohort?",
+      "related": [
+        "fed-text-semantics-v1",
+        "fed-text-version-information-v1",
+        "fed-recent-source-audit-v1"
+      ],
+      "status": "awaiting_evidence",
+      "title": "Stored Fed text scope and provenance coverage",
+      "updated_at": "2026-12-01T20:35:35.275254+00:00"
+    },
+    {
+      "configuration": "205201 full-period price windows; joint/detached foundations 9/19 passes; 171 event documents with fixed 20/20/30/40 passes; frozen 149-document reused development comparison.",
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-refit-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-refit-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-refit-v1/provenance.json"
+        }
+      ],
+      "figure": {
+        "alt": "Six frozen forecast MAEs and exploratory paired text-versus-metadata intervals.",
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/event-distribution-full-refit-v1/figure.png"
+      },
+      "finding": "No reliable signed-return advantage over simple references. Primary joint text versus metadata gain +0.166052 bp; 5-date interval [-0.2877, +0.5445] and 10-date interval [-0.1959, +0.5434]. Joint text MAE 20.191992 versus joint price 18.295773 bp.",
       "id": "event-distribution-full-refit-v1",
       "kind": "Experiment",
-      "title": "Full-training distribution and event refit",
+      "limitations": "Repeated development, no resolved advantage over simple constants, unequal selected refit budgets, package-level changes, uncertain historical text/bar timing, unadjusted intervals; no independent confirmation.",
       "owner": "Nicole",
-      "status": "planned",
-      "question": "Does the frozen distribution-aware event package behave differently after its price foundations and event modules are refit on all permitted original-training inputs?",
-      "configuration": "Expected 205201 raw dense training windows subject to builder verification and reconciliation; from-scratch joint/detached foundation refits at 9/19 full passes under the original 60-pass schedule; four all-171 event refits at 20/20/30/40 passes under the original 200-pass schedule; repeated development scoring only after all six paths and predictions are frozen.",
-      "finding": "The full-price cache preparer, fixed-pass foundation/event runner, six-path freeze and repeated-development scorer are implemented.19 focused CPU tests and compilation passed; actual205201-window reconstruction and H200 execution are not yet verified.",
-      "limitations": "Expected dense count and 70-window reconciliation require builder evidence. The 149-document period and prior outcome are already exposed; no independent cohort or confirmation score exists. Historical text availability, bar semantics, encoder vintage and project-wide exposure remain unresolved.",
+      "question": "Does matched text improve 20/30-minute cumulative-return MAE after the fixed full-training refit?",
       "related": [
         "event-distribution-fusion-v1"
       ],
-      "evidence": [
-        {
-          "label": "Frozen full-refit protocol",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-full-refit-v1/README.md"
-        },
-        {
-          "label": "Full-training input builder",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/prepare_event_distribution_full_refit.py"
-        },
-        {
-          "label": "Fixed-pass full-pipeline execution",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_event_distribution_full_refit.py"
-        },
-        {
-          "label": "Frozen repeated-development scoring",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/score_event_distribution_full_refit.py"
-        }
-      ],
-      "updated_at": "2026-12-01T20:11:25.176196+00:00",
-      "figure": null
+      "status": "completed",
+      "title": "Full-training event distribution refit",
+      "updated_at": "2026-12-01T20:30:03.179732+00:00"
     },
     {
       "id": "fed-qwen-truncation-train-v1",
@@ -111,7 +145,7 @@
       "updated_at": "2026-12-01T19:53:21.936963+00:00"
     },
     {
-      "configuration": "Fixed early dense foundations (144244 fit windows;60 training epochs with later dense selection), joint/detached auxiliary gradients, matched semantic-zero/real-text copied-tail adaptation, full171-event-module refits and frozen149-document development scoring. Full-price-period final-pipeline refit is a separate pending stage.",
+      "configuration": "Fixed early dense foundations (144244 fit windows;60 training epochs with later dense selection), joint/detached auxiliary gradients, matched semantic-zero/real-text copied-tail adaptation, full171-event-module refits and frozen149-document development scoring. The distinct full-price-period final-pipeline refit is recorded in event-distribution-full-refit-v1.",
       "evidence": [
         {
           "label": "Summary",
@@ -141,7 +175,7 @@
       "finding": "On 149 reused development documents, joint price/metadata/text MAE 18.493/19.384/19.643 bp; detached price/metadata/text 18.341/21.523/22.045 bp. Text improves neither matched metadata nor price; primary paired intervals cross zero.",
       "id": "event-distribution-fusion-v1",
       "kind": "Experiment",
-      "limitations": "Previously exposed development outcomes; selection and different refit durations, text version and information-clock uncertainty; exploratory intervals lack multiplicity correction. No independent confirmation or causal component attribution. Ten new tracking runs remain pending cloud sync.",
+      "limitations": "Previously exposed development outcomes; selection and different refit durations, text version and information-clock uncertainty; exploratory intervals lack multiplicity correction. No independent confirmation or causal component attribution. All ten source tracking runs and their 30 artifact files have been verified in the private cloud project; this does not change the scientific outcome.",
       "owner": "Nicole",
       "question": "Do joint risk-supervised price representations and event-token fusion improve 20/30-minute forecasts over matched metadata?",
       "related": [
@@ -151,7 +185,7 @@
       ],
       "status": "completed",
       "title": "Event distribution fusion on reused development",
-      "updated_at": "2026-12-01T19:47:23.647359+00:00"
+      "updated_at": "2026-12-01T20:40:31.397263+00:00"
     },
     {
       "id": "fed-qwen-development-framing-v1",
