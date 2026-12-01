@@ -7,6 +7,17 @@ team's agreed storage. Overleaf is for final polishing and submission exports.
 
 ## Current evidence
 
+- [Full-price-period event refit](event-distribution-full-refit-v1/summary.md):
+  six fixed-budget training runs completed on205,201 original-training price
+  windows and171 event documents. On149 previously exposed development events,
+  joint Price/Metadata/Text MAE is18.295773/20.358044/20.191992bp. The primary
+  +0.166052bp text-versus-metadata gain has5/10-date intervals crossing zero;
+  the price foundations have no resolved gain over simple constants. This is not
+  independent confirmation.
+- [Stored Fed corpus scope audit](fed-text-corpus-scope-v1/summary.md): all320
+  stored documents and existing evidence were checked; D01 remains partial
+  because historical bytes and actual availability are not fully certified.
+
 - [Rolling-price CNN comparison](dense-price-grid-v1/summary.md): 204,694/68,219 rolling training windows, full loss curves and verified checkpoints. Small common rolling-validation gains do not carry to the matched Fed validation population. No test scoring.
 - [Training-loss diagnostic](fed-training-diagnostics-v1/summary.md): original-budget CPU replays plus ten updates, and the audit explaining event-conditioned sampling of only 978 price windows. The text training objective continues to fall while validation worsens.
 

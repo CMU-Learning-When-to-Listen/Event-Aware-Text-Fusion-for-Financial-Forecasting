@@ -1,3 +1,19 @@
+## December1 full-price-period event refit — completed development batch
+
+`event-distribution-full-refit-v1` completed two fixed-pass foundations on all
+205,201 permitted original-training price windows, four171-document event
+refits and a frozen149-document reused-development comparison. Joint
+Price/Metadata/Text 20/30-minute MAE is18.295773/20.358044/20.191992bp;
+Text-versus-Metadata gain+0.166052bp has5/10-date intervals crossing zero.
+Neither price foundation has a resolved gain over Persistence or the training
+medians. No independent confirmation or incremental text benefit is established.
+[Results, curves and provenance](results/event-distribution-full-refit-v1/summary.md).
+
+The [stored Fed corpus scope audit](results/fed-text-corpus-scope-v1/summary.md)
+checks all320 stored documents and existing evidence without market outcomes;
+D01 remains partial because original bytes and actual first availability are not
+fully certified.
+
 ## December1 integrated event-token forecasting — completed development batch
 
 `event-distribution-fusion-v1` completed paired joint/detached quantile foundations

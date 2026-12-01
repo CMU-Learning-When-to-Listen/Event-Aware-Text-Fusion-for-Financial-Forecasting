@@ -7,7 +7,27 @@ Nicole's personal GPU resource. The earlier one-GPU restriction is superseded.
 Use bounded batches with decisions between them, without asking the user to specify each experiment.
 GPU availability does not remove the need to control model-call/token cost.
 
-## Latest December1 decision: integrated experiment completed
+## Latest December1 decision: full-price-period refit completed
+
+The [full-period event-distribution refit](../results/event-distribution-full-refit-v1/summary.md)
+completed two foundations on all205,201 original-training price windows and four
+171-event refits. On149 previously exposed development documents, joint
+Price/Metadata/Text 20/30-minute MAE is18.295773/20.358044/20.191992bp. The
+predeclared Text-versus-Metadata gain is+0.166052bp; both5/10-date intervals
+cross zero. Both price foundations also have intervals crossing zero against
+Persistence and both training medians. No reliable incremental text benefit or
+price advantage over those constants is established, and this is not independent
+confirmation. Coverage, scaling and replay population change together relative
+to the earlier fixed-foundation package; do not attribute differences to a single factor.
+
+The [320-document stored-corpus audit](../results/fed-text-corpus-scope-v1/summary.md)
+verifies stored fingerprints and token accounting but does not certify exact
+historical bytes or first availability at decision time; D01 remains PARTIAL.
+The ledger remains19 DONE/11 PARTIAL/3 unexecuted, not a success percentage.
+The current ten W&B runs and their attachments were verified in the cloud; the
+six full-refit runs are still being synchronized and checked.
+
+## Earlier December1 decision: integrated experiment completed
 
 The [distribution-aware event-token experiment](../results/event-distribution-fusion-v1/summary.md)
 completed both60-epoch dense foundations, all four200-pass event selections,
@@ -359,7 +379,7 @@ independent text test; consider richer covariates or asset coverage rather than 
 
 | ID | Task | Acceptance / next decision |
 |---|---|---|
-| D01 PARTIAL | Audit document type, release/availability time, exact version, boilerplate, duplicates and omitted sections for all current train/validation texts. | Reuse existing timing evidence; inspect unresolved rows rather than redoing the entire archive. Separate speeches, statements, minutes and administrative releases. |
+| D01 PARTIAL | Audit document type, release/availability time, exact version, boilerplate, duplicates and omitted sections for all current train/validation texts. | The [320-document stored-corpus audit](../results/fed-text-corpus-scope-v1/summary.md) verifies stored fingerprints, token accounting and joins to existing evidence. Paragraph boundaries, historical source bytes and actual first availability remain unresolved; do not treat recorded cutoff fields or current-page hashes as certification. |
 | D02 PARTIAL | Compare full-document paragraph encoding with existing 2,048-token head truncation using a pinned Qwen3-Embedding-0.6B encoder. | Corrected framing, complete token accounting, ordered chunk readers, matched149 framing scores and original-training full/prefix prediction comparisons are complete. Literal paragraph segmentation was not tested; full/prefix also changes chunking/pooling. Sources omit some PDF scope and release-time versions remain unverified. See [the bounded comparison](../results/fed-qwen-truncation-train-v1/summary.md). |
 | D03 DONE | Build a low-capacity TF-IDF reference and probes for known document categories, numbers and policy-language changes. | Bounded [lexical](../results/fed-lexical-reference-v1/summary.md), [category](../results/fed-qwen-framing-train-h200-v2/summary.md), [numeric](../results/fed-numeric-content-probe-v1/summary.md), and [past-only policy-change](../results/fed-parsed-policy-return-v1/summary.md) analyses are complete. The numeric probe has only11 later statements and strong era confounding; the change comparison does not establish reliable semantic decoding. Completion does not require a positive result or imply return predictability. |
 | D04 DONE | Construct changes relative to previous same-kind releases using only previously public documents; separate repeated language from new content. | Call these textual changes/novelty, not measured monetary surprise unless expectations are observed. No future-document retrieval. |
@@ -378,7 +398,7 @@ committing to that separate dataset. More overlapping price windows do not manuf
 | E01 PARTIAL | Use the selected dense-price representation and frozen paragraph embeddings; compare the implemented joint MLP with a small cross-attention residual adapter. | The [matched DEC training-only comparison](../results/fed-dec-reader-train-v1/summary.md) now uses selected price weights and corrected token chunks. Both text heads retain zero correction; final matched evaluation and independent text-value confirmation are not cleared. |
 | E02 DONE | Let six price-conditioned forecast tokens query paragraph vectors projected to128d, carrying order and document age; shared linear residual readout. | The [completed event-token package](../results/event-distribution-fusion-v1/summary.md) preserves one repeated prediction parameter, all ordered/aged token chunks, semantic-zero paired slots and no future text. Full training/refit/frozen development evaluation and replay checks passed. This accepts the bounded mechanism/evaluation; the result is negative and is not a component causal proof or independent text confirmation. |
 | E03 PARTIAL | Compare fully frozen price encoding with top-block adaptation only if the joint adapter shows useful development signal. | The user explicitly authorized the finite adapted-tail package despite the earlier zero-reader gate. Two copied tail blocks and453395 trainable event parameters were tested with dense replay; the immutable full foundation remained fixed. Four-arm development evaluation completed, but a matched frozen-tail ablation was not isolated and no text benefit was established. |
-| E04 PARTIAL | Evaluate real text, past-only matched reassignment, removed text, event metadata, and separately trained price-only/text-only references. | Linear and pilot references/interventions exist, but all final neural corrections are zero. Informative controls for a useful nonzero joint candidate and the final matched campaign remain open. |
+| E04 PARTIAL | Evaluate real text, past-only matched reassignment, removed text, event metadata, and separately trained price-only/text-only references. | The [full-period refit](../results/event-distribution-full-refit-v1/summary.md) completed matched text, metadata and frozen-price comparisons. The earlier fixed-foundation Text paths have a [target-free semantic-removal and order probe](../results/event-distribution-fusion-v1/summary.md); this is not a full-refit intervention or a retrained text-only reference. Final matched reassignment, text-only reference and independent confirmation remain open. |
 | E05 | Check numeric/directional edits and removal of high-content paragraphs, with controlled counterfactuals. | Show that the trained joint predictor responds to relevant changes and not merely length/boilerplate. Explain failures without cherry-picking examples. |
 
 **Gate E:** advance only a small frozen candidate set to confirmation. If text encoding is sensible but

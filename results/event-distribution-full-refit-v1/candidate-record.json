@@ -1,0 +1,33 @@
+{
+  "configuration": "205201 full-period price windows; joint/detached foundations 9/19 passes; 171 event documents with fixed 20/20/30/40 passes; frozen 149-document reused development comparison.",
+  "evidence": [
+    {
+      "label": "Summary",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-refit-v1/summary.md"
+    },
+    {
+      "label": "Metrics",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-refit-v1/metrics.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-refit-v1/provenance.json"
+    }
+  ],
+  "figure": {
+    "alt": "Six frozen forecast MAEs and exploratory paired text-versus-metadata intervals.",
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/event-distribution-full-refit-v1/figure.png"
+  },
+  "finding": "No reliable signed-return advantage over simple references. Primary joint text versus metadata gain +0.166052 bp; 5-date interval [-0.2877, +0.5445] and 10-date interval [-0.1959, +0.5434]. Joint text MAE 20.191992 versus joint price 18.295773 bp.",
+  "id": "event-distribution-full-refit-v1",
+  "kind": "Experiment",
+  "limitations": "Repeated development, no resolved advantage over simple constants, unequal selected refit budgets, package-level changes, uncertain historical text/bar timing, unadjusted intervals; no independent confirmation.",
+  "owner": "Nicole",
+  "question": "Does matched text improve 20/30-minute cumulative-return MAE after the fixed full-training refit?",
+  "related": [
+    "event-distribution-fusion-v1"
+  ],
+  "status": "completed",
+  "title": "Full-training event distribution refit",
+  "updated_at": "2026-12-01T20:30:03.179732+00:00"
+}
