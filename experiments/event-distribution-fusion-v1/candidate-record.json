@@ -6,8 +6,8 @@
   "status": "running",
   "question": "Can jointly risk-supervised price representations and replay-regularized event-token interaction improve fixed20/30-minute text-content forecasts beyond matched metadata?",
   "configuration": "Finite2x2: joint versus detached auxiliary price representation, each followed by matched semantic-zero metadata and real current/past text arms.128d/four price blocks, immutable foundation and copied two-block tail; all dense training windows; fixed event chronology, shared slots/masks/ages and dense replay.",
-  "finding": "Both joint and detached dense foundations completed60 full epochs/4260 updates on one H200 each; fit-only CUDA smoke/reload and checkpoint fingerprints passed. Matched event-adaptation source and20 focused CPU mechanism/provenance tests are ready; no event benefit has been measured.",
-  "limitations": "171 original-training event documents and previously exposed development dates; historical information clocks and text versions remain uncertain. The foundation stage completed, but event CUDA execution and paired evaluation remain pending. No independent confirmation.",
+  "finding": "Both60-epoch foundations and all four200-pass event adaptations completed. Initial tensors match within pairs; frozen price states and exact selected-prediction reloads passed. Internal selected Text and Metadata errors are nearly tied. Four full171-event refits and one frozen149-event development score are next; no independent text benefit is established.",
+  "limitations": "Inner selection reused57 development events, and the149-document comparison is also historically exposed. Selected refit passes differ by arm; no fixed-budget causal claim. Historical information clocks, text versions and independent confirmation remain unresolved.",
   "figure": null,
   "evidence": [
     {
@@ -24,5 +24,5 @@
     "calendar-risk-quantiles-v1",
     "fed-qwen-development-framing-v1"
   ],
-  "updated_at": "2026-12-01T19:22:42.483784+00:00"
+  "updated_at": "2026-12-01T19:33:15.902126+00:00"
 }

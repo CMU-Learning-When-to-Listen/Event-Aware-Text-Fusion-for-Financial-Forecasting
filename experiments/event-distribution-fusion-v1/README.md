@@ -1,9 +1,10 @@
 # Distribution-aware event-token forecasting: frozen experiment design
 
 Owner: Nicole. Status: both dense foundations completed60 epochs and passed
-CUDA save/reload checks. The event-adaptation runner passed20 focused CPU
-checks with the model and preparer; event training is the next execution stage.
-No event text-content result is implied. The December1 user instruction authorizes this integrated
+CUDA save/reload checks. All four event adaptations also completed200 passes/800 updates with matched
+initial states, immutable foundations and exact selected-checkpoint replay.
+The final-refit/development pipeline has34 focused CPU checks. Final development
+scoring remains pending; no confirmed text-content benefit is implied. The December1 user instruction authorizes this integrated
 model experiment while retaining the33-task research and evaluation framework.
 It supersedes the earlier requirement to obtain a useful frozen reader before
 trying adapted tail blocks, for this finite package only.
@@ -142,3 +143,36 @@ auxiliary losses, early fusion or a successful synthetic interaction test.
 The [initial design review](design-review.md) retains alternatives and concerns;
 this README and the frozen runnable recipe resolve its earlier250-update and
 volatility-clipping suggestions, which are not the adopted training procedure.
+
+## Locked final-refit and development-scoring contract
+
+The completed inner selections choose20/20 passes for joint Metadata/Text and
+30/40 for detached Metadata/Text. Transfer these as full passes on all171
+original-training documents:120/120/180/240 updates, respectively. All refits
+start from the saved exact common initial state for their foundation pair.
+The learning-rate horizon remains200 full passes on the refit population
+(1200 updates), with the same20-update warmup and cosine function; stop at the
+selected pass without further stopping or validation selection. Unequal selected
+refit exposure is explicit and is not a fixed-budget causal comparison.
+
+Reconstruct raw metadata from the train-only pack using its recorded scaler and
+refit the weighted scaler on all171 documents. The reconstruction retains the
+stored float32 rounding; independently reconstructed original raw metadata must
+agree within predeclared rtol/atol1e-6, and the actual frozen refit scaler is
+used for development. This is a numerical limitation, not a new information input.
+
+All four complete refits, tensor/checkpoint/source fingerprints and the common
+scaler are required before building the149-event DEC development inputs. Verify
+IDs, anchors and20/30 targets against the existing EMB reference and disjoint
+full physical support; never substitute EMB history for DEC history. Keep
+development outcomes separate from feature-only arrays. Strictly earlier
+same-kind donors may come from original-training or already released development
+documents; no future outcomes or documents enter a forecast.
+
+Freeze all four refit forecasts and both corresponding immutable price baselines
+before the once-only score. The primary comparison remains joint-Text versus
+joint-Metadata. Report all arms and both price baselines, both content gains,
+and their difference. Use the existing circular date-block percentile procedure,
+2000 draws and fixed5/10-date blocks, without multiplicity adjustment. These are
+exploratory intervals on repeatedly exposed development outcomes. No original
+test or independent-confirmation score is authorized by this contract.
