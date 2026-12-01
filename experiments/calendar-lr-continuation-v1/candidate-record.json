@@ -3,10 +3,10 @@
   "title": "Late learning-rate response from a shared dense-price prefix",
   "owner": "Nicole",
   "kind": "Experiment",
-  "status": "planned",
+  "status": "running",
   "question": "After an identical 15-epoch price-training prefix, does a fixed lower learning rate improve fitting and selection behavior over continuing the original schedule?",
   "configuration": "One shared H200 prefix, then two one-GPU branches for ten additional complete epochs. Batch2048, aligned MAE, same data/order/optimizer state. Original60-epoch cosine versus fixed3e-5. Fit through2015, select2016-2017 only.",
-  "finding": "Fresh native input cache passed hashes, scales and support checks:144244 fit /36032 selection windows, no cross-fold shared price bars. Implementation and hardware execution checks pending.",
+  "finding": "The shared-prefix job is allocated; two one-GPU continuations are held on successful prefix completion. Source and job-script hashes were verified. No outcome yet.",
   "limitations": "A bounded rate response does not certify convergence or forecasting improvement. New native environment is not relabeled as exact L4 replay. No2018-19 score, original validation or test may be opened.",
   "figure": null,
   "evidence": [
@@ -18,5 +18,5 @@
   "related": [
     "calendar-optimization-colab-v1"
   ],
-  "updated_at": "2026-12-01T06:53:39.758520+00:00"
+  "updated_at": "2026-12-01T06:57:45.906034+00:00"
 }

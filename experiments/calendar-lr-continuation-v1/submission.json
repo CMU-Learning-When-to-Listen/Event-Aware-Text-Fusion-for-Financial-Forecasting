@@ -1,0 +1,12 @@
+{
+  "state": "shared prefix allocated; continuations dependent on successful completion",
+  "source_commit": "a68402e7b78a1249da94c9a9996b2a077a624eec",
+  "cache_manifest_sha256": "5ff111fd1a6e2cb5b75222d3d7f76a344dbd933f7101b0a50da6330a1efc41f4",
+  "maximum_concurrent_gpus": 2,
+  "gpus_per_job": 1,
+  "scheduler_wall_seconds_per_job": 2700,
+  "runner_wall_seconds_per_job": 2640,
+  "prefix_epochs": 15,
+  "continuation_epochs": 10,
+  "results_available": false
+}

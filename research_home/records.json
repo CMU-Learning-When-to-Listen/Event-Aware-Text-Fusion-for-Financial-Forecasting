@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
   "overview": "固定七组价格训练已完成。所选方案在开发期只比训练中位数降低约0.056%的误差，尚未建立可靠预测优势。训练曲线、梯度和checkpoint均有记录；下一项是固定条件的文本处理对照。独立确认仍未完成。",
-  "updated_at": "2026-12-01T06:56:20+00:00",
+  "updated_at": "2026-12-01T06:57:49+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -46,10 +46,10 @@
       "title": "Late learning-rate response from a shared dense-price prefix",
       "owner": "Nicole",
       "kind": "Experiment",
-      "status": "planned",
+      "status": "running",
       "question": "After an identical 15-epoch price-training prefix, does a fixed lower learning rate improve fitting and selection behavior over continuing the original schedule?",
       "configuration": "One shared H200 prefix, then two one-GPU branches for ten additional complete epochs. Batch2048, aligned MAE, same data/order/optimizer state. Original60-epoch cosine versus fixed3e-5. Fit through2015, select2016-2017 only.",
-      "finding": "Fresh native input cache passed hashes, scales and support checks:144244 fit /36032 selection windows, no cross-fold shared price bars. Implementation and hardware execution checks pending.",
+      "finding": "The shared-prefix job is allocated; two one-GPU continuations are held on successful prefix completion. Source and job-script hashes were verified. No outcome yet.",
       "limitations": "A bounded rate response does not certify convergence or forecasting improvement. New native environment is not relabeled as exact L4 replay. No2018-19 score, original validation or test may be opened.",
       "figure": null,
       "evidence": [
@@ -61,7 +61,7 @@
       "related": [
         "calendar-optimization-colab-v1"
       ],
-      "updated_at": "2026-12-01T06:53:39.758520+00:00"
+      "updated_at": "2026-12-01T06:57:45.906034+00:00"
     },
     {
       "id": "fed-qwen-reader-train-v2",
