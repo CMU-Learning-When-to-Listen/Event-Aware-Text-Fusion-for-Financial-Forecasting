@@ -1,0 +1,14 @@
+{
+  "documents": 8462,
+  "tokens": 1024,
+  "layers": [
+    12,
+    16,
+    20,
+    24,
+    28
+  ],
+  "prompt": "\n\nQuestion: Relative to what markets expected, is this news hawkish, dovish or neutral, and how surprising is it? Answer:",
+  "test_rows_read": 0,
+  "seconds": 888.4944078922272
+}

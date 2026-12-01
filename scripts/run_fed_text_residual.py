@@ -501,7 +501,7 @@ def print_summary(summary):
 
 
 def main():
-    global TARGET_COLS, CKPTS, CFG_GRID
+    global TARGET_COLS, CKPTS, CFG_GRID, A_ARMS
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-dir", required=True, help="dir with targets.csv and sentence_states.npz")
     parser.add_argument("--out-dir", required=True)
@@ -521,7 +521,13 @@ def main():
     parser.add_argument("--target-cols", default=",".join(TARGET_COLS), help="two target columns of targets.csv, one per head")
     parser.add_argument("--ckpts", default=",".join(map(str, CKPTS)), help="Stage A epoch checkpoints")
     parser.add_argument("--d-grid", default="16,64", help="Stage A reader widths")
+    parser.add_argument("--a-arms", default="", help="optional comma list of Stage A arms 'encoder/objective' (default all 8)")
     args = parser.parse_args()
+    if args.a_arms:
+        wanted = {tuple(a.split("/")) for a in args.a_arms.split(",")}
+        A_ARMS = [a for a in A_ARMS if a in wanted]
+        if len(A_ARMS) != len(wanted):
+            raise ValueError("Unknown Stage A arm requested")
     TARGET_COLS = args.target_cols.split(",")
     CKPTS = tuple(int(v) for v in args.ckpts.split(","))
     CFG_GRID = [{"d": int(d), "wd": wd} for d in args.d_grid.split(",") for wd in (1e-2, 1e-1)]

@@ -33,8 +33,12 @@ surprise (log realized volatility minus a price-only forecast) and the result no
 1. **Primary A, ridge design** (`scripts/run_text_ridge_kit.py`): `base` = event-type dummies + price-context terms; add PCA
    (k in 8/32/128, fitted on train) of frozen RoBERTa-large and frozen Qwen2.5-7B document embeddings
    (`scripts/embed_camef_events.py` form); ridge alpha and k by date-blocked 5-fold CV on train; validation scored once.
-2. **Primary B, residual reader** (`scripts/run_fed_text_residual.py --stage a`): arm `A:frozen/res+aux`, width and epochs by
-   the same date-blocked CV; 20 seeds; text-permuted control with the same protocol.
+2. **Primary B, residual reader** (`scripts/run_fed_text_residual.py --stage a`): arm `A:frozen/res`, width and epochs by
+   the same date-blocked CV; 20 seeds; text-permuted control with the same protocol. **Changed from `A:frozen/res+aux`
+   (draft, not frozen) on the evidence of `results/camef-planted-signal-v1`**: with a known signal planted in CAMEF, plain
+   `res` recovered a 2% signal in 3/3 plantings, `res+aux` in 1/3, `res+aux+align` in 0/3, so the extra losses cost
+   sensitivity. The `res+aux` / `res+aux+align` arms (the earlier Fed lead came from `res+aux`) stay as ablations. Planted-signal evidence is
+   about sensitivity on CAMEF-sized data only; it says nothing about whether the new data contain signal.
 
 ## Decision rule
 
