@@ -1,0 +1,27 @@
+{
+  "id": "fed-qwen-reader-train-v2",
+  "title": "Train-only joint-reader comparison of matched Qwen framing",
+  "owner": "Nicole",
+  "kind": "Experiment",
+  "status": "planned",
+  "question": "Does corrected text framing change the development behavior of fixed joint readers with the same inherited price representation?",
+  "configuration": "Two paired training caches; unchanged five reader arms and pre2018 fit/2018-May2019 inner development; equal-instant20/30-minute MAE; CPU FP32; no final refit or validation files.",
+  "finding": "Selection-only code and validation-access guards pass CPU checks; real-input audits and fitting are pending.",
+  "limitations": "Inherited price checkpoint, previously exposed training-period development, small event sample and selected minima. This is not the fresh price-comparison winner, a final model or independent confirmation.",
+  "figure": null,
+  "evidence": [
+    {
+      "label": "Frozen paired selection protocol",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-qwen-model-default-v2/reader-selection.md"
+    },
+    {
+      "label": "Selection-only runner",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_fed_joint_reader_pilot.py"
+    }
+  ],
+  "related": [
+    "fed-qwen-framing-train-h200-v2",
+    "fed-joint-reader-pilot-v1"
+  ],
+  "updated_at": "2026-12-01T06:44:53.472877+00:00"
+}
