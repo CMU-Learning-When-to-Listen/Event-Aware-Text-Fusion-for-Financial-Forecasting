@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
   "overview": "原定60轮价格训练、匹配的新文本读头及直接政策数值对照均已完成。追加训练改善拟合，文本及明确政策字段均未建立后期预测增益。当前优先补齐损失影响、信息来源与独立确认数据，主假设仍未证实。",
-  "updated_at": "2026-12-01T18:39:14+00:00",
+  "updated_at": "2026-12-01T19:06:50+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -42,27 +42,66 @@
   ],
   "experiments": [
     {
+      "id": "event-distribution-fusion-v1",
+      "title": "Distribution-aware price state and event-token early fusion",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "planned",
+      "question": "Can jointly risk-supervised price representations and replay-regularized event-token interaction improve fixed20/30-minute text-content forecasts beyond matched metadata?",
+      "configuration": "Finite2x2: joint versus detached auxiliary price representation, each followed by matched semantic-zero metadata and real current/past text arms.128d/four price blocks, immutable foundation and copied two-block tail; all dense training windows; fixed event chronology, shared slots/masks/ages and dense replay.",
+      "finding": "Architecture, train-only input preparation and dense foundation runner are implemented with passing CPU mechanism and ordering tests. No real foundation fit or event result is implied.",
+      "limitations": "171 original-training event documents and previously exposed development dates; historical information clocks and text versions remain uncertain. Quantile auxiliary supervision is a hypothesis, not a guarantee of median/text benefit. No independent confirmation; no live-GPU smoke yet.",
+      "figure": null,
+      "evidence": [
+        {
+          "label": "Frozen integrated design",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-fusion-v1/README.md"
+        },
+        {
+          "label": "Architecture",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/model/event_distribution_fusion.py"
+        }
+      ],
+      "related": [
+        "fed-dec-reader-train-v1",
+        "calendar-risk-quantiles-v1",
+        "fed-qwen-development-framing-v1"
+      ],
+      "updated_at": "2026-12-01T19:06:22.262706+00:00"
+    },
+    {
       "id": "fed-qwen-development-framing-v1",
       "title": "Matched Qwen framing follow-through on reused development",
       "owner": "Nicole",
       "kind": "Experiment",
-      "status": "queued",
-      "question": "Does the corrected model-default input framing improve fixed downstream price/text references when content, hardware and metadata are held fixed?",
-      "configuration": "Paired raw/default Qwen3-Embedding-0.6B text-only encoding of149 reused-development documents; same pinned model/H200/BF16/batch8/1024 content-token chunks.171-document training caches retained; fixed train-only Ridge comparison follows a separately reviewed freeze.",
-      "finding": "The one-H200 paired text encoding is submitted and waiting for scheduler capacity. The reviewed staged Ridge adapter and synthetic ordering/parity tests are complete; actual downstream fitting and scoring have not run.",
-      "limitations": "Reused development is not independent confirmation. Source timing, encoder vintage and content scope remain unresolved. Encoding and downstream selection/evaluation are distinct stages.",
-      "figure": null,
+      "status": "completed",
+      "question": "Does model-default input framing improve fixed downstream price/text references on the same exposed development cohort?",
+      "configuration": "Paired frozen Qwen3-Embedding-0.6B encodings for 149 documents and 510 matched content chunks; five train-only Ridge heads selected from three fixed alphas plus training median.",
+      "finding": "Default Delta matched the no-text reference (18.335 versus 18.339 bp MAE); its paired 10-date interval includes zero. Default Full scored 18.986 bp, and the framing contrast with raw Full has an interval spanning zero.",
+      "limitations": "Previously exposed development outcomes; exploratory intervals are not independent confirmation or adjusted for multiplicity. Text timing, encoder vintage and price clock remain limitations.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-development-framing-v1/figure.png",
+        "alt": "Weighted MAE for six fixed references and paired 10-date uncertainty intervals on reused development."
+      },
       "evidence": [
         {
-          "label": "Frozen encoding protocol",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-qwen-development-framing-v1/README.md"
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-development-framing-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-development-framing-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-development-framing-v1/provenance.json"
         }
       ],
       "related": [
         "fed-qwen-framing-train-h200-v2",
         "fed-price-text-references-v1"
       ],
-      "updated_at": "2026-12-01T18:39:14.801668+00:00"
+      "updated_at": "2026-12-01T19:05:19.668829+00:00"
     },
     {
       "id": "price-loss-influence-v1",

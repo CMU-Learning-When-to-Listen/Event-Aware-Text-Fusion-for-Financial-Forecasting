@@ -1,0 +1,28 @@
+{
+  "id": "event-distribution-fusion-v1",
+  "title": "Distribution-aware price state and event-token early fusion",
+  "owner": "Nicole",
+  "kind": "Experiment",
+  "status": "planned",
+  "question": "Can jointly risk-supervised price representations and replay-regularized event-token interaction improve fixed20/30-minute text-content forecasts beyond matched metadata?",
+  "configuration": "Finite2x2: joint versus detached auxiliary price representation, each followed by matched semantic-zero metadata and real current/past text arms.128d/four price blocks, immutable foundation and copied two-block tail; all dense training windows; fixed event chronology, shared slots/masks/ages and dense replay.",
+  "finding": "Architecture, train-only input preparation and dense foundation runner are implemented with passing CPU mechanism and ordering tests. No real foundation fit or event result is implied.",
+  "limitations": "171 original-training event documents and previously exposed development dates; historical information clocks and text versions remain uncertain. Quantile auxiliary supervision is a hypothesis, not a guarantee of median/text benefit. No independent confirmation; no live-GPU smoke yet.",
+  "figure": null,
+  "evidence": [
+    {
+      "label": "Frozen integrated design",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-fusion-v1/README.md"
+    },
+    {
+      "label": "Architecture",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/model/event_distribution_fusion.py"
+    }
+  ],
+  "related": [
+    "fed-dec-reader-train-v1",
+    "calendar-risk-quantiles-v1",
+    "fed-qwen-development-framing-v1"
+  ],
+  "updated_at": "2026-12-01T19:06:22.262706+00:00"
+}
