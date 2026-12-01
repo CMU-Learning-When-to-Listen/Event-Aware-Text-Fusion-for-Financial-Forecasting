@@ -1,3 +1,22 @@
+# December1: complete frozen event evaluation, no forecasting gain
+
+The [integrated distribution-aware event-token design](results/event-distribution-fusion-v1/summary.md)
+completed two60-epoch foundations, four200-pass selections, all four171-event-module
+refits and one frozen149-document development score. For the primary joint
+foundation, Price/Metadata/Text MAE is18.4931/19.3843/19.6428bp; primary text gain
+−0.2585bp has5/10-date intervals spanning zero. This batch did not improve the
+forecasting target and is not independent confirmation. Fixed-weight target-free content sensitivity completed with exact replay.
+The [full-price-period final refit](experiments/event-distribution-full-refit-v1/README.md)
+is planned to close the remaining all-price training coverage requirement;
+current results retain early price foundations.
+
+Corrected Qwen [full/prefix training-fold](results/fed-qwen-truncation-train-v1/summary.md)
+and [149-document framing](results/fed-qwen-development-framing-v1/summary.md)
+comparisons are complete without a reliable text gain. Current ledger is
+19 DONE/11 PARTIAL/3 unexecuted; source/version and confirmation gaps remain.
+New10-run W&B logs are protected offline while upload access is repaired; the
+previous10-run cloud sync was verified. Older dated statuses below are historical.
+
 # December1: integrated event experiment in execution
 
 The [paired corrected-embedding comparison](results/fed-qwen-development-framing-v1/summary.md)

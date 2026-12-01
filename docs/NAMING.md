@@ -275,3 +275,16 @@ trained Metadata arm: all semantic channels are zero while token slots,
 masking, ages, order, availability and event metadata match the Text arm.
 This is a matched architecture control, not an event-free price baseline.
 See the [frozen experiment design](../experiments/event-distribution-fusion-v1/README.md).
+
+`FED-PX6TX-ALL-CAL-REL5-DEC-dev-v1` retains the149 historically exposed
+development documents from the EMB parity cohort, replacing history with
+35 completed DEC bars through the decision anchor and preserving all six
+future targets. The20/30-minute outcomes, identities and anchors must match
+the EMB reference; full train/development physical support must be disjoint.
+It is development evidence, not a new independent test.
+
+`Qwen3-Embedding-0.6B(frozen)+PriceFeatures~First2048~Ridge` is the
+corrected prefix-plus-price reference in `fed-qwen-truncation-train-v1`. Its
+paired full-content architecture is the existing
+`Qwen3-Embedding-0.6B(frozen)+PriceFeatures~TokenWeightedPool~Ridge`. Both
+retain the same event metadata/availability and original-training EMB folds.

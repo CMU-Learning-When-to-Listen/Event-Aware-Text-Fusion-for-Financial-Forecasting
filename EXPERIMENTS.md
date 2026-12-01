@@ -1,3 +1,20 @@
+## December1 integrated event-token forecasting — completed development batch
+
+`event-distribution-fusion-v1` completed paired joint/detached quantile foundations
+and semantic-zero Metadata/real Text tail adaptations with dense replay. All
+four selected durations were transferred as full171-event passes; all weights
+and preprocessing froze before one149-event development comparison. Primary
+joint Text MAE19.6428bp exceeds Metadata19.3843 and Price18.4931. The text-content
+gain interval spans zero at both declared date-block lengths. This is a negative
+package result on reused development, not independent confirmation.
+[Results, curves and fingerprints](results/event-distribution-fusion-v1/summary.md).
+
+`fed-qwen-truncation-train-v1` completes a separate original-training-only
+corrected Prefix2048/Full/PriceMetadata Ridge comparison. Full is modestly lower
+than Prefix at the selected alpha but both trail PriceMetadata, with inconsistent
+fold direction; coverage and chunking/pooling change together.
+[Bounded comparison](results/fed-qwen-truncation-train-v1/summary.md).
+
 ## November30 fixed-input price optimization - completed
 
 Seven predeclared recipes share the same native fit/select cache and newly trained reference. The selected MAE recipe scored10.433961bp on exposed development versus10.435478 for the fresh reference and10.439788 for TrainMedian. Differences are small, with no paired interval or independent confirmation. Finite logs and checkpoints were verified; unequal update counts and continued training movement preclude a general convergence claim. [Results, curves and provenance](results/calendar-optimization-colab-v1/summary.md).

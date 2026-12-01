@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
   "overview": "原定60轮价格训练、匹配的新文本读头及直接政策数值对照均已完成。追加训练改善拟合，文本及明确政策字段均未建立后期预测增益。当前优先补齐损失影响、信息来源与独立确认数据，主假设仍未证实。",
-  "updated_at": "2026-12-01T19:33:15+00:00",
+  "updated_at": "2026-12-01T19:58:35+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -42,32 +42,104 @@
   ],
   "experiments": [
     {
-      "id": "event-distribution-fusion-v1",
-      "title": "Distribution-aware price state and event-token early fusion",
-      "owner": "Nicole",
+      "id": "event-distribution-full-refit-v1",
       "kind": "Experiment",
-      "status": "running",
-      "question": "Can jointly risk-supervised price representations and replay-regularized event-token interaction improve fixed20/30-minute text-content forecasts beyond matched metadata?",
-      "configuration": "Finite2x2: joint versus detached auxiliary price representation, each followed by matched semantic-zero metadata and real current/past text arms.128d/four price blocks, immutable foundation and copied two-block tail; all dense training windows; fixed event chronology, shared slots/masks/ages and dense replay.",
-      "finding": "Both60-epoch foundations and all four200-pass event adaptations completed. Initial tensors match within pairs; frozen price states and exact selected-prediction reloads passed. Internal selected Text and Metadata errors are nearly tied. Four full171-event refits and one frozen149-event development score are next; no independent text benefit is established.",
-      "limitations": "Inner selection reused57 development events, and the149-document comparison is also historically exposed. Selected refit passes differ by arm; no fixed-budget causal claim. Historical information clocks, text versions and independent confirmation remain unresolved.",
-      "figure": null,
+      "title": "Full-training distribution and event refit",
+      "owner": "Nicole",
+      "status": "planned",
+      "question": "Does the frozen distribution-aware event package behave differently after its price foundations and event modules are refit on all permitted original-training inputs?",
+      "configuration": "Expected 205201 raw dense training windows subject to builder verification and reconciliation; from-scratch joint/detached foundation refits at 9/19 full passes under the original 60-pass schedule; four all-171 event refits at 20/20/30/40 passes under the original 200-pass schedule; repeated development scoring only after all six paths and predictions are frozen.",
+      "finding": "Planned only. No full-training foundation, event refit or repeated-development score has been verified for this ID.",
+      "limitations": "Expected dense count and 70-window reconciliation require builder evidence. The 149-document period and prior outcome are already exposed; no independent cohort or confirmation score exists. Historical text availability, bar semantics, encoder vintage and project-wide exposure remain unresolved.",
+      "related": [
+        "event-distribution-fusion-v1"
+      ],
       "evidence": [
         {
-          "label": "Frozen integrated design",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-fusion-v1/README.md"
-        },
-        {
-          "label": "Architecture",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/model/event_distribution_fusion.py"
+          "label": "Frozen full-refit protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-full-refit-v1/README.md"
         }
       ],
+      "updated_at": "2026-12-01T19:58:35.283120+00:00",
+      "figure": null
+    },
+    {
+      "id": "fed-qwen-truncation-train-v1",
+      "title": "Corrected Qwen full versus prefix on original-training price/metadata folds",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Does complete corrected Qwen content improve fixed price/metadata return forecasts relative to a2048-token prefix on the same original-training chronology?",
+      "configuration": "171 EMB original-training documents; three expanding full-support-purged folds/129 out-of-fold documents; shared price/metadata/availability, fold-local weighted scaling, fixed alpha1/100/10000 LSQR Ridge. Complete token-weighted1024-chunk pooling versus a single2048-token prefix embedding.",
+      "finding": "All arms select alpha10000. Full17.2402bp is lower than Prefix17.3882, but both exceed PriceMetadata15.6300 and fold directions vary.27 solver certificates and saved-prediction aggregation passed.",
+      "limitations": "Coverage and chunking/pooling change together; not isolated truncation causality. Same folds select and report alpha; previously exposed development, no validation/test or independent confirmation. Token blocks are not literal paragraphs.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-truncation-train-v1/figure.png",
+        "alt": "Three original-training folds and pooled MAE at selected alpha10000; both corrected text references exceed price plus metadata."
+      },
+      "evidence": [
+        {
+          "label": "Bounded comparison and limits",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-truncation-train-v1/summary.md"
+        },
+        {
+          "label": "All folds and fixed alpha results",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-truncation-train-v1/aggregate/metrics.json"
+        },
+        {
+          "label": "Input and source fingerprints",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-truncation-train-v1/aggregate/provenance.json"
+        }
+      ],
+      "related": [
+        "fed-qwen-development-framing-v1",
+        "fed-text-information-v1",
+        "event-distribution-fusion-v1"
+      ],
+      "updated_at": "2026-12-01T19:53:21.936963+00:00"
+    },
+    {
+      "configuration": "Fixed early dense foundations (144244 fit windows;60 training epochs with later dense selection), joint/detached auxiliary gradients, matched semantic-zero/real-text copied-tail adaptation, full171-event-module refits and frozen149-document development scoring. Full-price-period final-pipeline refit is a separate pending stage.",
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/summary.md"
+        },
+        {
+          "label": "Final metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/final-metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/provenance.json"
+        },
+        {
+          "label": "Internal selection",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/internal-selection.md"
+        },
+        {
+          "label": "Target-free fixed-weight content sensitivity",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/content-sensitivity.json"
+        }
+      ],
+      "figure": {
+        "alt": "Six price, metadata and text forecast MAEs and exploratory paired text-versus-metadata intervals on reused development.",
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/event-distribution-fusion-v1/final-figure.png"
+      },
+      "finding": "On 149 reused development documents, joint price/metadata/text MAE 18.493/19.384/19.643 bp; detached price/metadata/text 18.341/21.523/22.045 bp. Text improves neither matched metadata nor price; primary paired intervals cross zero.",
+      "id": "event-distribution-fusion-v1",
+      "kind": "Experiment",
+      "limitations": "Previously exposed development outcomes; selection and different refit durations, text version and information-clock uncertainty; exploratory intervals lack multiplicity correction. No independent confirmation or causal component attribution. Ten new tracking runs remain pending cloud sync.",
+      "owner": "Nicole",
+      "question": "Do joint risk-supervised price representations and event-token fusion improve 20/30-minute forecasts over matched metadata?",
       "related": [
         "fed-dec-reader-train-v1",
         "calendar-risk-quantiles-v1",
         "fed-qwen-development-framing-v1"
       ],
-      "updated_at": "2026-12-01T19:33:15.902126+00:00"
+      "status": "completed",
+      "title": "Event distribution fusion on reused development",
+      "updated_at": "2026-12-01T19:47:23.647359+00:00"
     },
     {
       "id": "fed-qwen-development-framing-v1",

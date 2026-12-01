@@ -1,0 +1,35 @@
+{
+  "id": "fed-qwen-truncation-train-v1",
+  "title": "Corrected Qwen full versus prefix on original-training price/metadata folds",
+  "owner": "Nicole",
+  "kind": "Experiment",
+  "status": "completed",
+  "question": "Does complete corrected Qwen content improve fixed price/metadata return forecasts relative to a2048-token prefix on the same original-training chronology?",
+  "configuration": "171 EMB original-training documents; three expanding full-support-purged folds/129 out-of-fold documents; shared price/metadata/availability, fold-local weighted scaling, fixed alpha1/100/10000 LSQR Ridge. Complete token-weighted1024-chunk pooling versus a single2048-token prefix embedding.",
+  "finding": "All arms select alpha10000. Full17.2402bp is lower than Prefix17.3882, but both exceed PriceMetadata15.6300 and fold directions vary.27 solver certificates and saved-prediction aggregation passed.",
+  "limitations": "Coverage and chunking/pooling change together; not isolated truncation causality. Same folds select and report alpha; previously exposed development, no validation/test or independent confirmation. Token blocks are not literal paragraphs.",
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-truncation-train-v1/figure.png",
+    "alt": "Three original-training folds and pooled MAE at selected alpha10000; both corrected text references exceed price plus metadata."
+  },
+  "evidence": [
+    {
+      "label": "Bounded comparison and limits",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-truncation-train-v1/summary.md"
+    },
+    {
+      "label": "All folds and fixed alpha results",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-truncation-train-v1/aggregate/metrics.json"
+    },
+    {
+      "label": "Input and source fingerprints",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-truncation-train-v1/aggregate/provenance.json"
+    }
+  ],
+  "related": [
+    "fed-qwen-development-framing-v1",
+    "fed-text-information-v1",
+    "event-distribution-fusion-v1"
+  ],
+  "updated_at": "2026-12-01T19:53:21.936963+00:00"
+}

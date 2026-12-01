@@ -55,6 +55,41 @@ Past-change gain over price + metadata: 0.072281 bp; exploratory 10-date-block 9
 
 The separately trained joint-reader pilot selected zero updates in all 5 arms, so identical forecasts do not test a nonzero text contribution. Source: [pilot metrics](../../results/fed-joint-reader-pilot-v1/metrics.json).
 
+
+## Corrected framing — reused development
+
+| Fixed reference on the same 149 documents | MAE (bp) |
+|---|---:|
+| Price + metadata | 18.338819 |
+| Model-default text change | 18.335125 |
+
+Gain versus PriceMetadata: 0.003694 bp; exploratory 5-date 95% interval [-0.334877, 0.312349] and 10-date interval [-0.313620, 0.279395]. Both cross zero. Source: [framing metrics](../../results/fed-qwen-development-framing-v1/metrics.json).
+
+## Corrected prefix/full — original-training folds
+
+| Fixed reference | Selected pooled MAE (bp) |
+|---|---:|
+| Price + metadata | 15.630001 |
+| Corrected prefix 2,048 | 17.388167 |
+| Corrected full content | 17.240173 |
+
+These are selected and scored on the same training folds. Full versus prefix also changes chunking and pooling, so it is a package comparison. Source: [prefix/full metrics](../../results/fed-qwen-truncation-train-v1/aggregate/metrics.json).
+
+## Integrated event-token forecasting — reused development
+
+| Foundation | Event input | 20/30-minute MAE (bp) |
+|---|---|---:|
+| joint | Price | 18.493141 |
+| joint | Metadata | 19.384332 |
+| joint | Text | 19.642828 |
+| detached | Price | 18.341463 |
+| detached | Metadata | 21.523019 |
+| detached | Text | 22.045310 |
+
+Primary joint Text versus Metadata gain: -0.258496 bp; exploratory 5-date 95% interval [-0.738910, 0.320438] and 10-date interval [-0.733024, 0.225542]. Four event modules were refit on 171 original-training documents using fixed early price foundations and scored on 149 previously exposed development documents. The all-price-training pipeline refit remains planned. The primary result does not establish a text advantage; intervals are percentile date-block bootstrap, 2,000 resamples, unadjusted for multiplicity. Different selected pass budgets and foundations limit component attribution. Source: [fusion metrics](../../results/event-distribution-fusion-v1/final-metrics.json) and [result](../../results/event-distribution-fusion-v1/summary.md).
+
+Joint Text nominal 80% interval coverage is descriptive; its six-horizon pinball loss is higher than joint Price. Neither coverage alone nor cross-foundation differences establish text or risk success.
+
 ## Source version audit — metadata, not forecasting
 
 Current official HTML: 31 documents (15 statements, 16 minutes); 4 partial PDF cross-format checks; 1 of 31 sources has a verified same-day capture, 608 seconds after release, whose normalized paragraphs and numeric multiset match current text; 0 release-time or five-minute versions verified. This is not byte equality; the other 30 sources have no verified capture in this audit. Source: [version metrics](../../results/fed-text-version-information-v1/metrics.json) and [audit](../../results/fed-text-version-information-v1/summary.md).
