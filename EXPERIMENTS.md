@@ -176,10 +176,13 @@ and an actual audit-only entry point pass. GPU/runtime preflight is pending.
 
 ## Finish the original dense-price schedule — December 1
 
-`fed-dec-reader-train-v1` is prepared for an audited, original-training-only
+`fed-dec-reader-train-v1` completed an audited, original-training-only
 five-arm comparison on the selected DEC price weights. It rebuilds matched
 event inputs and retains the corrected token-chunk cache. It does not reuse
 historical EMB hidden states or open original validation/test.
+[Result](results/fed-dec-reader-train-v1/summary.md): PriceOnly selects125 updates,
+while both text and both metadata heads select0. Strong text fitting does not
+improve later-event accuracy. PriceOnly's small improvement remains uncertain.
 [Protocol](experiments/fed-dec-reader-train-v1/README.md).
 
 `calendar-full-schedule-v1` completed the verified epoch25 cosine checkpoint

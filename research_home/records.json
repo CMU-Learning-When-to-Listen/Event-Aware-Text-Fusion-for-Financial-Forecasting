@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
-  "overview": "价格参考沿原定计划完成60轮：继续训练改善拟合，但没有刷新第25轮的最佳选择期成绩。修正文本处理的配对试验也未建立可靠预测增益。下一步用匹配的新价格表示检验文本；独立确认仍未完成。",
-  "updated_at": "2026-12-01T07:18:14+00:00",
+  "overview": "原定60轮价格训练与新价格表示上的文本对照均已完成。继续训练改善拟合但未刷新最佳选择期成绩；两种文本头均未选出非零校正。主假设仍未证实，当前优先核查信息内容、事件样本和独立确认数据。",
+  "updated_at": "2026-12-01T07:28:28+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,8 +28,8 @@
   ],
   "next": [
     {
-      "title": "用已选择的价格参考检验文本增量",
-      "reason": "第25轮仍是完整60轮轨迹的最佳选择。重新匹配事件输入、权重与文本缓存，比较价格、公告类型和真实文本；不复用旧价格隐藏状态。"
+      "title": "完成文本信息与事件覆盖诊断",
+      "reason": "在已选择的价格表示上，文本对照仍未检出增量。核查数值、政策变化信息和有效独立事件，明确当前实验能够检验什么。"
     },
     {
       "title": "按明确证据等级核定确认样本",
@@ -46,16 +46,27 @@
       "title": "Train-only joint readers with the selected DEC price representation",
       "owner": "Nicole",
       "kind": "Experiment",
-      "status": "planned",
+      "status": "completed",
       "question": "Does corrected text add information beyond the selected DEC price reference and event metadata on fixed original-training chronology?",
       "configuration": "Epoch25 selected price weights from the completed60-epoch trajectory; new matching DEC event inputs; corrected Qwen token chunks; five fixed CPU reader arms,20/30-minute MAE,114fit/57inner-development documents; no original validation/test.",
-      "finding": "Prepared for strict input audit before training. No new reader result yet.",
-      "limitations": "Original-training development with previous project exposure; few release dates, inferred price clock and modern text encoder. Historical EMB comparison changes both clock and price weights.",
-      "figure": null,
+      "finding": "PriceOnly selects125 updates, with development MAE13.823500bp; both text and both metadata heads select0 updates,13.886058bp. Text fitting error falls strongly but later-event accuracy does not improve.",
+      "limitations": "57 development documents/55 dates; same outcomes select stopping. Identical zero-correction text/metadata forecasts create a degenerate zero gain interval, not evidence of absent language information. PriceOnly gains are small with broad exploratory intervals. No original validation/test or independent confirmation.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-dec-reader-train-v1/learning-curves.png",
+        "alt": "Text heads reduce fitting error but all trained text checkpoints have worse later-event errors than zero correction."
+      },
       "evidence": [
         {
-          "label": "Frozen train-only protocol",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-dec-reader-train-v1/README.md"
+          "label": "Verified joint-reader result",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-dec-reader-train-v1/summary.md"
+        },
+        {
+          "label": "Metrics and paired uncertainty",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-dec-reader-train-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-dec-reader-train-v1/provenance.json"
         }
       ],
       "related": [
@@ -63,7 +74,7 @@
         "fed-qwen-framing-train-h200-v2",
         "fed-qwen-reader-train-v2"
       ],
-      "updated_at": "2026-12-01T07:17:29+00:00"
+      "updated_at": "2026-12-01T07:28:27+00:00"
     },
     {
       "id": "calendar-full-schedule-v1",

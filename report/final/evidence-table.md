@@ -22,6 +22,18 @@ Seven candidates were chosen using a separate earlier selection fold. The small 
 
 Continued fitting does not improve the selected forecast. No2018–2019 score or independent outcomes were opened. This does not certify global convergence. Source: [full-schedule metrics](../../results/calendar-full-schedule-v1/metrics.json).
 
+## Matched DEC reader — original-training development
+
+| Selected head | Updates | Development MAE (bp) |
+|---|---:|---:|
+| PriceOnly | 125 | 13.823500 |
+| MLP-Metadata | 0 | 13.886058 |
+| MLP-Text | 0 | 13.886058 |
+| Attn-Metadata | 0 | 13.886058 |
+| Attn-Text | 0 | 13.886058 |
+
+The57 development documents on55 dates also select stopping. Zero text/metadata gain follows from identical zero corrections, not zero uncertainty about language information. Source: [DEC reader metrics](../../results/fed-dec-reader-train-v1/metrics.json).
+
 ## Original-training chronological folds — recipe selection
 
 | Fixed Ridge reference | Selected pooled MAE (bp) |

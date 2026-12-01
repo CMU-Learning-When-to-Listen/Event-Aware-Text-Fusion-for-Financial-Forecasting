@@ -13,6 +13,7 @@ pilot = read('fed-joint-reader-pilot-v1')
 versions = read('fed-text-version-information-v1')
 price = read('calendar-optimization-colab-v1')['development']
 full_schedule = read('calendar-full-schedule-v1')
+dec_reader = read('fed-dec-reader-train-v1')
 def selected(name):
     alpha = lex['selected_alpha'][name]
     return next(x['pooled_mae_bp'] for x in lex['selection'][name] if x['alpha'] == alpha)
@@ -34,6 +35,10 @@ lines = [
     f"| Selected epoch25 | {full_schedule['selection_best']['train_mae_bp']:.6f} | {full_schedule['selection_best']['select_mae_bp']:.6f} |",
     f"| Final epoch60 | {full_schedule['snapshots']['60']['train_mae_bp']:.6f} | {full_schedule['snapshots']['60']['select_mae_bp']:.6f} |", '',
     'Continued fitting does not improve the selected forecast. No2018–2019 score or independent outcomes were opened. This does not certify global convergence. Source: [full-schedule metrics](../../results/calendar-full-schedule-v1/metrics.json).', '',
+    '## Matched DEC reader — original-training development', '',
+    '| Selected head | Updates | Development MAE (bp) |', '|---|---:|---:|',
+    *[f"| {name} | {dec_reader['selected_updates'][name]} | {dec_reader['selected_development_metrics'][name]['mean_mae_bp']:.6f} |" for name in ('PriceOnly', 'MLP-Metadata', 'MLP-Text', 'Attn-Metadata', 'Attn-Text')], '',
+    'The57 development documents on55 dates also select stopping. Zero text/metadata gain follows from identical zero corrections, not zero uncertainty about language information. Source: [DEC reader metrics](../../results/fed-dec-reader-train-v1/metrics.json).', '',
     '## Original-training chronological folds — recipe selection',
     '',
     '| Fixed Ridge reference | Selected pooled MAE (bp) |', '|---|---:|',

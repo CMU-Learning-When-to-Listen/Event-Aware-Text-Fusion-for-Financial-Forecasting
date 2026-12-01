@@ -1,0 +1,63 @@
+{
+  "analysis_script_sha256": "b30c771eb900a7881c5ac6bb990af039233f8eaff790aa860d03edbef6653b96",
+  "backbone_clock": "decision",
+  "backbone_manifest_sha256": "5ff111fd1a6e2cb5b75222d3d7f76a344dbd933f7101b0a50da6330a1efc41f4",
+  "checkpoint_sha256": "3423133b4394d31529152db7730a34d7ad0af20e723f0e450eed336d2c80aa9a",
+  "code_commit": "0ee6ca0add6afec1d6a86a6b9b4ca5227f05a21e",
+  "gpu_count": 0,
+  "independent_parity": {
+    "all_six_target_max_delta_bp": 1.4210854715202004e-14,
+    "clock_shift_verified": true,
+    "documents": 171,
+    "emb_overnight_last_offsets": 3,
+    "emb_overnight_offset_minutes": -1055,
+    "emb_same_session_last_offsets": 168,
+    "note": "An initial independent check incorrectly assumed every predecessor was five wall-clock minutes away; three cross-session predecessors have actual elapsed gaps. Shared offset vectors match exactly; strict calendar ordinals remain checked by builder.",
+    "overlap_rebase_max_delta_bp": 1.52587890625e-05,
+    "same_ids_order_anchors_cutoffs": true
+  },
+  "input_audit_scheduler_exit_code": 0,
+  "input_audit_scheduler_wall_seconds": 34,
+  "input_policy": "model-default-v2",
+  "input_sha256": {
+    "Attn-Metadata-inner-private-dev.npz": "daefc0614579b039156efcc67e2a1ff40f4707ad3ca5302ab56993125e675562",
+    "Attn-Metadata-inner-private-selected.pt": "69c484ffa49c854fbcd230f1e7fa9799128d98761ae141100ccab25ee03f928d",
+    "Attn-Metadata-inner.json": "99c4c472c86e51f370f9732db63ac2dcdb29f50b84daa040f9c3ad8345df9590",
+    "Attn-Text-inner-private-dev.npz": "daefc0614579b039156efcc67e2a1ff40f4707ad3ca5302ab56993125e675562",
+    "Attn-Text-inner-private-selected.pt": "79349136f0871a7af05f0873931ccc45d0d7743e0cf6078f9f6ea8825e4fcd54",
+    "Attn-Text-inner.json": "9fa56f3fc2167be51f77eb134e74d8d0098a98a824336ecd831fe88af74aee16",
+    "MLP-Metadata-inner-private-dev.npz": "daefc0614579b039156efcc67e2a1ff40f4707ad3ca5302ab56993125e675562",
+    "MLP-Metadata-inner-private-selected.pt": "746174b42e426d041c74b3347a154fae2daba1336f4062b8c2050b741a94e12b",
+    "MLP-Metadata-inner.json": "c9c07966ebf8f1031d3be967a28eb78f2c8c750c3214731a9008c5b9ab4c79b8",
+    "MLP-Text-inner-private-dev.npz": "daefc0614579b039156efcc67e2a1ff40f4707ad3ca5302ab56993125e675562",
+    "MLP-Text-inner-private-selected.pt": "875c58d458faee2e3c3a05d0a8b37041244a702bf405427191f75ce305c3b1d7",
+    "MLP-Text-inner.json": "7bec63d18c545b3f7d5cc7cc6d7eff8746c27327b481b7ee131ac7ac108b0932",
+    "PriceOnly-inner-private-dev.npz": "b8dd2ef20e0b2f1d2e864e9813c179c78f14fbf232a3d59d0beca8d83e945720",
+    "PriceOnly-inner-private-selected.pt": "badee8435dda5317985e4d81defc3ee6adc184e4d2778a2855250a4ee6c76c27",
+    "PriceOnly-inner.json": "b5773f65f050a607318118c587fb825225a05eee050f349f42e86ff078c977ef",
+    "audit.json": "c6d2c906a9bb868ee1291604696bd4e413b58e7162ec32b16dee7b48dee2539e",
+    "native-price-manifest.json": "5ff111fd1a6e2cb5b75222d3d7f76a344dbd933f7101b0a50da6330a1efc41f4",
+    "private-train-states.npz": "842a20de3d2ed03002a7979016e232f91286684ddd40f7e83f4832015bb9879f",
+    "selection.json": "b6c7e09040bbc7c6f68711f39a39b12acd00b6f85180e73fe4217a01e0614f6e",
+    "train.jsonl": "7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc5760"
+  },
+  "precision": "CPU FP32",
+  "private_event_rows_exported": false,
+  "resampling": {
+    "date_block_lengths": [
+      5,
+      10
+    ],
+    "draws": 2000,
+    "implementation": "scripts.run_fed_text_information.block_gain",
+    "seed": 20261128
+  },
+  "run_id": "fed-dec-reader-train-v1",
+  "scheduler_exit_code": 0,
+  "scheduler_wall_seconds": 23,
+  "wandb": {
+    "capture": "posthoc from saved traces and private selected artifacts",
+    "mode": "offline",
+    "online_sync": "pending"
+  }
+}

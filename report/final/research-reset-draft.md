@@ -82,9 +82,20 @@ optimization convergence is not certified. Nevertheless, additional training alo
 this trajectory did not improve selection performance. This distinguishes ongoing
 fitting from transferable improvement. Absolute fit/select error levels refer to
 different market periods and should not themselves be interpreted as an overfitting
-gap. No independent outcomes were opened. The next reader comparison requires a new
+gap. No independent outcomes were opened. The subsequent reader comparison uses a new
 DEC event cache matched to these selected weights; historical EMB hidden states are
 not interchangeable.
+
+The [selected-DEC reader experiment](../../results/fed-dec-reader-train-v1/summary.md)
+retains the same114/57-document inner chronology and20/30-minute targets. A4,161-parameter
+price calibration head selects125 updates and achieves13.823500bp, versus13.886058bp
+for the frozen price reference and13.910106bp for Persistence. The exploratory10-date-block
+gain interval versus Persistence is[−0.780685,1.342657]bp, so the small improvement is unresolved.
+Both MLP and attention text heads, and their matched metadata partners, select update0.
+Attention-text fitting MAE falls from27.036386 to9.616457bp by250 updates, but that final
+checkpoint's inner-development MAE is17.815105bp. The selected text and metadata forecasts
+are identical; their zero gain interval is algebraic identity, not evidence that text
+information has been excluded precisely. No original validation or test was opened.
 
 ## CPU objective and lexical checks
 
@@ -145,4 +156,4 @@ price-pretraining labels from entering the reader-development period.
 
 The [current text-version audit](../../results/fed-text-version-information-v1/summary.md) checked 31 current official HTML documents and four partial PDF comparisons. One of 31 sources has a verified same-day archive capture 608 seconds after release; its normalized paragraphs and numeric multiset match the current minutes, but this is not byte equality. No release-time or five-minute version was verified, and the other 30 sources have no verified capture in this audit. Current official HTML remains conditional evidence about release-time wording. Differences in document scope and extraction remain unresolved. The audit excludes neither a useful text signal nor all timing errors; it narrows what can be claimed about the source.
 
-Next, verify the supplier’s bar semantics and investigate archived release-time versions and expectation information. Audit a candidate-dependent precision target using independent release-date clusters, not a promised fixed sample size. Freeze a prospective chronology and full-support exclusion against prior scored campaigns; specify the primary signed-return MAE contrast, checkpoint selection and date-block uncertainty before labels are accessed. The [confirmation rules and metadata gate](../../docs/CONFIRMATION_EVALUATION_RULES.md) are prepared but the candidate and independent cohort remain unready. See the [generated evidence table](evidence-table.md) for the separate training-fold, validation and confirmation statuses. With the fixed price comparison, full original schedule, corrected training encoding and bounded inherited-reader comparison complete, use the selected price weights and matching event inputs for the next train-only joint comparison. Do not repeat uninformative language interventions on zero-correction readers. Preserve pinball as a separately declared secondary question. Independent confirmation requires a justified new cohort and exposure audit, not reuse of the reserved 172 as an untouched test.
+Next, verify the supplier’s bar semantics and investigate archived release-time versions and expectation information. Audit a candidate-dependent precision target using independent release-date clusters, not a promised fixed sample size. Freeze a prospective chronology and full-support exclusion against prior scored campaigns; specify the primary signed-return MAE contrast, checkpoint selection and date-block uncertainty before labels are accessed. The [confirmation rules and metadata gate](../../docs/CONFIRMATION_EVALUATION_RULES.md) are prepared but the candidate and independent cohort remain unready. See the [generated evidence table](evidence-table.md) for the separate training-fold, validation and confirmation statuses. With the fixed price comparison, full original schedule, corrected training encoding and bounded inherited-reader comparison complete, prioritize the remaining content and event-data checks after the matched DEC reader again selected zero text correction. Do not repeat uninformative language interventions on zero-correction readers. Preserve pinball as a separately declared secondary question. Independent confirmation requires a justified new cohort and exposure audit, not reuse of the reserved 172 as an untouched test.
