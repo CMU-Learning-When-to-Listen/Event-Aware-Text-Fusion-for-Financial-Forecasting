@@ -100,7 +100,9 @@ def load_inputs(args):
         raise ValueError('The predeclared head chronology requires selection ending2018')
     prices, rows, chunks, pooled, lengths, supports, files = {}, [], [], [], [], {}, {}
     split_counts = {}
-    for split in ('train', 'val'):
+    selection_only = getattr(args, 'selection_only', False)
+    splits = ('train',) if selection_only else ('train', 'val')
+    for split in splits:
         pfile, tfile = args.price_cache/(split+'.npz'), args.qwen_cache/(split+'.npz')
         for path, expected in [(pfile, pm['private_file_sha256'][pfile.name]),
                                (tfile, qm['private_file_sha256'][tfile.name])]:
@@ -129,13 +131,13 @@ def load_inputs(args):
             lengths.append(int(t['doc_token_counts'][i]))
         supports[split] = physical_support(p['anchor_times'], p['past_minutes'])
     n = split_counts['train']
-    if set().union(*supports['train']) & set().union(*supports['val']):
+    if not selection_only and set().union(*supports['train']) & set().union(*supports['val']):
         raise ValueError('Cross-split support overlap')
     fit, dev, chronology = chronological_split(rows[:n], supports['train'])
     meta = metadata(rows, np.array(lengths))
-    donors = previous_public(rows, tuple(EVENT_TYPES))[n:]
+    donors = np.array([], dtype=int) if selection_only else previous_public(rows, tuple(EVENT_TYPES))[n:]
     all_ages = []
-    for split in ('train','val'):
+    for split in splits:
         decision = (pd.DatetimeIndex(prices[split]['anchor_times']).tz_localize('America/New_York')
                     + pd.Timedelta(minutes=5)).tz_convert('UTC')
         age = np.asarray((decision-pd.DatetimeIndex(prices[split]['text_cutoff_utc'])).total_seconds()/60)
@@ -149,9 +151,10 @@ def load_inputs(args):
         'model/compact_return.py', source, 'scripts/run_fed_price_text_references.py',
         'scripts/run_fed_text_information.py', 'scripts/audit_fed_text_semantics.py',
         'scripts/encode_fed_qwen_chunks.py']
-    audit = dict(run_id=RUN_ID, code_commit=args.code_commit, cohort_id=pm['cohort_id'],
+    audit = dict(run_id=getattr(args, 'run_id', None) or RUN_ID, code_commit=args.code_commit, cohort_id=pm['cohort_id'],
+        input_policy=qm.get('input_policy', 'unrecorded'), selection_only=selection_only,
         settings=SETTINGS, arms=list(ARMS), chronology=chronology,
-        split_documents=split_counts, cross_split_shared_bar_endpoints=0,
+        split_documents=split_counts, cross_split_shared_bar_endpoints=None if selection_only else 0,
         input_sha256=files, checkpoint_sha256=sha(args.checkpoint),
         checkpoint_source_commit=config['code_commit'], checkpoint_selected_epoch=state['selected_epoch'],
         source_sha256={p:sha(ROOT/p) for p in source_files},
@@ -159,7 +162,8 @@ def load_inputs(args):
         correction_scale_bp=float(np.mean(state['target_scale'])),
         future_positions=6, supervised_minutes=[20,30], metadata_features=15,
         head_selection='original-train only; post2018 dev; equal-instant raw20/30MAE; earliest minimum including update0',
-        final_fit='all original-train documents; fresh identical initialization; selected number of full-batch updates',
+        final_fit=('not performed in selection-only mode' if selection_only else
+            'all original-train documents; fresh identical initialization; selected number of full-batch updates'),
         paired_design='same module shapes/initial weights/metadata/structure; language channels zero in separately trained metadata arm',
         precision='CPU FP32; inherited backbone originally BF16 autocast',
         original_validation_labels_accessed=False, market_test_scored=False)
@@ -295,7 +299,6 @@ def run(args):
     scale = audit['correction_scale_bp']
     selected, inner = {}, {}
     inner_scaler = StandardScaler().fit(data['metadata'][fit],sample_weight=weight(fit).numpy())
-    final_scaler = StandardScaler().fit(data['metadata'][:n],sample_weight=weight(train_ids).numpy())
     models = {}
     truth = torch.tensor(data['train_truth'],dtype=torch.float32)
     for name in ARMS:
@@ -313,6 +316,9 @@ def run(args):
             completed_updates=trace['completed_updates'],last_train_mae_bp=trace['curve'][-1]['train_mae_bp'],
             best_dev_mae_bp=min(r['dev_mae_bp'] for r in trace['curve']))),flush=True)
     write_json(args.out/'selection.json',dict(selected_updates=selected,audit_sha256=sha(path),inner=inner))
+    if getattr(args, 'selection_only', False):
+        return
+    final_scaler = StandardScaler().fit(data['metadata'][:n],sample_weight=weight(train_ids).numpy())
     for name in ARMS:
         group = name.split('-')[0]
         features = design(data,train_ids,final_scaler,remove_language=name.endswith('Metadata'))
@@ -377,5 +383,7 @@ if __name__ == '__main__':
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--code-commit',required=True)
     parser.add_argument('--audit-only',action='store_true')
+    parser.add_argument('--selection-only',action='store_true', help='Select using training data only; skip final refit and validation')
+    parser.add_argument('--run-id', help='Identifier recorded in the audit')
     parser.add_argument('--reviewed-audit-sha256')
     run(parser.parse_args())
