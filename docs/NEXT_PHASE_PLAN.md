@@ -13,9 +13,10 @@ The [same-device raw/default framing pair](../results/fed-qwen-framing-train-h20
 completed on one H200, followed by CPU category probes. All171 training documents
 and579 chunks matched; both cache hashes and category metrics were verified.
 The category evidence is mixed, not a market forecasting result. D02/D03 remain
-partial pending the corresponding predictive/semantic acceptances. The next
-bounded step is a training-only paired reader selection with the existing
-inherited price checkpoint, without final refit or historical validation access.
+partial pending the corresponding predictive/semantic acceptances. The subsequent training-only paired reader selection is also complete: all ten
+arms retain the zero-update reference despite lower fitting error. No final
+refit or historical validation was opened. The next preparation is a controlled
+late-learning-rate diagnostic for B06; this is not a new architecture sweep.
 The task ledger remains14 DONE,15 PARTIAL,4 unexecuted.
 
 ## November30: fixed price comparison completed
@@ -289,7 +290,7 @@ independent text test; consider richer covariates or asset coverage rather than 
 | ID | Task | Acceptance / next decision |
 |---|---|---|
 | D01 PARTIAL | Audit document type, release/availability time, exact version, boilerplate, duplicates and omitted sections for all current train/validation texts. | Reuse existing timing evidence; inspect unresolved rows rather than redoing the entire archive. Separate speeches, statements, minutes and administrative releases. |
-| D02 PARTIAL | Compare full-document paragraph encoding with existing 2,048-token head truncation using a pinned Qwen3-Embedding-0.6B encoder. | Preserve paragraph order, masks, timestamps and token accounting; no unreported tail loss. Use official embedding pooling, cache once per content/model hash. The historical cache omits model-default input framing; corrected real-corpus encoding remains pending. |
+| D02 PARTIAL | Compare full-document paragraph encoding with existing 2,048-token head truncation using a pinned Qwen3-Embedding-0.6B encoder. | Preserve paragraph order, masks, timestamps and token accounting; no unreported tail loss. Use official embedding pooling, cache once per content/model hash. The historical cache omits model-default input framing; corrected training-corpus encoding is complete, while its matched predictive evaluation and any later authorized validation encoding remain pending. |
 | D03 PARTIAL | Build a low-capacity TF-IDF reference and probes for known document categories, numbers and policy-language changes. | Demonstrate that representations retain relevant distinctions; semantic probe success does not establish return predictability. Training vocabulary and projections are fold-local. |
 | D04 DONE | Construct changes relative to previous same-kind releases using only previously public documents; separate repeated language from new content. | Call these textual changes/novelty, not measured monetary surprise unless expectations are observed. No future-document retrieval. |
 | D05 DONE | Compare text-only, metadata-only and price+metadata predictions on identical events. | Bounded [text-only/metadata](../results/fed-text-information-v1/summary.md), [price+metadata/text-change](../results/fed-price-text-references-v1/summary.md) and [reader](../results/fed-joint-reader-pilot-v1/summary.md) references completed on the same171/149 documents and unchanged20/30minute labels. No resolved text benefit; this does not clear the final E-stage gate. |

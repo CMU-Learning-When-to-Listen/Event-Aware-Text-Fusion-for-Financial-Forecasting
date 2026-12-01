@@ -4,6 +4,12 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
+The [corrected-framing reader selection](../results/fed-qwen-reader-train-v2/summary.md)
+also completed on training data only. All ten arms retain the zero-update
+reference; better fitting does not transfer to the later training-period subset.
+Matched price/metadata curves and price states were verified. This limits the
+tested repair and does not establish that text has no useful information.
+
 The December1 [matched train-only Qwen framing comparison](../results/fed-qwen-framing-train-h200-v2/summary.md)
 has completed on restored personal compute. Both caches and the dependent CPU
 category probes passed collection and independent metric checks. Category
