@@ -12,12 +12,17 @@ import signal
 import sys
 
 
-def launch(work, source, code_commit, deadline, env, command=None, archive_name='aggregate-evidence.zip'):
+def launch(work, source, code_commit, deadline, env, command=None, archive_name='aggregate-evidence.zip',
+           session_guard=None):
     import psutil
     from google.colab import files, runtime
     work, source = Path(work), Path(source)
+    if session_guard is not None and deadline != session_guard.deadline:
+        raise ValueError('Launch must reuse the original session deadline')
     remaining = deadline-time.monotonic()
     if remaining <= 600:
+        if session_guard is not None:
+            session_guard.release('insufficient_launch_time')
         raise RuntimeError('Insufficient remaining authorized session time')
     holder = {}
     finished = threading.Event()
@@ -45,17 +50,21 @@ def launch(work, source, code_commit, deadline, env, command=None, archive_name=
         if not finished.wait(75):
             runtime.unassign()
 
-    threading.Thread(target=watchdog, daemon=True).start()
+    if session_guard is not None:
+        session_guard.begin_experiment(stop_experiment)
+    else:
+        # Compatibility for older notebooks; this cannot protect their setup.
+        threading.Thread(target=watchdog, daemon=True).start()
     if command is None:
         command = [str(work/'venv/bin/python'),
         str(source/'scripts/run_colab_price_session.py'), '--work',str(work),
         '--input-zip','/content/colab-train-input-v1.zip',
         '--code-commit',code_commit,'--budget-seconds',str(remaining)]
-    process = subprocess.Popen(command,
-        env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-        text=True, bufsize=1, start_new_session=True)
-    holder['process'] = process
     try:
+        process = subprocess.Popen(command,
+            env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, bufsize=1, start_new_session=True)
+        holder['process'] = process
         for line in process.stdout:
             print(line.replace(env['WANDB_API_KEY'],'[REDACTED]'), end='', flush=True)
         code = process.wait()
@@ -77,7 +86,10 @@ def launch(work, source, code_commit, deadline, env, command=None, archive_name=
                 finished.set()
             except Exception:
                 print('GSF_DEFERRED_TEARDOWN_FAILED; deadline watchdog remains active', flush=True)
-        delay = max(0, min(60, deadline-time.monotonic()-15))
-        release = threading.Timer(delay, teardown)
-        release.daemon = True
-        release.start()
+        if session_guard is not None:
+            session_guard.release_after(60)
+        else:
+            delay = max(0, min(60, deadline-time.monotonic()-15))
+            release = threading.Timer(delay, teardown)
+            release.daemon = True
+            release.start()

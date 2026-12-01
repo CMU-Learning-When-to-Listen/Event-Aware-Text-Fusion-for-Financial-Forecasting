@@ -13,6 +13,11 @@ Corrected text encoding and independent confirmation remain pending. Current
 ledger:14 DONE,15 PARTIAL,4 unexecuted, which is task coverage, not research success.
 The [development PDF](../output/pdf/gs-fuse-research-reset-draft.pdf) remains a draft.
 
+An [execution reliability fix](COLAB_RESEARCH_CAMPAIGN.md#november-30-execution-failure-and-prevention)
+adds setup-time protection before installs or uploads and preserves the original
+session deadline. Its CPU fault checks pass; application to a live runtime and
+removal of manual input transfer remain pending. It adds no forecasting result.
+
 The current non-GPU work includes [text content/version evidence](../results/fed-text-version-information-v1/summary.md),
 an executable [confirmation metadata gate](CONFIRMATION_EVALUATION_RULES.md), and
 [generated writing tables](../report/final/evidence-table.md). The confirmation

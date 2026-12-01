@@ -1,5 +1,48 @@
 # Bounded Colab execution and durable experiment records
 
+## November 30 execution failure and prevention
+
+The seven-recipe price session finished and its uploaded evidence was recovered.
+The subsequent text-encoding attempt never launched: the native desktop control
+path could not find Chrome or Finder windows while selecting its input ZIP.
+The exact operating-system cause remains unverified. Resetting the UI controller
+did not restore it. This is not evidence of GPU exhaustion or a failed price run.
+
+The workflow had a separate, verified fault: its watchdog started only inside
+`launch`, leaving package setup, authentication and manual upload unguarded.
+The new [guard bootstrap](../notebooks/colab_guarded_session.ipynb) embeds the
+tested standard-library supervisor so its first cell needs no downloads,
+credentials or package installs. Run that cell immediately after allocation.
+It requests release of its own runtime if no experiment starts within ten minutes
+and retains a fixed 90-minute session deadline after an experiment starts. These are
+wall-clock bounds, **not** an exact compute-unit limit. Check the reserved-credit
+floor before allocation. Starting the first cell still requires a working
+notebook connection; merely allocating a GPU does not install a watchdog.
+
+Subsequent setup must retain `GSF_SESSION_GUARD` and `GSF_SESSION_DEADLINE`.
+Pass both to the existing launcher:
+
+```python
+launch(work, source, code_commit, GSF_SESSION_DEADLINE, env,
+       command=command, archive_name=archive_name,
+       session_guard=GSF_SESSION_GUARD)
+```
+
+Do not rerun setup with a new deadline. The guard cancels the setup timeout only
+when the launcher accepts the experiment; the original session deadline remains.
+Process-start failures also schedule runtime release. The bounded download grace
+does not extend that deadline. Runtime release is retried after an exception,
+but a killed kernel or an unavailable runtime-management service can defeat this
+notebook-local guard. A live-GPU failure drill remains unexecuted; CPU tests cover
+the timeout/launch race, cleanup, retry and deadline-preservation paths.
+
+This change protects future launches, not the earlier already-allocated runtime.
+It does not yet eliminate manual input upload or implement a cross-session work
+queue. Before another unattended campaign, stage private inputs for authenticated
+download, verify durable artifacts between stages, and prepare all authorized
+stages in one bounded command. Keep unblocked CPU research separate from any UI
+failure. Do not claim an always-on research controller is already installed.
+
 The first Colab attempt retains the seven fixed price recipes in the
 [fresh-input protocol](../experiments/calendar-optimization-v1/README.md).
 Use one L4 GPU, the same native-runtime fit/select cache for every arm, and a
