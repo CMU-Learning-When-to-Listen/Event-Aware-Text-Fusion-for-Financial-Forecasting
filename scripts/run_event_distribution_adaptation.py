@@ -23,6 +23,11 @@ def tensor_state_digest(state):
         digest.update(value.reshape(-1).view(torch.uint8).numpy().tobytes())
     return digest.hexdigest()
 
+def freeze_event_tail(model):
+    """Freeze the copied tail, while leaving new event parameters trainable."""
+    for parameter in model.event_tail.parameters():
+        parameter.requires_grad_(False)
+
 def lr_factor(update,total):
     if update<=RECIPE['warmup_updates']: return update/RECIPE['warmup_updates']
     return .01+.99*.5*(1+math.cos(math.pi*(update-RECIPE['warmup_updates'])/(total-RECIPE['warmup_updates'])))
@@ -81,7 +86,9 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('event-pack','event-audit','foundation','foundation-status','cache','out'):p.add_argument('--'+k,type=Path,required=True)
     for k in ('event-pack-sha256','event-audit-sha256','foundation-sha256','code-commit'):p.add_argument('--'+k,required=True)
-    p.add_argument('--foundation-mode',choices=('joint','detached'),required=True);p.add_argument('--arm',choices=('Metadata','Text'),required=True);p.add_argument('--budget-seconds',type=int,required=True);a=p.parse_args()
+    p.add_argument('--foundation-mode',choices=('joint','detached'),required=True);p.add_argument('--arm',choices=('Metadata','Text'),required=True);p.add_argument('--budget-seconds',type=int,required=True)
+    p.add_argument('--freeze-event-tail',action='store_true',help='freeze copied event tail for the joint-foundation control');a=p.parse_args()
+    if a.freeze_event_tail and a.foundation_mode!='joint':raise ValueError('frozen-tail control requires the joint foundation')
     if not 60<=a.budget_seconds<=3600:raise ValueError('budget must be 60–3600 seconds')
     if torch.cuda.device_count()!=1 or not torch.cuda.is_bf16_supported():raise RuntimeError('exactly one BF16 CUDA GPU required')
     if subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()!=a.code_commit or not re.fullmatch(r'[0-9a-f]{40}',a.code_commit):raise ValueError('source commit mismatch')
@@ -117,6 +124,12 @@ def main():
         base=DistributionPriceTransformer(ts);base.load_state_dict(foundation['best_model']);model=JointEarlyFusion(ts,foundation=base).to(device)
         initial_tensor_sha=tensor_state_digest(model.state_dict())
         frozen_base_sha=tensor_state_digest(model.price.state_dict())
+        if a.freeze_event_tail:
+            freeze_event_tail(model)
+            tail_initial_sha=tensor_state_digest(model.event_tail.state_dict())
+            ident.update(freeze_event_tail=True,trainable_parameter_count=sum(p.numel() for p in model.parameters() if p.requires_grad),event_tail_parameter_count=sum(p.numel() for p in model.event_tail.parameters()),event_tail_initial_tensor_sha256=tail_initial_sha)
+            atomic_json(a.out/'identity.json',ident)
+            status.update(freeze_event_tail=True,trainable_parameter_count=ident['trainable_parameter_count'],event_tail_initial_tensor_sha256=tail_initial_sha)
         atomic_torch(a.out/'initial-state.pt',{'model':model.state_dict()})
         status.update(initial_tensor_sha256=initial_tensor_sha,initial_checkpoint_sha256=cache.sha(a.out/'initial-state.pt'),frozen_base_tensor_sha256=frozen_base_sha)
         atomic_json(a.out/'status.json',status)
@@ -125,7 +138,8 @@ def main():
         hx=torch.as_tensor(np.asarray(np.load(a.cache/'fit-history.npy',mmap_mode='r'),dtype=np.float32)/input_scale,device=device);tm=torch.as_tensor(np.asarray(np.load(a.cache/'fit-past_minutes.npy',mmap_mode='r'),dtype=np.float32),device=device);ty=torch.as_tensor(np.asarray(np.load(a.cache/'fit-returns.npy',mmap_mode='r'),dtype=np.float32),device=device)
         fit=d['fit_indices'];dev=d['dev_indices'];metadata_only=a.arm=='Metadata';total=RECIPE['epochs']*math.ceil(len(fit)/RECIPE['event_batch']);curves=[];updates=0;events_seen=0;replay_seen=0
         pre_wandb_cpu_rng=torch.get_rng_state();pre_wandb_cuda_rng=torch.cuda.get_rng_state_all()
-        run=wandb.init(project='gs-fuse-research-reset',id='event-distribution-fusion-'+a.foundation_mode+'-'+a.arm.lower()+'-v1',mode='offline',dir=str(a.out.resolve()),config=ident,reinit=True)
+        run_id=('event-distribution-frozen-tail-joint-'+a.arm.lower()+'-v1' if a.freeze_event_tail else 'event-distribution-fusion-'+a.foundation_mode+'-'+a.arm.lower()+'-v1')
+        run=wandb.init(project='gs-fuse-research-reset',id=run_id,mode='offline',dir=str(a.out.resolve()),config=ident,reinit=True)
         torch.set_rng_state(pre_wandb_cpu_rng);torch.cuda.set_rng_state_all(pre_wandb_cuda_rng)
         zero,initial=evaluate(model,d,dev,device,input_scale,scale,metadata_only)
         # The immutable price path is the exact update-zero prediction.
@@ -163,12 +177,17 @@ def main():
             state={'identity':ident,'epoch':epoch,'updates':updates,'events_seen':events_seen,'replay_seen':replay_seen,'model':model.state_dict(),'optimizer':opt.state_dict(),'generator_state':rng.get_state(),'torch_rng_state':torch.get_rng_state(),'cuda_rng_states':torch.cuda.get_rng_state_all(),'best_model':best_model,'best_epoch':best_epoch,'best_dev_mae_bp':best,'best_dev_predictions':best_predictions,'curves':curves}
             atomic_torch(a.out/'epoch-last.pt',state);atomic_json(a.out/'learning-curves.json',curves);status.update(status='running',completed_epoch=epoch,best_epoch=best_epoch);atomic_json(a.out/'status.json',status)
         if tensor_state_digest(model.price.state_dict())!=frozen_base_sha:raise ValueError('immutable foundation changed during adaptation')
+        if a.freeze_event_tail:
+            tail_final_sha=tensor_state_digest(model.event_tail.state_dict())
+            status.update(event_tail_final_tensor_sha256=tail_final_sha,event_tail_unchanged=tail_final_sha==tail_initial_sha)
+            if not status['event_tail_unchanged']:raise ValueError('frozen event tail changed during adaptation')
         model.load_state_dict(best_model);chosen,replayed,quantiles=evaluate(model,d,dev,device,input_scale,scale,metadata_only,return_quantiles=True)
+        if a.freeze_event_tail and tensor_state_digest(model.event_tail.state_dict())!=tail_initial_sha:raise ValueError('selected frozen event tail changed')
         max_delta=float(np.max(np.abs(replayed-best_predictions)))
         if not np.isclose(chosen,best,atol=1e-5,rtol=1e-6) or max_delta>1e-5:raise ValueError('selected state replay mismatch')
         np.savez_compressed(a.out/'private-dev-predictions.npz',event_ids=d['event_ids'][dev],release_instants=d['release_instants'][dev],truth=d['targets_bp'][dev],initial=initial,selected=replayed,quantiles=quantiles,weights=d['weights'][dev])
         run.summary.update({'best_epoch':best_epoch,'best_dev_mae_bp':best,'initial_dev_mae_bp':zero,'selected_replay_max_delta_bp':max_delta})
-        art=wandb.Artifact('event-distribution-'+a.arm.lower(),'model')
+        art=wandb.Artifact(('event-distribution-frozen-tail-' if a.freeze_event_tail else 'event-distribution-')+a.arm.lower(),'model')
         for name in ('epoch-last.pt','initial-state.pt','identity.json','learning-curves.json','private-dev-predictions.npz'):art.add_file(str(a.out/name))
         run.log_artifact(art);run.finish();run=None
         status.update(status='complete',completed_epoch=epoch,best_epoch=best_epoch,best_dev_mae_bp=best,selected_replay_mae_bp=chosen,selected_replay_max_delta_bp=max_delta,private_prediction_sha256=cache.sha(a.out/'private-dev-predictions.npz'),checkpoint_sha256=cache.sha(a.out/'epoch-last.pt'),elapsed_seconds=time.monotonic()-started,wandb_mode='offline');atomic_json(a.out/'status.json',status)

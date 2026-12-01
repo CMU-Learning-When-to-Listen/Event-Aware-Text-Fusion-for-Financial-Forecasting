@@ -12,9 +12,10 @@ repeated-development results are not independent confirmation.
 The [stored text corpus audit](results/fed-text-corpus-scope-v1/summary.md)
 checks all320 stored documents and their existing evidence, but historical
 source bytes and actual availability remain uncertified. D01 remains PARTIAL;
-the ledger remains19 DONE/11 PARTIAL/3 unexecuted. The current ten W&B runs and
-their attachments were verified in the cloud; the six full-refit runs are still
-being synchronized and checked.
+the ledger remains19 DONE/11 PARTIAL/3 unexecuted. All16 current W&B runs and36
+artifact entries are [cloud-verified](docs/updates/2026-12-01-event-wandb-cloud-verification.md),
+including1,176 history rows. The241,320-byte essential Drive backup excludes raw
+data, weights, caches and duplicate document exports; metadata readback passed.
 
 # Earlier December1: complete frozen event evaluation, no forecasting gain
 

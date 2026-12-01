@@ -2,7 +2,7 @@
 import unittest
 import numpy as np
 import torch
-from scripts.run_event_distribution_adaptation import weighted_parts,batch_chunks,forward_event,replay,lr_factor,RECIPE,tensor_state_digest
+from scripts.run_event_distribution_adaptation import weighted_parts,batch_chunks,forward_event,replay,lr_factor,RECIPE,tensor_state_digest,freeze_event_tail
 from model.event_distribution_fusion import DistributionPriceTransformer,JointEarlyFusion
 
 class EventAdaptationTest(unittest.TestCase):
@@ -50,4 +50,36 @@ class EventAdaptationTest(unittest.TestCase):
         total=800;self.assertAlmostEqual(lr_factor(1,total),.05);self.assertEqual(lr_factor(20,total),1.)
         self.assertAlmostEqual(lr_factor(800,total),.01)
         self.assertEqual(RECIPE['epochs']*4,total)
+
+    def test_frozen_tail_receives_no_gradients_or_optimizer_updates(self):
+        torch.manual_seed(3)
+        base=DistributionPriceTransformer([1]*6,d_model=8,nhead=2,dim_feedforward=16,dropout=0)
+        model=JointEarlyFusion([1]*6,foundation=base).train()
+        tail=list(model.event_tail.parameters());tail_ids={id(p) for p in tail}
+        self.assertTrue(all(p.requires_grad for p in tail))
+        base_digest=tensor_state_digest(model.price.state_dict());tail_digest=tensor_state_digest(model.event_tail.state_dict())
+        freeze_event_tail(model)
+        self.assertTrue(all(not p.requires_grad for p in tail))
+        new=[p for p in model.parameters() if p.requires_grad and id(p) not in tail_ids]
+        optimizer=torch.optim.AdamW([{'params':tail,'lr':1e-4},{'params':new,'lr':1e-3}],weight_decay=.01)
+        before=[p.detach().clone() for p in new]
+        rng=np.random.default_rng(2)
+        d={'history':rng.normal(size=(2,4,35)).astype('float32'),'minutes':np.tile(np.arange(-170,5,5,dtype=np.float32),(2,1)),
+           'metadata':rng.normal(size=(2,15)).astype('float32'),'chunk_embeddings':rng.normal(size=(2,1024)).astype('float32'),
+           'doc_offsets':np.array([0,1,2]),'donor_indices':np.array([-1,0]),'current_age':np.zeros(2,dtype='float32'),'past_age':np.array([0,1],dtype='float32')}
+        x=torch.tensor(d['history']);t=torch.tensor(d['minutes']);ix=np.array([0,1]);device=torch.device('cpu')
+        for _ in range(2):
+            optimizer.zero_grad(set_to_none=True)
+            event=forward_event(model,d,ix,device,1.,False);dense=replay(model,x,t)
+            loss=weighted_parts(event,torch.ones(2,6),torch.ones(2),[3,5],1.)[0]+weighted_parts(dense,torch.ones(2,6),torch.ones(2),list(range(6)),1.)[0]
+            loss.backward()
+            self.assertTrue(all(p.grad is None for p in tail))
+            self.assertTrue(all(p.grad is None for p in model.price.parameters()))
+            self.assertTrue(any(p.grad is not None and torch.isfinite(p.grad).all() and p.grad.abs().sum()>0 for p in new))
+            if _==1:
+                self.assertTrue(any(p.grad is not None and p.grad.abs().sum()>0 for p in model.text_projection.parameters()))
+            optimizer.step()
+        self.assertTrue(any(not torch.equal(a,b) for a,b in zip(before,new)))
+        self.assertEqual(tail_digest,tensor_state_digest(model.event_tail.state_dict()))
+        self.assertEqual(base_digest,tensor_state_digest(model.price.state_dict()))
 if __name__=='__main__':unittest.main()

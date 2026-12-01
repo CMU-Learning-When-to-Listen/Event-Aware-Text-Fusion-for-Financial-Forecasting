@@ -276,6 +276,12 @@ masking, ages, order, availability and event metadata match the Text arm.
 This is a matched architecture control, not an event-free price baseline.
 See the [frozen experiment design](../experiments/event-distribution-fusion-v1/README.md).
 
+`Qwen3-Embedding-0.6B(frozen)+DistributionTransformer128x4(frozen)~EventTokenTail2(frozen)~BoundedResidualQuantiles`
+is the opt-in copied-tail-frozen variant: event projections and readouts train,
+while the copied tail and immutable foundation remain frozen. Its separately
+trained `[text=semantic-zero]` partner retains the same slots and metadata.
+See the [matched control protocol](../experiments/event-distribution-frozen-tail-v1/README.md).
+
 `FED-PX6TX-ALL-CAL-REL5-DEC-dev-v1` retains the149 historically exposed
 development documents from the EMB parity cohort, replacing history with
 35 completed DEC bars through the decision anchor and preserving all six
