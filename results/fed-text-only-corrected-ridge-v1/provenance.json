@@ -1,0 +1,37 @@
+{
+  "campaign_id": "fed-text-only-corrected-ridge-v1",
+  "development_weight_provenance": "exact bytes from hash-pinned full-refit reference",
+  "execution_record_sha256": "b4706c5f51397b4d1a283323e8620abf9a5d94d2a7a2e5b8b7a360b8909544e6",
+  "execution_source_commit": "537f6724a505cbb232ab3746756ac499f0fd0670",
+  "figure_sha256": "766bd34ab3c713bb3c46254af7d22c875202d91b5f6b15ad8106a078c2ea66fd",
+  "frozen_artifacts": {
+    "heads_sha256": "45dfc8a895a0a8560ed30378e37ab1bbd005106d3f01f32dd98a93c1b7494a75",
+    "predictions_sha256": "aec8e7b640d4e8886269e05468e16f96f39b35fa262aedec9b21d2e897874597",
+    "reference_sha256": "be30fce1ea9e18abdaf718ffb1ae249eb7a5afe4f58d375dc68c7721637c8054",
+    "selection_sha256": "76336fcb1adb729812a5cf002d36ee3199066c0ee61701779a4474c18a0063cf"
+  },
+  "frozen_sha256": "f68e30fa6b28347ecd7352efc53bdb10a695331ba04ae21a55a0823112015de4",
+  "independent_freeze_readback_sha256": "d9206a40970028648e0697ac5ac6ea7e87bfba73eddaa92dd2b5ef500b7258d1",
+  "input_sha256": {
+    "features": "ce46d960f0de292eda2b3c231c56a28de7fc66e221877192915e52a6e6b9808e",
+    "full_freeze": "36d0e5c7a24404d984caba813565fe5c81713f9646bf72174ef9b0828d65cf39",
+    "full_reference_receipt": "481b9ace48f221141d89c8feff9d7a73f329cf8d782def19c58421b2c2eb03d1",
+    "labels": "18279c1f4a5ba88ab0849e371abaf39d9482ac7bff08cb299c9fbb1e949205c1",
+    "metadata": "7410065ed354c02b5526aeab9e9c5dd16695886500f4a93a2bf5a2da8ed09a1c",
+    "prepared": "be2737df277429edc3ad2e8844690b69692ddbda02f5a93b004cadc6a20b027b",
+    "train_events": "ef98da18cc6d70fe240c20fa454fc16b721d07a945f43a065e5fd7606015ef92"
+  },
+  "numpy": "1.26.4",
+  "plot_script_sha256": "375ea5633b766e4ebebc7d8b3b0082f6c240152ef3b73655bbfd35372ac64f05",
+  "scope": "Previously exposed 149-document development; no independent confirmation. The frozen heads and predictions precede this scoring stage.",
+  "score_sha256": "9e4bf8966de582e3fb3fa5dd5ef826b17718aee2ed09e392d5ef8184dc16dcd9",
+  "scoring_start_marker_sha256": "53eae9706c801cbcbf1f55e9c405cf0444641df8d6855cc70080da4dd50328a1",
+  "sklearn": "1.8.0",
+  "source_sha256": {
+    "scripts/fed_text_only_corrected_ridge.py": "e290f19e3f9c2c1c1afcef42317b32f5add0988358ea5aa3b8a95446bf5ed960",
+    "scripts/score_fed_text_only_corrected_ridge.py": "3178072f9e27162631b0c6bd20225289d985f40a0f43643f5fcab6cb2b412d9c"
+  },
+  "validation_labels_opened_by_fit": false,
+  "verification_script_sha256": "17acbed624f32fb5f25ad8dc91f0870d3111b8f5a25b9a2017ef3980a87b1941",
+  "verification_sha256": "fccc1476c3214dc8d80443186284b5f60095761eca4e0c4fd41dd38af440880d"
+}

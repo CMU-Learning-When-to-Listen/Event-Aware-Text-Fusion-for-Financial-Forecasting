@@ -1,0 +1,24 @@
+{
+  "id": "event-distribution-paragraph-train-v1",
+  "kind": "Experiment",
+  "title": "Event-token training with normalized paragraphs",
+  "owner": "Nicole",
+  "status": "planned",
+  "question": "Does the fixed paragraph-token event model use corrected text content relative to its matched metadata control on the same training-era chronology?",
+  "configuration": "Three matched arms: Metadata scale 1, TextNative scale 1 and TextStd32 scale 32; primary TextStd32 versus Metadata. Reuse the early joint foundation and 144244-window dense replay; 114 fit / 56 inner development, 200 passes / 800 updates each, selection includes zero.",
+  "limitations": "Repeated training-era development, no independent confirmation. Scale 32 is fixed from unlabeled input geometry and prior pilot, not performance-tuned. Builder-normalized paragraph boundaries and historical availability are not source-certified; model_text may omit appendices. The earlier 171-document experiment changes both membership and segmentation.",
+  "related": [
+    "event-distribution-fusion-v1",
+    "fed-qwen-paragraph-train-v1",
+    "fed-paragraph-reader-train-v1"
+  ],
+  "evidence": [
+    {
+      "label": "Fixed three-arm protocol",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-paragraph-train-v1/README.md"
+    }
+  ],
+  "figure": null,
+  "updated_at": "2026-12-01T22:03:21.078679+00:00",
+  "finding": "Source and10 non-GPU tests reviewed; actual H200 runtime, padding memory and predictive results are pending. A synthetic semantic learnability check must pass before the three market-data fits."
+}

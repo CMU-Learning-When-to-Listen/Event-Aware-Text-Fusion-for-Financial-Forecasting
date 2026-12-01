@@ -1,6 +1,9 @@
 # Frozen event-tail control
 
-Status: protocol and CPU checks; no GPU runs yet. This is one bounded E03
+Status: both frozen-tail arms completed200 passes/800 updates with matched
+initial tensors and immutable foundation/tail hashes. The [reused inner-development
+comparison](../../results/event-distribution-frozen-tail-v1/summary.md) is complete;
+no reliable frozen-tail or text advantage was established. This is one bounded E03
 mechanism comparison against the completed joint-foundation adapted-tail arms
 of [event-distribution-fusion-v1](../event-distribution-fusion-v1/README.md).
 It tests whether adapting the copied final two price blocks affects this event

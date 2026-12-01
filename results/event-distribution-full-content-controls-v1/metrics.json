@@ -1,0 +1,59 @@
+{
+  "contrasts": {
+    "past-only-donor": {
+      "date_block_10": {
+        "block_dates": 10,
+        "ci95_bp": [
+          -0.035631960152055754,
+          0.013168177468817115
+        ],
+        "draws": 2000,
+        "gain_bp": -0.011220028930739253
+      },
+      "date_block_5": {
+        "block_dates": 5,
+        "ci95_bp": [
+          -0.03604498466868038,
+          0.01581271184120539
+        ],
+        "draws": 2000,
+        "gain_bp": -0.011220028930739253
+      },
+      "dates": 121,
+      "documents": 142,
+      "intervention_weighted_mae_bp": 19.953183019622976,
+      "positive_gain_means_real_better": true,
+      "real_weighted_mae_bp": 19.964403048553713
+    },
+    "semantic-zero": {
+      "date_block_10": {
+        "block_dates": 10,
+        "ci95_bp": [
+          -0.07020435863295041,
+          0.012641208822582734
+        ],
+        "draws": 2000,
+        "gain_bp": -0.02856996996556427
+      },
+      "date_block_5": {
+        "block_dates": 5,
+        "ci95_bp": [
+          -0.07255568765670405,
+          0.015359153922929624
+        ],
+        "draws": 2000,
+        "gain_bp": -0.02856996996556427
+      },
+      "dates": 125,
+      "documents": 149,
+      "intervention_weighted_mae_bp": 20.16342168079074,
+      "positive_gain_means_real_better": true,
+      "real_weighted_mae_bp": 20.191991650756307
+    }
+  },
+  "limitations": "Repeatedly exposed development outcomes; donor availability and historical text versions not independently certified; sensitivity is not confirmation or causal text value. No multiplicity adjustment.",
+  "mapping_sha256": "a0a402e579314410f06ad2c00f47ae81a75005e5094a7e2569215a332e955b08",
+  "prediction_receipt_sha256": "c647f0df614d444b579f00afb21efc7bd4105cef475a1bb5837229f23e1b804d",
+  "schema": "event-distribution-full-content-controls-v1-metrics-v1",
+  "status": "completed_repeated_development"
+}

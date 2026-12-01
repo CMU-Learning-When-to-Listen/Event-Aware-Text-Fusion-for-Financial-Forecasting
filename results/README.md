@@ -7,6 +7,10 @@ team's agreed storage. Overleaf is for final polishing and submission exports.
 
 ## Current evidence
 
+- [Frozen event-tail control](event-distribution-frozen-tail-v1/summary.md):
+  both matched arms completed200 passes and800 updates; all paired intervals
+  cross zero on the reused57-document selection set.
+
 - [Full-price-period event refit](event-distribution-full-refit-v1/summary.md):
   six fixed-budget training runs completed on205,201 original-training price
   windows and171 event documents. On149 previously exposed development events,

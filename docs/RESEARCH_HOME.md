@@ -4,6 +4,26 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
+The [literal-paragraph reader](../results/fed-paragraph-reader-train-v1/summary.md)
+completed matched MLP and attention comparisons: both text heads and metadata
+partners select zero on114 fit/56 inner-development events. The [full-refit
+content interventions](../results/event-distribution-full-content-controls-v1/summary.md)
+show no resolved real-text advantage over semantic-zero or past-only reassignment
+on previously exposed development. The separately trained [no-price corrected
+text-plus-metadata reference](../results/fed-text-only-corrected-ridge-v1/summary.md)
+scores18.9739bp versus metadata18.3138bp on the reused149 events. E01/E04 meet
+their bounded task acceptance, not independent confirmation. The planned
+three-arm paragraph event experiment has no training result.
+
+The [paragraph representation comparison](../results/fed-qwen-paragraph-comparison-v1/summary.md)
+tests full and 2048-token paragraph-pooled representations on170 training
+documents, but the prior single-pass First2048 reference was tested on171.
+D02 stays PARTIAL pending its comparison on the same170 documents. F02 remains
+unexecuted; no independent-confirmation cohort is cleared. Current task
+acceptance is22 DONE/8 PARTIAL/3 unexecuted, not a research-success percentage.
+
+The [same-architecture frozen-tail control](../results/event-distribution-frozen-tail-v1/summary.md) completed with no resolved difference on the reused57-document selection set; E03 is done within its bounded acceptance.
+
 The [full-price-period refit](../results/event-distribution-full-refit-v1/summary.md)
 completed two foundations on all205,201 permitted original-training price windows,
 four171-document event refits and a frozen comparison on149 previously exposed
@@ -17,8 +37,7 @@ fixed-foundation comparison remains valid within its own scope.
 The [stored-corpus scope audit](../results/fed-text-corpus-scope-v1/summary.md)
 checks all320 stored texts, cache accounting and existing evidence ledgers. D01
 remains PARTIAL: release-time availability and exact historical source bytes are
-not certified for the cohort. Current33-task acceptance is19 DONE/11 PARTIAL/3
-unexecuted; this is not a research-success percentage. The current16 W&B runs
+not certified for the cohort. The existing16 W&B runs
 and all36 artifact entries are [cloud-verified](updates/2026-12-01-event-wandb-cloud-verification.md),
 including source/cloud history comparison. A241,320-byte essential aggregate
 backup was uploaded and its Drive name, size and destination were read back.

@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
-  "stage": "完整重训与开发评估完成；文本预测收益尚未证实",
-  "overview": "已完成205,201个价格窗口的完整训练期重训、171篇公告的联合适配，以及149篇旧开发样本的冻结评分。主要文本增益为0.166基点，误差区间包含零；价格预测相对简单常数也未建立可靠优势。320篇文本的来源范围核对已完成，但历史时点、版本与独立确认仍有缺口。33项清单为19项限定验收完成、11项部分完成、3项条件未满足。",
-  "updated_at": "2026-12-01T21:04:13+00:00",
+  "stage": "真实段落对照已完成；继续联合训练，文本收益尚未证实",
+  "overview": "完整价格重训、段落读取器与文本内容干预均已核验，目前仍未建立可靠文本预测优势。真实段落联合模型的三个固定对照已准备，先验收人工信号的可学习性，再使用两张GPU训练。33项清单为22项限定验收完成、8项部分完成、3项条件未满足；独立确认仍有前置缺口。",
+  "updated_at": "2026-12-01T22:17:40+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,6 +28,10 @@
   ],
   "next": [
     {
+      "title": "执行完整段落联合训练",
+      "reason": "三个固定对照共用初始权重、114拟合/56验证样本与预算；先通过人工信号功能检查，保留原尺度、校准尺度和元数据基线的全部结果。"
+    },
+    {
       "title": "按历史来源核定信息时点与版本",
       "reason": "320篇文档已完成范围和指纹核对，但既有分级证据不能一概认证决策时文本；近期31篇候选与历史语料没有交集。"
     },
@@ -42,15 +46,156 @@
   ],
   "experiments": [
     {
+      "id": "event-distribution-paragraph-train-v1",
+      "kind": "Experiment",
+      "title": "Event-token training with normalized paragraphs",
+      "owner": "Nicole",
+      "status": "planned",
+      "question": "Does the fixed paragraph-token event model use corrected text content relative to its matched metadata control on the same training-era chronology?",
+      "configuration": "Three matched arms: Metadata scale 1, TextNative scale 1 and TextStd32 scale 32; primary TextStd32 versus Metadata. Reuse the early joint foundation and 144244-window dense replay; 114 fit / 56 inner development, 200 passes / 800 updates each, selection includes zero.",
+      "limitations": "Repeated training-era development, no independent confirmation. Scale 32 is fixed from unlabeled input geometry and prior pilot, not performance-tuned. Builder-normalized paragraph boundaries and historical availability are not source-certified; model_text may omit appendices. The earlier 171-document experiment changes both membership and segmentation.",
+      "related": [
+        "event-distribution-fusion-v1",
+        "fed-qwen-paragraph-train-v1",
+        "fed-paragraph-reader-train-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Fixed three-arm protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-paragraph-train-v1/README.md"
+        }
+      ],
+      "figure": null,
+      "updated_at": "2026-12-01T22:03:21.078679+00:00",
+      "finding": "Source and10 non-GPU tests reviewed; actual H200 runtime, padding memory and predictive results are pending. A synthetic semantic learnability check must pass before the three market-data fits."
+    },
+    {
+      "configuration": "Frozen selected DEC epoch25 price states; 170 builder-paragraph documents, 114 fit / 56 development; five fixed CPU FP32 readers, zero-correction candidate and original pilot optimizer/stopping rules.",
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-paragraph-reader-train-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-paragraph-reader-train-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-paragraph-reader-train-v1/provenance.json"
+        },
+        {
+          "label": "Verifier",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-paragraph-reader-train-v1/verify.py"
+        }
+      ],
+      "figure": {
+        "alt": "Five fixed reader development traces and selected errors on 56 reused training-period events.",
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-paragraph-reader-train-v1/figure.png"
+      },
+      "finding": "PriceOnly selected 125 updates, MAE 13.504908 bp; all four text/metadata heads selected zero and identical 13.581364 bp forecasts. No nonzero text correction was selected.",
+      "id": "fed-paragraph-reader-train-v1",
+      "kind": "Experiment",
+      "limitations": "Zero text/control contrasts are identical predictions by construction, not proof of absent text information. Same reused development events select checkpoints. One unknown paragraph-boundary document excluded; no isolated segmentation claim or independent confirmation.",
+      "owner": "Nicole",
+      "question": "Do fixed full-paragraph MLP or attention readers improve over matched metadata on original-training-period development?",
+      "related": [
+        "fed-dec-reader-train-v1",
+        "fed-qwen-paragraph-comparison-v1",
+        "fed-text-corpus-scope-v1"
+      ],
+      "status": "completed",
+      "title": "Selected DEC reader comparison with literal paragraphs",
+      "updated_at": "2026-12-01T21:57:09.456741+00:00"
+    },
+    {
+      "id": "fed-qwen-paragraph-comparison-v1",
+      "title": "Normalized paragraphs on original-training price/text folds",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Do fixed normalized-paragraph text representations improve matched original-training price/metadata forecasts?",
+      "configuration": "170 original-training EMB documents, three pre-existing support-purged folds, 128 out-of-fold documents; four fixed arms, fold-local weighted scaling and LSQR alpha 1/100/10000.",
+      "finding": "All arms select alpha 10000. PriceMetadata 15.5021 bp; continuous full 17.1661, full paragraph 16.8767, paragraph prefix 17.0368. No text arm beats the price/metadata reference.",
+      "limitations": "Same folds select and report alpha; repeated training-period development, no independent confirmation. Paragraph boundaries are builder-normalized, not certified PDF layout or historical availability; segmentation and coverage vary.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-paragraph-comparison-v1/figure.png",
+        "alt": "Four matched models on three reused training-period folds and pooled MAE at selected alpha 10000."
+      },
+      "evidence": [
+        {
+          "label": "Results and limitations",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/provenance.json"
+        },
+        {
+          "label": "Independent aggregation",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/verification.json"
+        }
+      ],
+      "related": [
+        "fed-qwen-paragraph-train-v1",
+        "fed-qwen-truncation-train-v1",
+        "fed-text-corpus-scope-v1"
+      ],
+      "updated_at": "2026-12-01T21:18:19.281397+00:00"
+    },
+    {
+      "id": "fed-text-only-corrected-ridge-v1",
+      "title": "Corrected full text without a price backbone",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Does corrected full Qwen text improve a fixed metadata-only linear forecast without any price inputs?",
+      "configuration": "171 original-training documents, three support-purged folds, Ridge alpha 1/100/10000; two no-price heads frozen before scoring 149 previously exposed development documents.",
+      "finding": "Both select alpha 10000. Metadata MAE 18.3138 bp; text plus metadata 18.9739 bp; paired gain -0.6602 bp with exploratory 5/10-date intervals below zero.",
+      "limitations": "Text arm includes metadata and availability; this linear family does not isolate the price backbone or exclude text information in other models. Previously exposed development, selected hyperparameters, no multiplicity adjustment or independent confirmation.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-only-corrected-ridge-v1/figure.png",
+        "alt": "No-price metadata and text-plus-metadata MAE with paired 5- and 10-date exploratory intervals."
+      },
+      "evidence": [
+        {
+          "label": "Results and limitations",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/summary.md"
+        },
+        {
+          "label": "Metrics and selection",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/metrics.json"
+        },
+        {
+          "label": "Independent replay",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/verification.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "fed-qwen-development-framing-v1",
+        "event-distribution-full-refit-v1",
+        "fed-text-information-v1"
+      ],
+      "updated_at": "2026-12-01T21:39:22.421811+00:00"
+    },
+    {
       "id": "fed-qwen-paragraph-train-v1",
       "kind": "Experiment",
       "title": "Matched stored-paragraph coverage comparison",
       "owner": "Nicole",
-      "status": "planned",
+      "status": "completed",
       "question": "Does encoding complete recovered builder paragraphs preserve more useful training-period information than the matched paragraph-prefix budget or old continuous chunks?",
       "configuration": "Pinned model-default Qwen snapshot;170 original-training documents with5359 losslessly recovered builder paragraphs, one unknown PDF-line fallback excluded before encoding; FullParagraph/ParagraphPrefix2048, then fixed original three purged chronological folds with matched PriceMetadata/FullToken references.",
-      "finding": "Source-aware paragraph spans pass source hashes and character-exact reconstruction. Four meaningful CPU checks passed; no new encoding or market fit is yet complete.",
-      "limitations": "Builder-normalized boundaries and stored model text are not a certificate of original PDF layout, complete appendices or historical availability. Separate paragraph tokenization changes boundary token IDs; training-fold selection remains exposed development. No149-event or test outcomes authorized.",
+      "finding": "The pinned encoder completed170 training documents and5359 full builder-paragraph chunks plus61 partial prefix chunks, with exact source reconstruction and independently checked unit vectors/pooling. The linked fixed170-document/128-OOF downstream comparison found no text advantage over PriceMetadata.",
+      "limitations": "One unknown-boundary PDF-line document was excluded before encoding. Builder paragraphs do not certify original PDF layout, complete appendices or release-time bytes. Downstream alpha selection and evaluation reuse the same training-era folds; no149-event/test outcomes were used.",
       "related": [
         "fed-text-corpus-scope-v1",
         "fed-qwen-truncation-train-v1"
@@ -67,68 +212,97 @@
         {
           "label": "Paragraph recovery proof",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-source-paragraph-probe-v1/summary.md"
+        },
+        {
+          "label": "Encoding provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/encoding-provenance.json"
+        },
+        {
+          "label": "Matched downstream result",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/summary.md"
         }
       ],
-      "figure": null,
-      "updated_at": "2026-12-01T21:04:13.080887+00:00"
+      "figure": {
+        "alt": "Completed matched paragraph and continuous-representation comparison on original-training folds.",
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-paragraph-comparison-v1/figure.png"
+      },
+      "updated_at": "2026-12-01T21:42:35.364425+00:00"
     },
     {
       "id": "event-distribution-full-content-controls-v1",
       "kind": "Experiment",
       "title": "Frozen full-refit text-content controls",
       "owner": "Nicole",
-      "status": "planned",
-      "question": "Do the fixed full-refit Text forecasts depend usefully on current semantics rather than the same token structure and strictly prior same-kind content?",
-      "configuration": "Joint Text and Metadata weights fixed; real replay, all149 semantic-zero and142 predetermined same-kind/same-chunk strictly prior donor current-branch replacements. Predictions freeze before separate repeated-development scoring.",
-      "finding": "A target-free donor mapping is fixed with142 matches and7 unmatched rows. Independent source review and five CPU checks passed; actual BF16 replay, counterfactual predictions and scoring have not yet run.",
-      "limitations": "Reused development, counterfactual semantic replacements, historical availability/version assumptions, date-block exploratory intervals and campaign-local scoring guard. No new candidate selection or independent confirmation.",
+      "status": "completed",
+      "question": "Does genuine text outperform semantic-zero and strictly past-only text replacements at the same full-refit weights?",
+      "configuration": "Frozen joint full-refit Text/Metadata; real and semantic-zero on149 reused-development documents, strictly earlier same-kind/same-chunk-count donor on142. Original weights preserved within subsets; all predictions and receipt frozen before campaign scoring.",
+      "finding": "Real text has no resolved advantage: semantic-zero gain -0.028570 bp and prior-donor gain -0.011220 bp, with both5/10-date intervals crossing zero. Metadata forecasts are exactly invariant across all conditions.",
+      "limitations": "Reused development with exploratory unadjusted date-block intervals; seven events lack a matching prior donor. Input interventions do not identify market causality or prove absence of text information.",
       "related": [
         "event-distribution-full-refit-v1",
         "event-distribution-fusion-v1"
       ],
       "evidence": [
         {
-          "label": "Fixed protocol",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-full-content-controls-v1/README.md"
+          "label": "Verified comparison",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-content-controls-v1/summary.md"
         },
         {
-          "label": "Target-free mapping and prediction",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/event_distribution_full_content_controls.py"
+          "label": "Aggregate metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-content-controls-v1/metrics.json"
         },
         {
-          "label": "Separate guarded score",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/score_event_distribution_full_content_controls.py"
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-content-controls-v1/provenance.json"
+        },
+        {
+          "label": "Independent verifier",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-content-controls-v1/verify.py"
         }
       ],
-      "figure": null,
-      "updated_at": "2026-12-01T21:03:44.719990+00:00"
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/event-distribution-full-content-controls-v1/figure.png",
+        "alt": "Paired real-text gain versus zero semantics and prior-only text donors; uncertainty crosses zero."
+      },
+      "updated_at": "2026-12-01T22:16:40.669635+00:00"
     },
     {
       "id": "event-distribution-frozen-tail-v1",
       "kind": "Experiment",
       "title": "Matched frozen versus adapted event-tail mechanism",
       "owner": "Nicole",
-      "status": "planned",
+      "status": "completed",
       "question": "Does adapting the copied price tail explain the fitting or inner-development behavior, compared with the same event-token architecture whose copied tail is frozen?",
-      "configuration": "Two joint-foundation frozen-tail arms, Metadata/Text, with unchanged original114/57 training chronology, original dense replay, full200 passes/800 updates and the same selection including zero. Compare with the completed joint adapted-tail partners.",
-      "finding": "Opt-in implementation and gradient/immutability CPU checks passed; no new GPU run or forecasting result is yet verified. This fills a missing mechanism comparison, not another hyperparameter search.",
-      "limitations": "Repeated inner-development, small independent event count, historical source/clock assumptions. Tail trainability is the changed factor; no149-event scoring, independent confirmation or primary text benefit follows from implementation.",
+      "configuration": "Same joint foundation and114/57 training chronology; Metadata/Text frozen-copy-tail arms completed200 passes/800 updates with56851 new trainable parameters, matched to original adapted-tail counterparts.",
+      "finding": "No resolved frozen-tail advantage on the same57 inner-development documents: frozen Metadata/Text MAE13.657/13.779bp versus adapted13.619/13.621bp. All four paired5/10-date intervals cross zero.",
+      "limitations": "The same57 repeatedly exposed documents select checkpoints and report the comparison; selected durations differ. No independent inference, fixed-duration causal effect or evidence of absent text information. New tracking logs are offline pending the next cloud batch. W&B source/cloud history values and all artifact bytes plus original-run associations were independently verified; the cloud run-state API returns HTTP500, so finished state remains unverified.",
       "related": [
         "event-distribution-fusion-v1",
         "event-distribution-full-refit-v1"
       ],
       "evidence": [
         {
-          "label": "Frozen control protocol",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-frozen-tail-v1/README.md"
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-frozen-tail-v1/summary.md"
         },
         {
-          "label": "Opt-in execution",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_event_distribution_adaptation.py"
+          "label": "Metrics and complete frozen traces",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-frozen-tail-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-frozen-tail-v1/provenance.json"
+        },
+        {
+          "label": "Independent analyzer",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-frozen-tail-v1/analyze.py"
         }
       ],
-      "figure": null,
-      "updated_at": "2026-12-01T20:51:40.096656+00:00"
+      "figure": {
+        "alt": "Frozen-tail selection curves and four selected inner-development MAEs on the same57 documents.",
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/event-distribution-frozen-tail-v1/figure.png"
+      },
+      "updated_at": "2026-12-01T21:13:17.765430+00:00"
     },
     {
       "configuration": "Audit existing 171 training and 149 development text records, pinned Qwen chunk metadata and existing event evidence ledgers; no return labels, new source fetches or model predictions.",

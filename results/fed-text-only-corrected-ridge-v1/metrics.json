@@ -1,0 +1,355 @@
+{
+  "campaign_id": "fed-text-only-corrected-ridge-v1",
+  "dates": 125,
+  "documents": 149,
+  "frozen_sha256": "f68e30fa6b28347ecd7352efc53bdb10a695331ba04ae21a55a0823112015de4",
+  "independent_verification": {
+    "max_normal_equation_relative_residual": 2.2150642686403158e-07,
+    "score_and_ci_max_absolute_difference_bp": 0.0,
+    "solver_certificates": 20
+  },
+  "limitation": "Full text plus known event metadata; not pure text. Independently trained linear references do not isolate a causal fusion or semantic effect. Repeatedly exposed development; no independent confirmation.",
+  "metrics": {
+    "FullText+MetadataAvailability": {
+      "horizon_mae_bp": [
+        16.498401768514007,
+        21.449467903094256
+      ],
+      "mean_mae_bp": 18.973934835804137
+    },
+    "MetadataAvailability": {
+      "horizon_mae_bp": [
+        16.14680569876478,
+        20.480707666380805
+      ],
+      "mean_mae_bp": 18.313756682572784
+    }
+  },
+  "selection": {
+    "alphas": [
+      1.0,
+      100.0,
+      10000.0
+    ],
+    "curves": {
+      "FullText+MetadataAvailability": [
+        {
+          "alpha": 1.0,
+          "folds": [
+            {
+              "development_documents": 42,
+              "fit_documents": 42,
+              "mean_mae_bp": 34.78775691492601,
+              "solver": {
+                "intercept_abs_residual": 2.0472512574087887e-13,
+                "iterations": [
+                  51,
+                  50
+                ],
+                "normal_equation_relative_residual": 4.1102178098543234e-09
+              }
+            },
+            {
+              "development_documents": 45,
+              "fit_documents": 84,
+              "mean_mae_bp": 62.750197745812514,
+              "solver": {
+                "intercept_abs_residual": 2.4091839634365897e-13,
+                "iterations": [
+                  110,
+                  109
+                ],
+                "normal_equation_relative_residual": 1.398705778130993e-08
+              }
+            },
+            {
+              "development_documents": 42,
+              "fit_documents": 129,
+              "mean_mae_bp": 54.14561668655611,
+              "solver": {
+                "intercept_abs_residual": 5.406786129924512e-13,
+                "iterations": [
+                  187,
+                  188
+                ],
+                "normal_equation_relative_residual": 2.7461615088963977e-08
+              }
+            }
+          ],
+          "pooled_mean_mae_bp": 50.68737791737159
+        },
+        {
+          "alpha": 100.0,
+          "folds": [
+            {
+              "development_documents": 42,
+              "fit_documents": 42,
+              "mean_mae_bp": 26.777929788088098,
+              "solver": {
+                "intercept_abs_residual": 1.1723955140041653e-13,
+                "iterations": [
+                  30,
+                  32
+                ],
+                "normal_equation_relative_residual": 2.3182344861055004e-08
+              }
+            },
+            {
+              "development_documents": 45,
+              "fit_documents": 84,
+              "mean_mae_bp": 38.73260250780635,
+              "solver": {
+                "intercept_abs_residual": 1.616484723854228e-13,
+                "iterations": [
+                  42,
+                  42
+                ],
+                "normal_equation_relative_residual": 4.505862376968112e-08
+              }
+            },
+            {
+              "development_documents": 42,
+              "fit_documents": 129,
+              "mean_mae_bp": 32.313334383469126,
+              "solver": {
+                "intercept_abs_residual": 3.339550858072471e-13,
+                "iterations": [
+                  52,
+                  52
+                ],
+                "normal_equation_relative_residual": 8.718151407243626e-08
+              }
+            }
+          ],
+          "pooled_mean_mae_bp": 32.65459576596146
+        },
+        {
+          "alpha": 10000.0,
+          "folds": [
+            {
+              "development_documents": 42,
+              "fit_documents": 42,
+              "mean_mae_bp": 22.470216994031325,
+              "solver": {
+                "intercept_abs_residual": 4.263256414560601e-14,
+                "iterations": [
+                  8,
+                  8
+                ],
+                "normal_equation_relative_residual": 3.924783362343662e-08
+              }
+            },
+            {
+              "development_documents": 45,
+              "fit_documents": 84,
+              "mean_mae_bp": 14.71108694512811,
+              "solver": {
+                "intercept_abs_residual": 1.4033219031261979e-13,
+                "iterations": [
+                  10,
+                  10
+                ],
+                "normal_equation_relative_residual": 3.1628472551565146e-08
+              }
+            },
+            {
+              "development_documents": 42,
+              "fit_documents": 129,
+              "mean_mae_bp": 14.633601912847197,
+              "solver": {
+                "intercept_abs_residual": 6.394884621840902e-14,
+                "iterations": [
+                  10,
+                  10
+                ],
+                "normal_equation_relative_residual": 3.695256584376083e-08
+              }
+            }
+          ],
+          "pooled_mean_mae_bp": 17.230046630321976
+        }
+      ],
+      "FullText+MetadataAvailability_full_fit_certificate": {
+        "intercept_abs_residual": 7.815970093361102e-14,
+        "iterations": [
+          10,
+          10
+        ],
+        "normal_equation_relative_residual": 9.348713678880574e-08
+      },
+      "MetadataAvailability": [
+        {
+          "alpha": 1.0,
+          "folds": [
+            {
+              "development_documents": 42,
+              "fit_documents": 42,
+              "mean_mae_bp": 29.05762790898559,
+              "solver": {
+                "intercept_abs_residual": 4.405364961712621e-13,
+                "iterations": [
+                  9,
+                  9
+                ],
+                "normal_equation_relative_residual": 2.3593855616285136e-09
+              }
+            },
+            {
+              "development_documents": 45,
+              "fit_documents": 84,
+              "mean_mae_bp": 49.279811782301934,
+              "solver": {
+                "intercept_abs_residual": 2.1316282072803006e-14,
+                "iterations": [
+                  9,
+                  9
+                ],
+                "normal_equation_relative_residual": 3.1836565656895983e-10
+              }
+            },
+            {
+              "development_documents": 42,
+              "fit_documents": 129,
+              "mean_mae_bp": 19.414441221390593,
+              "solver": {
+                "intercept_abs_residual": 9.272582701669307e-13,
+                "iterations": [
+                  13,
+                  13
+                ],
+                "normal_equation_relative_residual": 1.361779426775778e-12
+              }
+            }
+          ],
+          "pooled_mean_mae_bp": 32.61217096338796
+        },
+        {
+          "alpha": 100.0,
+          "folds": [
+            {
+              "development_documents": 42,
+              "fit_documents": 42,
+              "mean_mae_bp": 24.049750768407158,
+              "solver": {
+                "intercept_abs_residual": 2.1316282072803006e-14,
+                "iterations": [
+                  8,
+                  8
+                ],
+                "normal_equation_relative_residual": 1.0472974283990174e-09
+              }
+            },
+            {
+              "development_documents": 45,
+              "fit_documents": 84,
+              "mean_mae_bp": 18.73157512440699,
+              "solver": {
+                "intercept_abs_residual": 6.927791673660977e-14,
+                "iterations": [
+                  9,
+                  9
+                ],
+                "normal_equation_relative_residual": 6.459338008039447e-16
+              }
+            },
+            {
+              "development_documents": 42,
+              "fit_documents": 129,
+              "mean_mae_bp": 15.953472635871194,
+              "solver": {
+                "intercept_abs_residual": 5.3290705182007514e-14,
+                "iterations": [
+                  11,
+                  11
+                ],
+                "normal_equation_relative_residual": 6.65819000749909e-08
+              }
+            }
+          ],
+          "pooled_mean_mae_bp": 19.542494299491015
+        },
+        {
+          "alpha": 10000.0,
+          "folds": [
+            {
+              "development_documents": 42,
+              "fit_documents": 42,
+              "mean_mae_bp": 22.017282543042693,
+              "solver": {
+                "intercept_abs_residual": 1.056932319443149e-13,
+                "iterations": [
+                  3,
+                  3
+                ],
+                "normal_equation_relative_residual": 2.787963571875207e-08
+              }
+            },
+            {
+              "development_documents": 45,
+              "fit_documents": 84,
+              "mean_mae_bp": 11.428342164916776,
+              "solver": {
+                "intercept_abs_residual": 8.348877145181177e-14,
+                "iterations": [
+                  3,
+                  3
+                ],
+                "normal_equation_relative_residual": 2.2150642686403158e-07
+              }
+            },
+            {
+              "development_documents": 42,
+              "fit_documents": 129,
+              "mean_mae_bp": 13.471997653866051,
+              "solver": {
+                "intercept_abs_residual": 1.0302869668521453e-13,
+                "iterations": [
+                  4,
+                  4
+                ],
+                "normal_equation_relative_residual": 4.038086747056209e-09
+              }
+            }
+          ],
+          "pooled_mean_mae_bp": 15.588182853229032
+        }
+      ],
+      "MetadataAvailability_full_fit_certificate": {
+        "intercept_abs_residual": 3.019806626980426e-14,
+        "iterations": [
+          4,
+          4
+        ],
+        "normal_equation_relative_residual": 1.9263171527753453e-08
+      }
+    },
+    "selected": {
+      "FullText+MetadataAvailability": 10000.0,
+      "MetadataAvailability": 10000.0
+    },
+    "tie_break": "larger alpha",
+    "train_folds_only": true,
+    "validation_labels_opened": false
+  },
+  "status": "completed_repeated_development",
+  "text_plus_metadata_gain_vs_metadata": {
+    "date_block_10": {
+      "block_dates": 10,
+      "ci95_bp": [
+        -1.2512676838840593,
+        -0.046455603134698764
+      ],
+      "draws": 2000,
+      "gain_bp": -0.6601781532313503
+    },
+    "date_block_5": {
+      "block_dates": 5,
+      "ci95_bp": [
+        -1.2857369569395154,
+        -0.01182995495254825
+      ],
+      "draws": 2000,
+      "gain_bp": -0.6601781532313503
+    }
+  }
+}

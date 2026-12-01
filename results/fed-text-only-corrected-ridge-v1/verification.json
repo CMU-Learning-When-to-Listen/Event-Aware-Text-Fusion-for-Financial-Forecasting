@@ -1,0 +1,62 @@
+{
+  "development_reference_identity_and_weight_bytes_match": true,
+  "documents": 149,
+  "fold_dates_and_support_independently_reconstructed": true,
+  "fold_fit_development_counts": [
+    [
+      42,
+      42
+    ],
+    [
+      84,
+      45
+    ],
+    [
+      129,
+      42
+    ]
+  ],
+  "frozen_head_prediction_max_absolute_difference_bp": 0.0,
+  "frozen_sha256": "f68e30fa6b28347ecd7352efc53bdb10a695331ba04ae21a55a0823112015de4",
+  "full_refit_head_scaler_max_absolute_difference": 2.220446049250313e-15,
+  "independent_intervals": {
+    "10": {
+      "ci95_bp": [
+        -1.2512676838840593,
+        -0.046455603134698764
+      ],
+      "gain_bp": -0.6601781532313503
+    },
+    "5": {
+      "ci95_bp": [
+        -1.2857369569395154,
+        -0.01182995495254825
+      ],
+      "gain_bp": -0.6601781532313503
+    }
+  },
+  "independent_metrics": {
+    "FullText+MetadataAvailability": {
+      "horizon_mae_bp": [
+        16.498401768514007,
+        21.449467903094256
+      ],
+      "mean_mae_bp": 18.973934835804137
+    },
+    "MetadataAvailability": {
+      "horizon_mae_bp": [
+        16.14680569876478,
+        20.480707666380805
+      ],
+      "mean_mae_bp": 18.313756682572784
+    }
+  },
+  "max_normal_equation_relative_residual": 2.2150642686403158e-07,
+  "no_price_design_verified": true,
+  "scope": "Read-only, no fitting; independently reconstruct full-fit scaler, design, heads, scores and date-block bootstrap.",
+  "score_and_ci_max_absolute_difference_bp": 0.0,
+  "solver_certificates": 20,
+  "source_input_and_freeze_sha256_verified": true,
+  "training_documents": 171,
+  "training_identity_and_targets_match": true
+}

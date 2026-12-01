@@ -1,0 +1,22 @@
+{
+  "certificates": "finite normal-equation/intercept residuals and valid LSQR iteration counts",
+  "fold_alpha_arm_certificates": 36,
+  "fold_fit_and_development_counts": [
+    [
+      42,
+      42
+    ],
+    [
+      84,
+      45
+    ],
+    [
+      129,
+      41
+    ]
+  ],
+  "max_abs_metric_difference_bp": 1.4210854715202004e-14,
+  "out_of_fold_unique_documents": 128,
+  "scaler_and_fold_id_checks": "passed",
+  "scope": "independent aggregation of saved private OOF predictions; no refits"
+}
