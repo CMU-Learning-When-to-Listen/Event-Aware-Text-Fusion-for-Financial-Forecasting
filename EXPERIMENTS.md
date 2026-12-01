@@ -176,6 +176,13 @@ and an actual audit-only entry point pass. GPU/runtime preflight is pending.
 
 ## Finish the original dense-price schedule — December 1
 
+`fed-numeric-content-probe-v1` completed a fixed training-text-only probe of
+explicit policy-rate bounds:71 labeled statements,60 fit and11 later training
+statements. Raw/default Qwen Ridge probes have0.661/1.078 percentage-point MAE,
+versus0.091 for the previous public parsed target. The small, era-confounded
+diagnostic is not a return result or proof of absent numeric information.
+[Result](results/fed-numeric-content-probe-v1/summary.md).
+
 `fed-dec-reader-train-v1` completed an audited, original-training-only
 five-arm comparison on the selected DEC price weights. It rebuilds matched
 event inputs and retains the corrected token-chunk cache. It does not reuse

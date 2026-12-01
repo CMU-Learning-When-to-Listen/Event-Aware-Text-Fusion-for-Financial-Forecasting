@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "关键假设验证中：文本预测收益尚未证实",
   "overview": "原定60轮价格训练与新价格表示上的文本对照均已完成。继续训练改善拟合但未刷新最佳选择期成绩；两种文本头均未选出非零校正。主假设仍未证实，当前优先核查信息内容、事件样本和独立确认数据。",
-  "updated_at": "2026-12-01T07:32:14+00:00",
+  "updated_at": "2026-12-01T07:37:02+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,8 +28,8 @@
   ],
   "next": [
     {
-      "title": "完成文本信息与事件覆盖诊断",
-      "reason": "在已选择的价格表示上，文本对照仍未检出增量。核查数值、政策变化信息和有效独立事件，明确当前实验能够检验什么。"
+      "title": "直接检验明确的政策数值信息",
+      "reason": "训练文本数字探针提示，固定向量读头的数值还原并不可靠。用已核对的政策数值及其此前变化设计受控对照，区分表示问题与预测信息问题。"
     },
     {
       "title": "按明确证据等级核定确认样本",
@@ -46,23 +46,34 @@
       "title": "Recover explicit policy-rate numbers from training-text embeddings",
       "owner": "Nicole",
       "kind": "Diagnostic",
-      "status": "planned",
+      "status": "completed",
       "question": "Can a fixed low-capacity probe recover explicitly stated policy-rate bounds from the cached raw/default text representations?",
       "configuration": "Conservative original-training statements only; pre2018 fit and later original-training evaluation; fixed Ridge alpha100, fit-only transforms, fit-median and past-public-target references; no market labels.",
-      "finding": "Conservative numeric-label coverage is being verified before fitting; no probe result yet.",
-      "limitations": "Preliminary71-label coverage and11 later statements; era confounding and unseen target ranges. This probes explicit content, not monetary surprise or forecasting.",
-      "figure": null,
+      "finding": "71 conservative statement labels permit60 fit/11 later training examples. Mean target-bound MAE is0.661pp for raw and1.078pp for default Qwen probes, versus0.091pp for the previous public parsed target. Fixed convex solutions and an independent rerun are verified.",
+      "limitations": "Only11 later training statements,10 unseen exact target ranges and strong era confounding. The prior-target reference uses parsed public labels; zero oracle error is by construction. No inference of absent numeric information or market predictability.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-numeric-content-probe-v1/figure.png",
+        "alt": "On11 later training statements, fixed embedding numeric probes trail the previous public parsed target; this is not a market forecast."
+      },
       "evidence": [
         {
-          "label": "Frozen numeric-content protocol",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-numeric-content-probe-v1/README.md"
+          "label": "Numeric-content result",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-numeric-content-probe-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-numeric-content-probe-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-numeric-content-probe-v1/provenance.json"
         }
       ],
       "related": [
         "fed-qwen-framing-train-h200-v2",
         "fed-dec-reader-train-v1"
       ],
-      "updated_at": "2026-12-01T07:32:14+00:00"
+      "updated_at": "2026-12-01T07:37:02+00:00"
     },
     {
       "id": "fed-dec-reader-train-v1",

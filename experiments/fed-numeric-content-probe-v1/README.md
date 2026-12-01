@@ -1,6 +1,6 @@
 # Explicit policy-rate content probe (training text only)
 
-Status: prepared, not a forecasting result. Owner: Nicole. This diagnostic asks whether a fixed simple readout of the already cached Qwen embeddings can recover explicitly stated current policy-rate lower/upper bounds. It is separate from signed-return prediction and does not measure monetary-policy surprise.
+Status: completed; [verified result](../../results/fed-numeric-content-probe-v1/summary.md). This is not a forecasting result. Owner: Nicole. This diagnostic asks whether a fixed simple readout of the already cached Qwen embeddings can recover explicitly stated current policy-rate lower/upper bounds. It is separate from signed-return prediction and does not measure monetary-policy surprise.
 
 Use only the frozen original training JSONL (173 source rows,171 eligible). A conservative action clause must explicitly mention the federal funds rate, a raise/lower/keep/maintain action and an unambiguous percentage target. Abstain on other formulations and retain an auditable private label file. Preliminary extraction found71 eligible statements:60 before2018 and11 later original-training statements. Confirm the counts and mixed-fraction conversion in the executable audit before using labels.
 
