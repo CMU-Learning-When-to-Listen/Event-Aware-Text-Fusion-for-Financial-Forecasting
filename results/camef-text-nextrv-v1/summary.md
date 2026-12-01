@@ -67,3 +67,16 @@ No text feature set beats `base` with an interval above zero. Direction accuracy
 the upward drift of the series; text-based accuracy is 0.53-0.57, i.e. not distinguishable from it. The residual reader
 was not run on signed returns. Same limits as above (frozen embeddings and a linear readout, first 800 words,
 LLM-written summaries, date-only events).
+
+## Lead to re-test on new data (not a finding)
+
+The only result close to zero in the signed-return addendum is Qwen2.5-7B on the event date's own session
+(gain +0.0088, interval [-0.0009, +0.0179]; direction accuracy 0.569 against 0.564 for `base`). The interval includes
+zero, the accuracy difference is 0.005, it is one of eight comparisons in the addendum with no multiplicity
+correction, and the same features give no gain on the volatility surprise. **Status: pending re-test on new data.**
+Not to be cited as evidence that text helps.
+
+Re-test rule (fixed now): the same Qwen2.5-7B PCA(128) + ridge design with alpha chosen by date-blocked CV on the
+new training rows; events from a later period or another source not used here (the test events of the manifest stay
+reserved for the team's own protocol); a text effect counts only if the 10-date interval of the gain over `base` is
+above zero and the text-permuted control is not better.

@@ -54,3 +54,17 @@ Stage B: the early-stopping rule chose epoch 0 (no text) in 42-45% of the seeds;
 - Limits: LoRA/encoder was trained on public FOMC sentences, applied to speeches (76 of 149 validation releases but
   46 of 171 training releases); aux labels come from the same encoder family; one stance fine-tuning seed (2) was used;
   the residual reader was not tried on the signed return; GS-Fuse itself was not changed in this run.
+
+## Lead to re-test on new data (not a finding)
+
+Two Stage A arms had a lower bound at or just above zero in the table above: `A:frozen/res+aux` (gain +0.0085, interval
+[+0.0002, +0.0174]) and `A:frozen/res+aux+align` (real minus shuffled, interval [+0.0005, +0.0172]). Neither was
+pre-registered as primary, they are two of eleven arms with no multiplicity correction, the gains are about 2% of the
+baseline MSE, and no arm beat the baseline in training-set cross-validation. **Status: pending re-test on new data.**
+Not to be cited as evidence that text helps.
+
+Re-test rule (fixed now, before any new data is read): arm `A:frozen/res+aux` with the Stage A width, weight decay and
+epoch count chosen by the same date-blocked CV on the new training rows; new releases that were in neither the Fed
+cohort `FED-PXTX-ALL-REL5-v2` nor the CAMEF cohort (for example the macro text from PR #51 once it exists, or later
+Fed releases); a text effect counts only if the 10-date interval of the gain over the per-type baseline is above zero
+and the same arm beats its text-permuted control with a paired interval above zero.
