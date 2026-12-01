@@ -1,0 +1,31 @@
+{
+  "id": "fed-qwen-framing-train-h200-v2",
+  "title": "Same-device train-only Qwen framing comparison",
+  "owner": "Nicole",
+  "kind": "Experiment",
+  "status": "planned",
+  "question": "How does model-default framing change representations of the same 171 training documents on one hardware/software stack?",
+  "configuration": "Two sequential frozen Qwen3-Embedding-0.6B encodings; H200, BF16, batch8, 1024 content-token chunks; train only; existing ten-file pinned model snapshot; 3000-second process budget.",
+  "finding": "Prepared for execution after personal GPU access recovered; no result yet.",
+  "limitations": "No validation/test or market outcomes opened. Vector changes are not proof of better semantics or forecasts. Offline W&B records require later authenticated synchronization.",
+  "figure": null,
+  "evidence": [
+    {
+      "label": "Frozen protocol and command",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-qwen-model-default-v2/README.md"
+    },
+    {
+      "label": "Pinned input/model configuration",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-qwen-model-default-v2/train-cache.json"
+    },
+    {
+      "label": "Bounded runner",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_qwen_train_framing.py"
+    }
+  ],
+  "related": [
+    "fed-qwen-coverage-v1",
+    "qwen-input-policy-probe-v1"
+  ],
+  "updated_at": "2026-12-01T06:37:51.245849+00:00"
+}
