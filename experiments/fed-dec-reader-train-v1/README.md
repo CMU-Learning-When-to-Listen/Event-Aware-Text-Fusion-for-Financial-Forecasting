@@ -1,6 +1,6 @@
 # Train-only readers on the selected DEC price reference
 
-Status: prepared; not a result. Owner: Nicole. Run ID: `fed-dec-reader-train-v1`.
+Status: completed; see the [verified result](../../results/fed-dec-reader-train-v1/summary.md). Owner: Nicole. Run ID: `fed-dec-reader-train-v1`.
 
 ## Question and fixed comparison
 

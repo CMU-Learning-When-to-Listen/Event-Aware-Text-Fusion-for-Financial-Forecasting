@@ -17,8 +17,12 @@ the bounded late-rate-response diagnostic, not a proof of global convergence.
 See [the full trajectory](../results/calendar-full-schedule-v1/summary.md).
 B06 is complete within that acceptance. Current ledger:15 DONE,14 PARTIAL,
 4 unexecuted. These are task acceptances, not a success percentage.
-Next use the selected price weights with an explicitly matched DEC event cache
-for train-only reader development; keep old EMB results separate.
+The subsequent [selected-DEC reader comparison](../results/fed-dec-reader-train-v1/summary.md)
+also completed. PriceOnly selects125 updates; both text and both metadata heads
+select0. No original validation/test was opened. The price-only gain is small
+and statistically unresolved on reused development dates. Next prioritize
+information/content and event/confirmation-data checks; no additional neural
+capacity is justified by these results.
 
 The [same-device raw/default framing pair](../results/fed-qwen-framing-train-h200-v2/summary.md)
 completed on one H200, followed by CPU category probes. All171 training documents
@@ -26,8 +30,9 @@ and579 chunks matched; both cache hashes and category metrics were verified.
 The category evidence is mixed, not a market forecasting result. D02/D03 remain
 partial pending the corresponding predictive/semantic acceptances. The subsequent training-only paired reader selection is also complete: all ten
 arms retain the zero-update reference despite lower fitting error. No final
-refit or historical validation was opened. The new DEC price representation
-requires a fresh matched event cache before its reader comparison.
+refit or historical validation was opened. The subsequent DEC comparison
+rebuilt its matched event cache and reached the same zero-correction outcome
+for text, while its small price-only calibration selected a nonzero update.
 
 ## Historical November30: fixed price comparison completed
 
@@ -315,7 +320,7 @@ committing to that separate dataset. More overlapping price windows do not manuf
 
 | ID | Task | Acceptance / next decision |
 |---|---|---|
-| E01 PARTIAL | Use the selected dense-price representation and frozen paragraph embeddings; compare the implemented joint MLP with a small cross-attention residual adapter. | Same price weights, text encoder/coverage, train events and endpoint. First isolate fusion; distinguish a multi-change package from a component ablation. |
+| E01 PARTIAL | Use the selected dense-price representation and frozen paragraph embeddings; compare the implemented joint MLP with a small cross-attention residual adapter. | The [matched DEC training-only comparison](../results/fed-dec-reader-train-v1/summary.md) now uses selected price weights and corrected token chunks. Both text heads retain zero correction; final matched evaluation and independent text-value confirmation are not cleared. |
 | E02 PARTIAL | Let six price-conditioned forecast tokens query paragraph vectors projected to128d, carrying paragraph order and document age; shared linear residual readout. | One shared prediction parameter remains replicated across six future positions. Begin with one small cross-attention block; masks forbid future text. This is representation-level joint conditioning, not full token-level LLM early fusion. |
 | E03 | Compare fully frozen price encoding with top-block adaptation only if the joint adapter shows useful development signal. | Trainable parameter count and effective event count reported; dense price fitting uses all price windows, text loss only legitimate text-bearing events. |
 | E04 PARTIAL | Evaluate real text, past-only matched reassignment, removed text, event metadata, and separately trained price-only/text-only references. | Linear and pilot references/interventions exist, but all final neural corrections are zero. Informative controls for a useful nonzero joint candidate and the final matched campaign remain open. |
