@@ -313,3 +313,14 @@ expected114/56 support and donor audit must pass. `fed-paragraph-reader-train-v1
 uses the existing frozen selected-DEC price states and the five previously
 defined PriceOnly/MLP/attention architecture IDs. New paragraph content and
 changed membership are a package relative to the older171-document chunk pilot.
+
+## Fit-only policy-paragraph intervention subsets
+
+`FED-PX6TX-ALL-CAL-REL5-DEC-fit-POLICY60-v1` restricts the original
+114 fit events in `FED-PX6TX-ALL-CAL-REL5-DEC-train-PARA170-v1` to60 statements
+with one explicit policy-rate clause contained in one recovered paragraph.
+`FED-PX6TX-ALL-CAL-REL5-DEC-fit-POLICY13-MATCH10-v1` restricts those60 to13
+whose nearest distinct same-document paragraph differs by at most10% in cached
+Qwen content-token count; ties use earliest paragraph order. These are fixed
+training-input sensitivity subsets for `fed-text-semantic-counterfactual-v1`,
+not source-certified benchmarks or independent price evaluation cohorts.
