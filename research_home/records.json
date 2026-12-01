@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "完整重训与开发评估完成；文本预测收益尚未证实",
   "overview": "已完成205,201个价格窗口的完整训练期重训、171篇公告的联合适配，以及149篇旧开发样本的冻结评分。主要文本增益为0.166基点，误差区间包含零；价格预测相对简单常数也未建立可靠优势。320篇文本的来源范围核对已完成，但历史时点、版本与独立确认仍有缺口。33项清单为19项限定验收完成、11项部分完成、3项条件未满足。",
-  "updated_at": "2026-12-01T21:03:44+00:00",
+  "updated_at": "2026-12-01T21:04:13+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -41,6 +41,37 @@
     }
   ],
   "experiments": [
+    {
+      "id": "fed-qwen-paragraph-train-v1",
+      "kind": "Experiment",
+      "title": "Matched stored-paragraph coverage comparison",
+      "owner": "Nicole",
+      "status": "planned",
+      "question": "Does encoding complete recovered builder paragraphs preserve more useful training-period information than the matched paragraph-prefix budget or old continuous chunks?",
+      "configuration": "Pinned model-default Qwen snapshot;170 original-training documents with5359 losslessly recovered builder paragraphs, one unknown PDF-line fallback excluded before encoding; FullParagraph/ParagraphPrefix2048, then fixed original three purged chronological folds with matched PriceMetadata/FullToken references.",
+      "finding": "Source-aware paragraph spans pass source hashes and character-exact reconstruction. Four meaningful CPU checks passed; no new encoding or market fit is yet complete.",
+      "limitations": "Builder-normalized boundaries and stored model text are not a certificate of original PDF layout, complete appendices or historical availability. Separate paragraph tokenization changes boundary token IDs; training-fold selection remains exposed development. No149-event or test outcomes authorized.",
+      "related": [
+        "fed-text-corpus-scope-v1",
+        "fed-qwen-truncation-train-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Fixed paragraph protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-qwen-paragraph-train-v1/README.md"
+        },
+        {
+          "label": "Hash-pinned paragraph encoder",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/encode_fed_qwen_paragraphs.py"
+        },
+        {
+          "label": "Paragraph recovery proof",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-source-paragraph-probe-v1/summary.md"
+        }
+      ],
+      "figure": null,
+      "updated_at": "2026-12-01T21:04:13.080887+00:00"
+    },
     {
       "id": "event-distribution-full-content-controls-v1",
       "kind": "Experiment",
