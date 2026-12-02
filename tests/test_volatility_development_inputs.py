@@ -26,3 +26,16 @@ def test_release_weights_and_two_stage_scaler():
     assert np.allclose(transform_metadata(x,old,new),(2*x-1)/4)
     new['scale'][0]=0
     with pytest.raises(ValueError):transform_metadata(x,old,new)
+
+
+@pytest.mark.parametrize('unit',['ns','us'])
+def test_datetime_resolution_cannot_change_age(monkeypatch,unit):
+    import pandas as pd
+    import scripts.prepare_volatility_development_inputs as module
+    original=pd.to_datetime
+    def force_unit(*a,**kw):return original(*a,**kw).as_unit(unit)
+    monkeypatch.setattr(module.pd,'to_datetime',force_unit)
+    dates=np.array(['2017-01-01T00:00:00Z','2017-02-01T00:00:00Z'])
+    donor,age,_=module.remap_donors(np.array([-1,0]),np.array([0,1]),dates,np.log1p([.5,1.]))
+    assert donor.tolist()==[-1,0]
+    assert age[1]==pytest.approx(np.log1p(1+31*24),rel=1e-6)
