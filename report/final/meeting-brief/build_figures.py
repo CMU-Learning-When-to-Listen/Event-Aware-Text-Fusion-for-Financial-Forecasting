@@ -14,6 +14,7 @@ def canvas(k,title,sub):
 def save(f,name):
  OUT.mkdir(exist_ok=True)
  for ext in ('png','svg','pdf'):f.savefig(OUT/(name+'.'+ext),dpi=220,bbox_inches=None)
+ v=OUT/(name+'.svg');v.write_text('\n'.join(line.rstrip() for line in v.read_text().splitlines())+'\n')
  plt.close(f)
 def foot(f,t):f.text(.055,.035,t,fontsize=9.5,color=SLATE,va='bottom')
 def card(ax,x,y,w,h,title,body,color=BLUE):
