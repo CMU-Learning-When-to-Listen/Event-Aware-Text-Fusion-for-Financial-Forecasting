@@ -124,6 +124,7 @@ def main():
     ap.add_argument("--limit-steps", type=int, default=0, help="smoke test: stop after this many steps")
     ap.add_argument("--mask", action="store_true", help="remove dates and numbers from all texts")
     ap.add_argument("--save-final", action="store_true", help="also store validation predictions of the last step (no early stopping)")
+    ap.add_argument("--save-steps", default="", help="comma-separated steps at which validation predictions are also stored (no selection)")
     args = ap.parse_args()
     out = Path(args.out)
     if out.exists():
@@ -192,6 +193,8 @@ def main():
 
     best = {"gain": 0.0, "step": 0, "val": np.zeros((len(va), 32), np.float32)}
     trace = [(0, 0.0)]
+    save_steps = {int(s) for s in args.save_steps.split(",") if s}
+    fixed = {}
     t0 = time.time()
     step = 0
     net.train()
@@ -217,12 +220,14 @@ def main():
                 print(f"EVAL step {step} holdout_gain {g:+.5f} best {best['gain']:+.5f} {time.time() - t0:.0f}s", flush=True)
                 if g > best["gain"]:
                     best = {"gain": g, "step": step, "val": predict(net, tok, texts, list(va), args)}
+                if step in save_steps:
+                    fixed[f"val_step{step}"] = predict(net, tok, texts, list(va), args)
             if step >= total or (args.limit_steps and step >= args.limit_steps):
                 break
         if args.limit_steps and step >= args.limit_steps:
             break
     out.parent.mkdir(parents=True, exist_ok=True)
-    extra = {}
+    extra = dict(fixed)
     if args.save_final and not args.limit_steps:
         extra["val_final"] = predict(net, tok, texts, list(va), args)
     np.savez(out, val_event_id=eid[va], val_pred=best["val"], **extra, best_step=best["step"], best_gain=best["gain"],

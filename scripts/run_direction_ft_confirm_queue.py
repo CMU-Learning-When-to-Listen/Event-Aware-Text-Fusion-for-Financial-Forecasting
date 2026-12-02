@@ -45,7 +45,7 @@ def main():
             cmd = [PY, str(HOME / "finetune_camef_direction.py"), "--backbone", "roberta", "--model", MODEL, "--arm", arm,
                    "--seed", str(s), "--texts", str(HOME / "camef/texts.jsonl.gz"), "--targets",
                    str(HOME / "direction_ft_targets.npz"), "--out", str(out), "--lr", "1e-5", "--epochs", "6",
-                   "--max-len", "384", "--bs", "16", "--save-final"] + (["--mask"] if masked else [])
+                   "--max-len", "384", "--bs", "16", "--save-final", "--save-steps", "815,978"] + (["--mask"] if masked else [])
             t = time.time()
             with open(OUT / "logs" / f"{name}_s{s}.log", "w") as f:
                 rc = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT,
