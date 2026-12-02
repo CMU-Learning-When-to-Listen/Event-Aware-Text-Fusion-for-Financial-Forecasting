@@ -6,7 +6,7 @@
   "status": "running",
   "question": "Can a volatility-aware foundation and an unbounded, explicit current-prior semantic innovation improve the original event-return forecast beyond a separately frozen price+metadata reference?",
   "configuration": "Matched global/local128d four-block price training on144244/36032 windows, then Local metadata and exact-null semantic stages on114/56 events. Full6-horizon supervision; primary20/30 rawMAE unchanged. Fixed full205201/170 refit and later paragraph-eligible development scoring follow model freezing.",
-  "finding": "Reviewed price code is merged; two separate single-H200 native price jobs are running. Native event runners and full-refit preparation pass focused CPU tests. No new completed forecasting result is available.",
+  "finding": "Native Global/Local price fits completed 60 epochs each; selected epochs are12/9. Both 200-pass event fits selected zero correction. Fixed-duration full refits and later paragraph encoding are complete; frozen later-development scoring is pending. Zero selection is not evidence that all text is uninformative.",
   "limitations": "Reused development is not independent confirmation. Changes form a representation/fusion package. The engineering advance target is5% relative primary MAE gain and positive paired intervals, not economic significance. Historical clock/text availability remain conditional.",
   "related": [
     "event-distribution-paragraph-train-v1",
@@ -20,5 +20,5 @@
     }
   ],
   "figure": null,
-  "updated_at": "2026-12-02T05:00:40.643586+00:00"
+  "updated_at": "2026-12-02T05:11:46.311015+00:00"
 }
