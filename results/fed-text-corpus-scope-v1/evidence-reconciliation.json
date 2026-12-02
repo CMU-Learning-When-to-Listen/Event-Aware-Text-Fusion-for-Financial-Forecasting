@@ -1,0 +1,69 @@
+{
+  "documents": 320,
+  "event_types": {
+    "fed_board_monetary_release": 43,
+    "fed_speech": 122,
+    "fed_testimony": 12,
+    "fomc_minutes": 38,
+    "fomc_statement": 105
+  },
+  "evidence_classes": {
+    "eligible_A_official_record_plus_near_time_capture": 6,
+    "eligible_B_official_record_only": 107,
+    "eligible_archived_copy_before_cutoff": 2,
+    "eligible_document_release_line_release_day_capture": 43,
+    "eligible_document_release_line_unmodified_file": 124,
+    "eligible_official_release_record_unmodified_file": 38
+  },
+  "independent_actual_publication_instant_newly_certified": 0,
+  "interpretation": "Prior classifications and fields are retained; no independent re-verification of every historical source. Ordered fivegram/sentence flags are heuristic; source text extraction and original source can themselves omit content. SEP figure images are not transcribed.",
+  "known_sep_omission_documents": 20,
+  "known_sep_split": {
+    "train": 16,
+    "val": 4
+  },
+  "low_match_flags_outside_20_known_sep": 128,
+  "low_match_sentence_flag_documents": 148,
+  "manually_reviewed_scope_examples": 8,
+  "omission_triage": {
+    "different_no_low_match_flag": 24,
+    "known_sep_with_other_differences_possible": 20,
+    "low_match_not_manually_explained": 124,
+    "manually_reviewed_non_sep_mixed": 4,
+    "stored_pair_identical": 148
+  },
+  "ordered_audit_sha256": "dc0fbf2d1c46588dcac13d391a217f75cead477adf1182362f60b17fd3832d65",
+  "prepared_sep_patch_sha256": {
+    "isolated_development4": "2bc75c4486a97902981d90d9f49f8861f3462b21d0539533459ed4be34928609",
+    "train16": "eb7077424cc3870f87b65208719fb2e6cab815a0ffd62e259344cd4496e4ff87"
+  },
+  "prior_row_audit_sha256": "9f4c7af812be4482ecce656540e3b5683c3adde087e36c600a4a912f815eada7",
+  "private_rows_sha256": "3258fa2db4226eae9e9c09b1127f2f326af68a947642282ea4dd99f241cb3be0",
+  "recorded_fields": {
+    "evidence_release_clock_et": 273,
+    "forecast_origin_et": 320,
+    "house_document_timestamp_et": 8,
+    "pdf_internal_moddate_utc": 160,
+    "pdf_release_line": 122,
+    "pdf_server_written_utc": 160,
+    "release_et": 320,
+    "text_cutoff_utc": 320,
+    "wayback_capture_utc": 74
+  },
+  "release_time_original_bytes_newly_certified": 0,
+  "schema": "fed-existing-evidence-reconciliation-v1",
+  "scope": "320 stored texts; prior ledger reconciliation and existing source/model omission heuristics; no financial outcomes",
+  "source_boundary_unknown_documents": 8,
+  "source_fingerprint_matches": 320,
+  "source_sha256": {
+    "results/fed-spx-board-recheck-v1/board_recheck_ledger.csv": "c1d6f52ba1705f0427d898f67c0d2143d95f4d053c8b45ab0776de4c68c461ac",
+    "results/fed-spx-board-testimony-evidence-v1/fed_board_testimony_evidence_ledger.csv": "afb17c1b90a0546cf5fc45780a5672f7390c0afdf286e34d1ba98776a3c3b77a",
+    "results/fed-spx-minutes-speeches-evidence-v2/minutes_speeches_evidence_ledger.csv": "c4ab0b236d931b17597d0ee1862c0ddd0598ada2e7276d48e5e797ec05416cae",
+    "results/fed-spx-news-cohort-v2/merged_evidence_ledger.csv": "c15c5d2bcadfa0989c23d38859c07ca82f081dec31399bd67a12ae7a2d18b26f",
+    "results/fed-spx-testimony-recheck-v2/testimony_recheck_ledger.csv": "d55ee625172cf8a2cce819df85dfb82ffd159ee6b152eb8de90bff9ba1606fc9",
+    "results/fed-spx-text-evidence-v1/fomc_statement_evidence_ledger.csv": "f1cd14ae58f4a34b371eebc1555d8ad4bc1a5d73f0940a51da04e4c95279cbdb"
+  },
+  "stored_source_equals_model": 148,
+  "train_text_sha256": "7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc5760",
+  "val_text_sha256": "b2e52208741d3b1a4f32d55e5cd06292b275eaa92028b81b1d4aff8abd0495be"
+}

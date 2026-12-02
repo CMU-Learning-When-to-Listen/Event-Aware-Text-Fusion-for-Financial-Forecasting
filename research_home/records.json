@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
-  "stage": "恢复研究：执行大幅结构调整方案并收尾原清单",
-  "overview": "先前完整段落模型没有达到改善目标。正在准备波动尺度自适应价格主干与显式文本变化分支，保留原20/30分钟评价。原清单中4项既有审计、开发协议、叙述和交付工作完成限定验收，现为27项完成、4项部分完成、2项尚未执行；这不是预测成功比例。",
-  "updated_at": "2026-12-02T05:28:10+00:00",
+  "stage": "完成新模型核验，修复公告内容并准备独立时间段验证",
+  "overview": "新的波动尺度价格主干与文本变化模型已经完整训练和复核。价格误差较保持当前价格低2.20%，但尚不能排除抽样波动；文本修正未被开发集选择。320篇文本已回连原始核验记录，另有20篇SEP附录遗漏已补入，新一轮预测核验正在执行。清单28项限定验收完成、3项部分完成、2项条件任务未执行。",
+  "updated_at": "2026-12-02T05:36:19.565974+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,20 +28,16 @@
   ],
   "next": [
     {
-      "title": "检验政策段落的内容依赖",
-      "reason": "在已锁定的权重上进行训练样本内、无收益标签的政策段落遮蔽与匹配对照；数值和方向编辑需要先通过文本一致性检查。"
+      "title": "完成补入SEP后的配对核验",
+      "reason": "新模型已训练完成，正在冻结后的同一142篇开发样本上核验；保持价格、样本和评价规则不变。"
     },
     {
-      "title": "按历史来源核定信息时点与版本",
-      "reason": "320篇文档已完成范围和指纹核对，但既有分级证据不能一概认证决策时文本；近期31篇候选与历史语料没有交集。"
+      "title": "落实新时期验证输入",
+      "reason": "已核实现金SPX分钟行情的可购来源；先冻结模型与候选日期，再接触新时期收益。历史文本时点仍需明确条件。"
     },
     {
-      "title": "落实候选与独立确认的前置条件",
-      "reason": "现有联合方案未建立文本优势；旧149篇与预留172篇不能当作未接触测试。新的确认需要另行冻结候选、时间顺序、价格覆盖和历史暴露排除。"
-    },
-    {
-      "title": "交付可复核的结论与训练记录",
-      "reason": "保存完整重训、简单常数对照与负面结果，完成云端附件核验和聚合证据备份；不以重复挑选开发集替代独立验证。"
+      "title": "收尾来源核验和交付",
+      "reason": "保留320篇既有证据等级及仍待解释的内容差异，同步新训练记录，只备份必要结果和交付文件。"
     }
   ],
   "experiments": [
@@ -50,10 +46,10 @@
       "kind": "Experiment",
       "title": "Restore omitted economic-projection appendix text",
       "owner": "Nicole",
-      "status": "planned",
+      "status": "running",
       "question": "Does adding publisher-linked SEP text omitted from the existing minutes body improve the same frozen-reference return predictor?",
       "configuration": "Append audited SEP prose and table-text blocks to16 original-training documents; keep170 events, all nonsemantic inputs, Qwen revision, initial parameters and200-pass recipe fixed. Four later additions remain separate until the new candidate is frozen.",
-      "finding": "A source audit found20 quarterly minutes with SEP appendix text largely absent from the curated model body. Published-linked current HTML has high agreement with stored PDF text. The paired training comparison has not yet run.",
+      "finding": "原训练期的补全文本模型完成200轮、800次更新；拟合误差从27.129降至2.320bp，但选择期误差由13.652升至15.241bp，仍选择零修正。完整配对预测与评分正在执行。",
       "limitations": "Current HTML/PDF textual agreement is not independent historical availability certification. Table-text membership does not certify cell coordinates; figures are not transcribed. All development is previously exposed. No promised gain or full-source completeness claim.",
       "related": [
         "volatility-semantic-innovation-v1",
@@ -70,7 +66,7 @@
         }
       ],
       "figure": null,
-      "updated_at": "2026-12-02T05:23:27.496925+00:00"
+      "updated_at": "2026-12-02T05:36:19.565974+00:00"
     },
     {
       "id": "volatility-semantic-innovation-v1",
@@ -485,13 +481,17 @@
         {
           "label": "Training paragraph recovery and source scope",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-source-paragraph-probe-v1/summary.md"
+        },
+        {
+          "label": "Reconciled source evidence and unresolved differences",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/evidence-reconciliation.md"
         }
       ],
       "figure": {
         "alt": "Counts of equal stored source and model texts, token lengths and prior historical evidence classifications.",
         "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-corpus-scope-v1/figure.png"
       },
-      "finding": "All 320 text pairs pass stored SHA checks and ledger joins; 148 pairs are identical, 133 exceed 2,048 tokens, and original-builder single-newline boundaries recover 312 documents exactly. The 31 recent-candidate timing and version ledgers have no type/date matches in this historical cohort.",
+      "finding": "320篇存储文本全部按ID和指纹回连既有核验账本，保留不同强度的历史证据。确认20篇SEP附录遗漏；124篇低匹配提示尚未逐篇解释，不能把这些提示都当作有效信息遗漏。",
       "id": "fed-text-corpus-scope-v1",
       "kind": "Audit",
       "limitations": "The earlier blank-line proxy was incorrect for paragraph boundaries; 8 PDF-line fallback texts remain unresolved. Existing ledger tiers do not independently certify first-publication time or all exact decision-time bytes. D01 remains partial and raw archives were not reverified.",
@@ -504,7 +504,7 @@
       ],
       "status": "awaiting_evidence",
       "title": "Stored Fed text scope and provenance coverage",
-      "updated_at": "2026-12-01T21:03:09.670209+00:00"
+      "updated_at": "2026-12-02T05:36:19.565974+00:00"
     },
     {
       "configuration": "205201 full-period price windows; joint/detached foundations 9/19 passes; 171 event documents with fixed 20/20/30/40 passes; frozen 149-document reused development comparison.",
