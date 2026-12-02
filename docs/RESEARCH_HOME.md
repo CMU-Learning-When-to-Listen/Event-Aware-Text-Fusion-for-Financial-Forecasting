@@ -4,6 +4,14 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
+The [frozen eight-date conditional check](../results/fed-spx-conditional-forward-2026-v1/summary.md) completed and was independently rederived. Local price9.421733bp versus Persistence9.235015bp does not reproduce the earlier positive point contrast. Separate no-price full-text-plus-metadata9.101306bp versus metadata9.674087bp is a favorable secondary point estimate whose exploratory interval crosses zero. Source assumptions and eight dates do not clear strict confirmation. No model was selected from these outcomes.
+
+The [whole-project Word meeting brief](../report/final/meeting-brief/gs-fuse-presentation-discussion.docx) is ready, with a4:45 target/530-word script, three polished display figures, original task dispositions, report-rubric mapping and actual review corrections. Fourteen rendered pages have been visually checked. It integrates the reproduction and whole-team history through the new check; it is not the final course report or a recorded video. Video deadline: December4,2026,18:00EST; maximum5minutes.
+
+Current ledger:30 bounded DONE,2 PARTIAL(F01/F02 strict confirmation),1 conditionally inapplicable(F03 trading). Main research goal remains unestablished. D01 audit and E05 diagnostics are complete with explicit unknowns. No project GPU task remains queued or running. No purchases are authorized. Evidence-only cloud/Drive receipts are tracked separately; cache/weight duplication is excluded from essential Drive exports.
+
+## Earlier research decisions (historical)
+
 The [volatility/semantic package](../results/volatility-semantic-innovation-v1/summary.md) completed all training and locked repeated-development scoring. Local MAE18.1184bp versus Persistence18.5251 is a nominal2.20% gain with both paired intervals crossing zero. Text and Metadata selected zero correction. The apparent interval gain versus Global does not beat the initial local-scale baseline.
 
 The next [SEP text-restoration comparison](../experiments/fed-sep-text-restoration-v1/README.md) repairs20 quarterly-minute appendix coverage gaps, preserving price references and training rules. All9 v1 W&B runs and49 artifact entries are cloud-verified; essential Drive delivery for the new batch is pending. The bounded exposure audit completes A05 without certifying independent data. Current ledger28 DONE/3 PARTIAL/2 unexecuted.

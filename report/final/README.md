@@ -1,5 +1,7 @@
 # Final paper and presentation source
 
+**Current video preparation:** use the [whole-project Word meeting brief](meeting-brief/gs-fuse-presentation-discussion.docx), [530-word narration](meeting-brief/narration.md), and [three high-resolution figures](meeting-brief/figures). The user-confirmed video limit is5minutes, due December4,2026 at18:00EST. The older9/10-slide drafts below are historical working material, not the confirmed five-minute narrative. The Word brief includes a separate final-report requirement map; the8–10-page template-compliant report and actual recording have not been submitted.
+
 Git is the versioned writing source. The midterm under report/overleaf is preserved.
 This is an early final-paper scaffold, not a completed final report. Confirm the
 course template, exact deadlines, full authors and citations before submission.

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="959.976pt" height="540pt" viewBox="0 0 959.976 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-02T02:17:13.974462</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540
+L 959.976 540
+L 959.976 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 76.024507 262.8072
+L 286.715939 262.8072
+Q 299.158346 262.8072 299.158346 258.0282
+L 299.158346 145.2438
+Q 299.158346 140.4648 286.715939 140.4648
+L 76.024507 140.4648
+Q 63.5821 140.4648 63.5821 145.2438
+L 63.5821 258.0282
+Q 63.5821 262.8072 76.024507 262.8072
+z
+" clip-path="url(#pefe61e1bec)" style="fill: #f1f5f9; stroke: #dfe5ed; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 76.024507 425.2932
+L 286.715939 425.2932
+Q 299.158346 425.2932 299.158346 420.5142
+L 299.158346 307.7298
+Q 299.158346 302.9508 286.715939 302.9508
+L 76.024507 302.9508
+Q 63.5821 302.9508 63.5821 307.7298
+L 63.5821 420.5142
+Q 63.5821 425.2932 76.024507 425.2932
+z
+" clip-path="url(#pefe61e1bec)" style="fill: #f1f5f9; stroke: #dfe5ed; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 366.347346 262.8072
+L 593.628654 262.8072
+Q 606.071061 262.8072 606.071061 258.0282
+L 606.071061 145.2438
+Q 606.071061 140.4648 593.628654 140.4648
+L 366.347346 140.4648
+Q 353.904939 140.4648 353.904939 145.2438
+L 353.904939 258.0282
+Q 353.904939 262.8072 366.347346 262.8072
+z
+" clip-path="url(#pefe61e1bec)" style="fill: #f1f5f9; stroke: #dfe5ed; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 366.347346 425.2932
+L 593.628654 425.2932
+Q 606.071061 425.2932 606.071061 420.5142
+L 606.071061 307.7298
+Q 606.071061 302.9508 593.628654 302.9508
+L 366.347346 302.9508
+Q 353.904939 302.9508 353.904939 307.7298
+L 353.904939 420.5142
+Q 353.904939 425.2932 366.347346 425.2932
+z
+" clip-path="url(#pefe61e1bec)" style="fill: #f1f5f9; stroke: #dfe5ed; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 299.496897 201.636
+Q 324.456883 201.636 347.851622 201.636
+" clip-path="url(#pefe61e1bec)" style="fill: none; stroke: #66758c; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 341.451622 198.436
+L 347.851622 201.636
+L 341.451622 204.836
+z
+" clip-path="url(#pefe61e1bec)" style="fill: #66758c; stroke: #66758c; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 299.496897 364.122
+Q 324.456883 364.122 347.851622 364.122
+" clip-path="url(#pefe61e1bec)" style="fill: none; stroke: #66758c; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 341.451622 360.922
+L 347.851622 364.122
+L 341.451622 367.322
+z
+" clip-path="url(#pefe61e1bec)" style="fill: #66758c; stroke: #66758c; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 479.988 264.168056
+Q 479.988 282.081829 479.988 298.430355
+" clip-path="url(#pefe61e1bec)" style="fill: none; stroke: #66758c; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 483.188 292.030355
+L 479.988 298.430355
+L 476.788 292.030355
+z
+" clip-path="url(#pefe61e1bec)" style="fill: #66758c; stroke: #66758c; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 681.555 345.6432
+L 883.951493 345.6432
+Q 896.3939 345.6432 896.3939 340.8642
+L 896.3939 208.9638
+Q 896.3939 204.1848 883.951493 204.1848
+L 681.555 204.1848
+Q 669.112592 204.1848 669.112592 208.9638
+L 669.112592 340.8642
+Q 669.112592 345.6432 681.555 345.6432
+z
+" clip-path="url(#pefe61e1bec)" style="fill: #f1f5f9; stroke: #dfe5ed; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 606.068631 202.749467
+Q 637.588809 223.935971 667.809922 244.249301
+" clip-path="url(#pefe61e1bec)" style="fill: none; stroke: #66758c; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 664.28342 238.023244
+L 667.809922 244.249301
+L 660.713176 243.334869
+z
+" clip-path="url(#pefe61e1bec)" style="fill: #66758c; stroke: #66758c; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 605.888395 362.775281
+Q 637.590428 333.856276 668.136071 305.992145
+" clip-path="url(#pefe61e1bec)" style="fill: none; stroke: #66758c; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 661.251218 307.941196
+L 668.136071 305.992145
+L 665.5644 312.669458
+z
+" clip-path="url(#pefe61e1bec)" style="fill: #66758c; stroke: #66758c; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Arial'; text-anchor: start; fill: #3567a0" x="88.466914" y="161.811" transform="rotate(-0 88.466914 161.811)">OBSERVED PRICES</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(88.466914 185.748656)">35 completed five-minute bars</text>
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(88.466914 200.747156)">All allowed price windows for training</text>
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(88.466914 215.660062)">128d Transformer, 4 blocks</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Arial'; text-anchor: start; fill: #087f8c" x="88.466914" y="324.297" transform="rotate(-0 88.466914 324.297)">ANNOUNCEMENT TEXT</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(88.466914 348.100594)">Current and earlier same-kind release</text>
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(88.466914 362.884594)">Pinned paragraph embedding model</text>
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(88.466914 377.7975)">Paragraph order and age retained</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Arial'; text-anchor: start; fill: #3567a0" x="378.789753" y="161.811" transform="rotate(-0 378.789753 161.811)">PRICE REFERENCE</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(378.789753 185.614594)">One shared learned forecast token</text>
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(378.789753 200.398594)">Replicated six times + time positions</text>
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(378.789753 215.182594)">Linear readout for each horizon</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Arial'; text-anchor: start; fill: #087f8c" x="378.789753" y="324.297" transform="rotate(-0 378.789753 324.297)">MATCHED TEXT ADDITION</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(378.789753 348.100594)">Price-conditioned paragraph queries</text>
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(378.789753 363.228)">Current / prior / change features</text>
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(378.789753 378.140906)">Learn only a residual correction</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'Arial'; text-anchor: start; fill: #3567a0" x="693.997407" y="225.531" transform="rotate(-0 693.997407 225.531)">SAME FORECAST TASK</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(693.997407 249.334594)">Six horizons: decision +5 to +30 min</text>
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(693.997407 264.118594)">Decision: release +5 minutes</text>
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(693.997407 278.902594)">Primary score: mean MAE</text>
+    <text style="font-size: 11px; font-family: 'Arial'; fill: #172b4d" transform="translate(693.997407 293.8155)">at decision +20 and +30 minutes</text>
+   </g>
+  </g>
+  <g id="text_11">
+   <text style="font-weight: 700; font-size: 11px; font-family: 'Arial'; text-anchor: start; fill: #087f8c" x="52.79868" y="31.86" transform="rotate(-0 52.79868 31.86)">01  RESEARCH DESIGN</text>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 25px; font-family: 'Arial'; text-anchor: start; fill: #172b4d" x="52.79868" y="64.26" transform="rotate(-0 52.79868 64.26)">Do announcement words improve the forecast?</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 13px; font-family: 'Arial'; text-anchor: start; fill: #66758c" x="52.79868" y="91.8" transform="rotate(-0 52.79868 91.8)">Compare matched forecasts with and without text. Exact historical availability remains an assumption.</text>
+  </g>
+  <g id="text_14">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial'; text-anchor: start; fill: #172b4d" x="52.79868" y="472.5" transform="rotate(-0 52.79868 472.5)">Essential controls</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 12px; font-family: 'Arial'; text-anchor: start; fill: #66758c" x="191.9952" y="472.5" transform="rotate(-0 191.9952 472.5)">Persistence     Event metadata     Text removed     Earlier text substituted</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 9.5px; font-family: 'Arial'; text-anchor: start; fill: #66758c" x="52.79868" y="519.100547" transform="rotate(-0 52.79868 519.100547)">Source: volatility-semantic-innovation-v1 architecture and frozen protocol. Schematic of the latest design, distinct from the original GS-Fuse reproduction.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pefe61e1bec">
+   <rect x="52.79868" y="118.8" width="854.37864" height="318.6"/>
+  </clipPath>
+ </defs>
+</svg>

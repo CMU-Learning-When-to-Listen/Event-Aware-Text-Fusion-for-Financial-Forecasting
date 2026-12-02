@@ -2,7 +2,7 @@
 
 The [eight-date conditional forward check](results/fed-spx-conditional-forward-2026-v1/summary.md) completed with frozen predictions before outcomes and no fitting. LocalPrice9.421733bp versus Persistence9.235015bp does not reproduce its earlier development point advantage. Frozen no-price text-plus-metadata9.101306bp versus metadata9.674087bp is an interesting but unresolved secondary contrast (5-date interval crosses zero;10-date block ineligible). No candidate was selected from these scores.
 
-The [final320-text scope review](results/fed-text-corpus-scope-v1/final-scope-review.md) and [joint-policy diagnostic](results/fed-joint-policy-sensitivity-v1/summary.md) are complete bounded tasks. Ledger:30 DONE,2 PARTIAL(F01/F02 strict confirmation),1 conditionally inapplicable(F03 trading). This is not33/33 or research-goal success. No project GPU task remains queued/running. Word meeting/presentation brief is in preparation; no purchasing is authorized.
+The [final320-text scope review](results/fed-text-corpus-scope-v1/final-scope-review.md) and [joint-policy diagnostic](results/fed-joint-policy-sensitivity-v1/summary.md) are complete bounded tasks. Ledger:30 DONE,2 PARTIAL(F01/F02 strict confirmation),1 conditionally inapplicable(F03 trading). This is not33/33 or research-goal success. No project GPU task remains queued/running. The [whole-project Word meeting/presentation brief](report/final/meeting-brief/README.md) is complete with530-word narration, polished figures, a full-history audit and multi-round review; all14rendered pages checked. No purchasing is authorized.
 
 ## Earlier status and history
 
