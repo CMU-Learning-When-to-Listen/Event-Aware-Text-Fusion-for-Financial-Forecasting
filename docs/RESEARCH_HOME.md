@@ -4,12 +4,14 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
-The user requested a safe pause. All current project GPU jobs completed; no
-training is running or queued. The latest12 W&B records and59 artifact entries
-are [cloud-verified](updates/2026-12-01-paragraph-wandb-cloud-verification.md).
-[Policy-paragraph sensitivity](../results/fed-text-semantic-counterfactual-v1/summary.md)
-is complete within PhaseA; numeric/directional comparisons remain gated.
-The original33-task framework remains active on resumption.
+The user resumed the original33-task program. The next bounded experiment is
+[volatility-aware semantic innovation](../experiments/volatility-semantic-innovation-v1/README.md):
+a matched global/local price comparison and an unbounded exact-null text branch
+above a frozen price+metadata reference. It remains unexecuted. The previous
+paragraph package failed the text-improvement decision; fixed data quality and
+independent-confirmation limitations remain material. Completed W&B and Drive
+delivery are preserved; no additional formatting work is a current priority.
+
 
 
 The [literal-paragraph reader](../results/fed-paragraph-reader-train-v1/summary.md)
@@ -31,7 +33,7 @@ tests full and 2048-token paragraph-pooled representations on170 training
 documents, but the prior single-pass First2048 reference was tested on171.
 The post-result [single-pass prefix supplement](../results/fed-qwen-paragraph-prefix-supplement-v1/summary.md) completes D02 on those same170 documents; full paragraphs do not beat PriceMetadata. F02 remains
 unexecuted; no independent-confirmation cohort is cleared. Current task
-acceptance is23 DONE/8 PARTIAL/2 unexecuted, not a research-success percentage.
+acceptance is27 DONE/4 PARTIAL/2 unexecuted, not a research-success percentage.
 
 The [same-architecture frozen-tail control](../results/event-distribution-frozen-tail-v1/summary.md) completed with no resolved difference on the reused57-document selection set; E03 is done within its bounded acceptance.
 

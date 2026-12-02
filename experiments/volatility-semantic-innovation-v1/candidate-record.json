@@ -1,0 +1,24 @@
+{
+  "id": "volatility-semantic-innovation-v1",
+  "kind": "Experiment",
+  "title": "Volatility-aware price representation and exact-null semantic innovation",
+  "owner": "Nicole",
+  "status": "planned",
+  "question": "Can a volatility-aware foundation and an unbounded, explicit current-prior semantic innovation improve the original event-return forecast beyond a separately frozen price+metadata reference?",
+  "configuration": "Matched global/local128d four-block price training on144244/36032 windows, then Local metadata and exact-null semantic stages on114/56 events. Full6-horizon supervision; primary20/30 rawMAE unchanged. Fixed full205201/170 refit and later paragraph-eligible development scoring follow model freezing.",
+  "finding": "Source implementation is in progress. Prior hard-cap and global-scale limits motivate a new package; neither has been established as the cause of previous failures. No new results yet.",
+  "limitations": "Reused development is not independent confirmation. Changes form a representation/fusion package. The engineering advance target is5% relative primary MAE gain and positive paired intervals, not economic significance. Historical clock/text availability remain conditional.",
+  "related": [
+    "event-distribution-paragraph-train-v1",
+    "calendar-risk-quantiles-v1",
+    "event-distribution-full-refit-v1"
+  ],
+  "evidence": [
+    {
+      "label": "Fixed substantial-design protocol",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/volatility-semantic-innovation-v1/README.md"
+    }
+  ],
+  "figure": null,
+  "updated_at": "2026-12-02T04:53:29.778090+00:00"
+}

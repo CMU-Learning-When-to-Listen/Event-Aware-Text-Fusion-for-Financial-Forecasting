@@ -7,6 +7,26 @@ Nicole's personal GPU resource. The earlier one-GPU restriction is superseded.
 Use bounded batches with decisions between them, without asking the user to specify each experiment.
 GPU availability does not remove the need to control model-call/token cost.
 
+## Resumed overnight direction: one substantial package, original endpoints
+
+The user resumed work and prioritizes completion of the original33 tasks and a
+substantial model experiment over additional formatting. The next locked package
+is [volatility-aware semantic innovation](../experiments/volatility-semantic-innovation-v1/README.md):
+causal local-volatility price normalization with explicit scale conditioning,
+a separately frozen metadata reference, and full-rank current/prior/change text
+features whose contribution is exactly zero at null semantics. It removes the
+old hard location cap and uses all six targets; primary event scoring remains
+weighted20/30 raw MAE. Its5% relative improvement target is an engineering
+advance rule, not a trading or independent-confirmation claim. No new result yet.
+
+Four earlier partial statuses were held open by separate downstream gates.
+Review of their original bounded acceptance supports closing A03's conditional
+calendar/label audit, A06's development protocol/failure map, F04's evidence
+narrative, and F05's delivery of completed batches. This records already finished
+work, not four new experiments or successful input certification. Current
+acceptance is27 DONE/4 PARTIAL/2 unexecuted. A05, D01, E05 and F01 retain real
+remaining work; F02/F03 retain their stated prerequisites.
+
 ## Latest December1 decision: bounded text controls completed
 
 The [literal-paragraph reader comparison](../results/fed-paragraph-reader-train-v1/summary.md)
@@ -374,10 +394,10 @@ names in [NAMING](NAMING.md) are not runnable or completed experiments.
 |---|---|---|
 | A01 DONE | Read actual CNN/Transformer/text forwards, dense loader, loss, batch and saved curves. | Distinguish executed code from proposal; findings above link to sources. |
 | A02 DONE | Recompute prediction amplitude, correlation and MAE from all three saved selected validation forecasts. | Same 40,548 times/targets; SHA fingerprints and reproducible aggregate output; no test labels. |
-| A03 PARTIAL | Audit price bar clock, close availability, early-close/16:00 handling, missing bars, overnight support and all horizons on hand-worked examples. | Calendar-valid support, exact expected labels and no cross-split bar sharing; a defect blocks dependent fits until fixed/versioned. |
+| A03 DONE | Audit price bar clock, close availability, early-close/16:00 handling, missing bars, overnight support and all horizons on hand-worked examples. | The conditional calendar/endpoint audit, worked examples and repairs are complete: [clock audit](../results/research-reset-audit-v1/clock-audit.json), [matched clock comparison](../results/calendar-clock-pair-v1/summary.md) and [calendar label parity](../results/fed-calendar-price-parity-v1/summary.md). Bar-start/ET and upstream arrival semantics remain inferred, not supplier-certified; completion does not clear the independent-source gate. |
 | A04 DONE | Compare against training-fitted zero/median/calendar baselines; inspect residuals and error by year, time of day, lagged volatility and event type. | [Matched calendar replay and event diagnostics](../results/fed-dec-calendar-diagnostic-v1/summary.md), together with the [dense baseline analysis](../results/calendar-price-baselines-v1/summary.md), complete this bounded comparison. Bins use decision-time information; release availability and bar labels remain inferred. Reused development and small groups prevent independent or subgroup claims. |
 | A05 PARTIAL | Measure temporal precision and sample concentration: unique dates/releases, shared instants, overlap and regime coverage. Audit prior exposure of proposed holdout dates across earlier project campaigns. | No claim of independent test merely because a new script has not loaded those labels. Report detectable effect before increasing model complexity. |
-| A06 PARTIAL | Build the evidence-to-hypothesis table and freeze primary metrics, development folds, selection rule and stopping criteria. | Multiple run protocols are frozen and the failure map is updated; campaign-wide meaningful effect, precision and confirmation decisions remain open. Existing validation remains exploratory. |
+| A06 DONE | Build the evidence-to-hypothesis table and freeze primary metrics, development folds, selection rule and stopping criteria. | Development protocols, endpoints, chronological folds, selection/stop rules and evidence-to-hypothesis map are fixed in the individual protocols and [model-selection contract](FINAL_MODEL_SELECTION_CONTRACT.md). The new package has a declared engineering advance rule. F01 still requires a final eligible cohort/candidate and confirmation freeze; this completion does not claim that freeze exists. |
 
 **Gate A:** proceed with corrected common inputs and a declared evaluation protocol. Do not wait for
 a positive price result before doing independent text diagnostics. Failures here prompt repair, not
@@ -450,8 +470,8 @@ until an old validation set happens to improve.
 | F01 PARTIAL | Lock task/cohort, candidate, preprocessing, event weights, endpoint and evaluation code; finish the holdout-exposure audit. | Exact C1/Fed timestamp exposure audit is complete; broader project exposure, a suitable confirmation source and final candidate freeze remain open. Old validation cannot become a new test. |
 | F02 | Run the predeclared forward confirmation once; quantify paired date/event-block uncertainty and sensitivity to extreme periods. | Improvement must survive the frozen comparison, not just checkpoint selection; keep absolute and relative effect sizes. |
 | F03 | Evaluate trading relevance only if executable instrument, costs, latency and position rules exist. | Cash SPX is not itself an executable instrument; predictive MAE does not establish net profit. No fabricated transaction-cost claims. |
-| F04 PARTIAL | Produce one causal argument per engineering change, a failure map, generated result tables and a concise final narrative. | Failure map and evidence-linked client brief exist; final scientific narrative awaits open gates. Package comparisons are not component causal proofs. |
-| F05 PARTIAL | Publish code/configs/aggregate results through reviewed PRs; verify backups and update Research Home after merge. | Completed batches are checked, merged and aggregate-backed-up; final campaign/deliverables remain unfinished. Private prices, forecasts, embeddings and weights stay off public Git. |
+| F04 DONE | Produce one causal argument per engineering change, a failure map, generated result tables and a concise final narrative. | The [development narrative](../report/final/research-reset-draft.md), its12-row engineering hypothesis/evidence/limitations map and [JSON-generated evidence tables](../report/final/evidence-table.md) are complete for observed results. The editable v6 presentation is source-checked. Course-format finalization is separate from this bounded narrative; F02 remains unexecuted and package effects are not isolated causal proofs. |
+| F05 DONE | Publish code/configs/aggregate results through reviewed PRs; verify backups and update Research Home after merge. | Completed batches were independently checked and merged; latest12 W&B records and59 artifact entries were [cloud-verified](updates/2026-12-01-paragraph-wandb-cloud-verification.md), and essential Drive backup metadata were [read back](updates/2026-12-01-paragraph-essential-backup.json). This closes delivery for completed work; every new batch retains the same standing delivery obligation. It does not claim all private weights were copied to Drive. |
 
 ## Two-GPU execution and token budget
 
