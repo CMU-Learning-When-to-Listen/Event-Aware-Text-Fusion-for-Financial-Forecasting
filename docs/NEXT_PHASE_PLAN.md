@@ -1,5 +1,8 @@
 ## December2: completed model package and material text-coverage repair
 
+User-requested safe checkpoint: existing project GPU work is complete, including the two-case joint-policy sensitivity run. Its independent result packaging and cloud verification remain pending; no prediction-improvement claim follows from this probe. New submissions are paused. Ledger remains conservatively28 DONE/3 PARTIAL/2 conditional unexecuted. All purchases are prohibited; independent data work is restricted to existing, institutional or free sources. Resume with result archival and source-audit reconciliation before any new training.
+
+
 The [volatility/semantic package](../results/volatility-semantic-innovation-v1/summary.md) completed its full fixed protocol. The Text head can fit the training targets, but checkpoint selection rejected every learned correction; later Text and Metadata equal Local Price. Its2.20% descriptive price gain over Persistence is unresolved at both date-block lengths. Local interval improvement versus Global is not an advantage over the initial local-scale interval. The [SEP text-restoration comparison](../results/fed-sep-text-restoration-v1/summary.md) has also completed:20 source appendices were restored with unchanged model/optimizer, but selection still chose zero correction and later forecasts equal the prior model. Current bounded ledger:28 DONE/3 PARTIAL/2 unexecuted; independent confirmation remains unavailable.
 
 # Current priority: diagnose and rebuild the forecasting experiment
