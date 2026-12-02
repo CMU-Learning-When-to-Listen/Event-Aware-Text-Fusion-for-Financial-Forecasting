@@ -1,0 +1,69 @@
+{
+  "schema": "free-spx-clock-preflight-v1",
+  "archive_repository": "Alexduanran/spx-0dte-archive",
+  "archive_commit": "3216f0bc985ded448b7f0a518143555aa7d183bc",
+  "preflight_date": "2026-11-18",
+  "date_already_outcome_exposed": true,
+  "candidate_outcomes_opened": false,
+  "header": [
+    "time",
+    "open",
+    "high",
+    "low",
+    "close"
+  ],
+  "delimiter": ",",
+  "encoding": "utf-8",
+  "time_column_index": 0,
+  "time_format": "%H:%M",
+  "timezone": "America/New_York",
+  "timestamp_semantics": "bar_start",
+  "timestamp_semantics_basis": "Publisher source maps chart API interval timestamps to ET; same-start 1m aggregation compared with5m on excluded date. Actual live data delivery latency not certified.",
+  "five_minute_rows": 79,
+  "one_minute_rows": 391,
+  "first_bar_start": "09:30",
+  "last_observed_timestamp": "16:00",
+  "closing_print_1600_excluded_as_5min_bar": true,
+  "paired_1m_aggregation_windows": 78,
+  "max_abs_ohlc_difference_index_points": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "history_raw_bar_start_offsets_minutes_from_decision": [
+    -175,
+    -5
+  ],
+  "history_closed_end_offsets_minutes_from_decision": [
+    -170,
+    0
+  ],
+  "future_raw_bar_start_offsets_minutes_from_decision": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25
+  ],
+  "horizons_minutes": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+  ],
+  "forecast_decision": "official release +5minutes",
+  "limitations": [
+    "OHLCsample cross-resolution agreement is not assurance of every archive day or real-time availability.",
+    "No purchased or executable quote feed; cash index only.",
+    "Current text historical availability remains a separate conditional assumption."
+  ],
+  "source_file_sha256": {
+    "spx-5m/2026-11-18.csv": "46e6c8e667601ca5d2e92fc4e66b7d145d060ae88243bd0d675f8673f85acd80",
+    "spx-1m/2026-11-18.csv": "21641accf43e2c66a3aed8bb7cb3988b5dff14d2c98bdadda3b5906952a1e0d7",
+    "fetch_spx_bars.py": "7a10299ac814a549d90a1010f3cc1cdaa9c58005c1ab81af6b73225b83a4b131"
+  }
+}
