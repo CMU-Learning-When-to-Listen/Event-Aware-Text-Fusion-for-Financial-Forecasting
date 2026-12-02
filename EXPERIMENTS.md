@@ -1,3 +1,7 @@
+## December2 completed volatility model comparison and source repair
+
+The [completed package](results/volatility-semantic-innovation-v1/summary.md) reports a2.20% nominal Local price gain with unresolved intervals and zero selected semantic correction. Its learned local interval does not beat the initial local-scale baseline. The follow-up [SEP restoration](experiments/fed-sep-text-restoration-v1/README.md) changes only audited text coverage; no outcome is claimed yet.
+
 ## December2 volatility-aware semantic innovation — in progress
 
 The [fixed package](experiments/volatility-semantic-innovation-v1/README.md) compares global/local causal volatility conditioning, then trains a frozen-reference exact-null semantic residual. Two native price jobs are running; event selection, full refit and reused-development evaluation remain pending. No new completed forecasting result is claimed.

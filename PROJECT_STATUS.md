@@ -1,3 +1,9 @@
+# December2: finished volatility package, restored-text experiment in preparation
+
+All9 v1 training runs, frozen142-document development predictions and independent numeric checks completed. LocalPrice MAE18.1184bp versus Persistence18.5251 is a nominal2.20% gain, with both paired intervals crossing zero. Text and Metadata selected zero corrections; local interval gains versus Global do not beat the untrained local-scale reference. This is a bounded negative model-selection result, not proof that all text lacks information. W&B histories and49 artifact files are cloud-verified; new essential Drive delivery is pending.
+
+The source audit found SEP appendix coverage gaps in20 quarterly minutes (16 training,4 later). The controlled [restoration](experiments/fed-sep-text-restoration-v1/README.md) preserves price/metadata references, original vectors and recipe. A05's bounded exposure audit is complete; current ledger28 DONE/3 PARTIAL/2 unexecuted. Historical availability and independent confirmation remain uncleared.
+
 # December1 resumed: substantial controlled model package
 
 The user resumed work through the original33 tasks. Price normalization and

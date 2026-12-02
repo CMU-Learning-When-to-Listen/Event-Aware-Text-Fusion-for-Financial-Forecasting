@@ -6,8 +6,8 @@
   "status": "completed",
   "question": "Can the current event sample distinguish a provisional1% gain, and can candidate external data confirm the unchanged forecasting task?",
   "configuration": "Existing171train documents;fixed3forward folds and alpha10000 Ridge references;5/10event-date blocks;5000draw conditional location-shift planning;no val/test inputs.",
-  "finding": "Train-only fixed-reference planning: full-text pooled detectable gain7.33\u20138.50%, text-change1.94\u20132.13%, under explicit80%/95% location-shift scenarios. USMPD windows lack current target parity; CMU/WRDS entitlement is next to verify.",
-  "limitations": "Candidate-dependent reused-development planning, heterogeneous eras and few blocks; no universal power/sample-size guarantee. No independent confirmation or new predictive gain. School access unverified.",
+  "finding": "Original conditional precision estimates remain7.33\u20138.50% for pooled full text and1.94\u20132.13% for text change under the stated location-shift assumptions. Bounded public/local/remote exposure review is complete: the31 recent candidates are known as metadata, with no matches in the examined outcome-identity fields. This does not clear an independent test; twelve anonymous artifacts and external/pretrained scope remain limited.",
+  "limitations": "Conditional reused-development planning, not a universal power guarantee. File nonmatches do not prove absence of exposure. New cash-SPX entitlement and historical timing are not certified; USMPD window returns do not match the original task.",
   "figure": {
     "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-event-precision-v1/precision-and-coverage.png",
     "alt": "Event documents are concentrated by category; conditional detectable gain scenarios exceed the provisional1% goal across fixed forward references."
@@ -28,11 +28,15 @@
     {
       "label": "Provenance",
       "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-event-precision-v1/provenance.json"
+    },
+    {
+      "label": "Bounded exposure inventory",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-event-precision-v1/prior-exposure-inventory.md"
     }
   ],
   "related": [
     "fed-price-text-references-v1",
     "research-reset-audit-v1"
   ],
-  "updated_at": "2026-11-29T02:25:42.135523+00:00"
+  "updated_at": "2026-12-02T05:28:10.494783+00:00"
 }

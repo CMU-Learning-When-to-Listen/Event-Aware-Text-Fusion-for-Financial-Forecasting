@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "恢复研究：执行大幅结构调整方案并收尾原清单",
   "overview": "先前完整段落模型没有达到改善目标。正在准备波动尺度自适应价格主干与显式文本变化分支，保留原20/30分钟评价。原清单中4项既有审计、开发协议、叙述和交付工作完成限定验收，现为27项完成、4项部分完成、2项尚未执行；这不是预测成功比例。",
-  "updated_at": "2026-12-02T05:23:27+00:00",
+  "updated_at": "2026-12-02T05:28:10+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -77,11 +77,11 @@
       "kind": "Experiment",
       "title": "Volatility-aware price representation and exact-null semantic innovation",
       "owner": "Nicole",
-      "status": "running",
+      "status": "completed",
       "question": "Can a volatility-aware foundation and an unbounded, explicit current-prior semantic innovation improve the original event-return forecast beyond a separately frozen price+metadata reference?",
       "configuration": "Matched global/local128d four-block price training on144244/36032 windows, then Local metadata and exact-null semantic stages on114/56 events. Full6-horizon supervision; primary20/30 rawMAE unchanged. Fixed full205201/170 refit and later paragraph-eligible development scoring follow model freezing.",
-      "finding": "Native Global/Local price fits completed 60 epochs each; selected epochs are12/9. Both 200-pass event fits selected zero correction. Fixed-duration full refits and later paragraph encoding are complete; frozen later-development scoring is pending. Zero selection is not evidence that all text is uninformative.",
-      "limitations": "Reused development is not independent confirmation. Changes form a representation/fusion package. The engineering advance target is5% relative primary MAE gain and positive paired intervals, not economic significance. Historical clock/text availability remain conditional.",
+      "finding": "On142 reused-development documents, Local MAE18.118385bp versus Persistence18.525132 is a descriptive2.20% gain; both5/10-date intervals cross zero. Metadata and Text selected zero corrections and equal Local exactly. Local interval score beats Global but not the initial local-scale interval; no learned risk or text benefit is established.",
+      "limitations": "Repeatedly exposed development, no independent confirmation. Zero Text/Metadata intervals are algebraic consequences of zero-correction selection, not evidence that all text lacks information. Publisher timing remains conditional; the subsequent SEP source-restoration experiment is separate.",
       "related": [
         "event-distribution-paragraph-train-v1",
         "calendar-risk-quantiles-v1",
@@ -89,12 +89,35 @@
       ],
       "evidence": [
         {
-          "label": "Fixed substantial-design protocol",
+          "label": "Summary and limits",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/volatility-semantic-innovation-v1/summary.md"
+        },
+        {
+          "label": "Verified metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/volatility-semantic-innovation-v1/metrics.json"
+        },
+        {
+          "label": "Checkpoints and data provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/volatility-semantic-innovation-v1/provenance.json"
+        },
+        {
+          "label": "Actual training trajectories",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/volatility-semantic-innovation-v1/native-aggregate.json"
+        },
+        {
+          "label": "W&B cloud verification",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/updates/2026-12-02-volatility-wandb-cloud-verification.md"
+        },
+        {
+          "label": "Fixed protocol",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/volatility-semantic-innovation-v1/README.md"
         }
       ],
-      "figure": null,
-      "updated_at": "2026-12-02T05:11:46.311015+00:00"
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/volatility-semantic-innovation-v1/figure.png",
+        "alt": "Repeated-development MAE and interval pinball; text equals metadata after zero selection, and trained local intervals match the initial local-scale baseline."
+      },
+      "updated_at": "2026-12-02T05:28:00.010030+00:00"
     },
     {
       "id": "fed-text-semantic-counterfactual-v1",
@@ -1375,8 +1398,8 @@
       "status": "completed",
       "question": "Can the current event sample distinguish a provisional1% gain, and can candidate external data confirm the unchanged forecasting task?",
       "configuration": "Existing171train documents;fixed3forward folds and alpha10000 Ridge references;5/10event-date blocks;5000draw conditional location-shift planning;no val/test inputs.",
-      "finding": "Train-only fixed-reference planning: full-text pooled detectable gain7.33–8.50%, text-change1.94–2.13%, under explicit80%/95% location-shift scenarios. USMPD windows lack current target parity; CMU/WRDS entitlement is next to verify.",
-      "limitations": "Candidate-dependent reused-development planning, heterogeneous eras and few blocks; no universal power/sample-size guarantee. No independent confirmation or new predictive gain. School access unverified.",
+      "finding": "Original conditional precision estimates remain7.33–8.50% for pooled full text and1.94–2.13% for text change under the stated location-shift assumptions. Bounded public/local/remote exposure review is complete: the31 recent candidates are known as metadata, with no matches in the examined outcome-identity fields. This does not clear an independent test; twelve anonymous artifacts and external/pretrained scope remain limited.",
+      "limitations": "Conditional reused-development planning, not a universal power guarantee. File nonmatches do not prove absence of exposure. New cash-SPX entitlement and historical timing are not certified; USMPD window returns do not match the original task.",
       "figure": {
         "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-event-precision-v1/precision-and-coverage.png",
         "alt": "Event documents are concentrated by category; conditional detectable gain scenarios exceed the provisional1% goal across fixed forward references."
@@ -1397,13 +1420,17 @@
         {
           "label": "Provenance",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-event-precision-v1/provenance.json"
+        },
+        {
+          "label": "Bounded exposure inventory",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-event-precision-v1/prior-exposure-inventory.md"
         }
       ],
       "related": [
         "fed-price-text-references-v1",
         "research-reset-audit-v1"
       ],
-      "updated_at": "2026-11-29T02:25:42.135523+00:00"
+      "updated_at": "2026-12-02T05:28:10.494783+00:00"
     },
     {
       "id": "fed-joint-reader-pilot-v1",

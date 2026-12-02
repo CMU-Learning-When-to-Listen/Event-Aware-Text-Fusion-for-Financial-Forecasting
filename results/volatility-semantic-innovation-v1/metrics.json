@@ -1,0 +1,644 @@
+{
+  "constants_train_only_bp": {
+    "EventWeightedMedian": [
+      -0.45017825335031286,
+      -0.03864547606474669,
+      0.6365169793053366,
+      0.07072610960356149,
+      0.5864384387941769,
+      1.2637755824636598
+    ],
+    "FullPriceMedian": [
+      0.10226325630096306,
+      0.23191542818463823,
+      0.3599409697195086,
+      0.4585578356876347,
+      0.570365247800688,
+      0.6847454689641723
+    ],
+    "Persistence": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "dates": 119,
+  "documents": 142,
+  "engineering_decision": {
+    "equality_interpretation": "When exact predictions agree, zero gain and a zero-width interval are algebraic consequences, not evidence that all text lacks information.",
+    "gain_bp": 0.0,
+    "interpretation": "engineering threshold on previously exposed development; never independent confirmation",
+    "passes_5pct_and_both_ci_lower_above_zero": false,
+    "required_absolute_gain_bp": 0.9059192481022624,
+    "required_relative_gain": 0.05,
+    "text_metadata_predictions_exactly_equal": true
+  },
+  "exact_equality": "Both event stages selected pass zero: Text = Metadata = LocalPrice, including quantiles.",
+  "metrics": {
+    "EventWeightedMedian": {
+      "mae_20_30_bp": 18.52059613353673,
+      "mae_all6_bp": 15.068562166051398,
+      "mae_by_horizon_bp": {
+        "10": 11.253071875569544,
+        "15": 15.399626491702682,
+        "20": 16.383048327138212,
+        "25": 18.173279613642844,
+        "30": 20.65814393993525,
+        "5": 8.544202748319845
+      }
+    },
+    "FullPriceMedian": {
+      "mae_20_30_bp": 18.5082453529625,
+      "mae_all6_bp": 15.069578449887507,
+      "mae_by_horizon_bp": {
+        "10": 11.256757906509199,
+        "15": 15.37463771614491,
+        "20": 16.361742157171694,
+        "25": 18.17352314683961,
+        "30": 20.654748548753307,
+        "5": 8.596061223906315
+      }
+    },
+    "GlobalInitial": {
+      "coverage80_20_30": 0.7121212122512038,
+      "coverage80_all6": 0.7260101010209338,
+      "mae_20_30_bp": 18.525132008667974,
+      "mae_all6_bp": 15.071644231291936,
+      "mae_by_horizon_bp": {
+        "10": 11.253244036386763,
+        "15": 15.355387559754133,
+        "20": 16.388406365742117,
+        "25": 18.189710566120617,
+        "30": 20.66185765159383,
+        "5": 8.581259208154162
+      },
+      "pinball_by_quantile_all6_bp": {
+        "0.1": 5.328699341427331,
+        "0.5": 7.535822115645969,
+        "0.9": 3.7172261554895756
+      },
+      "pinball_mean_20_30_bp": 6.7597473240067405,
+      "pinball_mean_all6_bp": 5.527249204187625,
+      "width80_20_30_bp": 40.97963809967041,
+      "width80_all6_bp": 33.300391991933196
+    },
+    "GlobalPrice": {
+      "coverage80_20_30": 0.621212121383163,
+      "coverage80_all6": 0.650252525259937,
+      "mae_20_30_bp": 18.51325039191316,
+      "mae_all6_bp": 15.098734974471348,
+      "mae_by_horizon_bp": {
+        "10": 11.347693483879546,
+        "15": 15.501563422507026,
+        "20": 16.392647825581555,
+        "25": 18.161683924618423,
+        "30": 20.633852958244763,
+        "5": 8.554968231996773
+      },
+      "pinball_by_quantile_all6_bp": {
+        "0.1": 5.166990500625989,
+        "0.5": 7.549367487235675,
+        "0.9": 3.5781725749916222
+      },
+      "pinball_mean_20_30_bp": 6.630026078977682,
+      "pinball_mean_all6_bp": 5.431510187617762,
+      "width80_20_30_bp": 36.57286228951358,
+      "width80_all6_bp": 29.642280603808384
+    },
+    "LocalInitial": {
+      "coverage80_20_30": 0.6856060606351377,
+      "coverage80_all6": 0.7058080807151481,
+      "mae_20_30_bp": 18.525132008667974,
+      "mae_all6_bp": 15.071644231291936,
+      "mae_by_horizon_bp": {
+        "10": 11.253244036386763,
+        "15": 15.355387559754133,
+        "20": 16.388406365742117,
+        "25": 18.189710566120617,
+        "30": 20.66185765159383,
+        "5": 8.581259208154162
+      },
+      "pinball_by_quantile_all6_bp": {
+        "0.1": 4.418102019549658,
+        "0.5": 7.535822115645969,
+        "0.9": 3.050529569166333
+      },
+      "pinball_mean_20_30_bp": 6.057056354161048,
+      "pinball_mean_all6_bp": 5.001484568120653,
+      "width80_20_30_bp": 48.08018449310008,
+      "width80_all6_bp": 38.98294791006406
+    },
+    "LocalPrice": {
+      "coverage80_20_30": 0.6628787879181275,
+      "coverage80_all6": 0.6906565655704745,
+      "mae_20_30_bp": 18.118384962045248,
+      "mae_all6_bp": 14.886247228559595,
+      "mae_by_horizon_bp": {
+        "10": 11.254894423665503,
+        "15": 15.43890552212543,
+        "20": 16.104046922920986,
+        "25": 17.70032686219286,
+        "30": 20.132723001169506,
+        "5": 8.68658663928328
+      },
+      "pinball_by_quantile_all6_bp": {
+        "0.1": 4.468224417336647,
+        "0.5": 7.443123614279796,
+        "0.9": 3.096306448695778
+      },
+      "pinball_mean_20_30_bp": 6.00697753300981,
+      "pinball_mean_all6_bp": 5.002551493437407,
+      "width80_20_30_bp": 45.695958287638234,
+      "width80_all6_bp": 37.21183681328658
+    },
+    "Metadata": {
+      "coverage80_20_30": 0.6628787879181275,
+      "coverage80_all6": 0.6906565655704745,
+      "mae_20_30_bp": 18.118384962045248,
+      "mae_all6_bp": 14.886247228559595,
+      "mae_by_horizon_bp": {
+        "10": 11.254894423665503,
+        "15": 15.43890552212543,
+        "20": 16.104046922920986,
+        "25": 17.70032686219286,
+        "30": 20.132723001169506,
+        "5": 8.68658663928328
+      },
+      "pinball_by_quantile_all6_bp": {
+        "0.1": 4.468224417336647,
+        "0.5": 7.443123614279796,
+        "0.9": 3.096306448695778
+      },
+      "pinball_mean_20_30_bp": 6.00697753300981,
+      "pinball_mean_all6_bp": 5.002551493437407,
+      "width80_20_30_bp": 45.695958287638234,
+      "width80_all6_bp": 37.21183681328658
+    },
+    "Persistence": {
+      "mae_20_30_bp": 18.525132008667974,
+      "mae_all6_bp": 15.071644231291936,
+      "mae_by_horizon_bp": {
+        "10": 11.253244036386763,
+        "15": 15.355387559754133,
+        "20": 16.388406365742117,
+        "25": 18.189710566120617,
+        "30": 20.66185765159383,
+        "5": 8.581259208154162
+      }
+    },
+    "Text": {
+      "coverage80_20_30": 0.6628787879181275,
+      "coverage80_all6": 0.6906565655704745,
+      "mae_20_30_bp": 18.118384962045248,
+      "mae_all6_bp": 14.886247228559595,
+      "mae_by_horizon_bp": {
+        "10": 11.254894423665503,
+        "15": 15.43890552212543,
+        "20": 16.104046922920986,
+        "25": 17.70032686219286,
+        "30": 20.132723001169506,
+        "5": 8.68658663928328
+      },
+      "pinball_by_quantile_all6_bp": {
+        "0.1": 4.468224417336647,
+        "0.5": 7.443123614279796,
+        "0.9": 3.096306448695778
+      },
+      "pinball_mean_20_30_bp": 6.00697753300981,
+      "pinball_mean_all6_bp": 5.002551493437407,
+      "width80_20_30_bp": 45.695958287638234,
+      "width80_all6_bp": 37.21183681328658
+    }
+  },
+  "paired_gain": {
+    "GlobalPrice_vs_EventWeightedMedian": {
+      "10": {
+        "ci95_bp": [
+          -0.3254776475406106,
+          0.3389619803603662
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.00734574162356326,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.3812064019865503,
+          0.3591965173850512
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.00734574162356326,
+        "resamples": 2000
+      }
+    },
+    "GlobalPrice_vs_FullPriceMedian": {
+      "10": {
+        "ci95_bp": [
+          -0.34707298439176215,
+          0.3259915471889684
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.005005038950648872,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.39267600699987953,
+          0.34214189410393486
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.005005038950648872,
+        "resamples": 2000
+      }
+    },
+    "GlobalPrice_vs_Persistence": {
+      "10": {
+        "ci95_bp": [
+          -0.3452276300178815,
+          0.3422796527670535
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.011881616754816065,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.38500335832865107,
+          0.3515024951653823
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.011881616754816065,
+        "resamples": 2000
+      }
+    },
+    "LocalPrice_vs_EventWeightedMedian": {
+      "10": {
+        "ci95_bp": [
+          0.016823328584938128,
+          0.9009094033992141
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.40221117149148045,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.0022421069472448223,
+          0.9862482059579556
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.40221117149148045,
+        "resamples": 2000
+      }
+    },
+    "LocalPrice_vs_FullPriceMedian": {
+      "10": {
+        "ci95_bp": [
+          -0.005677747576506956,
+          0.8908082388209214
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.3898603909172682,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.019933447909593206,
+          0.9648286697213567
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.3898603909172682,
+        "resamples": 2000
+      }
+    },
+    "LocalPrice_vs_GlobalPrice": {
+      "10": {
+        "ci95_bp": [
+          -0.14111637646367003,
+          1.0368615731795627
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.39486542986791706,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.14932536337164456,
+          1.1018199291719126
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.39486542986791706,
+        "resamples": 2000
+      }
+    },
+    "LocalPrice_vs_LocalInitial": {
+      "10": {
+        "ci95_bp": [
+          -0.04446434912482989,
+          0.917504500561247
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.4067470466227332,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.04783624450596946,
+          1.0201013448714964
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.4067470466227332,
+        "resamples": 2000
+      }
+    },
+    "LocalPrice_vs_Persistence": {
+      "10": {
+        "ci95_bp": [
+          -0.04446434912482989,
+          0.917504500561247
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.4067470466227332,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.04783624450596946,
+          1.0201013448714964
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.4067470466227332,
+        "resamples": 2000
+      }
+    },
+    "Metadata_vs_EventWeightedMedian": {
+      "10": {
+        "ci95_bp": [
+          0.016823328584938128,
+          0.9009094033992141
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.40221117149148045,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.0022421069472448223,
+          0.9862482059579556
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.40221117149148045,
+        "resamples": 2000
+      }
+    },
+    "Metadata_vs_FullPriceMedian": {
+      "10": {
+        "ci95_bp": [
+          -0.005677747576506956,
+          0.8908082388209214
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.3898603909172682,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.019933447909593206,
+          0.9648286697213567
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.3898603909172682,
+        "resamples": 2000
+      }
+    },
+    "Metadata_vs_LocalPrice": {
+      "10": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      }
+    },
+    "Metadata_vs_Persistence": {
+      "10": {
+        "ci95_bp": [
+          -0.04446434912482989,
+          0.917504500561247
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.4067470466227332,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.04783624450596946,
+          1.0201013448714964
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.4067470466227332,
+        "resamples": 2000
+      }
+    },
+    "Text_vs_EventWeightedMedian": {
+      "10": {
+        "ci95_bp": [
+          0.016823328584938128,
+          0.9009094033992141
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.40221117149148045,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.0022421069472448223,
+          0.9862482059579556
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.40221117149148045,
+        "resamples": 2000
+      }
+    },
+    "Text_vs_FullPriceMedian": {
+      "10": {
+        "ci95_bp": [
+          -0.005677747576506956,
+          0.8908082388209214
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.3898603909172682,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.019933447909593206,
+          0.9648286697213567
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.3898603909172682,
+        "resamples": 2000
+      }
+    },
+    "Text_vs_LocalPrice": {
+      "10": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      }
+    },
+    "Text_vs_Metadata": {
+      "10": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      }
+    },
+    "Text_vs_Persistence": {
+      "10": {
+        "ci95_bp": [
+          -0.04446434912482989,
+          0.917504500561247
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.4067470466227332,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.04783624450596946,
+          1.0201013448714964
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.4067470466227332,
+        "resamples": 2000
+      }
+    }
+  },
+  "release_instants": 132,
+  "schema": "volatility-semantic-independent-aggregates-v1",
+  "scope": "Repeatedly exposed development; not independent confirmation.",
+  "secondary_all6_pinball_gain": {
+    "LocalInitial_vs_GlobalInitial": {
+      "10": {
+        "ci95_bp": [
+          -0.02230526112079891,
+          1.3922153071086216
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.5257646360669723,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.00511426602106832,
+          1.3142993832527587
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.5257646360669723,
+        "resamples": 2000
+      }
+    },
+    "LocalPrice_vs_GlobalPrice": {
+      "10": {
+        "ci95_bp": [
+          0.030838685108984302,
+          1.075260643212695
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.4289586941803546,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          0.029968722948803442,
+          1.0613557977812957
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.4289586941803546,
+        "resamples": 2000
+      }
+    },
+    "LocalPrice_vs_LocalInitial": {
+      "10": {
+        "ci95_bp": [
+          -0.0529840942023438,
+          0.04967781394862752
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.0010669253167545061,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.05941746862198844,
+          0.05251551263026807
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.0010669253167545061,
+        "resamples": 2000
+      }
+    },
+    "Text_vs_Metadata": {
+      "10": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      }
+    }
+  },
+  "uncertainty": "2000 circular date-block percentile resamples, fixed seed 20261128, 5/10 date blocks; no multiplicity adjustment"
+}

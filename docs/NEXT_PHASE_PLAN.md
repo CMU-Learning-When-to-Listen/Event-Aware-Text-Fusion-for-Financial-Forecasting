@@ -1,3 +1,7 @@
+## December2: completed model package and material text-coverage repair
+
+The [volatility/semantic package](../results/volatility-semantic-innovation-v1/summary.md) completed its full fixed protocol. The Text head can fit the training targets, but checkpoint selection rejected every learned correction; later Text and Metadata equal Local Price. Its2.20% descriptive price gain over Persistence is unresolved at both date-block lengths. Local interval improvement versus Global is not an advantage over the initial local-scale interval. A new [SEP text-restoration comparison](../experiments/fed-sep-text-restoration-v1/README.md) targets a verified coverage issue in20 quarterly-minute appendices, without changing model or optimizer. Current bounded ledger:28 DONE/3 PARTIAL/2 unexecuted; independent confirmation remains unavailable.
+
 # Current priority: diagnose and rebuild the forecasting experiment
 
 Updated December 1, 2026. This section supersedes the older next-step list below.
@@ -24,7 +28,7 @@ Review of their original bounded acceptance supports closing A03's conditional
 calendar/label audit, A06's development protocol/failure map, F04's evidence
 narrative, and F05's delivery of completed batches. This records already finished
 work, not four new experiments or successful input certification. Current
-acceptance is27 DONE/4 PARTIAL/2 unexecuted. A05, D01, E05 and F01 retain real
+acceptance is28 DONE/3 PARTIAL/2 unexecuted. A05 is complete as a bounded exposure audit; D01, E05 and F01 retain real
 remaining work; F02/F03 retain their stated prerequisites.
 
 ## Latest December1 decision: bounded text controls completed
@@ -396,7 +400,7 @@ names in [NAMING](NAMING.md) are not runnable or completed experiments.
 | A02 DONE | Recompute prediction amplitude, correlation and MAE from all three saved selected validation forecasts. | Same 40,548 times/targets; SHA fingerprints and reproducible aggregate output; no test labels. |
 | A03 DONE | Audit price bar clock, close availability, early-close/16:00 handling, missing bars, overnight support and all horizons on hand-worked examples. | The conditional calendar/endpoint audit, worked examples and repairs are complete: [clock audit](../results/research-reset-audit-v1/clock-audit.json), [matched clock comparison](../results/calendar-clock-pair-v1/summary.md) and [calendar label parity](../results/fed-calendar-price-parity-v1/summary.md). Bar-start/ET and upstream arrival semantics remain inferred, not supplier-certified; completion does not clear the independent-source gate. |
 | A04 DONE | Compare against training-fitted zero/median/calendar baselines; inspect residuals and error by year, time of day, lagged volatility and event type. | [Matched calendar replay and event diagnostics](../results/fed-dec-calendar-diagnostic-v1/summary.md), together with the [dense baseline analysis](../results/calendar-price-baselines-v1/summary.md), complete this bounded comparison. Bins use decision-time information; release availability and bar labels remain inferred. Reused development and small groups prevent independent or subgroup claims. |
-| A05 PARTIAL | Measure temporal precision and sample concentration: unique dates/releases, shared instants, overlap and regime coverage. Audit prior exposure of proposed holdout dates across earlier project campaigns. | No claim of independent test merely because a new script has not loaded those labels. Report detectable effect before increasing model complexity. |
+| A05 DONE | Measure temporal precision and sample concentration: unique dates/releases, shared instants, overlap and regime coverage. Audit prior exposure of proposed holdout dates across earlier project campaigns. | The [precision study](../results/fed-event-precision-v1/summary.md) and [bounded exposure inventory](../results/fed-event-precision-v1/prior-exposure-inventory.md) cover public records and51 remote/44 private directories. Twelve archives lack event IDs and have only adjacent older metadata; cloud/pretrained/other aliases remain outside scope. Audit completion does not certify an untouched cohort; F01 retains that gate. |
 | A06 DONE | Build the evidence-to-hypothesis table and freeze primary metrics, development folds, selection rule and stopping criteria. | Development protocols, endpoints, chronological folds, selection/stop rules and evidence-to-hypothesis map are fixed in the individual protocols and [model-selection contract](FINAL_MODEL_SELECTION_CONTRACT.md). The new package has a declared engineering advance rule. F01 still requires a final eligible cohort/candidate and confirmation freeze; this completion does not claim that freeze exists. |
 
 **Gate A:** proceed with corrected common inputs and a declared evaluation protocol. Do not wait for
