@@ -1,6 +1,6 @@
 # Volatility-aware semantic innovation: fixed package comparison
 
-Status: implementation under review; no new run or result yet. This is one
+Status: price source reviewed and merged; two native H200 price jobs are running. No new completed forecasting result yet. This is one
 substantial, bounded successor to the failed paragraph event package. It retains
 the original signed-return question and 20/30-minute primary event endpoint.
 Neither this development experiment nor a re-score of the old149 documents is
@@ -92,7 +92,7 @@ After both price selections and both event stages freeze their selected pass
 counts, refit the full pipeline on every permitted original-training price
 window (205201) and all170 paragraph-eligible training events, fitting calibration
 and metadata preprocessing there. Transfer selected full-pass counts unchanged;
-no new selection on later outcomes. Freeze every reference and candidate before
+no new selection on later outcomes. Full event learning rates use the same fractional-pass schedule: five warmup passes (30 updates for170 events) and cosine through200 passes (1200 updates), stopped at the locked selected pass count. Freeze every reference and candidate before
 encoding/scoring the eligible later paragraph cohort (expected142 of149, with
 membership determined solely by the existing paragraph-source rule).
 
