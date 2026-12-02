@@ -335,3 +335,10 @@ adds current/prior/change semantics above a separately frozen metadata reference
 Its exact-null construction and unbounded location are a new architecture, not a
 rename of the previous bounded event tail. These are planned implementation IDs,
 not executed or improved forecasts.
+
+### SEP text-restoration input cohorts
+
+- `FED-PX6TX-ALL-CAL-REL5-DEC-train-PARA170-SEP16-v1`: the unchanged170 original-training events with audited SEP text blocks appended to16 existing paragraph banks.
+- `FED-PX6TX-ALL-CAL-REL5-DEC-val-PARA142-SEP4-v1`: the unchanged142 later eligible events with four SEP additions, encoded only after the restored candidate freezes. Previously exposed development, not independent confirmation.
+
+Architecture remains `Qwen3-Embedding-0.6B(frozen)+VolatilityScaleTransformer128x4(frozen)~CurrentPriorInnovation~ExactNullResidual`; only semantic input coverage changes.
