@@ -1,0 +1,48 @@
+{
+  "code_commit": "c0386ac931a93273c0e155c6c6566e64d9c974f9",
+  "exit_code": 0,
+  "fitting_or_selection_performed": false,
+  "future_prices_opaque_until_all_prediction_freeze": true,
+  "gpu": "NVIDIA H200",
+  "independent_confirmation": false,
+  "independent_review_sha256": "1cc13791cec82f6ae37b0473eca9d6ebe297c4d7bb5c21b87a1327f49b185b02",
+  "independent_verification": "Independent rederivation from all8raw CSVs and frozen forecasts:13metric paths,7paired comparisons, all horizons/type/LOO/early-late and5000BASIC resamples match. Four model checkpoint/status/tensor hashes and zero outputs, frozen receipts and staged command order verified.",
+  "original_models": "volatility-semantic-innovation-v1 and fed-sep-text-restoration-v1 frozen before this acquisition",
+  "primary_vs_secondary": "Text_vs_Metadata primary; all other comparisons secondary descriptive; no new model choice from this score",
+  "private_files_sha256": {
+    "conditional-spx-score-started.json": "81d4fa8e9a177b4c55f57dc6cfcd117caea95a837daf59297afcf5c886475501",
+    "exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "features/audit.json": "1dbd45a69fbc762a11521ea5cfe1c5b385808c68334333922f47db85172bec3c",
+    "features/features.npz": "ad4344cb203493937eb87d39c425b64ba71d0ca6932023dacdc348c4a57d5ed7",
+    "forward_stage.py": "5384e2af109d6e64073e88b804271d1c5297e0949ee2d6f04870d3984cae3f09",
+    "inputs/text-manifest.json": "436328b3d2da8aaa2c0c80678267582d382a688f780fdeb4f59971278dee0a49",
+    "job-id.txt": "8b008e2657237d09054ca73c365b9531d2ea97abbb66aadc4205f2fbf45bb4c6",
+    "predictions/predictions.npz": "e99ed9f905130d207821c7960379e5cb722fd1ab40d92fe57b00a8d550837542",
+    "predictions/receipt.json": "2955d05a122e09ea2fa46bb6c3a274cbda56826452e3cf6386cfa81529797d95",
+    "resolved-commands.jsonl": "1d5b3febc521cbbafa8e7fff25c8b811916ba49dbedde90ca915c59fee023407",
+    "run.pbs": "7cbbfe4d207399b115e9d39164b7429f170d912cf64819b2e9172cd8e82519bd",
+    "scheduler.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "score/metrics.json": "ddee9cdd29c3a9db77c7ad1364da25f7fe95d1f762560b9d38940005ded7a5f0",
+    "score/private-scored.npz": "f03d1aec79c31cd223891d1de0c0e997455d4f7e317fc55d81739d7ad2939292",
+    "session.log": "e2caff61f221f797cd9cf3e8adc1b0a95c7b32f1b2c12a95bffe8ab55efdd552",
+    "source-commit.txt": "2b21ecb107f92a72da310387ceb9c5953586d79f7315aef65ad514e4d45d5dd0",
+    "text-reference/predictions.npz": "1bd6ded5175a650c3d12ad049fd36c4ae905092b9c3dad1c250dc6d41bfd3227",
+    "text-reference/receipt.json": "f91b597dcdccfcb19bdfefe2decaefc3a874f7e3691cc03d07ff511e48905c8f"
+  },
+  "raw_data_distribution": "Raw price/text and predictions retained privately; aggregates only.",
+  "runtime": {
+    "price_precision": "FP32 weights, CUDA BF16 autocast",
+    "text_precision": "BF16 weights; FP32 per-chunk normalized pooled vectors; frozen float64 Ridge",
+    "tokenizers": "0.22.2",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.56.1"
+  },
+  "schema": "conditional-forward-provenance-v1",
+  "source_limitations": [
+    "Third-party rounded Yahoo cash-SPX archive, not a certified live quote feed",
+    "Current official Fed HTML bytes, not release-time-byte certified",
+    "Only8unique dates; declared10-date block ineligible"
+  ],
+  "source_prices_opaque_until_text_prediction_freeze": true,
+  "text_reference": "fed-text-only-corrected-ridge-v1, alpha10000 both arms; full text includes metadata/availability"
+}

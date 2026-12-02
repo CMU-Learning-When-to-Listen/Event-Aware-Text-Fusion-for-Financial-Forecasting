@@ -1,0 +1,35 @@
+{
+  "id": "fed-spx-conditional-forward-2026-v1",
+  "kind": "Experiment",
+  "title": "Frozen check on eight new Fed release dates",
+  "owner": "Nicole",
+  "status": "completed",
+  "question": "Does the previously frozen local-volatility/text package transfer to eight later release dates without refitting?",
+  "configuration": "Eight fixed2026 cash-SPX dates, release+5minute decision,35 completed OHLC bars and six horizons; no fit or model selection. Frozen Qwen full-text-plus-metadata/no-price Ridge partner.",
+  "finding": "新时期八个公告日上，已选局部波动率价格方案MAE9.421733bp，Persistence9.235015bp；旧开发期的点估计优势未复现。独立的无价格文本加元信息参考较元信息单独降低0.572782bp，但小样本区间跨零，不能确认文本收益。",
+  "limitations": "Conditional third-party rounded index source; current Fed bytes not historically certified; eight dates make10-date block ineligible. Zero selected fusion readouts imply exact algebraic equality. No model selected from these scores; no independent-confirmation or trading claim.",
+  "related": [
+    "volatility-semantic-innovation-v1",
+    "fed-sep-text-restoration-v1",
+    "fed-text-only-corrected-ridge-v1"
+  ],
+  "evidence": [
+    {
+      "label": "Findings and limits",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-spx-conditional-forward-2026-v1/summary.md"
+    },
+    {
+      "label": "Metrics",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-spx-conditional-forward-2026-v1/metrics.json"
+    },
+    {
+      "label": "Provenance and gates",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-spx-conditional-forward-2026-v1/provenance.json"
+    }
+  ],
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-spx-conditional-forward-2026-v1/figure.png",
+    "alt": "Frozen eight-date errors and paired exploratory contrasts. Local price does not beat persistence; no-price text has a positive point contrast with an interval crossing zero."
+  },
+  "updated_at": "2026-12-02T07:05:53+00:00"
+}

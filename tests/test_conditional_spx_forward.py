@@ -47,6 +47,7 @@ def test_zero_head_proof_rejects_any_live_correction():
 def test_eight_date_bootstrap_is_finite_with_loo_range():
     out=m.bootstrap5(np.arange(8,dtype=float));assert out['gain_bp']==3.5 and out['block_dates']==5 and out['resamples']==5000 and out['seed']==23 and len(out['ci95_bp'])==2 and len(out['leave_one_date_out_gain_bp'])==8
     assert out['first_four_dates_gain_bp']==1.5 and out['last_four_dates_gain_bp']==5.5
+    assert out['gain_bp_by_event_type']=={'minutes':3.,'statements':4.}
     assert out['leave_one_date_out_gain_range_bp']==pytest.approx([3.,4.])
 
 
