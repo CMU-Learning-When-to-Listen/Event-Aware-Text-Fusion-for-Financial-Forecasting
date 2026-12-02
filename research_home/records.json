@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
-  "stage": "按用户要求安全暂停：现有GPU作业均已完成",
-  "overview": "较大的模型方案、SEP附录补全实验和结构提取修复已完成。政策联合措辞的两例GPU诊断也已跑完，待最终归档和云端同步；该诊断不代表预测提升。原清单保守保留28项已验收、3项部分完成、2项条件未执行。按要求暂停新任务，不进行任何采购。 已完成18个必要文件的Drive备份，仅291KB，并重新下载校验一致；最新两例诊断另待归档。",
-  "updated_at": "2026-12-02T05:56:33.890256+00:00",
+  "stage": "完成来源审计与内容诊断，执行冻结模型的新时期检查",
+  "overview": "原33项中30项完成了限定范围的验收，F01/F02独立确认仍未通过，F03交易验证缺少适用前提。已完成320篇文本来源审计和两例联合政策编辑诊断；审计完成不等于历史版本已认证，内容敏感性不等于预测准确性。正在使用免费新时期行情执行无再训练的冻结前向检查。禁止任何采购。",
+  "updated_at": "2026-12-02T06:58:15+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,19 +28,48 @@
   ],
   "next": [
     {
-      "title": "完成最后诊断的归档与云端核验",
-      "reason": "两例政策变化诊断已运行结束；恢复后先复算、提交结果并同步W&B，不重跑训练。"
+      "title": "完成八个新公告日的冻结前向检查",
+      "reason": "先保存预测再打开未来价格；保留样本量、行情源和文本时点限制。"
     },
     {
-      "title": "收尾文本来源审计",
-      "reason": "合并两组逐条核对结果，保留未决内容及历史时点限制，不把自动匹配充作人工认证。"
-    },
-    {
-      "title": "只核查现有或免费数据来源",
-      "reason": "不购买任何数据或服务。新的现金SPX分钟数据仍须通过日期、来源和信息时点核验，才能做独立确认。"
+      "title": "准备五分钟展示讨论稿",
+      "reason": "研究结论核验后整合原始复现、团队工作与最新研究，交付易懂的Word稿。"
     }
   ],
   "experiments": [
+    {
+      "id": "fed-joint-policy-sensitivity-v1",
+      "title": "Two controlled policy-text edits show small forecast responses",
+      "kind": "Experiment",
+      "status": "completed",
+      "owner": "Nicole",
+      "question": "How do fixed predictors respond to jointly edited policy action and target wording compared with a wording control?",
+      "configuration": "Two predeclared related fit cases; fixed selected states, equal token counts and encoder identity check; joint action/rate edit and maintain-to-keep control. No fitting or outcome scoring.",
+      "finding": "TextNative mean absolute 20/30-minute median change was 0.002286 bp for the joint edit and 0.001891 bp for the wording control. Metadata and zero-update TextStd32 were invariant. Alongside earlier paragraph-removal controls, the check completes the bounded E05 diagnostic.",
+      "limitations": "Two similar non-independent fit cases; joint action and target changes cannot be separated and the wording control may not be semantically inert. Producer-reported embedding distances cannot be independently reconstructed because vectors were not retained. The result does not establish semantic correctness, economic direction, forecasting accuracy or generalization. Historical availability is not certified.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-joint-policy-sensitivity-v1/figure.png",
+        "alt": "Two panels compare producer-reported encoder cosine distance and independently recomputed mean absolute 20/30-minute median prediction changes for a joint policy edit and a wording control, averaged over two related fit cases."
+      },
+      "evidence": [
+        {
+          "label": "Bounded findings and limitations",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-joint-policy-sensitivity-v1/summary.md"
+        },
+        {
+          "label": "Aggregate metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-joint-policy-sensitivity-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-joint-policy-sensitivity-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "fed-text-semantic-counterfactual-v1"
+      ],
+      "updated_at": "2026-12-02T06:57:18Z"
+    },
     {
       "id": "fed-sep-text-restoration-v1",
       "kind": "Experiment",
@@ -135,7 +164,7 @@
       "question": "How do the locked paragraph predictors respond to policy-paragraph semantic removal and a matched within-document control?",
       "configuration": "PhaseA only:60 policy-clause fit documents and13 same-document controls within10% of cached Qwen token count; current-slot semantic zero and swap, original Metadata/Native/Std32 selected states, fixed layout and past context. No fitting or outcome scoring.",
       "finding": "PhaseA fixed-weight inference completed: policy-slot semantic zero changes Native 20/30 median predictions by mean0.008374bp over60 fit documents. The13 matched subset shows mean0.008548/0.005932/0.001819bp changes for policy zero/control zero/swap. Metadata and zero-head Std32 are exactly invariant. E05 remains PARTIAL; numeric/directional edits are not executed.",
-      "limitations": "Fit-only descriptive sensitivity, not predictive or causal evidence. Slot zeroing is artificial; different paragraphs and positions need not have equal information. The trusted weight extractor materializes previously exposed saved development objects without using them; inference uses only exported weights and non-target input fields. E05 can at most advance to partial acceptance in this phase. All18 literal edits retain tokenizer counts but none pass the conservative context/ambiguity gates; rejection is not proof all are contradictory. No edited embeddings or market forecasts were evaluated.",
+      "limitations": "Fit-only descriptive sensitivity, not predictive or causal evidence. Slot zeroing is artificial; different paragraphs and positions need not have equal information. The trusted weight extractor materializes previously exposed saved development objects without using them; inference uses only exported weights and non-target input fields. E05 can at most advance to partial acceptance in this phase. All18 literal edits retain tokenizer counts but none pass the conservative context/ambiguity gates; rejection is not proof all are contradictory. No edited embeddings or market forecasts were evaluated. This phase alone did not complete E05. The later fed-joint-policy-sensitivity-v1 supplies two coherent joint edits; bounded diagnostic completion does not establish general semantic or economic correctness.",
       "related": [
         "event-distribution-paragraph-train-v1",
         "fed-paragraph-reader-train-v1",
@@ -500,13 +529,17 @@
         {
           "label": "Verified list/table omissions and tested extractor",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/source-structure-supplement.md"
+        },
+        {
+          "label": "Final bounded scope reconciliation",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/final-scope-review.md"
         }
       ],
       "figure": {
         "alt": "Counts of equal stored source and model texts, token lengths and prior historical evidence classifications.",
         "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-corpus-scope-v1/figure.png"
       },
-      "finding": "320篇存储文本全部按ID和指纹回连原始核验账本。进一步核实3处列表和2张表遗漏，并定位只提取段落、单向核对PDF的机制；新的显式提取器通过真实网页内容核对。旧数据和预测保留，其他内容与历史时点的缺口仍须注明。",
+      "finding": "已完成320篇存储文本的限定来源审计与124篇候选差异核对，明确记录缺失正文、列表/表格和未决图示；D01按完成审计并报告未知项验收。历史文本版本与决策时点可用性仍未全面认证，不能据此批准独立确认。",
       "id": "fed-text-corpus-scope-v1",
       "kind": "Audit",
       "limitations": "The earlier blank-line proxy was incorrect for paragraph boundaries; 8 PDF-line fallback texts remain unresolved. Existing ledger tiers do not independently certify first-publication time or all exact decision-time bytes. D01 remains partial and raw archives were not reverified.",

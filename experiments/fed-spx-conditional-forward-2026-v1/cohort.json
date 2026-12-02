@@ -1,0 +1,195 @@
+{
+  "schema": "spx-forward-cohort-v1",
+  "status": "frozen",
+  "campaign_id": "fed-spx-conditional-forward-2026-v1",
+  "cohort_id": "FED-PX6TX-CASHSPX-ARCHIVE2026-REL5-DEC-v1",
+  "archive_repository": "Alexduanran/spx-0dte-archive",
+  "archive_commit": "3216f0bc985ded448b7f0a518143555aa7d183bc",
+  "metadata_tree_sha256": "647f90838753d5b068655a7fc7ee4a68fa58aed89dd1ae109f1aa05da3897939",
+  "clock_receipt_sha256": "f8c72af8521bb560dd0e2d3e2f7a27c1e9dc875825a24079bc5781c6f7b657b6",
+  "acquisition_receipt_sha256": "051bdef9a9eb9ab4c05f8bc3b2480abd1480e5718324a89d2e11f783b18d3603",
+  "candidate_roster_sha256": "a1e5d9e00b08e958ffb8cff4d369dccd7c294dacb07d38653d5b15f4be9568ae",
+  "events": [
+    {
+      "event_id": "min_20260429",
+      "event_type": "fomc_minutes",
+      "release_et": "2026-05-20T14:00:00-04:00",
+      "decision_et": "2026-05-20T14:05:00-04:00",
+      "path": "spx-5m/2026-05-20.csv",
+      "blob_sha": "cb113b53eff323bc879a4d8a6e41b2db742c79fa",
+      "sha256": "9bb440b1d2b466dd15872808952b658cfaf5cd02d927bc97d2a782226d769069",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260429.htm",
+      "release_evidence_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260520a.htm",
+      "timestamps_checked": 78,
+      "required_support_complete": true,
+      "source_text_version": "current publisher body, not historical-byte-certified"
+    },
+    {
+      "event_id": "stmt_20260617a",
+      "event_type": "fomc_statement",
+      "release_et": "2026-06-17T14:00:00-04:00",
+      "decision_et": "2026-06-17T14:05:00-04:00",
+      "path": "spx-5m/2026-06-17.csv",
+      "blob_sha": "3c78e1ce86099013b3553a9aa83e782978f8b527",
+      "sha256": "37e2376a514edfacfd48979c53be62f0a22396139dcf4a9e70e4c960a659d61f",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+      "release_evidence_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+      "timestamps_checked": 78,
+      "required_support_complete": true,
+      "source_text_version": "current publisher body, not historical-byte-certified"
+    },
+    {
+      "event_id": "min_20260617",
+      "event_type": "fomc_minutes",
+      "release_et": "2026-07-08T14:00:00-04:00",
+      "decision_et": "2026-07-08T14:05:00-04:00",
+      "path": "spx-5m/2026-07-08.csv",
+      "blob_sha": "a68b1b1d9b1cb191366b702bc35b336532767b03",
+      "sha256": "49cfa907b65f0b20f4decdf5ee06be295299528c115f5b9a2682258fb853d480",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260617.htm",
+      "release_evidence_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260708a.htm",
+      "timestamps_checked": 78,
+      "required_support_complete": true,
+      "source_text_version": "current publisher body, not historical-byte-certified"
+    },
+    {
+      "event_id": "stmt_20260729a",
+      "event_type": "fomc_statement",
+      "release_et": "2026-07-29T14:00:00-04:00",
+      "decision_et": "2026-07-29T14:05:00-04:00",
+      "path": "spx-5m/2026-07-29.csv",
+      "blob_sha": "da68dcb5d0f46c1dfadf10e7cbec9ffe626565d7",
+      "sha256": "1550932d2078521f76aff935741cbc5fe5eaa4f0064224ec624b2f1bf23d29c0",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+      "release_evidence_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+      "timestamps_checked": 78,
+      "required_support_complete": true,
+      "source_text_version": "current publisher body, not historical-byte-certified"
+    },
+    {
+      "event_id": "min_20260729",
+      "event_type": "fomc_minutes",
+      "release_et": "2026-08-19T14:00:00-04:00",
+      "decision_et": "2026-08-19T14:05:00-04:00",
+      "path": "spx-5m/2026-08-19.csv",
+      "blob_sha": "b1c8c2ccc077b602e6c25ed8a7415afda43735da",
+      "sha256": "7d781aacb7f3311a50bedcafa7ac7a25c7a1da6f2cff6b1eb87d707eede3b0d3",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260729.htm",
+      "release_evidence_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260819a.htm",
+      "timestamps_checked": 79,
+      "required_support_complete": true,
+      "source_text_version": "current publisher body, not historical-byte-certified"
+    },
+    {
+      "event_id": "stmt_20260916a",
+      "event_type": "fomc_statement",
+      "release_et": "2026-09-16T14:00:00-04:00",
+      "decision_et": "2026-09-16T14:05:00-04:00",
+      "path": "spx-5m/2026-09-16.csv",
+      "blob_sha": "d4b8a3df7a1f3b6374aef1a8c8da813343e22b11",
+      "sha256": "339ea99560d92ffa34e8435423ac8e156db24b0f0d743e5bf584bbf5103303d3",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "release_evidence_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "timestamps_checked": 79,
+      "required_support_complete": true,
+      "source_text_version": "current publisher body, not historical-byte-certified"
+    },
+    {
+      "event_id": "min_20260916",
+      "event_type": "fomc_minutes",
+      "release_et": "2026-10-07T14:00:00-04:00",
+      "decision_et": "2026-10-07T14:05:00-04:00",
+      "path": "spx-5m/2026-10-07.csv",
+      "blob_sha": "5458a167530a78830c67ddda338b9892fc723313",
+      "sha256": "f9ff3ab40ec503a36975b917430626f353cd6abc0ee3f5ac332951026f765a0b",
+      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260916.htm",
+      "release_evidence_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
+      "timestamps_checked": 79,
+      "required_support_complete": true,
+      "source_text_version": "current publisher body, not historical-byte-certified"
+    },
+    {
+      "event_id": "stmt_20261028a",
+      "event_type": "fomc_statement",
+      "release_et": "2026-10-28T14:00:00-04:00",
+      "decision_et": "2026-10-28T14:05:00-04:00",
+      "path": "spx-5m/2026-10-28.csv",
+      "blob_sha": "f101b45212c007f6eaa14c3f95416455183e0afa",
+      "sha256": "5399339266efa6ae298051187683f005065ac22b630fd2c911273d0eca073079",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "release_evidence_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "timestamps_checked": 79,
+      "required_support_complete": true,
+      "source_text_version": "current publisher body, not historical-byte-certified"
+    }
+  ],
+  "event_weight": "one per release instant; all eight dates unique",
+  "primary_endpoint": "equal mean20/30minute cumulative close log-return MAE in basis points from14:05decision",
+  "horizons_minutes": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+  ],
+  "primary_contrast": "Text_vs_Metadata",
+  "secondary_contrasts": [
+    "LocalPrice_vs_Persistence",
+    "LocalPrice_vs_FullPriceMedian",
+    "LocalPrice_vs_EventWeightedMedian",
+    "LocalPrice_vs_GlobalPrice",
+    "TextOnly_vs_NoPriceMetadata"
+  ],
+  "inference_interventions": [
+    "removed_text",
+    "past_reassignment"
+  ],
+  "practical_threshold": {
+    "absolute_gain_bp": 0.2,
+    "relative_gain": 0.01,
+    "basis": "Engineering criterion fixed before new market values; informed by original development scale, not trading costs or new outcomes."
+  },
+  "bootstrap": {
+    "blocks_release_dates": [
+      5,
+      10
+    ],
+    "replicates": 5000,
+    "seed": 23,
+    "interval": "paired circular date block basic",
+    "block_ge_n": "not eligible for confidence inference; no zero-width success interval",
+    "positive_confirmation_requires_both_intervals": true,
+    "small_n_warning": "Eight dates; block5 only exploratory, block10>=N cannot establish confirmation."
+  },
+  "sensitivity": [
+    "leave_one_date_out all8",
+    "statement versus minutes",
+    "first4versuslast4dates"
+  ],
+  "technical_failure_rule": "Useall8metadata-eligibleevents;no outcome-size/error-basedexclusions. Missing or invalid requiredhistoryfailsbeforepredictions; targetfailureafterscoringreportedforentirecohort withno silentlyselectedsuccess subset.",
+  "source_and_availability_assumptions": [
+    "Historical index OHLC treated as observable atbarclose; actual YahooAPI delivery latency not certified.",
+    "Current Fedpublisherbody bytes assumed to representrelease content for no-price text reference; exact historical bytes notcertified.",
+    "Selected Metadata/Text correctionreadouts arezero; primary operational forecast may bevalidated byexact functional reduction toLocalPrice withoutusing text.",
+    "No netprofit/fill/execution claim; cashSPXindex not directly tradeable."
+  ],
+  "known_exposed_dates_excluded": [
+    "2026-08-18",
+    "2026-10-01",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-27",
+    "2026-11-30"
+  ],
+  "candidate_price_values_parsed": false,
+  "candidate_outcomes_opened": false,
+  "data_purchase_authorized": false,
+  "independent_confirmation_claim_permitted": false
+}
