@@ -7,7 +7,7 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 The user resumed the original33-task program. The next bounded experiment is
 [volatility-aware semantic innovation](../experiments/volatility-semantic-innovation-v1/README.md):
 a matched global/local price comparison and an unbounded exact-null text branch
-above a frozen price+metadata reference. It remains unexecuted. The previous
+above a frozen price+metadata reference. Its two native price jobs are running after source review and merge; event stages are being prepared. The previous
 paragraph package failed the text-improvement decision; fixed data quality and
 independent-confirmation limitations remain material. Completed W&B and Drive
 delivery are preserved; no additional formatting work is a current priority.

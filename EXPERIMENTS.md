@@ -1,3 +1,7 @@
+## December2 volatility-aware semantic innovation — in progress
+
+The [fixed package](experiments/volatility-semantic-innovation-v1/README.md) compares global/local causal volatility conditioning, then trains a frozen-reference exact-null semantic residual. Two native price jobs are running; event selection, full refit and reused-development evaluation remain pending. No new completed forecasting result is claimed.
+
 ## December1 text and content controls — completed development comparisons
 
 The [literal-paragraph reader](results/fed-paragraph-reader-train-v1/summary.md)
