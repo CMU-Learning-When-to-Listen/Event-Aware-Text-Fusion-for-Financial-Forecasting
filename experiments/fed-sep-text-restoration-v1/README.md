@@ -108,5 +108,6 @@ new model, tuning grid or source-completeness claim is implied.
 
 The private event-keyed patch contains ordered narrative/table-text blocks, official
 source links and hashes, and PDF-coherence diagnostics. The fixed training patch is
-recorded in [the source audit](source-audit.json). Producer code is reviewed; model
-runners are still under review. No new training or later-patch encoding has run.
+recorded in [the source audit](source-audit.json). Producer and native/full Text runners have passed focused review and tests.
+The train-only encoder is entering execution; no new Text fit or later-patch
+encoding has run yet.
