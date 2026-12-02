@@ -8,7 +8,7 @@ The [frozen eight-date conditional check](../results/fed-spx-conditional-forward
 
 The [whole-project Word meeting brief](../report/final/meeting-brief/gs-fuse-presentation-discussion.docx) is ready, with a4:45 target/530-word script, three polished display figures, original task dispositions, report-rubric mapping and actual review corrections. Fourteen rendered pages have been visually checked. It integrates the reproduction and whole-team history through the new check; it is not the final course report or a recorded video. Video deadline: December4,2026,18:00EST; maximum5minutes.
 
-Current ledger:30 bounded DONE,2 PARTIAL(F01/F02 strict confirmation),1 conditionally inapplicable(F03 trading). Main research goal remains unestablished. D01 audit and E05 diagnostics are complete with explicit unknowns. No project GPU task remains queued or running. No purchases are authorized. Evidence-only cloud/Drive receipts are tracked separately; cache/weight duplication is excluded from essential Drive exports.
+Current ledger:30 bounded DONE,2 PARTIAL(F01/F02 strict confirmation),1 conditionally inapplicable(F03 trading). Main research goal remains unestablished. D01 audit and E05 diagnostics are complete with explicit unknowns. No project GPU task remains queued or running. No purchases are authorized. The [new W&B evaluation receipt](updates/2026-12-02-forward-wandb-cloud-verification.md) verifies34values and7files; the [final1.07MB essential Drive archive](updates/2026-12-02-final-essential-drive-backup.md) was redownloaded and all41files checked. Cache/weight duplication is excluded.
 
 ## Earlier research decisions (historical)
 
