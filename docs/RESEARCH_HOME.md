@@ -4,13 +4,9 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
-The user resumed the original33-task program. The next bounded experiment is
-[volatility-aware semantic innovation](../experiments/volatility-semantic-innovation-v1/README.md):
-a matched global/local price comparison and an unbounded exact-null text branch
-above a frozen price+metadata reference. Native training, fixed-duration full refits and frozen paragraph encoding are complete; the later-development comparison is pending. Native event selection retained zero corrections. The previous
-paragraph package failed the text-improvement decision; fixed data quality and
-independent-confirmation limitations remain material. Completed W&B and Drive
-delivery are preserved; no additional formatting work is a current priority.
+The [volatility/semantic package](../results/volatility-semantic-innovation-v1/summary.md) completed all training and locked repeated-development scoring. Local MAE18.1184bp versus Persistence18.5251 is a nominal2.20% gain with both paired intervals crossing zero. Text and Metadata selected zero correction. The apparent interval gain versus Global does not beat the initial local-scale baseline.
+
+The next [SEP text-restoration comparison](../experiments/fed-sep-text-restoration-v1/README.md) repairs20 quarterly-minute appendix coverage gaps, preserving price references and training rules. All9 v1 W&B runs and49 artifact entries are cloud-verified; essential Drive delivery for the new batch is pending. The bounded exposure audit completes A05 without certifying independent data. Current ledger28 DONE/3 PARTIAL/2 unexecuted.
 
 
 
@@ -33,7 +29,7 @@ tests full and 2048-token paragraph-pooled representations on170 training
 documents, but the prior single-pass First2048 reference was tested on171.
 The post-result [single-pass prefix supplement](../results/fed-qwen-paragraph-prefix-supplement-v1/summary.md) completes D02 on those same170 documents; full paragraphs do not beat PriceMetadata. F02 remains
 unexecuted; no independent-confirmation cohort is cleared. Current task
-acceptance is27 DONE/4 PARTIAL/2 unexecuted, not a research-success percentage.
+acceptance is28 DONE/3 PARTIAL/2 unexecuted, not a research-success percentage.
 
 The [same-architecture frozen-tail control](../results/event-distribution-frozen-tail-v1/summary.md) completed with no resolved difference on the reused57-document selection set; E03 is done within its bounded acceptance.
 

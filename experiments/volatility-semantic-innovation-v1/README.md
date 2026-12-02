@@ -1,6 +1,6 @@
 # Volatility-aware semantic innovation: fixed package comparison
 
-Status: native training, locked full-training refits and frozen paragraph encoding are complete; the later-development score is pending. Native event selection retained zero metadata and text corrections. This is one
+Status: all training, frozen encoding and repeated-development scoring completed; [verified findings](../../results/volatility-semantic-innovation-v1/summary.md) report a negative text-selection result. This is one
 substantial, bounded successor to the failed paragraph event package. It retains
 the original signed-return question and 20/30-minute primary event endpoint.
 Neither this development experiment nor a re-score of the old149 documents is

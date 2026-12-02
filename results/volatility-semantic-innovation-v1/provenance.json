@@ -1,0 +1,51 @@
+{
+  "analysis_sha256": "a84c0194b85293ccd87eefceba49e3f349c03650efc988b5c65652347a38deba",
+  "component_checkpoints_sha256": {
+    "GlobalPrice": "fbf71b6181c1c2f0bde67d18b0f10d905a2a996601417adce4b46a427189be2d",
+    "LocalPrice": "9124056e5a70e7de717eebc81cd044b0550807e608f62669285b1d8bd1277d02",
+    "Metadata": "c51dc1b01c59f57bf33a1c637d286ede7c20eff291cba991e786c6fe40333f85",
+    "Text": "d989dad2e5e57ceac1b24b60860a8ee71a54d74be30140ca5b8a9927656d07dd"
+  },
+  "component_selected_tensors_sha256": {
+    "GlobalPrice": "e234b4c5f249d173517404b3542f61cacd58e4ca02ac16f8bbfd6de3fa844bab",
+    "LocalPrice": "bc4760d309fa3f84982a751861bbe8f034e25101b146ab3f5fabf380e94fb864",
+    "Metadata": "9a1693353b0cb76a1e9354c27b06cad4d17455d21fa7d5c45e262f276c3f7e77",
+    "Text": "573df5f0d7e74ac2f5f47675f56fd2de188770759b1385ff3ba4401b0bdf42ec"
+  },
+  "development_audit_sha256": "9e7b8d0b5698e447eda2907b03c11af19415591462d9e5dfd3904552a022bba9",
+  "freeze_sha256": "a523b9108552e9136b3078caa8e60f1fd9419020d2e8ae7292fd682f940dc87e",
+  "full_event_audit_sha256": "3348cebae5bd3ea720a1214dac6e1aceafa19a08b08d8781868ef2895ac4aba5",
+  "full_event_pack_sha256": "5efa151207eb876f0017e41814def904a89d5328da9f993a01956d13d8039083",
+  "full_price_returns_sha256": "0427d67b0107d38de343c00840b1b68e84dedd2fad2fbc293d7b123ac0761198",
+  "method": "NumPy recomputation from private frozen predictions and train-only medians; compared every stored score and all stored paired intervals, plus independently loaded and hashed all four checkpoint tensors; extra LocalInitial comparisons are secondary.",
+  "prediction_receipt_sha256": "ecacca47b7c902438192ce7b33de5061ad21ac21fc07083a5cebe93519ec171e",
+  "prediction_sha256": "8304d0b41046730c5dadab6f7ec6c174f485a2f18eca0284f1f5b46d840ad5d1",
+  "privacy": "No individual events, labels or predictions published.",
+  "private_scored_prediction_sha256": "800695d309ab5e37d4541a2ce9051b8dd13dcd39c94f93d0ff4c09e444db9b65",
+  "schema": "volatility-semantic-independent-provenance-v1",
+  "score_metrics_sha256": "c4e5b3fe93a873f89e33169af11d2a5e12e058ae06e6231f2badab2bc7c28bc6",
+  "selected_passes": {
+    "GlobalPrice": 12,
+    "LocalPrice": 9,
+    "Metadata": 0,
+    "Text": 0
+  },
+  "source_commit": "b87111b11b6b2d032c80da6c9033c562dfb0f69d",
+  "source_sha256": {
+    "model/event_distribution_fusion.py": "3b9ef777cdb3312f0e48ada0b6486dda121c1b1f6d2678a9729b864641548af0",
+    "model/prediction_token_transformer.py": "4ca79cfc25c7f09564906fae230b9cd39a182676eef16082aebb918eee95c032",
+    "model/volatility_innovation.py": "f92de3a6c15d2bc2a3ea158a25a2ede9f429763cdf051336dfce11130dbc23c8",
+    "scripts/encode_fed_qwen_chunks.py": "458f89ef033529db0e456e46f5f623bacb24e558d9a3d78d5ece8449a337f231",
+    "scripts/prepare_event_distribution_inputs.py": "f174b4b8bf00bcf6112a15498bf4f7a10a4775697fd62e2de5927c81e6263642",
+    "scripts/prepare_volatility_development_inputs.py": "99bb8120ce6764177c945bcae6369c4fb25d1d6cab6fcda5cf9e62c1cb17e97f",
+    "scripts/prepare_volatility_development_paragraphs.py": "380ce2ca0eb62984e0363b222b313f67b517529e7c6e0fe994603ab93fd9f73f",
+    "scripts/prepare_volatility_full_events.py": "1e69126e1c31dbbf3015248d76901dc9ee21c7b1f404e1224439ce6de122369b",
+    "scripts/qwen_input_policy.py": "c8f05c437c81c1baa4029c3199eaeebb223192d239a9846212967d2feb3d3b78",
+    "scripts/run_event_distribution_score.py": "dab787934a4187e4316e65879f96ffc01188751d564c7f39dbb4821ace512163",
+    "scripts/run_fed_text_information.py": "d8c9827f99af715b99ce79251adb41f911e58c75f0260167d533662b26816378",
+    "scripts/run_semantic_innovation.py": "b83456a9cbe5ae29ec81943eef1656ef71546f8eb24c188970ed0e6f095c7911",
+    "scripts/run_semantic_innovation_full.py": "d0ae24209e7356c3d4ded54cf504887299548219ce4766a7340a2b1ed221d5ca",
+    "scripts/run_volatility_price.py": "1b9a0de13cdd186da92837d369cf16fb23d229221bd65cade4f453caffcaed49",
+    "scripts/score_volatility_semantics.py": "df7b236e7f818a493a96fac3b27fcafceda9e8b57fc5245c7838f66162f95d1a"
+  }
+}
