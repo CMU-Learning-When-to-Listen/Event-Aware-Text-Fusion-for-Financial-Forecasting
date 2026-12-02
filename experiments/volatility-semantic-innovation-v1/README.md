@@ -1,6 +1,6 @@
 # Volatility-aware semantic innovation: fixed package comparison
 
-Status: price source reviewed and merged; two native H200 price jobs are running. No new completed forecasting result yet. This is one
+Status: native training, locked full-training refits and frozen paragraph encoding are complete; the later-development score is pending. Native event selection retained zero metadata and text corrections. This is one
 substantial, bounded successor to the failed paragraph event package. It retains
 the original signed-return question and 20/30-minute primary event endpoint.
 Neither this development experiment nor a re-score of the old149 documents is
@@ -101,6 +101,8 @@ on identical later events, plus persistence and train-only medians. Primary is
 Text versus Metadata weighted20/30 MAE; report all six horizons and proper
 q.1/.5/.9 pinball as secondary. Use the existing fixed5/10-date paired percentile
 bootstrap (2000 resamples), explicitly exploratory and selection-unadjusted.
+Before opening later labels, the secondary risk comparison also freezes the initial Global and Local interval forecasts: zero median and the existing fit-calibrated widths, scaled by the same causal ratio. Compare selected Local versus its initial interval and selected Global using paired six-horizon mean pinball, the same5/10-date bootstrap and empirical80% coverage/width. This separates the value of local scaling from additional learned distribution information; it does not replace the signed-return primary endpoint.
+
 A representation package effect is not an isolated causal attribution. Existing
 149-event development has already been used; it cannot confirm the hypothesis.
 
