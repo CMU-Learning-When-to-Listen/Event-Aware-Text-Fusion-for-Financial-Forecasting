@@ -72,8 +72,11 @@ entirely below zero; Qwen `pls` +0.76%).
 
 - One news source, LLM-written summaries with dates only; first 800 words; frozen encoders; no fine-tuning; no direction labels
   from an LLM judge (as in Feng et al.), no firm cross-section, no monthly horizon.
-- Validation 2017-10 to 2021-01 contains the 2020 regime; baseline standardised errors below one reflect lower validation yield
-  variance than the training years, not high baseline R2.
+- Correction (found December 2 while extending the test): the local yield files `fred/DGS2.csv` and `DGS10.csv` end on
+  2019-12-31, so the scored validation sessions run from 2017-10 to 2019-12 and do **not** include 2020, although the CAMEF
+  validation events continue to 2021-01-05. An earlier version of this note said the 2020 regime was included; that was wrong.
+  Baseline standardised errors below one reflect lower validation yield variance than the training years, not high baseline R2.
+  The 2020 window was not scored in this note; see `results/camef-direction-crosssection-v1` for a run with yields to 2020-12.
 - Hyper-parameters chosen on train; validation scored once per arm; 126 arms are not corrected for multiplicity beyond the two
   primaries.
 - Not run: tuned-encoder embeddings (not cached for CAMEF events), sentence-level direction scoring with an LLM, a
