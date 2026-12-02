@@ -192,3 +192,30 @@ Current official HTML: 31 documents (15 statements, 16 minutes); 4 partial PDF c
 ## Independent confirmation — not performed
 
 No frozen eligible cohort or candidate and no confirmation score. The repeatedly used validation and exposed reserved Fed period cannot serve as an independent test. See [confirmation rules](../../docs/CONFIRMATION_EVALUATION_RULES.md).
+
+
+## Volatility-aware semantic innovation — same 142 exposed development documents
+
+| Frozen forecast | 20/30-minute MAE (bp) |
+|---|---:|
+| Persistence | 18.525132 |
+| GlobalPrice | 18.513250 |
+| LocalPrice | 18.118385 |
+| Metadata | 18.118385 |
+| Text | 18.118385 |
+
+Local price minus Persistence improvement: +0.406747bp; 5-date interval [-0.04783624450596946, 1.0201013448714964]; 10-date interval [-0.04446434912482989, 0.917504500561247]. Both include zero. Metadata and Text select zero passes and equal Local exactly; this is not evidence of precise zero information in all text.
+
+| Native event head | Passes / updates | Selected pass | Initial fit MAE | Final fit MAE | Final selection MAE |
+|---|---:|---:|---:|---:|---:|
+| metadata | 200 / 800 | 0 | 27.129032 | 13.200711 | 28.150707 |
+| text | 200 / 800 | 0 | 27.129032 | 2.568013 | 16.906805 |
+
+This package completed native training and fixed-exposure all-training refits. Local interval scores improve over Global but not over the initial local-scale interval; no learned risk improvement is established. Source: [development metrics](../../results/volatility-semantic-innovation-v1/metrics.json) and [native trajectories](../../results/volatility-semantic-innovation-v1/native-aggregate.json).
+
+
+## Restored SEP text — fixed architecture and unchanged price inputs
+
+Sixteen training and four later-development documents receive appended SEP text. Native fitting MAE falls from 27.129032 to 2.320282bp over200 passes; selection MAE rises from 13.651972 to 15.240547bp. Selected pass: 0.
+
+On the same 142 repeatedly exposed development documents, restored Text, body-only Text, and Metadata each score 18.118385bp. Their forecasts are exactly equal because zero correction was selected. The source repair did not produce a selected improvement; this is neither an independent test nor proof that all policy language is uninformative. Source: [restoration metrics](../../results/fed-sep-text-restoration-v1/metrics.json).

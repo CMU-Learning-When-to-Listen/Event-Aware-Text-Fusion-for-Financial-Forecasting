@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
-  "stage": "完成新模型核验，修复公告内容并准备独立时间段验证",
-  "overview": "新的波动尺度价格主干与文本变化模型已经完整训练和复核。价格误差较保持当前价格低2.20%，但尚不能排除抽样波动；文本修正未被开发集选择。320篇文本已回连原始核验记录，另有20篇SEP附录遗漏已补入，新一轮预测核验正在执行。清单28项限定验收完成、3项部分完成、2项条件任务未执行。",
-  "updated_at": "2026-12-02T05:36:19.565974+00:00",
+  "stage": "新模型与公告补全实验已完成，收尾来源审计和新时期验证准备",
+  "overview": "较大的模型方案和补全文本实验均已完成。价格误差较保持当前价格低2.20%，区间仍跨零；补入20篇遗漏附录后，文本模型仍选择零修正。320篇文本已回连原始核验记录，两条新训练记录已在W&B云端逐项核验。清单28项限定验收完成、3项部分完成、2项条件任务未执行；正在推进剩余实质审计和新时期验证。",
+  "updated_at": "2026-12-02T05:40:00.832018+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,16 +28,16 @@
   ],
   "next": [
     {
-      "title": "完成补入SEP后的配对核验",
-      "reason": "新模型已训练完成，正在冻结后的同一142篇开发样本上核验；保持价格、样本和评价规则不变。"
+      "title": "核定剩余文本差异及有效干预",
+      "reason": "聚焦可能遗漏的实质内容和内部一致的政策反事实，不把PDF排版差异或矛盾改写当作证据。"
     },
     {
-      "title": "落实新时期验证输入",
-      "reason": "已核实现金SPX分钟行情的可购来源；先冻结模型与候选日期，再接触新时期收益。历史文本时点仍需明确条件。"
+      "title": "准备新时期验证",
+      "reason": "冻结30个候选日期并排除已见样本，核查独立行情采购与时间约定；严格区分条件性前向验证和完全认证的独立确认。"
     },
     {
-      "title": "收尾来源核验和交付",
-      "reason": "保留320篇既有证据等级及仍待解释的内容差异，同步新训练记录，只备份必要结果和交付文件。"
+      "title": "完成交付留痕",
+      "reason": "同步研究结论、英文提交和云端记录，只备份最新必要结果，不堆积缓存。"
     }
   ],
   "experiments": [
@@ -46,10 +46,10 @@
       "kind": "Experiment",
       "title": "Restore omitted economic-projection appendix text",
       "owner": "Nicole",
-      "status": "running",
+      "status": "completed",
       "question": "Does adding publisher-linked SEP text omitted from the existing minutes body improve the same frozen-reference return predictor?",
       "configuration": "Append audited SEP prose and table-text blocks to16 original-training documents; keep170 events, all nonsemantic inputs, Qwen revision, initial parameters and200-pass recipe fixed. Four later additions remain separate until the new candidate is frozen.",
-      "finding": "原训练期的补全文本模型完成200轮、800次更新；拟合误差从27.129降至2.320bp，但选择期误差由13.652升至15.241bp，仍选择零修正。完整配对预测与评分正在执行。",
+      "finding": "补全16篇训练、4篇开发公告的附录后，200轮训练将拟合MAE降至2.320bp，但选择期仍选择零修正。142篇重复开发样本的补全文本、原文本、公告信息与价格预测完全相同，20/30分钟MAE18.118385bp。源内容缺失确实存在，但这次修复未产生被选中的预测改善。",
       "limitations": "Current HTML/PDF textual agreement is not independent historical availability certification. Table-text membership does not certify cell coordinates; figures are not transcribed. All development is previously exposed. No promised gain or full-source completeness claim.",
       "related": [
         "volatility-semantic-innovation-v1",
@@ -63,10 +63,21 @@
         {
           "label": "Source audit and fingerprints",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-sep-text-restoration-v1/source-audit.json"
+        },
+        {
+          "label": "Completed paired result",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-sep-text-restoration-v1/summary.md"
+        },
+        {
+          "label": "W&B delivery verified",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/updates/2026-12-02-sep-wandb-cloud-verification.md"
         }
       ],
-      "figure": null,
-      "updated_at": "2026-12-02T05:36:19.565974+00:00"
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-sep-text-restoration-v1/figure.png",
+        "alt": "Restored-text training loss falls while held-out chronological selection retains the zero-update baseline."
+      },
+      "updated_at": "2026-12-02T05:40:00.832018+00:00"
     },
     {
       "id": "volatility-semantic-innovation-v1",

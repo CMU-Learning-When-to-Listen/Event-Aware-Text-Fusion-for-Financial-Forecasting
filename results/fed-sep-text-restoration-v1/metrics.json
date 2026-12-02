@@ -1,0 +1,2080 @@
+{
+  "banks_verified": {
+    "full": {
+      "added_chunks": 1134,
+      "events": 170,
+      "old_chunks": 5359,
+      "patched_events": 16
+    },
+    "later": {
+      "development_patched": 4,
+      "events": 312,
+      "nonsemantic_and_original_prefixes_equal": true,
+      "train_patched": 16
+    },
+    "native": {
+      "added_chunks": 1134,
+      "events": 170,
+      "old_chunks": 5359,
+      "patched_events": 16
+    }
+  },
+  "engineering_decision": {
+    "equality_interpretation": "When exact predictions agree, zero gain and a zero-width interval are algebraic consequences, not evidence that all text lacks information.",
+    "gain_bp": 0.0,
+    "interpretation": "engineering threshold on previously exposed development; never independent confirmation",
+    "passes_5pct_and_both_ci_lower_above_zero": false,
+    "required_absolute_gain_bp": 0.9059192481022624,
+    "required_relative_gain": 0.05,
+    "text_metadata_predictions_exactly_equal": true
+  },
+  "later_dates": 119,
+  "later_documents": 142,
+  "later_metrics": {
+    "BodyText": {
+      "coverage80_20_30": 0.6628787879181275,
+      "coverage80_all6": 0.6906565655704745,
+      "mae_20_30_bp": 18.118384962045248,
+      "mae_all6_bp": 14.886247228559595,
+      "mae_by_horizon_bp": {
+        "10": 11.254894423665503,
+        "15": 15.43890552212543,
+        "20": 16.104046922920986,
+        "25": 17.70032686219286,
+        "30": 20.132723001169506,
+        "5": 8.68658663928328
+      },
+      "pinball_by_quantile_all6_bp": {
+        "0.1": 4.468224417336647,
+        "0.5": 7.443123614279796,
+        "0.9": 3.096306448695778
+      },
+      "pinball_mean_20_30_bp": 6.00697753300981,
+      "pinball_mean_all6_bp": 5.002551493437407,
+      "width80_20_30_bp": 45.695958287638234,
+      "width80_all6_bp": 37.21183681328658
+    },
+    "EventWeightedMedian": {
+      "mae_20_30_bp": 18.52059613353673,
+      "mae_all6_bp": 15.068562166051398,
+      "mae_by_horizon_bp": {
+        "10": 11.253071875569544,
+        "15": 15.399626491702682,
+        "20": 16.383048327138212,
+        "25": 18.173279613642844,
+        "30": 20.65814393993525,
+        "5": 8.544202748319845
+      }
+    },
+    "FullPriceMedian": {
+      "mae_20_30_bp": 18.5082453529625,
+      "mae_all6_bp": 15.069578449887507,
+      "mae_by_horizon_bp": {
+        "10": 11.256757906509199,
+        "15": 15.37463771614491,
+        "20": 16.361742157171694,
+        "25": 18.17352314683961,
+        "30": 20.654748548753307,
+        "5": 8.596061223906315
+      }
+    },
+    "GlobalInitial": {
+      "coverage80_20_30": 0.7121212122512038,
+      "coverage80_all6": 0.7260101010209338,
+      "mae_20_30_bp": 18.525132008667974,
+      "mae_all6_bp": 15.071644231291936,
+      "mae_by_horizon_bp": {
+        "10": 11.253244036386763,
+        "15": 15.355387559754133,
+        "20": 16.388406365742117,
+        "25": 18.189710566120617,
+        "30": 20.66185765159383,
+        "5": 8.581259208154162
+      },
+      "pinball_by_quantile_all6_bp": {
+        "0.1": 5.328699341427331,
+        "0.5": 7.535822115645969,
+        "0.9": 3.7172261554895756
+      },
+      "pinball_mean_20_30_bp": 6.7597473240067405,
+      "pinball_mean_all6_bp": 5.527249204187625,
+      "width80_20_30_bp": 40.97963809967041,
+      "width80_all6_bp": 33.300391991933196
+    },
+    "GlobalPrice": {
+      "coverage80_20_30": 0.621212121383163,
+      "coverage80_all6": 0.650252525259937,
+      "mae_20_30_bp": 18.51325039191316,
+      "mae_all6_bp": 15.098734974471348,
+      "mae_by_horizon_bp": {
+        "10": 11.347693483879546,
+        "15": 15.501563422507026,
+        "20": 16.392647825581555,
+        "25": 18.161683924618423,
+        "30": 20.633852958244763,
+        "5": 8.554968231996773
+      },
+      "pinball_by_quantile_all6_bp": {
+        "0.1": 5.166990500625989,
+        "0.5": 7.549367487235675,
+        "0.9": 3.5781725749916222
+      },
+      "pinball_mean_20_30_bp": 6.630026078977682,
+      "pinball_mean_all6_bp": 5.431510187617762,
+      "width80_20_30_bp": 36.57286228951358,
+      "width80_all6_bp": 29.642280603808384
+    },
+    "LocalInitial": {
+      "coverage80_20_30": 0.6856060606351377,
+      "coverage80_all6": 0.7058080807151481,
+      "mae_20_30_bp": 18.525132008667974,
+      "mae_all6_bp": 15.071644231291936,
+      "mae_by_horizon_bp": {
+        "10": 11.253244036386763,
+        "15": 15.355387559754133,
+        "20": 16.388406365742117,
+        "25": 18.189710566120617,
+        "30": 20.66185765159383,
+        "5": 8.581259208154162
+      },
+      "pinball_by_quantile_all6_bp": {
+        "0.1": 4.418102019549658,
+        "0.5": 7.535822115645969,
+        "0.9": 3.050529569166333
+      },
+      "pinball_mean_20_30_bp": 6.057056354161048,
+      "pinball_mean_all6_bp": 5.001484568120653,
+      "width80_20_30_bp": 48.08018449310008,
+      "width80_all6_bp": 38.98294791006406
+    },
+    "LocalPrice": {
+      "coverage80_20_30": 0.6628787879181275,
+      "coverage80_all6": 0.6906565655704745,
+      "mae_20_30_bp": 18.118384962045248,
+      "mae_all6_bp": 14.886247228559595,
+      "mae_by_horizon_bp": {
+        "10": 11.254894423665503,
+        "15": 15.43890552212543,
+        "20": 16.104046922920986,
+        "25": 17.70032686219286,
+        "30": 20.132723001169506,
+        "5": 8.68658663928328
+      },
+      "pinball_by_quantile_all6_bp": {
+        "0.1": 4.468224417336647,
+        "0.5": 7.443123614279796,
+        "0.9": 3.096306448695778
+      },
+      "pinball_mean_20_30_bp": 6.00697753300981,
+      "pinball_mean_all6_bp": 5.002551493437407,
+      "width80_20_30_bp": 45.695958287638234,
+      "width80_all6_bp": 37.21183681328658
+    },
+    "Metadata": {
+      "coverage80_20_30": 0.6628787879181275,
+      "coverage80_all6": 0.6906565655704745,
+      "mae_20_30_bp": 18.118384962045248,
+      "mae_all6_bp": 14.886247228559595,
+      "mae_by_horizon_bp": {
+        "10": 11.254894423665503,
+        "15": 15.43890552212543,
+        "20": 16.104046922920986,
+        "25": 17.70032686219286,
+        "30": 20.132723001169506,
+        "5": 8.68658663928328
+      },
+      "pinball_by_quantile_all6_bp": {
+        "0.1": 4.468224417336647,
+        "0.5": 7.443123614279796,
+        "0.9": 3.096306448695778
+      },
+      "pinball_mean_20_30_bp": 6.00697753300981,
+      "pinball_mean_all6_bp": 5.002551493437407,
+      "width80_20_30_bp": 45.695958287638234,
+      "width80_all6_bp": 37.21183681328658
+    },
+    "Persistence": {
+      "mae_20_30_bp": 18.525132008667974,
+      "mae_all6_bp": 15.071644231291936,
+      "mae_by_horizon_bp": {
+        "10": 11.253244036386763,
+        "15": 15.355387559754133,
+        "20": 16.388406365742117,
+        "25": 18.189710566120617,
+        "30": 20.66185765159383,
+        "5": 8.581259208154162
+      }
+    },
+    "Text": {
+      "coverage80_20_30": 0.6628787879181275,
+      "coverage80_all6": 0.6906565655704745,
+      "mae_20_30_bp": 18.118384962045248,
+      "mae_all6_bp": 14.886247228559595,
+      "mae_by_horizon_bp": {
+        "10": 11.254894423665503,
+        "15": 15.43890552212543,
+        "20": 16.104046922920986,
+        "25": 17.70032686219286,
+        "30": 20.132723001169506,
+        "5": 8.68658663928328
+      },
+      "pinball_by_quantile_all6_bp": {
+        "0.1": 4.468224417336647,
+        "0.5": 7.443123614279796,
+        "0.9": 3.096306448695778
+      },
+      "pinball_mean_20_30_bp": 6.00697753300981,
+      "pinball_mean_all6_bp": 5.002551493437407,
+      "width80_20_30_bp": 45.695958287638234,
+      "width80_all6_bp": 37.21183681328658
+    }
+  },
+  "later_release_instants": 132,
+  "native_curve": [
+    {
+      "dev": {
+        "mae_20_30_bp": 13.651971817016602,
+        "mae_all6_bp": 11.108231544494629,
+        "pinball_mean_20_30_bp": 4.334526219060926,
+        "pinball_mean_all6_bp": 3.6343133354066595
+      },
+      "epoch": 0,
+      "fit": {
+        "mae_20_30_bp": 27.129032135009766,
+        "mae_all6_bp": 22.859804153442383,
+        "pinball_mean_20_30_bp": 10.322718554569615,
+        "pinball_mean_all6_bp": 8.75708237327598
+      },
+      "updates": 0
+    },
+    {
+      "dev": null,
+      "epoch": 1,
+      "fit": null,
+      "updates": 4
+    },
+    {
+      "dev": null,
+      "epoch": 2,
+      "fit": null,
+      "updates": 8
+    },
+    {
+      "dev": null,
+      "epoch": 3,
+      "fit": null,
+      "updates": 12
+    },
+    {
+      "dev": null,
+      "epoch": 4,
+      "fit": null,
+      "updates": 16
+    },
+    {
+      "dev": null,
+      "epoch": 5,
+      "fit": null,
+      "updates": 20
+    },
+    {
+      "dev": null,
+      "epoch": 6,
+      "fit": null,
+      "updates": 24
+    },
+    {
+      "dev": null,
+      "epoch": 7,
+      "fit": null,
+      "updates": 28
+    },
+    {
+      "dev": null,
+      "epoch": 8,
+      "fit": null,
+      "updates": 32
+    },
+    {
+      "dev": null,
+      "epoch": 9,
+      "fit": null,
+      "updates": 36
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 18.07034683227539,
+        "mae_all6_bp": 14.84228229522705,
+        "pinball_mean_20_30_bp": 6.103883036736286,
+        "pinball_mean_all6_bp": 5.030973975258043
+      },
+      "epoch": 10,
+      "fit": {
+        "mae_20_30_bp": 20.127635955810547,
+        "mae_all6_bp": 17.429716110229492,
+        "pinball_mean_20_30_bp": 6.594488623899382,
+        "pinball_mean_all6_bp": 5.780295895604982
+      },
+      "updates": 40
+    },
+    {
+      "dev": null,
+      "epoch": 11,
+      "fit": null,
+      "updates": 44
+    },
+    {
+      "dev": null,
+      "epoch": 12,
+      "fit": null,
+      "updates": 48
+    },
+    {
+      "dev": null,
+      "epoch": 13,
+      "fit": null,
+      "updates": 52
+    },
+    {
+      "dev": null,
+      "epoch": 14,
+      "fit": null,
+      "updates": 56
+    },
+    {
+      "dev": null,
+      "epoch": 15,
+      "fit": null,
+      "updates": 60
+    },
+    {
+      "dev": null,
+      "epoch": 16,
+      "fit": null,
+      "updates": 64
+    },
+    {
+      "dev": null,
+      "epoch": 17,
+      "fit": null,
+      "updates": 68
+    },
+    {
+      "dev": null,
+      "epoch": 18,
+      "fit": null,
+      "updates": 72
+    },
+    {
+      "dev": null,
+      "epoch": 19,
+      "fit": null,
+      "updates": 76
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 14.61042594909668,
+        "mae_all6_bp": 11.886807441711426,
+        "pinball_mean_20_30_bp": 4.908087159178473,
+        "pinball_mean_all6_bp": 4.055212358776668
+      },
+      "epoch": 20,
+      "fit": {
+        "mae_20_30_bp": 14.007219314575195,
+        "mae_all6_bp": 13.577874183654785,
+        "pinball_mean_20_30_bp": 4.952928253847198,
+        "pinball_mean_all6_bp": 4.744793108574025
+      },
+      "updates": 80
+    },
+    {
+      "dev": null,
+      "epoch": 21,
+      "fit": null,
+      "updates": 84
+    },
+    {
+      "dev": null,
+      "epoch": 22,
+      "fit": null,
+      "updates": 88
+    },
+    {
+      "dev": null,
+      "epoch": 23,
+      "fit": null,
+      "updates": 92
+    },
+    {
+      "dev": null,
+      "epoch": 24,
+      "fit": null,
+      "updates": 96
+    },
+    {
+      "dev": null,
+      "epoch": 25,
+      "fit": null,
+      "updates": 100
+    },
+    {
+      "dev": null,
+      "epoch": 26,
+      "fit": null,
+      "updates": 104
+    },
+    {
+      "dev": null,
+      "epoch": 27,
+      "fit": null,
+      "updates": 108
+    },
+    {
+      "dev": null,
+      "epoch": 28,
+      "fit": null,
+      "updates": 112
+    },
+    {
+      "dev": null,
+      "epoch": 29,
+      "fit": null,
+      "updates": 116
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 17.335376739501953,
+        "mae_all6_bp": 14.046534538269043,
+        "pinball_mean_20_30_bp": 6.020384440385934,
+        "pinball_mean_all6_bp": 4.870327102313137
+      },
+      "epoch": 30,
+      "fit": {
+        "mae_20_30_bp": 12.455572128295898,
+        "mae_all6_bp": 12.061897277832031,
+        "pinball_mean_20_30_bp": 4.196055898875803,
+        "pinball_mean_all6_bp": 4.126590074486918
+      },
+      "updates": 120
+    },
+    {
+      "dev": null,
+      "epoch": 31,
+      "fit": null,
+      "updates": 124
+    },
+    {
+      "dev": null,
+      "epoch": 32,
+      "fit": null,
+      "updates": 128
+    },
+    {
+      "dev": null,
+      "epoch": 33,
+      "fit": null,
+      "updates": 132
+    },
+    {
+      "dev": null,
+      "epoch": 34,
+      "fit": null,
+      "updates": 136
+    },
+    {
+      "dev": null,
+      "epoch": 35,
+      "fit": null,
+      "updates": 140
+    },
+    {
+      "dev": null,
+      "epoch": 36,
+      "fit": null,
+      "updates": 144
+    },
+    {
+      "dev": null,
+      "epoch": 37,
+      "fit": null,
+      "updates": 148
+    },
+    {
+      "dev": null,
+      "epoch": 38,
+      "fit": null,
+      "updates": 152
+    },
+    {
+      "dev": null,
+      "epoch": 39,
+      "fit": null,
+      "updates": 156
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 16.018247604370117,
+        "mae_all6_bp": 12.912825584411621,
+        "pinball_mean_20_30_bp": 5.361412486018557,
+        "pinball_mean_all6_bp": 4.3605849368343454
+      },
+      "epoch": 40,
+      "fit": {
+        "mae_20_30_bp": 10.06859016418457,
+        "mae_all6_bp": 10.046822547912598,
+        "pinball_mean_20_30_bp": 3.5836437863451582,
+        "pinball_mean_all6_bp": 3.5300308264672635
+      },
+      "updates": 160
+    },
+    {
+      "dev": null,
+      "epoch": 41,
+      "fit": null,
+      "updates": 164
+    },
+    {
+      "dev": null,
+      "epoch": 42,
+      "fit": null,
+      "updates": 168
+    },
+    {
+      "dev": null,
+      "epoch": 43,
+      "fit": null,
+      "updates": 172
+    },
+    {
+      "dev": null,
+      "epoch": 44,
+      "fit": null,
+      "updates": 176
+    },
+    {
+      "dev": null,
+      "epoch": 45,
+      "fit": null,
+      "updates": 180
+    },
+    {
+      "dev": null,
+      "epoch": 46,
+      "fit": null,
+      "updates": 184
+    },
+    {
+      "dev": null,
+      "epoch": 47,
+      "fit": null,
+      "updates": 188
+    },
+    {
+      "dev": null,
+      "epoch": 48,
+      "fit": null,
+      "updates": 192
+    },
+    {
+      "dev": null,
+      "epoch": 49,
+      "fit": null,
+      "updates": 196
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 15.020844459533691,
+        "mae_all6_bp": 12.101025581359863,
+        "pinball_mean_20_30_bp": 5.056920908833995,
+        "pinball_mean_all6_bp": 4.099210686006329
+      },
+      "epoch": 50,
+      "fit": {
+        "mae_20_30_bp": 9.459280014038086,
+        "mae_all6_bp": 9.611363410949707,
+        "pinball_mean_20_30_bp": 3.3724841363750424,
+        "pinball_mean_all6_bp": 3.3646533045205507
+      },
+      "updates": 200
+    },
+    {
+      "dev": null,
+      "epoch": 51,
+      "fit": null,
+      "updates": 204
+    },
+    {
+      "dev": null,
+      "epoch": 52,
+      "fit": null,
+      "updates": 208
+    },
+    {
+      "dev": null,
+      "epoch": 53,
+      "fit": null,
+      "updates": 212
+    },
+    {
+      "dev": null,
+      "epoch": 54,
+      "fit": null,
+      "updates": 216
+    },
+    {
+      "dev": null,
+      "epoch": 55,
+      "fit": null,
+      "updates": 220
+    },
+    {
+      "dev": null,
+      "epoch": 56,
+      "fit": null,
+      "updates": 224
+    },
+    {
+      "dev": null,
+      "epoch": 57,
+      "fit": null,
+      "updates": 228
+    },
+    {
+      "dev": null,
+      "epoch": 58,
+      "fit": null,
+      "updates": 232
+    },
+    {
+      "dev": null,
+      "epoch": 59,
+      "fit": null,
+      "updates": 236
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 14.790653228759766,
+        "mae_all6_bp": 11.876154899597168,
+        "pinball_mean_20_30_bp": 4.810257891615232,
+        "pinball_mean_all6_bp": 3.9269508217049363
+      },
+      "epoch": 60,
+      "fit": {
+        "mae_20_30_bp": 9.326030731201172,
+        "mae_all6_bp": 9.275079727172852,
+        "pinball_mean_20_30_bp": 3.2661418251380017,
+        "pinball_mean_all6_bp": 3.2142515707947497
+      },
+      "updates": 240
+    },
+    {
+      "dev": null,
+      "epoch": 61,
+      "fit": null,
+      "updates": 244
+    },
+    {
+      "dev": null,
+      "epoch": 62,
+      "fit": null,
+      "updates": 248
+    },
+    {
+      "dev": null,
+      "epoch": 63,
+      "fit": null,
+      "updates": 252
+    },
+    {
+      "dev": null,
+      "epoch": 64,
+      "fit": null,
+      "updates": 256
+    },
+    {
+      "dev": null,
+      "epoch": 65,
+      "fit": null,
+      "updates": 260
+    },
+    {
+      "dev": null,
+      "epoch": 66,
+      "fit": null,
+      "updates": 264
+    },
+    {
+      "dev": null,
+      "epoch": 67,
+      "fit": null,
+      "updates": 268
+    },
+    {
+      "dev": null,
+      "epoch": 68,
+      "fit": null,
+      "updates": 272
+    },
+    {
+      "dev": null,
+      "epoch": 69,
+      "fit": null,
+      "updates": 276
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 16.042383193969727,
+        "mae_all6_bp": 13.17785358428955,
+        "pinball_mean_20_30_bp": 5.534966680407524,
+        "pinball_mean_all6_bp": 4.582948063046041
+      },
+      "epoch": 70,
+      "fit": {
+        "mae_20_30_bp": 9.518136024475098,
+        "mae_all6_bp": 9.192265510559082,
+        "pinball_mean_20_30_bp": 3.3379815269272783,
+        "pinball_mean_all6_bp": 3.1609705887779636
+      },
+      "updates": 280
+    },
+    {
+      "dev": null,
+      "epoch": 71,
+      "fit": null,
+      "updates": 284
+    },
+    {
+      "dev": null,
+      "epoch": 72,
+      "fit": null,
+      "updates": 288
+    },
+    {
+      "dev": null,
+      "epoch": 73,
+      "fit": null,
+      "updates": 292
+    },
+    {
+      "dev": null,
+      "epoch": 74,
+      "fit": null,
+      "updates": 296
+    },
+    {
+      "dev": null,
+      "epoch": 75,
+      "fit": null,
+      "updates": 300
+    },
+    {
+      "dev": null,
+      "epoch": 76,
+      "fit": null,
+      "updates": 304
+    },
+    {
+      "dev": null,
+      "epoch": 77,
+      "fit": null,
+      "updates": 308
+    },
+    {
+      "dev": null,
+      "epoch": 78,
+      "fit": null,
+      "updates": 312
+    },
+    {
+      "dev": null,
+      "epoch": 79,
+      "fit": null,
+      "updates": 316
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 15.10802173614502,
+        "mae_all6_bp": 12.609681129455566,
+        "pinball_mean_20_30_bp": 5.136150389548504,
+        "pinball_mean_all6_bp": 4.300928041499973
+      },
+      "epoch": 80,
+      "fit": {
+        "mae_20_30_bp": 8.326032638549805,
+        "mae_all6_bp": 8.069018363952637,
+        "pinball_mean_20_30_bp": 2.9342281861571937,
+        "pinball_mean_all6_bp": 2.8396058154953376
+      },
+      "updates": 320
+    },
+    {
+      "dev": null,
+      "epoch": 81,
+      "fit": null,
+      "updates": 324
+    },
+    {
+      "dev": null,
+      "epoch": 82,
+      "fit": null,
+      "updates": 328
+    },
+    {
+      "dev": null,
+      "epoch": 83,
+      "fit": null,
+      "updates": 332
+    },
+    {
+      "dev": null,
+      "epoch": 84,
+      "fit": null,
+      "updates": 336
+    },
+    {
+      "dev": null,
+      "epoch": 85,
+      "fit": null,
+      "updates": 340
+    },
+    {
+      "dev": null,
+      "epoch": 86,
+      "fit": null,
+      "updates": 344
+    },
+    {
+      "dev": null,
+      "epoch": 87,
+      "fit": null,
+      "updates": 348
+    },
+    {
+      "dev": null,
+      "epoch": 88,
+      "fit": null,
+      "updates": 352
+    },
+    {
+      "dev": null,
+      "epoch": 89,
+      "fit": null,
+      "updates": 356
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 15.808541297912598,
+        "mae_all6_bp": 12.975768089294434,
+        "pinball_mean_20_30_bp": 5.4591894922292585,
+        "pinball_mean_all6_bp": 4.537822275736717
+      },
+      "epoch": 90,
+      "fit": {
+        "mae_20_30_bp": 7.048896789550781,
+        "mae_all6_bp": 7.000089168548584,
+        "pinball_mean_20_30_bp": 2.6341033373397207,
+        "pinball_mean_all6_bp": 2.551297228635326
+      },
+      "updates": 360
+    },
+    {
+      "dev": null,
+      "epoch": 91,
+      "fit": null,
+      "updates": 364
+    },
+    {
+      "dev": null,
+      "epoch": 92,
+      "fit": null,
+      "updates": 368
+    },
+    {
+      "dev": null,
+      "epoch": 93,
+      "fit": null,
+      "updates": 372
+    },
+    {
+      "dev": null,
+      "epoch": 94,
+      "fit": null,
+      "updates": 376
+    },
+    {
+      "dev": null,
+      "epoch": 95,
+      "fit": null,
+      "updates": 380
+    },
+    {
+      "dev": null,
+      "epoch": 96,
+      "fit": null,
+      "updates": 384
+    },
+    {
+      "dev": null,
+      "epoch": 97,
+      "fit": null,
+      "updates": 388
+    },
+    {
+      "dev": null,
+      "epoch": 98,
+      "fit": null,
+      "updates": 392
+    },
+    {
+      "dev": null,
+      "epoch": 99,
+      "fit": null,
+      "updates": 396
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 15.165000915527344,
+        "mae_all6_bp": 12.94632625579834,
+        "pinball_mean_20_30_bp": 5.338786002903273,
+        "pinball_mean_all6_bp": 4.609961708960208
+      },
+      "epoch": 100,
+      "fit": {
+        "mae_20_30_bp": 6.68907356262207,
+        "mae_all6_bp": 6.729271411895752,
+        "pinball_mean_20_30_bp": 2.511253059122924,
+        "pinball_mean_all6_bp": 2.4677468060320984
+      },
+      "updates": 400
+    },
+    {
+      "dev": null,
+      "epoch": 101,
+      "fit": null,
+      "updates": 404
+    },
+    {
+      "dev": null,
+      "epoch": 102,
+      "fit": null,
+      "updates": 408
+    },
+    {
+      "dev": null,
+      "epoch": 103,
+      "fit": null,
+      "updates": 412
+    },
+    {
+      "dev": null,
+      "epoch": 104,
+      "fit": null,
+      "updates": 416
+    },
+    {
+      "dev": null,
+      "epoch": 105,
+      "fit": null,
+      "updates": 420
+    },
+    {
+      "dev": null,
+      "epoch": 106,
+      "fit": null,
+      "updates": 424
+    },
+    {
+      "dev": null,
+      "epoch": 107,
+      "fit": null,
+      "updates": 428
+    },
+    {
+      "dev": null,
+      "epoch": 108,
+      "fit": null,
+      "updates": 432
+    },
+    {
+      "dev": null,
+      "epoch": 109,
+      "fit": null,
+      "updates": 436
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 15.677319526672363,
+        "mae_all6_bp": 13.137751579284668,
+        "pinball_mean_20_30_bp": 5.405111683643225,
+        "pinball_mean_all6_bp": 4.597538420836432
+      },
+      "epoch": 110,
+      "fit": {
+        "mae_20_30_bp": 7.216194152832031,
+        "mae_all6_bp": 6.935201644897461,
+        "pinball_mean_20_30_bp": 2.5713312971520352,
+        "pinball_mean_all6_bp": 2.4890489926060155
+      },
+      "updates": 440
+    },
+    {
+      "dev": null,
+      "epoch": 111,
+      "fit": null,
+      "updates": 444
+    },
+    {
+      "dev": null,
+      "epoch": 112,
+      "fit": null,
+      "updates": 448
+    },
+    {
+      "dev": null,
+      "epoch": 113,
+      "fit": null,
+      "updates": 452
+    },
+    {
+      "dev": null,
+      "epoch": 114,
+      "fit": null,
+      "updates": 456
+    },
+    {
+      "dev": null,
+      "epoch": 115,
+      "fit": null,
+      "updates": 460
+    },
+    {
+      "dev": null,
+      "epoch": 116,
+      "fit": null,
+      "updates": 464
+    },
+    {
+      "dev": null,
+      "epoch": 117,
+      "fit": null,
+      "updates": 468
+    },
+    {
+      "dev": null,
+      "epoch": 118,
+      "fit": null,
+      "updates": 472
+    },
+    {
+      "dev": null,
+      "epoch": 119,
+      "fit": null,
+      "updates": 476
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 15.775440216064453,
+        "mae_all6_bp": 12.830352783203125,
+        "pinball_mean_20_30_bp": 5.43791766813307,
+        "pinball_mean_all6_bp": 4.521713593838492
+      },
+      "epoch": 120,
+      "fit": {
+        "mae_20_30_bp": 5.063318252563477,
+        "mae_all6_bp": 5.754981994628906,
+        "pinball_mean_20_30_bp": 2.093172200901193,
+        "pinball_mean_all6_bp": 2.1630402251212923
+      },
+      "updates": 480
+    },
+    {
+      "dev": null,
+      "epoch": 121,
+      "fit": null,
+      "updates": 484
+    },
+    {
+      "dev": null,
+      "epoch": 122,
+      "fit": null,
+      "updates": 488
+    },
+    {
+      "dev": null,
+      "epoch": 123,
+      "fit": null,
+      "updates": 492
+    },
+    {
+      "dev": null,
+      "epoch": 124,
+      "fit": null,
+      "updates": 496
+    },
+    {
+      "dev": null,
+      "epoch": 125,
+      "fit": null,
+      "updates": 500
+    },
+    {
+      "dev": null,
+      "epoch": 126,
+      "fit": null,
+      "updates": 504
+    },
+    {
+      "dev": null,
+      "epoch": 127,
+      "fit": null,
+      "updates": 508
+    },
+    {
+      "dev": null,
+      "epoch": 128,
+      "fit": null,
+      "updates": 512
+    },
+    {
+      "dev": null,
+      "epoch": 129,
+      "fit": null,
+      "updates": 516
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 15.722455024719238,
+        "mae_all6_bp": 12.870688438415527,
+        "pinball_mean_20_30_bp": 5.387335158324603,
+        "pinball_mean_all6_bp": 4.5338865305709115
+      },
+      "epoch": 130,
+      "fit": {
+        "mae_20_30_bp": 4.3591156005859375,
+        "mae_all6_bp": 4.968405246734619,
+        "pinball_mean_20_30_bp": 1.900414330152062,
+        "pinball_mean_all6_bp": 1.9619704502596482
+      },
+      "updates": 520
+    },
+    {
+      "dev": null,
+      "epoch": 131,
+      "fit": null,
+      "updates": 524
+    },
+    {
+      "dev": null,
+      "epoch": 132,
+      "fit": null,
+      "updates": 528
+    },
+    {
+      "dev": null,
+      "epoch": 133,
+      "fit": null,
+      "updates": 532
+    },
+    {
+      "dev": null,
+      "epoch": 134,
+      "fit": null,
+      "updates": 536
+    },
+    {
+      "dev": null,
+      "epoch": 135,
+      "fit": null,
+      "updates": 540
+    },
+    {
+      "dev": null,
+      "epoch": 136,
+      "fit": null,
+      "updates": 544
+    },
+    {
+      "dev": null,
+      "epoch": 137,
+      "fit": null,
+      "updates": 548
+    },
+    {
+      "dev": null,
+      "epoch": 138,
+      "fit": null,
+      "updates": 552
+    },
+    {
+      "dev": null,
+      "epoch": 139,
+      "fit": null,
+      "updates": 556
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 15.55228042602539,
+        "mae_all6_bp": 12.866569519042969,
+        "pinball_mean_20_30_bp": 5.3102158928639955,
+        "pinball_mean_all6_bp": 4.57400330273792
+      },
+      "epoch": 140,
+      "fit": {
+        "mae_20_30_bp": 4.1279425621032715,
+        "mae_all6_bp": 4.431897163391113,
+        "pinball_mean_20_30_bp": 1.8178057063919106,
+        "pinball_mean_all6_bp": 1.8247453790627888
+      },
+      "updates": 560
+    },
+    {
+      "dev": null,
+      "epoch": 141,
+      "fit": null,
+      "updates": 564
+    },
+    {
+      "dev": null,
+      "epoch": 142,
+      "fit": null,
+      "updates": 568
+    },
+    {
+      "dev": null,
+      "epoch": 143,
+      "fit": null,
+      "updates": 572
+    },
+    {
+      "dev": null,
+      "epoch": 144,
+      "fit": null,
+      "updates": 576
+    },
+    {
+      "dev": null,
+      "epoch": 145,
+      "fit": null,
+      "updates": 580
+    },
+    {
+      "dev": null,
+      "epoch": 146,
+      "fit": null,
+      "updates": 584
+    },
+    {
+      "dev": null,
+      "epoch": 147,
+      "fit": null,
+      "updates": 588
+    },
+    {
+      "dev": null,
+      "epoch": 148,
+      "fit": null,
+      "updates": 592
+    },
+    {
+      "dev": null,
+      "epoch": 149,
+      "fit": null,
+      "updates": 596
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 15.353700637817383,
+        "mae_all6_bp": 12.866012573242188,
+        "pinball_mean_20_30_bp": 5.221346350221923,
+        "pinball_mean_all6_bp": 4.571539357569483
+      },
+      "epoch": 150,
+      "fit": {
+        "mae_20_30_bp": 3.3239152431488037,
+        "mae_all6_bp": 3.886739492416382,
+        "pinball_mean_20_30_bp": 1.6276490082656658,
+        "pinball_mean_all6_bp": 1.6801483318250667
+      },
+      "updates": 600
+    },
+    {
+      "dev": null,
+      "epoch": 151,
+      "fit": null,
+      "updates": 604
+    },
+    {
+      "dev": null,
+      "epoch": 152,
+      "fit": null,
+      "updates": 608
+    },
+    {
+      "dev": null,
+      "epoch": 153,
+      "fit": null,
+      "updates": 612
+    },
+    {
+      "dev": null,
+      "epoch": 154,
+      "fit": null,
+      "updates": 616
+    },
+    {
+      "dev": null,
+      "epoch": 155,
+      "fit": null,
+      "updates": 620
+    },
+    {
+      "dev": null,
+      "epoch": 156,
+      "fit": null,
+      "updates": 624
+    },
+    {
+      "dev": null,
+      "epoch": 157,
+      "fit": null,
+      "updates": 628
+    },
+    {
+      "dev": null,
+      "epoch": 158,
+      "fit": null,
+      "updates": 632
+    },
+    {
+      "dev": null,
+      "epoch": 159,
+      "fit": null,
+      "updates": 636
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 15.523738861083984,
+        "mae_all6_bp": 13.143885612487793,
+        "pinball_mean_20_30_bp": 5.3272803685881875,
+        "pinball_mean_all6_bp": 4.713199402473189
+      },
+      "epoch": 160,
+      "fit": {
+        "mae_20_30_bp": 2.9772069454193115,
+        "mae_all6_bp": 3.567241907119751,
+        "pinball_mean_20_30_bp": 1.5071290044992176,
+        "pinball_mean_all6_bp": 1.5871477438429662
+      },
+      "updates": 640
+    },
+    {
+      "dev": null,
+      "epoch": 161,
+      "fit": null,
+      "updates": 644
+    },
+    {
+      "dev": null,
+      "epoch": 162,
+      "fit": null,
+      "updates": 648
+    },
+    {
+      "dev": null,
+      "epoch": 163,
+      "fit": null,
+      "updates": 652
+    },
+    {
+      "dev": null,
+      "epoch": 164,
+      "fit": null,
+      "updates": 656
+    },
+    {
+      "dev": null,
+      "epoch": 165,
+      "fit": null,
+      "updates": 660
+    },
+    {
+      "dev": null,
+      "epoch": 166,
+      "fit": null,
+      "updates": 664
+    },
+    {
+      "dev": null,
+      "epoch": 167,
+      "fit": null,
+      "updates": 668
+    },
+    {
+      "dev": null,
+      "epoch": 168,
+      "fit": null,
+      "updates": 672
+    },
+    {
+      "dev": null,
+      "epoch": 169,
+      "fit": null,
+      "updates": 676
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 15.214351654052734,
+        "mae_all6_bp": 13.105209350585938,
+        "pinball_mean_20_30_bp": 5.209001483357313,
+        "pinball_mean_all6_bp": 4.702596291201283
+      },
+      "epoch": 170,
+      "fit": {
+        "mae_20_30_bp": 2.769221305847168,
+        "mae_all6_bp": 3.195777177810669,
+        "pinball_mean_20_30_bp": 1.4505087948261617,
+        "pinball_mean_all6_bp": 1.5084710854720007
+      },
+      "updates": 680
+    },
+    {
+      "dev": null,
+      "epoch": 171,
+      "fit": null,
+      "updates": 684
+    },
+    {
+      "dev": null,
+      "epoch": 172,
+      "fit": null,
+      "updates": 688
+    },
+    {
+      "dev": null,
+      "epoch": 173,
+      "fit": null,
+      "updates": 692
+    },
+    {
+      "dev": null,
+      "epoch": 174,
+      "fit": null,
+      "updates": 696
+    },
+    {
+      "dev": null,
+      "epoch": 175,
+      "fit": null,
+      "updates": 700
+    },
+    {
+      "dev": null,
+      "epoch": 176,
+      "fit": null,
+      "updates": 704
+    },
+    {
+      "dev": null,
+      "epoch": 177,
+      "fit": null,
+      "updates": 708
+    },
+    {
+      "dev": null,
+      "epoch": 178,
+      "fit": null,
+      "updates": 712
+    },
+    {
+      "dev": null,
+      "epoch": 179,
+      "fit": null,
+      "updates": 716
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 15.214698791503906,
+        "mae_all6_bp": 13.107462882995605,
+        "pinball_mean_20_30_bp": 5.22102692640189,
+        "pinball_mean_all6_bp": 4.721403880393264
+      },
+      "epoch": 180,
+      "fit": {
+        "mae_20_30_bp": 2.523979663848877,
+        "mae_all6_bp": 2.973281145095825,
+        "pinball_mean_20_30_bp": 1.3978074480485811,
+        "pinball_mean_all6_bp": 1.4586224295321972
+      },
+      "updates": 720
+    },
+    {
+      "dev": null,
+      "epoch": 181,
+      "fit": null,
+      "updates": 724
+    },
+    {
+      "dev": null,
+      "epoch": 182,
+      "fit": null,
+      "updates": 728
+    },
+    {
+      "dev": null,
+      "epoch": 183,
+      "fit": null,
+      "updates": 732
+    },
+    {
+      "dev": null,
+      "epoch": 184,
+      "fit": null,
+      "updates": 736
+    },
+    {
+      "dev": null,
+      "epoch": 185,
+      "fit": null,
+      "updates": 740
+    },
+    {
+      "dev": null,
+      "epoch": 186,
+      "fit": null,
+      "updates": 744
+    },
+    {
+      "dev": null,
+      "epoch": 187,
+      "fit": null,
+      "updates": 748
+    },
+    {
+      "dev": null,
+      "epoch": 188,
+      "fit": null,
+      "updates": 752
+    },
+    {
+      "dev": null,
+      "epoch": 189,
+      "fit": null,
+      "updates": 756
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 15.236656188964844,
+        "mae_all6_bp": 13.132142066955566,
+        "pinball_mean_20_30_bp": 5.229499208096301,
+        "pinball_mean_all6_bp": 4.7368524003751356
+      },
+      "epoch": 190,
+      "fit": {
+        "mae_20_30_bp": 2.3507916927337646,
+        "mae_all6_bp": 2.848109006881714,
+        "pinball_mean_20_30_bp": 1.3612838077988174,
+        "pinball_mean_all6_bp": 1.4308269381690937
+      },
+      "updates": 760
+    },
+    {
+      "dev": null,
+      "epoch": 191,
+      "fit": null,
+      "updates": 764
+    },
+    {
+      "dev": null,
+      "epoch": 192,
+      "fit": null,
+      "updates": 768
+    },
+    {
+      "dev": null,
+      "epoch": 193,
+      "fit": null,
+      "updates": 772
+    },
+    {
+      "dev": null,
+      "epoch": 194,
+      "fit": null,
+      "updates": 776
+    },
+    {
+      "dev": null,
+      "epoch": 195,
+      "fit": null,
+      "updates": 780
+    },
+    {
+      "dev": null,
+      "epoch": 196,
+      "fit": null,
+      "updates": 784
+    },
+    {
+      "dev": null,
+      "epoch": 197,
+      "fit": null,
+      "updates": 788
+    },
+    {
+      "dev": null,
+      "epoch": 198,
+      "fit": null,
+      "updates": 792
+    },
+    {
+      "dev": null,
+      "epoch": 199,
+      "fit": null,
+      "updates": 796
+    },
+    {
+      "dev": {
+        "mae_20_30_bp": 15.240547180175781,
+        "mae_all6_bp": 13.145453453063965,
+        "pinball_mean_20_30_bp": 5.232654082522248,
+        "pinball_mean_all6_bp": 4.745837578809623
+      },
+      "epoch": 200,
+      "fit": {
+        "mae_20_30_bp": 2.320281505584717,
+        "mae_all6_bp": 2.808337450027466,
+        "pinball_mean_20_30_bp": 1.353085840817865,
+        "pinball_mean_all6_bp": 1.4218458770631672
+      },
+      "updates": 800
+    }
+  ],
+  "native_development_documents": 56,
+  "native_fit_documents": 114,
+  "native_selected_epoch": 0,
+  "paired_gain": {
+    "GlobalPrice_vs_EventWeightedMedian": {
+      "10": {
+        "ci95_bp": [
+          -0.3254776475406106,
+          0.3389619803603662
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.00734574162356326,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.3812064019865503,
+          0.3591965173850512
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.00734574162356326,
+        "resamples": 2000
+      }
+    },
+    "GlobalPrice_vs_FullPriceMedian": {
+      "10": {
+        "ci95_bp": [
+          -0.34707298439176215,
+          0.3259915471889684
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.005005038950648872,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.39267600699987953,
+          0.34214189410393486
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.005005038950648872,
+        "resamples": 2000
+      }
+    },
+    "GlobalPrice_vs_Persistence": {
+      "10": {
+        "ci95_bp": [
+          -0.3452276300178815,
+          0.3422796527670535
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.011881616754816065,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.38500335832865107,
+          0.3515024951653823
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.011881616754816065,
+        "resamples": 2000
+      }
+    },
+    "LocalPrice_vs_EventWeightedMedian": {
+      "10": {
+        "ci95_bp": [
+          0.016823328584938128,
+          0.9009094033992141
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.40221117149148045,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.0022421069472448223,
+          0.9862482059579556
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.40221117149148045,
+        "resamples": 2000
+      }
+    },
+    "LocalPrice_vs_FullPriceMedian": {
+      "10": {
+        "ci95_bp": [
+          -0.005677747576506956,
+          0.8908082388209214
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.3898603909172682,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.019933447909593206,
+          0.9648286697213567
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.3898603909172682,
+        "resamples": 2000
+      }
+    },
+    "LocalPrice_vs_GlobalPrice": {
+      "10": {
+        "ci95_bp": [
+          -0.14111637646367003,
+          1.0368615731795627
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.39486542986791706,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.14932536337164456,
+          1.1018199291719126
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.39486542986791706,
+        "resamples": 2000
+      }
+    },
+    "LocalPrice_vs_Persistence": {
+      "10": {
+        "ci95_bp": [
+          -0.04446434912482989,
+          0.917504500561247
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.4067470466227332,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.04783624450596946,
+          1.0201013448714964
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.4067470466227332,
+        "resamples": 2000
+      }
+    },
+    "Metadata_vs_EventWeightedMedian": {
+      "10": {
+        "ci95_bp": [
+          0.016823328584938128,
+          0.9009094033992141
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.40221117149148045,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.0022421069472448223,
+          0.9862482059579556
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.40221117149148045,
+        "resamples": 2000
+      }
+    },
+    "Metadata_vs_FullPriceMedian": {
+      "10": {
+        "ci95_bp": [
+          -0.005677747576506956,
+          0.8908082388209214
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.3898603909172682,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.019933447909593206,
+          0.9648286697213567
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.3898603909172682,
+        "resamples": 2000
+      }
+    },
+    "Metadata_vs_LocalPrice": {
+      "10": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      }
+    },
+    "Metadata_vs_Persistence": {
+      "10": {
+        "ci95_bp": [
+          -0.04446434912482989,
+          0.917504500561247
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.4067470466227332,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.04783624450596946,
+          1.0201013448714964
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.4067470466227332,
+        "resamples": 2000
+      }
+    },
+    "Text_vs_BodyText": {
+      "10": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      }
+    },
+    "Text_vs_EventWeightedMedian": {
+      "10": {
+        "ci95_bp": [
+          0.016823328584938128,
+          0.9009094033992141
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.40221117149148045,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.0022421069472448223,
+          0.9862482059579556
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.40221117149148045,
+        "resamples": 2000
+      }
+    },
+    "Text_vs_FullPriceMedian": {
+      "10": {
+        "ci95_bp": [
+          -0.005677747576506956,
+          0.8908082388209214
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.3898603909172682,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.019933447909593206,
+          0.9648286697213567
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.3898603909172682,
+        "resamples": 2000
+      }
+    },
+    "Text_vs_LocalPrice": {
+      "10": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      }
+    },
+    "Text_vs_Metadata": {
+      "10": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      }
+    },
+    "Text_vs_Persistence": {
+      "10": {
+        "ci95_bp": [
+          -0.04446434912482989,
+          0.917504500561247
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.4067470466227332,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.04783624450596946,
+          1.0201013448714964
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.4067470466227332,
+        "resamples": 2000
+      }
+    }
+  },
+  "schema": "sep-restoration-independent-aggregates-v1",
+  "scope": "Repeatedly exposed development; no independent confirmation.",
+  "secondary_all6_pinball_gain": {
+    "LocalPrice_vs_GlobalPrice": {
+      "10": {
+        "ci95_bp": [
+          0.030838685108984302,
+          1.075260643212695
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.4289586941803546,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          0.029968722948803442,
+          1.0613557977812957
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.4289586941803546,
+        "resamples": 2000
+      }
+    },
+    "LocalPrice_vs_LocalInitial": {
+      "10": {
+        "ci95_bp": [
+          -0.0529840942023438,
+          0.04967781394862752
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.0010669253167545061,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.05941746862198844,
+          0.05251551263026807
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.0010669253167545061,
+        "resamples": 2000
+      }
+    },
+    "Text_vs_BodyText": {
+      "10": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      }
+    },
+    "Text_vs_Metadata": {
+      "10": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.0,
+        "resamples": 2000
+      }
+    }
+  }
+}
