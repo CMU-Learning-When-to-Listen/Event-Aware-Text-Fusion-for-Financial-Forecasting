@@ -1,16 +1,41 @@
 {
-  "artifact": "gs-fuse-presentation-discussion.docx",
-  "sha256": "8e0c0959cc1990d04cca99fd4977867b1ae0c6dec1e8a4d3dfdc16746c23ef8f",
-  "pages_rendered_and_visually_reviewed": 14,
-  "render_backend": "Codex bundled LibreOffice and documents renderer, local CJK fonts explicitly configured",
-  "review_scope": "All14pages checked for visible Chinese, image presence, clipping, tables, page breaks, links and captions. Earlier approved unchanged page images matched pixels; changed pages reinspected.",
+  "version": 2,
+  "verified_date": "2026-12-02",
+  "artifacts": [
+    {
+      "artifact": "gs-fuse-presentation-discussion.docx",
+      "language": "zh",
+      "sha256": "702cd79629f1e4ddc8c9a6aa8dc1acf192ea4167889585ad5903f4d1ceccaea6",
+      "size_bytes": 954421,
+      "pages_rendered_and_visually_reviewed": 18,
+      "visual_review": "Review agent, all final page images",
+      "project_map_links_present": 18,
+      "unique_external_hyperlink_targets": 20
+    },
+    {
+      "artifact": "gs-fuse-presentation-discussion-en.docx",
+      "language": "en",
+      "sha256": "ca107ee0aa88c49f1721136d2b68328452f886061e3b703a805b074d0d564bac",
+      "size_bytes": 954902,
+      "pages_rendered_and_visually_reviewed": 19,
+      "visual_review": "Root agent, all final page images",
+      "project_map_links_present": 18,
+      "unique_external_hyperlink_targets": 20
+    }
+  ],
+  "render_backend": "Codex bundled LibreOffice and documents renderer; local CJK fonts explicitly configured",
+  "review_scope": "Every final page image checked for glyphs, figure presence, clipping, tables, headings, page flow and footers. Native hyperlink relationships and repository-relative paths checked separately.",
   "narration_words": 530,
   "target_video_duration": "4:45; actual timed rehearsal remains required",
-  "scientific_review": "Whole-history review, two rounds of professor/novice AI-assisted content checks, independent aggregate verification; corrections in review-log.md",
+  "scientific_review": "Whole-history audit and attribution review; additional English research/novice review with corrections in review-log.md",
+  "author_order": "Nicole Lyu, Adaeze Ilodianya, Zhaohan Liu, Ziyun Chen",
+  "authorship_scope": "Proposed first-author discussion; team agreement not claimed. Historical submitted midterm unchanged.",
+  "drive_receipt": "drive-export-verification.json",
   "not_claimed": [
     "Actual external professor review",
     "Guaranteed grade",
-    "Completed final8–10page report or recorded video",
-    "33/33 scientific acceptance or reliable text gain"
+    "Completed final report or recorded/submitted video",
+    "33/33 task acceptance or reliable text gain",
+    "Unrestricted access to private cloud destinations"
   ]
 }
