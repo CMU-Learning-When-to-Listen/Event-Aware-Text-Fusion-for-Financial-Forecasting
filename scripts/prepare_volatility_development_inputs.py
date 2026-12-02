@@ -23,7 +23,7 @@ FULL_PRICE_SHA='e4a7467c073062107af1b18f5222b2768f302eba0c5c139d7f981d907840a4dc
 def remap_donors(old_donors,kept,instants,current_age):
  """Follow excluded links strictly backward; compute age at receiver decision."""
  old_donors=np.asarray(old_donors);kept=np.asarray(kept,dtype=np.int64);age=np.asarray(current_age,dtype=np.float64);n=len(old_donors)
- times=pd.to_datetime(np.asarray(instants).astype(str),utc=True).asi8
+ times=pd.to_datetime(np.asarray(instants).astype(str),utc=True)
  if len(times)!=n or len(age)!=n or len(set(kept.tolist()))!=len(kept) or np.any(kept<0) or np.any(kept>=n) or not np.isfinite(age).all() or (age<0).any():raise ValueError('invalid donor inputs')
  lookup={int(v):i for i,v in enumerate(kept)};out=np.full(len(kept),-1,dtype=np.int64);ages=np.zeros(len(kept),dtype=np.float32);changed=0
  for i,source in enumerate(kept):
@@ -35,7 +35,7 @@ def remap_donors(old_donors,kept,instants,current_age):
   if donor!=original:changed+=1
   if donor!=-1:
    out[i]=lookup[donor]
-   hours=(int(times[source])-int(times[donor]))/3.6e12
+   hours=(times[source]-times[donor]).total_seconds()/3600.
    ages[i]=np.log1p(np.expm1(age[source])+hours)
  if not np.isfinite(ages).all():raise ValueError('nonfinite donor ages')
  return out,ages,changed
@@ -75,6 +75,8 @@ def prepare(freeze,freeze_sha,event_audit,full_events,old_features,old_audit,old
  pos={v:i for i,v in enumerate(vi)};parts=[val['chunk_embeddings'][val['doc_offsets'][pos[x]]:val['doc_offsets'][pos[x]+1]] for x in ids[val_indices]]
  donor,past_age,changed=remap_donors(old['donor_indices'],kept,old['release_instants'],old['current_age'])
  if not np.array_equal(donor[:170],train['donor_indices']) or not np.allclose(past_age[:170],train['past_age'],atol=2e-6,rtol=2e-6):raise ValueError('training donor/age mismatch')
+ # Preserve the exact frozen full-training inputs after independently checking them.
+ donor[:170]=train['donor_indices'];past_age[:170]=train['past_age']
  oldscale=old_f['metadata_scaler'];newscale=frozen['metadata_scaler'];val_meta=transform_metadata(old['metadata'][val_indices],oldscale,newscale)
  newbank=np.concatenate((train['chunk_embeddings'],*parts));offsets=np.r_[train['doc_offsets'],len(train['chunk_embeddings'])+np.cumsum([len(p) for p in parts])].astype(np.int64)
  features={'history':old['history'][kept], 'minutes':old['minutes'][kept], 'metadata':np.concatenate((train['metadata'],val_meta)),
@@ -83,7 +85,7 @@ def prepare(freeze,freeze_sha,event_audit,full_events,old_features,old_audit,old
  out.mkdir(parents=True,exist_ok=False);np.savez_compressed(out/'features.npz',**features)
  with np.load(out/'features.npz',allow_pickle=False) as z:
   if set(z.files)!=set(features) or any(not np.array_equal(z[k],v) for k,v in features.items()):raise ValueError('feature reload mismatch')
- audit={'schema':'volatility-development-inputs-v1','status':'complete','freeze_sha256':freeze_sha,'full_event_audit_sha256':sha(event_audit),'features_sha256':sha(out/'features.npz'),'full_price_manifest_sha256':FULL_PRICE_SHA,'full_price_support_guard_sha256':SUPPORT_SHA,'full_price_training_and_development_support_disjoint':True,'source_event_train_development_shared_support_endpoints':0,'old_features_sha256':OLD_FEATURES,'old_labels_sha256':old_a['labels_sha256'],'old_audit_sha256':OLD_AUDIT,'old_freeze_sha256':OLD_FREEZE,'val_paragraph_sha256':val_sha,'val_paragraph_audit_sha256':val_audit_sha,'train_count':170,'development_count':142,'excluded_original_training':1,'excluded_development':7,'donor_changes':changed,'training_donor_and_age_match_full_pack':True,'development_weights':'inverse retained documents per release instant','development_metadata':'inverse old 171-weighted standardized float32, apply full 170 scaler; float32 reconstruction rounding remains','later_labels_opened':False,'source_sha256':{'scripts/prepare_volatility_development_inputs.py':sha(Path(__file__)),'scripts/prepare_volatility_development_paragraphs.py':sha(ROOT/'scripts/prepare_volatility_development_paragraphs.py')}}
+ audit={'schema':'volatility-development-inputs-v1','status':'complete','freeze_sha256':freeze_sha,'full_event_audit_sha256':sha(event_audit),'features_sha256':sha(out/'features.npz'),'full_price_manifest_sha256':FULL_PRICE_SHA,'full_price_support_guard_sha256':SUPPORT_SHA,'full_price_training_and_development_support_disjoint':True,'source_event_train_development_shared_support_endpoints':0,'old_features_sha256':OLD_FEATURES,'old_labels_sha256':old_a['labels_sha256'],'old_audit_sha256':OLD_AUDIT,'old_freeze_sha256':OLD_FREEZE,'val_paragraph_sha256':val_sha,'val_paragraph_audit_sha256':val_audit_sha,'train_count':170,'development_count':142,'excluded_original_training':1,'excluded_development':7,'donor_changes':changed,'training_donor_and_age_match_full_pack':True,'training_donor_and_age_source':'canonical full170 input after independent comparison','development_weights':'inverse retained documents per release instant','development_metadata':'inverse old 171-weighted standardized float32, apply full 170 scaler; float32 reconstruction rounding remains','later_labels_opened':False,'source_sha256':{'scripts/prepare_volatility_development_inputs.py':sha(Path(__file__)),'scripts/prepare_volatility_development_paragraphs.py':sha(ROOT/'scripts/prepare_volatility_development_paragraphs.py')}}
  (out/'audit.json').write_text(json.dumps(audit,indent=2,sort_keys=True)+'\n')
 
 def main():

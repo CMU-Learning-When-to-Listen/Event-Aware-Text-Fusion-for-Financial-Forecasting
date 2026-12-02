@@ -1,0 +1,10 @@
+{
+  "scope": "Preparation failure before any later prediction or label access",
+  "failed_source_commit": "40f563c106eb8826405b0af45f0c1b2b738c0626",
+  "phase": "preserving training donor ages while constructing later-development features",
+  "cause": "The remote pandas3.1.1 parser produced microsecond-resolution timestamps; integer conversion assumed nanoseconds.",
+  "effect": "The training-age equality guard rejected the features; no prediction, score, or label-access marker was created.",
+  "fix": "Use timedelta.total_seconds instead of raw datetime integers; preserve the exact canonical training donor arrays after checking unchanged tolerances.",
+  "validation": "Nanosecond and microsecond unit tests, followed by required real-input CPU preparation before a replacement GPU score.",
+  "training_parameters_or_labels_changed": false
+}
