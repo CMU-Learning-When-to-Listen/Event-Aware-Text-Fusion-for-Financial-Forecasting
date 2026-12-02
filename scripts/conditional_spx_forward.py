@@ -180,7 +180,7 @@ def bootstrap5(values):
  for _ in range(5000):
   starts=rng.integers(0,n,size=int(np.ceil(n/5)));idx=((starts[:,None]+np.arange(5))%n).ravel()[:n];out.append(values[idx].mean())
  q=np.quantile(out,[.025,.975]);ci=[float(2*gain-q[1]),float(2*gain-q[0])]
- return {'gain_bp':gain,'ci95_bp':ci,'method':'paired circular basic','seed':23,'block_dates':5,'resamples':5000,'exploratory_only':True,'leave_one_date_out_gain_bp':[float(np.delete(values,i).mean()) for i in range(n)],'leave_one_date_out_gain_range_bp':[float(np.delete(values,i).mean()) for i in (int(np.argmax(values)),int(np.argmin(values)))],'first_four_dates_gain_bp':float(values[:4].mean()),'last_four_dates_gain_bp':float(values[4:].mean())}
+ return {'gain_bp':gain,'ci95_bp':ci,'method':'paired circular basic','seed':23,'block_dates':5,'resamples':5000,'exploratory_only':True,'leave_one_date_out_gain_bp':[float(np.delete(values,i).mean()) for i in range(n)],'leave_one_date_out_gain_range_bp':[float(np.delete(values,i).mean()) for i in (int(np.argmax(values)),int(np.argmin(values)))],'first_four_dates_gain_bp':float(values[:4].mean()),'last_four_dates_gain_bp':float(values[4:].mean()),'gain_bp_by_event_type':{'minutes':float(values[[0,2,4,6]].mean()),'statements':float(values[[1,3,5,7]].mean())}}
 
 def score(a):
  source=sources(a.code_commit);c=verify_cohort(a.cohort,a.cohort_sha256,a.clock_receipt,a.clock_sha256);pin(a.features,a.features_sha256);pin(a.audit,a.audit_sha256);pin(a.predictions,a.predictions_sha256);pin(a.receipt,a.receipt_sha256);r=json.loads(a.receipt.read_text());audit=json.loads(a.audit.read_text())
