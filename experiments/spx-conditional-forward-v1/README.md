@@ -1,5 +1,7 @@
 # Cash SPX conditional forward-validation candidate contract
 
+Acquisition constraint: the user has prohibited all purchases. Only existing, institutionally authorized, or free data may be considered; no purchase or paid update subscription is authorized. The commercial source discussed during feasibility work is not an approved acquisition route.
+
 This is a **candidate roster**, not independent confirmation, an authorization to purchase data, an authorization to read price values, or an evaluation result. The original [confirmation rules](../../docs/CONFIRMATION_EVALUATION_RULES.md) remain unchanged. The release-time versions of the recent Fed texts are not certified, the vendor's historical series has not been obtained or compared with the original OHLC, and prior exposure including pretrained model data is not fully known. Current official webpages and their present hashes do not establish which bytes existed at the decision time.
 
 ## Candidates and exposed support
