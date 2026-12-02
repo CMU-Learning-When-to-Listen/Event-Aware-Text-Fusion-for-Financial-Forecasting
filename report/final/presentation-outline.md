@@ -1,5 +1,7 @@
 # Final presentation: working outline
 
+**Superseded for the five-minute video:** use the [December2 whole-project discussion brief](meeting-brief/README.md). These older slides/outline are retained as historical source and are not the current recording plan.
+
 Working outline for a 9-slide talk. The repository does not establish the course's slide count or speaking time; adjust to the confirmed format. The main hypothesis remains **unestablished**. Every numerical result below is development evidence, not independent confirmation. Generate slide numbers from the linked saved results, and keep comparisons from different cohorts separate.
 
 ## 1. Research question and answer so far

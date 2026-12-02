@@ -1,0 +1,16 @@
+{
+  "artifact": "gs-fuse-presentation-discussion.docx",
+  "sha256": "8e0c0959cc1990d04cca99fd4977867b1ae0c6dec1e8a4d3dfdc16746c23ef8f",
+  "pages_rendered_and_visually_reviewed": 14,
+  "render_backend": "Codex bundled LibreOffice and documents renderer, local CJK fonts explicitly configured",
+  "review_scope": "All14pages checked for visible Chinese, image presence, clipping, tables, page breaks, links and captions. Earlier approved unchanged page images matched pixels; changed pages reinspected.",
+  "narration_words": 530,
+  "target_video_duration": "4:45; actual timed rehearsal remains required",
+  "scientific_review": "Whole-history review, two rounds of professor/novice AI-assisted content checks, independent aggregate verification; corrections in review-log.md",
+  "not_claimed": [
+    "Actual external professor review",
+    "Guaranteed grade",
+    "Completed final8–10page report or recorded video",
+    "33/33 scientific acceptance or reliable text gain"
+  ]
+}
