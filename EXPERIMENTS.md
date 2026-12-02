@@ -329,3 +329,10 @@ this preparation is not an independent test or a predictive finding.
 ## Integrated distribution-aware event-token model
 
 `event-distribution-fusion-v1` is a new, finite [2x2 package](experiments/event-distribution-fusion-v1/README.md): auxiliary risk gradients to the price state versus detached width calibration, crossed with metadata-matched semantic-zero versus real text. It uses an immutable dense foundation, copied two-block early-fusion tail and dense replay. CPU mechanism/provenance tests pass; real CUDA smoke and training remain pending. Primary signed-return MAE and the33-task evaluation framework are retained; no predicted success is claimed.
+
+
+### December2 conditional external-period closeout
+
+[fed-spx-conditional-forward-2026-v1](results/fed-spx-conditional-forward-2026-v1/summary.md), owner Nicole: fixed eight2026 release dates, no-fit/no-purchase comparison, committed source`c0386ac931a93273c0e155c6c6566e64d9c974f9`, H200 exit0. Text predictions frozen before new market values, all forecasts before targets. Primary Text/Metadata are exactly equal through verified zero readouts. Local price does not beat Persistence; no-price text-plus-metadata secondary point gain remains unresolved. Source assumptions andN8prevent strict independent confirmation. [Protocol](experiments/fed-spx-conditional-forward-2026-v1/README.md), [metrics](results/fed-spx-conditional-forward-2026-v1/metrics.json), [provenance](results/fed-spx-conditional-forward-2026-v1/provenance.json). No model selected after this score.
+
+[fed-joint-policy-sensitivity-v1](results/fed-joint-policy-sensitivity-v1/summary.md) independently recomputed two coherent fit-only joint action/rate edits versus wording controls; TextNative response0.002286bp versus0.001891bp control, not an accuracy result. [Final corpus reconciliation](results/fed-text-corpus-scope-v1/final-scope-review.md) completes boundedD01 audit with explicit source/availability unknowns.

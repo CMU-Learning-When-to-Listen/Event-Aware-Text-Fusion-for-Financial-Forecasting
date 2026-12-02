@@ -167,3 +167,11 @@ lines += ['', '## Restored SEP text — fixed architecture and unchanged price i
           f"Sixteen training and four later-development documents receive appended SEP text. Native fitting MAE falls from {sc[0]['fit']['mae_20_30_bp']:.6f} to {sc[-1]['fit']['mae_20_30_bp']:.6f}bp over200 passes; selection MAE rises from {sc[0]['dev']['mae_20_30_bp']:.6f} to {sc[-1]['dev']['mae_20_30_bp']:.6f}bp. Selected pass: {sep['native_selected_epoch']}.", '',
           f"On the same {sep['later_documents']} repeatedly exposed development documents, restored Text, body-only Text, and Metadata each score {sep['later_metrics']['Text']['mae_20_30_bp']:.6f}bp. Their forecasts are exactly equal because zero correction was selected. The source repair did not produce a selected improvement; this is neither an independent test nor proof that all policy language is uninformative. Source: [restoration metrics](../../results/fed-sep-text-restoration-v1/metrics.json).", '']
 OUT.write_text('\n'.join(lines))
+
+# Frozen external-period aggregate: separate from every development section above.
+fwd=read('fed-spx-conditional-forward-2026-v1')
+with OUT.open('a') as f:
+    f.write('\n## Eight new2026 dates — conditional, not certified confirmation\n\n| Frozen path |20/30-minute MAE(bp)|\n|---|---:|\n')
+    for name in ('Persistence','GlobalPrice','LocalPrice','Metadata','Text','NoPriceMetadata','TextOnly'):
+        f.write(f"|{name}|{fwd['metrics'][name]['mae_20_30_bp']:.6f}|\n")
+    f.write('\nNo fitting or selection on these eight dates. Current text/version and data-arrival assumptions remain conditional; ten-date block is ineligible. Local-price improvement does not transfer. Secondary no-price text contrast is positive but unresolved. [Source](../../results/fed-spx-conditional-forward-2026-v1/summary.md).\n')

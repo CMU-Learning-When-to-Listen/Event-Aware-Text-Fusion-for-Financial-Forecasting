@@ -1,0 +1,44 @@
+{
+  "clock_receipt_sha256": "f8c72af8521bb560dd0e2d3e2f7a27c1e9dc875825a24079bc5781c6f7b657b6",
+  "code_commit": "c0386ac931a93273c0e155c6c6566e64d9c974f9",
+  "cohort_sha256": "66dde5642d4a90b59520530943943e8872d12da33e81fc23fa38b9ed14a4d38a",
+  "event_audit_sha256": "3348cebae5bd3ea720a1214dac6e1aceafa19a08b08d8781868ef2895ac4aba5",
+  "events": 8,
+  "features_sha256": "ad4344cb203493937eb87d39c425b64ba71d0ca6932023dacdc348c4a57d5ed7",
+  "history_raw_starts": [
+    "11:10",
+    "14:00"
+  ],
+  "history_rows": 35,
+  "limitations": "Historical public bytes and bar-close availability not independently certified; raw-price archive rounded to cents.",
+  "schema": "spx-forward-features-v1",
+  "sep_freeze_sha256": "2859a745dd285e17b86dd469de701dfd66141f3c1370704fb3570a39680a89d3",
+  "source_sha256": {
+    "experiments/fed-qwen-model-default-v2/train-cache.json": "91da61ede403d81b93eedb3727369bfefd7373e89ff33e99bc35f891433a9874",
+    "model/event_distribution_fusion.py": "3b9ef777cdb3312f0e48ada0b6486dda121c1b1f6d2678a9729b864641548af0",
+    "model/prediction_token_transformer.py": "4ca79cfc25c7f09564906fae230b9cd39a182676eef16082aebb918eee95c032",
+    "model/volatility_innovation.py": "f92de3a6c15d2bc2a3ea158a25a2ede9f429763cdf051336dfce11130dbc23c8",
+    "scripts/conditional_spx_forward.py": "48c8103d6cf2e881b2cbd37ed70e892834c4d7e750c634462ebf249e618dfa1f",
+    "scripts/encode_fed_qwen_chunks.py": "458f89ef033529db0e456e46f5f623bacb24e558d9a3d78d5ece8449a337f231",
+    "scripts/fed_text_only_corrected_ridge.py": "e290f19e3f9c2c1c1afcef42317b32f5add0988358ea5aa3b8a95446bf5ed960",
+    "scripts/prepare_volatility_development_paragraphs.py": "380ce2ca0eb62984e0363b222b313f67b517529e7c6e0fe994603ab93fd9f73f",
+    "scripts/qwen_input_policy.py": "c8f05c437c81c1baa4029c3199eaeebb223192d239a9846212967d2feb3d3b78",
+    "scripts/run_fed_forward_text_reference.py": "9e5a1aab471d27b68f509022694eb6dacec96cc8dfb257b5c66034da160277c3",
+    "scripts/run_fed_text_information.py": "d8c9827f99af715b99ce79251adb41f911e58c75f0260167d533662b26816378",
+    "scripts/run_semantic_innovation.py": "b83456a9cbe5ae29ec81943eef1656ef71546f8eb24c188970ed0e6f095c7911",
+    "scripts/run_sep_text_restoration_full.py": "9c232c4a742e3f2d81bca13d039c1cc7ff9adc6d79041dae406b0a4d9837b20b",
+    "scripts/score_volatility_semantics.py": "df7b236e7f818a493a96fac3b27fcafceda9e8b57fc5245c7838f66162f95d1a"
+  },
+  "status": "complete",
+  "target_prices_parsed": false,
+  "target_raw_starts_timestamps_only_checked": [
+    "14:05",
+    "14:10",
+    "14:15",
+    "14:20",
+    "14:25",
+    "14:30"
+  ],
+  "text_reference_predictions_sha256": "1bd6ded5175a650c3d12ad049fd36c4ae905092b9c3dad1c250dc6d41bfd3227",
+  "text_reference_receipt_sha256": "f91b597dcdccfcb19bdfefe2decaefc3a874f7e3691cc03d07ff511e48905c8f"
+}

@@ -1,0 +1,36 @@
+{
+  "batch_size": 8,
+  "chunk_tokens": 1024,
+  "code_commit": "c0386ac931a93273c0e155c6c6566e64d9c974f9",
+  "cohort_sha256": "66dde5642d4a90b59520530943943e8872d12da33e81fc23fa38b9ed14a4d38a",
+  "heads_sha256": "45dfc8a895a0a8560ed30378e37ab1bbd005106d3f01f32dd98a93c1b7494a75",
+  "input_policy": "model-default-v2",
+  "limitation": "Current official text bytes are not certified release-time bytes; full text plus metadata and availability, not pure text.",
+  "manifest_sha256": "436328b3d2da8aaa2c0c80678267582d382a688f780fdeb4f59971278dee0a49",
+  "market_outcomes_opened": false,
+  "model_files_sha256": {
+    "1_Pooling/config.json": "37bf193fa101f19101bfad9c31d3eb0f786e247b7b1e5cb7f007d730eed1ddbd",
+    "README.md": "c34d9b7e5a267ad3fdd13227a253686bc90844ff4744a2a6a86c7c905e3d06f3",
+    "config.json": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9",
+    "config_sentence_transformers.json": "10667c72ddb772627bf1780cb7f86af8e2ae0032b8c243c731172064105c6961",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model.safetensors": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+    "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+    "tokenizer.json": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+    "tokenizer_config.json": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "predictions_sha256": "1bd6ded5175a650c3d12ad049fd36c4ae905092b9c3dad1c250dc6d41bfd3227",
+  "schema": "spx-forward-text-reference-v1",
+  "source_sha256": {
+    "experiments/fed-qwen-model-default-v2/train-cache.json": "91da61ede403d81b93eedb3727369bfefd7373e89ff33e99bc35f891433a9874",
+    "scripts/encode_fed_qwen_chunks.py": "458f89ef033529db0e456e46f5f623bacb24e558d9a3d78d5ece8449a337f231",
+    "scripts/fed_text_only_corrected_ridge.py": "e290f19e3f9c2c1c1afcef42317b32f5add0988358ea5aa3b8a95446bf5ed960",
+    "scripts/qwen_input_policy.py": "c8f05c437c81c1baa4029c3199eaeebb223192d239a9846212967d2feb3d3b78",
+    "scripts/run_fed_forward_text_reference.py": "9e5a1aab471d27b68f509022694eb6dacec96cc8dfb257b5c66034da160277c3",
+    "scripts/run_fed_text_information.py": "d8c9827f99af715b99ce79251adb41f911e58c75f0260167d533662b26816378"
+  },
+  "source_text_sha256": "f0e8a59ee69268e9076a8c942a7a440750c9552c4860103acff31b56a8401efa",
+  "status": "frozen"
+}

@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
-  "stage": "完成来源审计与内容诊断，执行冻结模型的新时期检查",
-  "overview": "原33项中30项完成了限定范围的验收，F01/F02独立确认仍未通过，F03交易验证缺少适用前提。已完成320篇文本来源审计和两例联合政策编辑诊断；审计完成不等于历史版本已认证，内容敏感性不等于预测准确性。正在使用免费新时期行情执行无再训练的冻结前向检查。禁止任何采购。",
-  "updated_at": "2026-12-02T06:58:15+00:00",
+  "stage": "关键实验与条件前向检查已结束，准备五分钟展示讨论稿",
+  "overview": "30项完成限定验收；F01/F02独立确认仍部分完成，F03交易分支不适用。新八日上局部波动率方案未超过Persistence；无价格文本参考有正的点估计，但区间跨零。已完成全部可运行的冻结实验，没有GPU任务待跑。正在整合早期团队工作和最新结果成Word讨论稿。未购买任何东西。",
+  "updated_at": "2026-12-02T07:07:57+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -28,15 +28,50 @@
   ],
   "next": [
     {
-      "title": "完成八个新公告日的冻结前向检查",
-      "reason": "先保存预测再打开未来价格；保留样本量、行情源和文本时点限制。"
+      "title": "完成易懂的五分钟展示讨论稿",
+      "reason": "12月4日18:00EST截止；整合复现、数据问题、团队对照与新时期结果，逐页核验。"
     },
     {
-      "title": "准备五分钟展示讨论稿",
-      "reason": "研究结论核验后整合原始复现、团队工作与最新研究，交付易懂的Word稿。"
+      "title": "明确剩余确认条件",
+      "reason": "未来如扩展研究，需要更多独立事件及可追溯时点数据；当前数据不支持严格确认或盈利主张。"
     }
   ],
   "experiments": [
+    {
+      "id": "fed-spx-conditional-forward-2026-v1",
+      "kind": "Experiment",
+      "title": "Frozen check on eight new Fed release dates",
+      "owner": "Nicole",
+      "status": "completed",
+      "question": "Does the previously frozen local-volatility/text package transfer to eight later release dates without refitting?",
+      "configuration": "Eight fixed2026 cash-SPX dates, release+5minute decision,35 completed OHLC bars and six horizons; no fit or model selection. Frozen Qwen full-text-plus-metadata/no-price Ridge partner.",
+      "finding": "新时期八个公告日上，已选局部波动率价格方案MAE9.421733bp，Persistence9.235015bp；旧开发期的点估计优势未复现。独立的无价格文本加元信息参考较元信息单独降低0.572782bp，但小样本区间跨零，不能确认文本收益。",
+      "limitations": "Conditional third-party rounded index source; current Fed bytes not historically certified; eight dates make10-date block ineligible. Zero selected fusion readouts imply exact algebraic equality. No model selected from these scores; no independent-confirmation or trading claim.",
+      "related": [
+        "volatility-semantic-innovation-v1",
+        "fed-sep-text-restoration-v1",
+        "fed-text-only-corrected-ridge-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Findings and limits",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-spx-conditional-forward-2026-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-spx-conditional-forward-2026-v1/metrics.json"
+        },
+        {
+          "label": "Provenance and gates",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-spx-conditional-forward-2026-v1/provenance.json"
+        }
+      ],
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-spx-conditional-forward-2026-v1/figure.png",
+        "alt": "Frozen eight-date errors and paired exploratory contrasts. Local price does not beat persistence; no-price text has a positive point contrast with an interval crossing zero."
+      },
+      "updated_at": "2026-12-02T07:05:53+00:00"
+    },
     {
       "id": "fed-joint-policy-sensitivity-v1",
       "title": "Two controlled policy-text edits show small forecast responses",

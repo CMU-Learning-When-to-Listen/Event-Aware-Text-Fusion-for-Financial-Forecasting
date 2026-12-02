@@ -219,3 +219,17 @@ This package completed native training and fixed-exposure all-training refits. L
 Sixteen training and four later-development documents receive appended SEP text. Native fitting MAE falls from 27.129032 to 2.320282bp over200 passes; selection MAE rises from 13.651972 to 15.240547bp. Selected pass: 0.
 
 On the same 142 repeatedly exposed development documents, restored Text, body-only Text, and Metadata each score 18.118385bp. Their forecasts are exactly equal because zero correction was selected. The source repair did not produce a selected improvement; this is neither an independent test nor proof that all policy language is uninformative. Source: [restoration metrics](../../results/fed-sep-text-restoration-v1/metrics.json).
+
+## Eight new2026 dates — conditional, not certified confirmation
+
+| Frozen path |20/30-minute MAE(bp)|
+|---|---:|
+|Persistence|9.235015|
+|GlobalPrice|9.038276|
+|LocalPrice|9.421733|
+|Metadata|9.421733|
+|Text|9.421733|
+|NoPriceMetadata|9.674087|
+|TextOnly|9.101306|
+
+No fitting or selection on these eight dates. Current text/version and data-arrival assumptions remain conditional; ten-date block is ineligible. Local-price improvement does not transfer. Secondary no-price text contrast is positive but unresolved. [Source](../../results/fed-spx-conditional-forward-2026-v1/summary.md).
