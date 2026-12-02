@@ -1,0 +1,421 @@
+{
+  "schema": "sep-restoration-source-audit-v1",
+  "scope": "Publisher-linked current SEP HTML aligned with already stored released-PDF text; no independent historical web-time certification",
+  "figures_transcribed": false,
+  "splits": {
+    "train": {
+      "documents": 16,
+      "patch_sha256": "eb7077424cc3870f87b65208719fb2e6cab815a0ffd62e259344cd4496e4ff87",
+      "segments": 1134,
+      "documents_metadata": [
+        {
+          "event_id": "min_20120620",
+          "split": "train",
+          "release_date": "2012-07-11",
+          "original_model_text_sha256": "8d77d39c921bd8aeccb5c1352981a4a02c21d57f173d9ab400981ad1327dd11d",
+          "original_released_pdf_fingerprint_sha256": "c25a5841b677a95051138c55540377015e6d54e5770cdc87e0f809c9c09f2b26",
+          "original_stored_pdf_extracted_text_sha256": "8d8d4117662540278a0112d3077454654870bc52d0125088bfad98ecad2f55e9",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20120620.htm",
+          "official_main_sha256": "3cfa35eadbd841684f2783cb5abc9d087f0cbe8a94a7efae2922e69c69ebe0c2",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20120620ep.htm",
+          "official_current_sep_sha256": "c1915a4fac85aba98a19bd1d15b0525eb0e537a95bcd398b647e13a9fb76dc44",
+          "weighted_prose_pdf_5gram_recall": 0.9489845953896839,
+          "weighted_prose_model_5gram_recall": 0.047567480055631134,
+          "segments_by_kind": {
+            "paragraph": 43,
+            "heading": 10,
+            "table_row": 14
+          },
+          "segment_words": 4078
+        },
+        {
+          "event_id": "min_20141217",
+          "split": "train",
+          "release_date": "2015-01-07",
+          "original_model_text_sha256": "5b6ea88afde589b61492b9b830f3959d99d1b543a265610a6f395e764aa6dd54",
+          "original_released_pdf_fingerprint_sha256": "675fafae2354ad6e6920853220411944faaa87b098a437f27aec15c21e9b77a5",
+          "original_stored_pdf_extracted_text_sha256": "dae8f7e49f8946db0ddb69b8dc7f3b7ed8ea2cc5eec1b803b8a5bc371cb162c3",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20141217.htm",
+          "official_main_sha256": "f802f53ba94a412511d59a7fe8d5727e19be670a822a819d7f8fb3921a1c8635",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20141217ep.htm",
+          "official_current_sep_sha256": "079f121318714a2636f71794f6c3d5a51e3f299a09dc19e94c8ecc290fc00383",
+          "weighted_prose_pdf_5gram_recall": 0.9903253253953797,
+          "weighted_prose_model_5gram_recall": 0.07250798373955682,
+          "segments_by_kind": {
+            "paragraph": 37,
+            "heading": 10,
+            "table_row": 14
+          },
+          "segment_words": 4068
+        },
+        {
+          "event_id": "min_20150617",
+          "split": "train",
+          "release_date": "2015-07-08",
+          "original_model_text_sha256": "adc906f999202e8ceb5b1cfc8c707f258eb178d2ef13d89a9e556fedec494900",
+          "original_released_pdf_fingerprint_sha256": "f6605884caae2469d365ca7562cb36939c0877bb5a0c73ea3e88691a4e52958e",
+          "original_stored_pdf_extracted_text_sha256": "de703091d07e962cb3830c89ffea7553ca70f8ac038a24866259c9c505f491bd",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20150617.htm",
+          "official_main_sha256": "cfe77b69388ff6084e46ad566f233c585cbd5e02cfe9b3ce6f3c7039e1edfeae",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20150617ep.htm",
+          "official_current_sep_sha256": "ee84c1b44ab61c53226150d586c44b98a4c2eb2a5d45572128f89c0eeb89c088",
+          "weighted_prose_pdf_5gram_recall": 0.9687494750866265,
+          "weighted_prose_model_5gram_recall": 0.07556922038530972,
+          "segments_by_kind": {
+            "paragraph": 38,
+            "heading": 10,
+            "table_row": 14
+          },
+          "segment_words": 3971
+        },
+        {
+          "event_id": "min_20150917",
+          "split": "train",
+          "release_date": "2015-10-08",
+          "original_model_text_sha256": "afb9650040b0140e926ec2bfe69726608d045c04e43ab6ee376cc08f9a982928",
+          "original_released_pdf_fingerprint_sha256": "d2d1082e92254eb51d4ae56d87f03bb01d3afb0b4ff3c6caa15042682e399cf7",
+          "original_stored_pdf_extracted_text_sha256": "a013fd808ad1af101fd88ff1a77c18042d80a0dc860377bd618f6e990a254dff",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20150917.htm",
+          "official_main_sha256": "835d5a557f0474b61191921f7b7fe908c0ef55f76e2f697cd58b1eddf2c13ed5",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20150917ep.htm",
+          "official_current_sep_sha256": "1f1595b1a56583081e194ec509c8db6945681d5a36ce7c7b667a86a1d398138d",
+          "weighted_prose_pdf_5gram_recall": 0.9858059852197151,
+          "weighted_prose_model_5gram_recall": 0.07953101246072906,
+          "segments_by_kind": {
+            "paragraph": 38,
+            "heading": 10,
+            "table_row": 17
+          },
+          "segment_words": 4139
+        },
+        {
+          "event_id": "min_20151216",
+          "split": "train",
+          "release_date": "2016-01-06",
+          "original_model_text_sha256": "9d7d978a6b306321ab13dc31d0e6a7527285ad8c97a01484469ce4fe04d02f5d",
+          "original_released_pdf_fingerprint_sha256": "d9403c4793e84d3db47f846c707dcf00b34a61ecbe949ae7320ae945314715e5",
+          "original_stored_pdf_extracted_text_sha256": "e43b749f2264c671ed51387e9a717ca3c0939ab7109ec7d14e5f0b53d7a45339",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20151216.htm",
+          "official_main_sha256": "82ef63cc14f6f3c5f0674745e83ad219a6c8767da955c3137f78537db0b0cc54",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20151216ep.htm",
+          "official_current_sep_sha256": "fd7250c04a7d2089bca7d146500612aaa03c360c7cba4cb038f63f3dbd091adb",
+          "weighted_prose_pdf_5gram_recall": 0.9422468429090444,
+          "weighted_prose_model_5gram_recall": 0.08884051729618256,
+          "segments_by_kind": {
+            "paragraph": 36,
+            "heading": 10,
+            "table_row": 17
+          },
+          "segment_words": 3688
+        },
+        {
+          "event_id": "min_20160316",
+          "split": "train",
+          "release_date": "2016-04-06",
+          "original_model_text_sha256": "a6b023dfd179a9b643fe9468362203360f99eb49c6b51a3dd8e0f48213d216a8",
+          "original_released_pdf_fingerprint_sha256": "3ba0256124332ba99d214b0e5a5ee62e19e1287c768d2e0b953bee00f01ad59d",
+          "original_stored_pdf_extracted_text_sha256": "29612797141aaabef818b9d1255696e654b0eb2ca0d52f2266c3d4c905d1101e",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20160316.htm",
+          "official_main_sha256": "b10e6d25243e8b8ccbf63ccf43f720d3a6e8d44c898b99fd8f8e7a79fddecc20",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20160316ep.htm",
+          "official_current_sep_sha256": "f3ab386df3449eaa27ba613aa6dde1701a221445511f80519047e8b3ed958569",
+          "weighted_prose_pdf_5gram_recall": 0.9809646241888123,
+          "weighted_prose_model_5gram_recall": 0.05902474456765453,
+          "segments_by_kind": {
+            "paragraph": 34,
+            "heading": 10,
+            "table_row": 17
+          },
+          "segment_words": 3812
+        },
+        {
+          "event_id": "min_20160615",
+          "split": "train",
+          "release_date": "2016-07-06",
+          "original_model_text_sha256": "a4582847198d1264a65cc5f72089614f278c236932fb0b0052008744c63f4e5b",
+          "original_released_pdf_fingerprint_sha256": "c945021c9778ca2976337e97e0600f69ec4c04c012b2d69af19d3b002d2c5f3a",
+          "original_stored_pdf_extracted_text_sha256": "154eaf9576215dc1b6de336bed590d24a4208c0f302f41313afa1d555c04d0ff",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20160615.htm",
+          "official_main_sha256": "f8567bb22a0fdbcd51019e8034cbbc97a5d526636f9549ba425a1ba9b639308e",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20160615ep.htm",
+          "official_current_sep_sha256": "dc332e7bcef31d13635cebfa8e262aa8a7e5295da634a4174fcbcbef061fc312",
+          "weighted_prose_pdf_5gram_recall": 0.9366427511375137,
+          "weighted_prose_model_5gram_recall": 0.06916148376155958,
+          "segments_by_kind": {
+            "paragraph": 37,
+            "heading": 10,
+            "table_row": 17
+          },
+          "segment_words": 3496
+        },
+        {
+          "event_id": "min_20160921",
+          "split": "train",
+          "release_date": "2016-10-12",
+          "original_model_text_sha256": "5366bd2eba8e4f151f5592831b464b352f2ad025e4b91e5af175a33aa19062c0",
+          "original_released_pdf_fingerprint_sha256": "85e4160ebeeaa11b1c6d9f6f4317c7eb15fe88ccf487675c32ec255b13db6c5b",
+          "original_stored_pdf_extracted_text_sha256": "565ee8454f602af4f3bef1ffabd3521343112689546394ee2543caebb45e1ce4",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20160921.htm",
+          "official_main_sha256": "89fc7263be50d316c30354ead8013121204c54c80cdf82219df12e78f218020c",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20160921ep.htm",
+          "official_current_sep_sha256": "b5bbf9aba1d7220e9728512c807e6f8868354aa617d841ca4301d9046eb10e28",
+          "weighted_prose_pdf_5gram_recall": 0.9502257342475544,
+          "weighted_prose_model_5gram_recall": 0.08107327344108459,
+          "segments_by_kind": {
+            "paragraph": 37,
+            "heading": 10,
+            "table_row": 17
+          },
+          "segment_words": 3722
+        },
+        {
+          "event_id": "min_20170315",
+          "split": "train",
+          "release_date": "2017-04-05",
+          "original_model_text_sha256": "5d6170ec85ba620c4cd9641f4599ffd176b6645a0c351d03d5741f7ebae29f1e",
+          "original_released_pdf_fingerprint_sha256": "08c5c74847c1c9f83cdc135b9e8805d0cd56ea2878f749066e2cf47d340fcb2b",
+          "original_stored_pdf_extracted_text_sha256": "66088ce441ef36a7725b540bc5ad197d232c2a848572121335e9c17077bd27a3",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20170315.htm",
+          "official_main_sha256": "3c50d21fa3fc117adebf037ffbacf889e092bfcbbf0ac01692f83367db62a0e5",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20170315ep.htm",
+          "official_current_sep_sha256": "6f9083e2da566bd7a4fbc2f185bbcf544cd609a941d47a052c72483d0f44d64c",
+          "weighted_prose_pdf_5gram_recall": 0.9429857026552766,
+          "weighted_prose_model_5gram_recall": 0.0717333160299213,
+          "segments_by_kind": {
+            "paragraph": 47,
+            "heading": 13,
+            "table_row": 18
+          },
+          "segment_words": 5118
+        },
+        {
+          "event_id": "min_20170614",
+          "split": "train",
+          "release_date": "2017-07-05",
+          "original_model_text_sha256": "1ea1f0319c154a42ae13c4410a58deaaf9a774439bfce3dbe193474db06a5157",
+          "original_released_pdf_fingerprint_sha256": "08539e3e0068e52f72d4e955c423c7b064365703bce4047fb84e6178212c3cb7",
+          "original_stored_pdf_extracted_text_sha256": "dcfe9a6eddac711a6d7a4fc2545a9baac4833c34443e5f4559d2de190163ef8b",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20170614.htm",
+          "official_main_sha256": "7877b8b59f3f97aad0ae0792e1e5b41e1fea989b2070a7332b4191c7622fa776",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20170614ep.htm",
+          "official_current_sep_sha256": "140aaad8da404f530b9550b3183c5d6d6b0916cce01607e4fbaea8943a379bd3",
+          "weighted_prose_pdf_5gram_recall": 0.9526636568664951,
+          "weighted_prose_model_5gram_recall": 0.07383813801197124,
+          "segments_by_kind": {
+            "paragraph": 49,
+            "heading": 13,
+            "table_row": 18
+          },
+          "segment_words": 5255
+        },
+        {
+          "event_id": "min_20170920",
+          "split": "train",
+          "release_date": "2017-10-11",
+          "original_model_text_sha256": "bdd37a74faf6421239f322691f549697b373ece3bbb224d90c907020a2a033c0",
+          "original_released_pdf_fingerprint_sha256": "e46f72f13571c984421d8a8538302c58bf97df9e9c41fa69aa6e60d5571a6263",
+          "original_stored_pdf_extracted_text_sha256": "601eab0fab781d16a38ebfd428231c501a75adf4f69e8d1432a1a5b71f857727",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20170920.htm",
+          "official_main_sha256": "5a07b71435d9485745db2e404ec37e6cd66f74c1d601dcef742ed2b486bbdbe3",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20170920ep.htm",
+          "official_current_sep_sha256": "85610ab4202dd0e627a8794c28f18048ca8cbb5a636a4690cfe65d4700f5ccea",
+          "weighted_prose_pdf_5gram_recall": 0.9394975617191802,
+          "weighted_prose_model_5gram_recall": 0.06591027434060266,
+          "segments_by_kind": {
+            "paragraph": 54,
+            "heading": 13,
+            "table_row": 18
+          },
+          "segment_words": 5766
+        },
+        {
+          "event_id": "min_20171213",
+          "split": "train",
+          "release_date": "2018-01-03",
+          "original_model_text_sha256": "3d3d17d5910809f396f903d16fa8f0bceaf55dd58ccfbc0495dd6a6e338b278b",
+          "original_released_pdf_fingerprint_sha256": "44c6cbc6257fe0ab1c95311f16b3555b817024f5956533ac08b42539de2db833",
+          "original_stored_pdf_extracted_text_sha256": "c8f4f56be2d98c400d91f521e891a9bff7fd95648c25aeab485e8f0dfe13d4af",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20171213.htm",
+          "official_main_sha256": "e76c60a14a41aa0d1c01034adb99353013bc5a8e70d1d08c00d4a149cbafdaf6",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20171213ep.htm",
+          "official_current_sep_sha256": "3bcc3c6aff3f2ebaafe38e98e38c7899c6059c1a33466ddd8b321001a82841d3",
+          "weighted_prose_pdf_5gram_recall": 0.9245186251374935,
+          "weighted_prose_model_5gram_recall": 0.0649649449552085,
+          "segments_by_kind": {
+            "paragraph": 55,
+            "heading": 13,
+            "table_row": 18
+          },
+          "segment_words": 5567
+        },
+        {
+          "event_id": "min_20180321",
+          "split": "train",
+          "release_date": "2018-04-11",
+          "original_model_text_sha256": "b97c44e7892499419aa6387b252d0550d33e35e027d32f129574ea3ec511d025",
+          "original_released_pdf_fingerprint_sha256": "3dc8c4e5162a411cce6c0c06064f18b37e64b371883ea0afbe5c70fcaf988b9f",
+          "original_stored_pdf_extracted_text_sha256": "b6f10328bebb5c5436dd6193717b02807646920f82634101f8be11d5de4bc914",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20180321.htm",
+          "official_main_sha256": "50073270f6d3a3d72815e7fc63355c3ebfda5d8247c810d41d1718d4f7a38ccb",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20180321ep.htm",
+          "official_current_sep_sha256": "519bfae735164112801a633b83fd567ac1bc5f00336a5608a775580ec0fd6609",
+          "weighted_prose_pdf_5gram_recall": 0.9527584044269172,
+          "weighted_prose_model_5gram_recall": 0.06833855514303243,
+          "segments_by_kind": {
+            "paragraph": 45,
+            "table_row": 18,
+            "heading": 12
+          },
+          "segment_words": 4655
+        },
+        {
+          "event_id": "min_20180613",
+          "split": "train",
+          "release_date": "2018-07-05",
+          "original_model_text_sha256": "36d7c40d6f7a0433648d603e6c4599fa50f06f890438fd356488e4f4bef1ec5a",
+          "original_released_pdf_fingerprint_sha256": "bf7b959e22e7f58e0ea525cabebd341f5b44eb21f9e9cf8c686369a65fed2aef",
+          "original_stored_pdf_extracted_text_sha256": "ec5487e33651ea675d2b16a12dce76622ca289b9d02e84621e61fca6d48b0bf2",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20180613.htm",
+          "official_main_sha256": "ad0bea8aae1d8558c88c27d602cc832041a037ad03ae2ca1aa357d19a2e61475",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20180613ep.htm",
+          "official_current_sep_sha256": "93231756f478494e943bbc3a4bc179c9e080ca18dbd981f7448bb2719e6ebf0b",
+          "weighted_prose_pdf_5gram_recall": 0.9563649552019564,
+          "weighted_prose_model_5gram_recall": 0.06954981781250194,
+          "segments_by_kind": {
+            "paragraph": 45,
+            "table_row": 18,
+            "heading": 12
+          },
+          "segment_words": 4484
+        },
+        {
+          "event_id": "min_20181219",
+          "split": "train",
+          "release_date": "2019-01-09",
+          "original_model_text_sha256": "1339965cdbc1e9a1cbc4b9d9e52b6c9e635ea158f1de0a2ca37dd3dcd2db9d58",
+          "original_released_pdf_fingerprint_sha256": "533e2181504e28993e5d6bf08523783126fbb98a9f2c7c5c71db45ec051b1ee9",
+          "original_stored_pdf_extracted_text_sha256": "6fd9d5ab80f0021a71b378e52e9c32bc1c6ee796817768935cd82e2249695993",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20181219.htm",
+          "official_main_sha256": "306a981ae93255e4a65a2021668d54732ee9c79a8520afa6b53090979868d58c",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20181219ep.htm",
+          "official_current_sep_sha256": "25a737dca4b5f7f0976daa0536edfd6eac26266aef29466343cfd4acfbe57ce0",
+          "weighted_prose_pdf_5gram_recall": 0.9367567533737495,
+          "weighted_prose_model_5gram_recall": 0.05589815055074246,
+          "segments_by_kind": {
+            "paragraph": 44,
+            "heading": 13,
+            "table_row": 18
+          },
+          "segment_words": 4673
+        },
+        {
+          "event_id": "min_20190320",
+          "split": "train",
+          "release_date": "2019-04-10",
+          "original_model_text_sha256": "33fa27f130010dad2d61b885e4e933575201579303b24b0a28a1e0ff279ad497",
+          "original_released_pdf_fingerprint_sha256": "fb37bec247aaebdff02c78fcb5d078411397037c522d1b896b50217f44dc0b52",
+          "original_stored_pdf_extracted_text_sha256": "061e5c3bcc411d2df65cc3462e216930194dfc87a746df7540c7b860b43e0e48",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20190320.htm",
+          "official_main_sha256": "937824ad4deb05b9649327c96be442d106c22114a075a6a07eec645d46b2fafb",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20190320ep.htm",
+          "official_current_sep_sha256": "8ed04191250fad3ca628c87c6041c250166d192d42ba3b20920d65d7ba4412f7",
+          "weighted_prose_pdf_5gram_recall": 0.9457199738320801,
+          "weighted_prose_model_5gram_recall": 0.0631838121000123,
+          "segments_by_kind": {
+            "paragraph": 42,
+            "heading": 13,
+            "table_row": 18
+          },
+          "segment_words": 4353
+        }
+      ]
+    },
+    "val": {
+      "documents": 4,
+      "patch_sha256": "2bc75c4486a97902981d90d9f49f8861f3462b21d0539533459ed4be34928609",
+      "segments": 281,
+      "documents_metadata": [
+        {
+          "event_id": "min_20190619",
+          "split": "val",
+          "release_date": "2019-07-10",
+          "original_model_text_sha256": "959628393a95a4f201ccb05315c110e253d51f560b26d8b42506252bd929d37b",
+          "original_released_pdf_fingerprint_sha256": "1e40a06f1cbbac80a08824e1d1d4f4e7ced56462565421a2fa3bde923fdc2796",
+          "original_stored_pdf_extracted_text_sha256": "9ee6f597abd9493982d18f7a88b2e4e681b299b2ff95974c851b89b83f56996e",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20190619.htm",
+          "official_main_sha256": "cfa1eabd2b949b637aad239d84daf91261577263810aa6109dbba0453cffa726",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20190619ep.htm",
+          "official_current_sep_sha256": "0b028eb571afd9c2fc01be580893706365a337fdc799de8f036847c0ce59e39e",
+          "weighted_prose_pdf_5gram_recall": 0.9524760610582187,
+          "weighted_prose_model_5gram_recall": 0.05806427200464669,
+          "segments_by_kind": {
+            "paragraph": 42,
+            "heading": 13,
+            "table_row": 18
+          },
+          "segment_words": 4714
+        },
+        {
+          "event_id": "min_20190918",
+          "split": "val",
+          "release_date": "2019-10-09",
+          "original_model_text_sha256": "3d6d025b36e96447c9f6b26c369199e02cf71e1487a0e82e5d5e0d2cee9405cf",
+          "original_released_pdf_fingerprint_sha256": "205b68f2cfb7bce7006319908d075ecb3aebcac3a8c02ac9a6b31925d8a52651",
+          "original_stored_pdf_extracted_text_sha256": "b6c1061c2be22c51f6944a3377b79a73ca28d9247424dd656ced6d03bc0b3102",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20190918.htm",
+          "official_main_sha256": "df0bcff4b53ab9892fbc61e2f12cca7930a8445bcf7478a38ed547f9c3d4ee32",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20190918ep.htm",
+          "official_current_sep_sha256": "fe278ca1efaec4bad441b71f10424f5a1427b94b1b1907db32cc2c42d6f450d6",
+          "weighted_prose_pdf_5gram_recall": 0.9321227247485608,
+          "weighted_prose_model_5gram_recall": 0.0583835919842575,
+          "segments_by_kind": {
+            "paragraph": 44,
+            "table_row": 18,
+            "heading": 12
+          },
+          "segment_words": 4791
+        },
+        {
+          "event_id": "min_20191211",
+          "split": "val",
+          "release_date": "2020-01-03",
+          "original_model_text_sha256": "a24f9b144b60c057855576cc35d90ed321c8a68474c101829fd7f58e8ea330c6",
+          "original_released_pdf_fingerprint_sha256": "c3926bc89dd769f7c2655f19e9f6072cbf978e6d310f47ecc3143c421cd114df",
+          "original_stored_pdf_extracted_text_sha256": "132a1833edd60ef176b7b460bfd8a6d5114e7823a9b48fa38e4a8df7c1ce84b9",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20191211.htm",
+          "official_main_sha256": "9a2910cea188e34d46ecf52f9534bbb906d7f2cf4ab3eb923f328a61827a25b2",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20191211ep.htm",
+          "official_current_sep_sha256": "8e95da9d2fa9d280b675763a4303a74d141c759283cd165cff780a77c0b2504a",
+          "weighted_prose_pdf_5gram_recall": 0.9616004856316931,
+          "weighted_prose_model_5gram_recall": 0.051037140477382746,
+          "segments_by_kind": {
+            "paragraph": 41,
+            "table_row": 18,
+            "heading": 12
+          },
+          "segment_words": 4520
+        },
+        {
+          "event_id": "min_20200916",
+          "split": "val",
+          "release_date": "2020-10-07",
+          "original_model_text_sha256": "9dfd928f9128d15dba4b48299b062f66b11d15904caa60137982b2f7e9c40c6a",
+          "original_released_pdf_fingerprint_sha256": "e929b8a027c98f7bdad0a2e04d2461291f0a4fe18e51921816fc514645eb4185",
+          "original_stored_pdf_extracted_text_sha256": "a156d72e1e0e0c6d17f9a7e1b2a97f97a5ed8bb25fdd7a20f6d3fef2da96ce22",
+          "official_main_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20200916.htm",
+          "official_main_sha256": "144e764ed2d0d4db0fded67d8dc0b0e37ea9e8460f66b03d994e08f1804bebdb",
+          "official_linked_sep_url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20200916ep.htm",
+          "official_current_sep_sha256": "ab3bee24ff0bff0621cb11f2bb0567724ef0afbb1c2aa9b7aa95373dfcfa972e",
+          "weighted_prose_pdf_5gram_recall": 0.9683117624204641,
+          "weighted_prose_model_5gram_recall": 0.06419976921381788,
+          "segments_by_kind": {
+            "paragraph": 36,
+            "table_row": 18,
+            "heading": 9
+          },
+          "segment_words": 3461
+        }
+      ]
+    }
+  }
+}
