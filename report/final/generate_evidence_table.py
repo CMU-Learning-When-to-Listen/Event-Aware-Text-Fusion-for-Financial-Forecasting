@@ -28,6 +28,8 @@ paragraph_event = read('event-distribution-paragraph-train-v1')
 scale_probe = json.loads((ROOT / 'results/event-semantic-scale-preflight-v1/aggregate.json').read_text())
 synthetic = json.loads((ROOT / 'results/event-semantic-trainability-v1/provenance.json').read_text())
 policy_sensitivity = read('fed-text-semantic-counterfactual-v1')
+volatility = read('volatility-semantic-innovation-v1')
+vol_native = json.loads((ROOT / 'results/volatility-semantic-innovation-v1/native-aggregate.json').read_text())
 def selected(name):
     alpha = lex['selected_alpha'][name]
     return next(x['pooled_mae_bp'] for x in lex['selection'][name] if x['alpha'] == alpha)
@@ -150,4 +152,18 @@ lines += ['', '## No-price text reference — reused 149 development documents',
           f"Current official HTML: {versions['rows']} documents ({versions['statements']} statements, {versions['minutes']} minutes); {versions['pdf_comparisons']} partial PDF cross-format checks; {versions['verified_same_day_archive_captures']} of 31 sources has a verified same-day capture, 608 seconds after release, whose normalized paragraphs and numeric multiset match current text; {versions['verified_release_time_or_5min_versions']} release-time or five-minute versions verified. This is not byte equality; the other 30 sources have no verified capture in this audit. Source: [version metrics](../../results/fed-text-version-information-v1/metrics.json) and [audit](../../results/fed-text-version-information-v1/summary.md).", '',
           '## Independent confirmation — not performed', '',
           'No frozen eligible cohort or candidate and no confirmation score. The repeatedly used validation and exposed reserved Fed period cannot serve as an independent test. See [confirmation rules](../../docs/CONFIRMATION_EVALUATION_RULES.md).', '']
+lines += ['', '## Volatility-aware semantic innovation — same 142 exposed development documents', '', '| Frozen forecast | 20/30-minute MAE (bp) |', '|---|---:|']
+for name in ('Persistence', 'GlobalPrice', 'LocalPrice', 'Metadata', 'Text'):
+    lines.append(f"| {name} | {volatility['metrics'][name]['mae_20_30_bp']:.6f} |")
+vg=volatility['paired_gain']['LocalPrice_vs_Persistence']
+lines += ['', f"Local price minus Persistence improvement: {vg['5']['gain_bp']:+.6f}bp; 5-date interval {vg['5']['ci95_bp']}; 10-date interval {vg['10']['ci95_bp']}. Both include zero. Metadata and Text select zero passes and equal Local exactly; this is not evidence of precise zero information in all text.", '', '| Native event head | Passes / updates | Selected pass | Initial fit MAE | Final fit MAE | Final selection MAE |', '|---|---:|---:|---:|---:|---:|']
+for name in ('metadata','text'):
+    e=vol_native['event'][name]
+    lines.append(f"| {name} | {e['epochs']} / {e['updates']} | {e['selected_epoch']} | {e['fit_at_zero_bp']:.6f} | {e['fit_at_200_bp']:.6f} | {e['dev_at_200_bp']:.6f} |")
+lines += ['', 'This package completed native training and fixed-exposure all-training refits. Local interval scores improve over Global but not over the initial local-scale interval; no learned risk improvement is established. Source: [development metrics](../../results/volatility-semantic-innovation-v1/metrics.json) and [native trajectories](../../results/volatility-semantic-innovation-v1/native-aggregate.json).', '']
+sep = read('fed-sep-text-restoration-v1')
+sc = [x for x in sep['native_curve'] if x.get('fit') and x.get('dev')]
+lines += ['', '## Restored SEP text — fixed architecture and unchanged price inputs', '',
+          f"Sixteen training and four later-development documents receive appended SEP text. Native fitting MAE falls from {sc[0]['fit']['mae_20_30_bp']:.6f} to {sc[-1]['fit']['mae_20_30_bp']:.6f}bp over200 passes; selection MAE rises from {sc[0]['dev']['mae_20_30_bp']:.6f} to {sc[-1]['dev']['mae_20_30_bp']:.6f}bp. Selected pass: {sep['native_selected_epoch']}.", '',
+          f"On the same {sep['later_documents']} repeatedly exposed development documents, restored Text, body-only Text, and Metadata each score {sep['later_metrics']['Text']['mae_20_30_bp']:.6f}bp. Their forecasts are exactly equal because zero correction was selected. The source repair did not produce a selected improvement; this is neither an independent test nor proof that all policy language is uninformative. Source: [restoration metrics](../../results/fed-sep-text-restoration-v1/metrics.json).", '']
 OUT.write_text('\n'.join(lines))

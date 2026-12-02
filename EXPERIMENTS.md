@@ -1,5 +1,12 @@
 ## December2 completed volatility model comparison and source repair
 
+## December 2: source-restoration experiment completed
+
+The [SEP restoration comparison](results/fed-sep-text-restoration-v1/summary.md) is complete. Its fixed native text run completed200 passes/800 updates, reducing fit MAE27.129→2.320bp but increasing final selection MAE13.652→15.241bp; selection retains pass0. The fixed full refit and142-document frozen score reproduce the prior Local/Metadata/body-only Text exactly (18.118385bp). All original vectors and nonsemantic inputs were independently reconstructed and compared; this is reused development, not independent confirmation. Two new W&B runs and12 artifacts are [cloud verified](docs/updates/2026-12-02-sep-wandb-cloud-verification.md).
+
+The larger [volatility-aware design](results/volatility-semantic-innovation-v1/summary.md) has already completed all training and scoring. Its2.20% descriptive gain over Persistence is unresolved by both date-block intervals; no text or learned interval-score gain is accepted. The [320-document evidence reconciliation](results/fed-text-corpus-scope-v1/evidence-reconciliation.md) preserves original evidence strengths and identifies unresolved scope differences. Ledger remains28 bounded DONE/3 PARTIAL/2 conditional unexecuted. New-period data access and valid semantic counterfactuals remain active work; GPU capacity is available, not the limiting prerequisite.
+
+
 The [completed package](results/volatility-semantic-innovation-v1/summary.md) reports a2.20% nominal Local price gain with unresolved intervals and zero selected semantic correction. Its learned local interval does not beat the initial local-scale baseline. The follow-up [SEP restoration](experiments/fed-sep-text-restoration-v1/README.md) changes only audited text coverage; no outcome is claimed yet.
 
 ## December2 volatility-aware semantic innovation — in progress

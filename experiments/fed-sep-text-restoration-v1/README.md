@@ -1,9 +1,6 @@
 # Restored SEP text: bounded semantic-input repair
 
-Status: publisher-linked text reconstruction and the train-only producer have passed review.
-Encoding, training and evaluation have not yet been completed; independent historical
-availability certification remains unavailable. This is a single
-input-repair experiment; retain negative results and report all planned arms.
+Status: completed. Native training ran200 passes and800 updates, selecting pass0; the fixed full refit and142-document frozen development comparison are complete. The [result pack](../../results/fed-sep-text-restoration-v1/summary.md) and [W&B cloud receipt](../../docs/updates/2026-12-02-sep-wandb-cloud-verification.md) preserve negative results. Independent historical availability certification remains incomplete; this is repeatedly exposed development.
 
 ## Question and limits
 
