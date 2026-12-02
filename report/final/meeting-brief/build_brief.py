@@ -1,81 +1,11 @@
-"""Create the evidence-linked meeting brief; this is not the final course report."""
-from pathlib import Path
-import json,re
-from docx import Document
-from docx.shared import Inches,Pt,RGBColor
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
-from docx.opc.constants import RELATIONSHIP_TYPE as RT
-ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).parent
-BASE='https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/'
-d=Document();sec=d.sections[0];sec.page_width=Inches(8.5);sec.page_height=Inches(11)
-for k in ('top_margin','bottom_margin','left_margin','right_margin'):setattr(sec,k,Inches(1))
-for st in d.styles:
- if st.type==1 or st.type==2:
-  st.font.name='Times New Roman';st.font.size=Pt(12);st.font.color.rgb=RGBColor(0,0,0)
-  rf=st.element.get_or_add_rPr();fonts=rf.find(qn('w:rFonts'))
-  if fonts is None:fonts=OxmlElement('w:rFonts');rf.insert(0,fonts)
-  for a in ('ascii','hAnsi','cs'):fonts.set(qn('w:'+a),'Times New Roman')
-  fonts.set(qn('w:eastAsia'),'Songti SC')
-  for a in ('asciiTheme','hAnsiTheme','eastAsiaTheme','cstheme'):fonts.attrib.pop(qn('w:'+a),None)
-# Prevent CJK grid snapping from expanding ordinary 1.1 line spacing.
-for st in d.styles:
- if st.type==1:
-  pp=st.element.get_or_add_pPr();sn=OxmlElement('w:snapToGrid');sn.set(qn('w:val'),'0');pp.append(sn)
-for grid in sec._sectPr.findall(qn('w:docGrid')):sec._sectPr.remove(grid)
-normal=d.styles['Normal'];normal.paragraph_format.line_spacing=Pt(16);normal.paragraph_format.space_after=Pt(6)
-for name,size in [('Title',18),('Heading 1',15),('Heading 2',13)]:
- d.styles[name].font.size=Pt(size);d.styles[name].font.bold=True;d.styles[name].paragraph_format.keep_with_next=True;d.styles[name].paragraph_format.line_spacing=Pt(size+5)
-for b in d.styles['Title'].element.xpath('./w:pPr/w:pBdr/w:bottom'):b.set(qn('w:val'),'nil')
-d.styles['Heading 1'].paragraph_format.space_before=Pt(12)
-d.core_properties.title='GS-Fuse presentation discussion brief';d.core_properties.subject='Five-minute video plan and evidence for the final report';d.core_properties.author='CMU 11-785 Team 23';d.core_properties.keywords='GS-Fuse, reproducibility, presentation, evidence'
-def p(text='',style=None):return d.add_paragraph(text,style)
-pending_break=False
-def h(text):
- global pending_break
- q=d.add_heading(text,1)
- if pending_break:q.paragraph_format.page_break_before=True;pending_break=False
- return q
-def link(par,label,path,absolute=False):
- rel=par.part.relate_to(path if absolute else BASE+path,RT.HYPERLINK,is_external=True);e=OxmlElement('w:hyperlink');e.set(qn('r:id'),rel);r=OxmlElement('w:r');pr=OxmlElement('w:rPr');c=OxmlElement('w:color');c.set(qn('w:val'),'175A91');pr.append(c);u=OxmlElement('w:u');u.set(qn('w:val'),'single');pr.append(u);r.append(pr);t=OxmlElement('w:t');t.text=label;r.append(t);e.append(r);par._p.append(e)
-def source(label,path):
- q=p();q.paragraph_format.space_after=Pt(4);q.add_run('证据：').italic=True;link(q,label,path)
-def bullet(text):return p(text,'List Bullet')
-def table(head,rows,widths=None):
- t=d.add_table(rows=1, cols=len(head));t.autofit=False
- if widths:
-  for c,w in zip(t.columns,widths):c.width=Inches(w)
- for c,text in zip(t.rows[0].cells,head):c.text=text
- for row in rows:
-  cells=t.add_row().cells
-  for c,text in zip(cells,row):c.text=str(text)
- for i,row in enumerate(t.rows):
-  for c in row.cells:
-   if widths:
-    for j,w in enumerate(widths):row.cells[j].width=Inches(w)
-   pr=c._tc.get_or_add_tcPr();b=OxmlElement('w:tcBorders')
-   for edge in ('top','left','bottom','right'):
-    z=OxmlElement('w:'+edge);z.set(qn('w:val'),'single');z.set(qn('w:sz'),'4');z.set(qn('w:color'),'D9D9D9');b.append(z)
-   pr.append(b)
-   if i==0:
-    sh=OxmlElement('w:shd');sh.set(qn('w:fill'),'E9EEF4');pr.append(sh)
-   for q in c.paragraphs:
-    q.paragraph_format.space_after=Pt(4);q.paragraph_format.space_before=Pt(3)
-    for r in q.runs:r.font.size=Pt(11);r.bold=i==0
-  tr=row._tr.get_or_add_trPr();no=OxmlElement('w:cantSplit');tr.append(no)
-  if i==0:rep=OxmlElement('w:tblHeader');tr.append(rep)
- return t
-def fig(name,caption):
- d.add_picture(str(HERE/'figures'/name),width=Inches(6.5));ip=d.paragraphs[-1];ip.paragraph_format.line_spacing=1.0;ip.paragraph_format.keep_with_next=True;q=p(caption);q.paragraph_format.keep_with_next=False
- for r in q.runs:r.font.size=Pt(10)
-def page():
- global pending_break
- pending_break=True
-fp=sec.footer.paragraphs[0];fp.alignment=1;r=fp.add_run('Team 23  /  Discussion brief  /  ');r.font.size=Pt(10);field=OxmlElement('w:fldSimple');field.set(qn('w:instr'),'PAGE');fp._p.append(field)
+"""Build the revised Chinese meeting brief."""
+from brief_layout import *
 # 1. Client/meeting orientation.
 p('GS-Fuse 展示讨论稿','Title');p('Learning When to Listen: Event-Aware Text Fusion for Financial Forecasting')
-p('CMU 11-785，Team 23\nAdaeze Ilodianya、Zhaohan Liu、Ziyun Chen、Nicole Lyu\n证据截至 2026年12月2日；供组会决定五分钟视频的内容与分工。')
-h('建议讲什么故事')
+p('CMU 11-785，Team 23\nNicole Lyu、Adaeze Ilodianya、Zhaohan Liu、Ziyun Chen\n证据截至 2026年12月2日；供组会决定五分钟视频的内容与分工。')
+p('阅读地图','Heading 2')
+table(['分区','解决什么问题'],[('A 研究故事与贡献','先读：研究动机、前期缺口、Nicole主导的重设计及团队分工。'),('B 方法与证据','模型如何预测；结果到底支持什么；关键术语与例子。'),('C 五分钟展示','时间安排、英语口述稿与录制要求。'),('D 查证与交付','33项状态、报告要求、方法细节、项目链接与Drive文件夹用途。')],[1.5,5])
+page();part('A  研究故事与贡献');h('建议讲什么故事')
 p('我们从一个直观问题出发：经济公告的文字，能否帮助预测最近价格还没有透露的市场变化？最初复现 GS-Fuse，并尝试更有选择性的文字融合；随后发现原评估中的价格窗口重复，转而重建对照、检查训练与信息时点，再设计更有针对性的价格和文本系统。')
 p('目前最扎实的成果是可复现的评估修正与受控诊断。我们还没有证明文字能稳定提高未来收益预测准确率；较复杂的系统能够拟合训练数据，但改善未稳定迁移到后来时期。这个结论有范围，不能扩展成“文本无用”或“原论文所有结论错误”。')
 source('全项目历史复核与主张边界','report/final/meeting-brief/history-review.md')
@@ -98,13 +28,14 @@ table(['阶段','实际工作','应当怎样解释'],[
 ('11月末，研究重设计','所有允许的价格窗口训练；4／8／12层检查后转向训练机制、日历、Qwen输入规则和段落信息。','不再把增加容量视为充分解释；区分优化、信息输入与跨期泛化。'),
 ('12月，完整设计与新检查','事件预测token、波动率尺度、语义残差；完整价格重拟合、附录补全、内容干预；冻结八日条件检查。','学习训练集不等于改善以后预测；新数据也未确认文字增量优势。')],[1.05,2.65,2.8])
 source('从初始提交至PR139的历史与证据复核','report/final/meeting-brief/history-review.md')
-p('贡献分工按仓库证据说明：Adaeze负责早期基线、R0–R3设计与多项紧凑对照；Zhaohan/Joye贡献融合变体、缓存与追踪；Ziyun/Jessica贡献Q-Former修复、解冻验证和官方Fed数据工作；Nicole负责多项数据／对照集成、个人GPU执行、后期重设计与证据交付。提交作者不等于独占全部思想贡献；正式报告由四人最终核对个人贡献表。')
+p('贡献分工按仓库证据说明：Nicole负责多项数据／对照集成、个人GPU执行、后期重设计与证据交付；Adaeze负责早期基线、R0–R3设计与多项紧凑对照；Zhaohan/Joye贡献融合变体、缓存与追踪；Ziyun/Jessica贡献Q-Former修复、解冻验证和官方Fed数据工作。提交作者不等于独占全部思想贡献；正式报告由四人最终核对个人贡献表。')
 page()
 # 3. Inputs and architecture.
-h('方法：同一个预测问题，文字到底增加了什么')
+from brief_additions import contribution_case,project_links
+contribution_case('zh');page();part('B  方法与证据');h('方法：同一个预测问题，文字到底增加了什么')
 fig('01-research-design.png','图1建议用于方法部分。所有未来分钟数都相对决策时刻；历史版本和实时可得性仍是条件假设。高清PNG、SVG和PDF另附。')
 p('例子：公告14:00发布，14:05作出预测。模型已看到截至14:05收盘的35根五分钟OHLC，预测决策后5至30分钟的六个累计收益。主要比较决策后20和30分钟；不是预测公告后最初五分钟的反应。OHLC指开、高、低、收价格。')
-p('价格网络以线性输入层映射到128维、经过4个Transformer块。一个共享可学习未来token复制六次，利用不同时间位置区分六个终点，再用线性读出。文本模块让价格条件化的查询读取当前／此前同类公告的段落，并在固定价格与元信息参考上学习修正。较大的设计改变包括因果历史波动率尺度、保留段落顺序与年龄，以及限制区间宽度损失干扰中位数预测。')
+p('价格网络以线性输入层映射到128维、经过4个Transformer块。一个共享可学习未来token复制六次，利用不同时间位置区分六个终点，再用线性读出。文本模块让价格条件化的查询读取当前公告段落，并在有合格过去公告时读取此前同类公告，显式记录可用性，并在固定价格与元信息参考上学习修正。较大的设计改变包括因果历史波动率尺度、保留段落顺序与年龄，以及限制区间宽度损失干扰中位数预测。')
 table(['数据范围','数量／作用'],[('原始复现','单个S&P500指数历史，不是500只股票面板；旧任务预测35／70／140根未来bar。'),('严格Fed主线','171篇训练、149篇重复使用的开发文本；全价格重拟合205,201个允许窗口。'),('最新段落方案','170篇可用训练文本；142篇开发文本、119个独立日期。'),('新时期条件检查','8个2026年公告、8个独立日期；不再拟合或挑选检查点。')],[1.4,5.1])
 source('最新架构、输入输出、优化与冻结协议','experiments/volatility-semantic-innovation-v1/README.md')
 page()
@@ -129,7 +60,7 @@ bullet('来源缺失是真问题：20篇季度纪要的SEP附录曾被遗漏；�
 bullet('文字参考的新点估计在前后半段与所有留一平均中为正，是线索而不是确认；只有八个日期、历史文本字节与行情可得性未认证，严格门槛未通过。')
 page()
 # 6. Timing, scope and discussion.
-h('五分钟视频：建议4:45，留15秒余量')
+part('C  五分钟展示');h('五分钟视频：建议4:45，留15秒余量')
 table(['时间','内容','画面与目的'],[
 ('0:00–0:25','项目标题、Team23、四人姓名；直观问题','开场标题页必须出现完整身份；用公告+价格例子。'),
 ('0:25–1:00','GS-Fuse复现与融合探索','解释门控像“决定听多少文字”；一句话交代MoE/Q-Former。'),
@@ -154,7 +85,7 @@ p('录制建议：在讲到旧划分缺陷后短暂停顿；结果只强调同�
 page()
 # 9–10. Original task ledger, readable plain language.
 rows=[('A01','读真实网络、数据加载、损失与曲线'),('A02','复算预测幅度、相关与误差'),('A03','核查交易日历、bar与标签时点'),('A04','零值／中位数／日历基线及分组残差'),('A05','独立事件、时间覆盖与历史暴露审计'),('A06','固定假设、指标、开发和停止规则'),('B01','小样本与合成信号拟合'),('B02','输入、隐层、梯度与预测token敏感性'),('B03','匹配比较最后完成bar与embargo输入'),('B04','有限batch／学习率配方对照'),('B05','损失目标与梯度影响检查'),('B06','延长训练、降学习率与拟合差距'),('C01','全价格窗口Ridge／GBDT／Transformer'),('C02','可得特征和多尺度历史'),('C03','时间向前且边界purge的开发验证'),('C04','固定预训练价格参考'),('C05','分开检验收益与风险信息'),('D01','320篇文本的来源、版本与内容审计'),('D02','完整段落与2048前缀比较'),('D03','词法、类别、数字与政策探针'),('D04','仅使用过去同类公告构造变化'),('D05','同事件文本／元信息／价格参考'),('D06','分开初始反应与随后预测目标'),('E01','共同MLP与小交叉注意力比较'),('E02','六个价格条件查询读取公告段落'),('E03','冻结价格与顶层适配比较'),('E04','移除、过去替换及单模态参考'),('E05','删除段落及受控数字／方向联合编辑'),('F01','严格独立确认数据与候选冻结'),('F02','一次合格前向确认及不确定性'),('F03','满足真实成交条件后交易验证'),('F04','假设、失败图谱、结果表与叙述'),('F05','可复现记录、证据与交付')]
-h('33项验收摘要：A至C')
+part('D  查证与交付');h('33项验收摘要：A至C')
 p('“完成”指相应有限实验或审计已执行，不表示模型成功，也不表示所有未知问题已解决。逐项证据和原始验收措辞见原计划。')
 table(['ID','有限任务','状态'],[(i,t,'已完成限定验收') for i,t in rows[:17]],[.65,4.3,1.55]);source('原计划与全部链接','docs/NEXT_PHASE_PLAN.md')
 page();h('33项验收摘要：D至F')
@@ -196,11 +127,12 @@ table(['可能被问到','简明回答'],[
 p('录制前由团队实际完成：核对四人姓名与贡献；实际朗读计时；确认图表字号与单位；录完检查声画和5:00限制；使用课程规定位置提交。不得把本稿或现有旧PPT直接视为已提交视频。')
 q=p('主要外部方法来源：');link(q,'GS-Fuse原论文','https://arxiv.org/html/2605.28520v1',True);q.add_run('。仓库中的90.7%重叠结论属于我们旧划分；不是对原作者所有实验的判定。')
 source('项目GitHub与可复现证据','README.md')
+page();project_links('zh')
 # Review log is appended only after the review is actually carried out.
 review=HERE/'review-log.md'
 if review.exists():
  page();h('多轮审查与修改记录')
- for line in review.read_text().splitlines():
+ for line in review.read_text().split('## English revision',1)[0].splitlines():
   if line.startswith('#'):continue
   if line.strip():p(line.lstrip('- '))
 d.save(HERE/'gs-fuse-presentation-discussion.docx')

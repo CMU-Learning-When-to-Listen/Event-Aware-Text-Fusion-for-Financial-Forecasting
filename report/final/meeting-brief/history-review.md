@@ -23,3 +23,17 @@ Scope: read-only review of complete local commit history from 2026-10-21, GitHub
 ## Presentation implications
 
 Tell the whole-team progression: reproduction and infrastructure, split and controls, team-specific architecture/return investigations, and later Fed price/text redesign plus new-period conditional check. Attribute confidently only where repository evidence supports it; omit unrun/queued work. For a 4:45 recording prioritize the main evidentiary arc over listing every experiment. Maintain dedicated test/development labels, horizons and units on each figure, and show the +5-minute time zero. No slide should collapse unrelated outcomes into one chart.
+
+## Contribution-based first-author discussion (December 2 revision)
+
+The revised meeting briefs put Nicole Lyu first at her request and propose a team authorship discussion; they do not assert that the team has agreed an author order. The historical submitted midterm PDF and its author list are unchanged.
+
+Nicole's strongest evidence is sustained scientific formulation, methodology, validation, analysis and synthesis across the transition from reproduction to controlled research:
+
+- Explicit no-text controls (`037d100`, PR #1), C1 integration (PR #4, `73afe5a`) and the article-date audit (PR #7) addressed whether nominal price-only paths were actually text-independent and whether dates supported the comparison. Adaeze's purged manifests and the team's C1 decision remain credited.
+- Return-task integration and execution (PR #8/#29), plus separate price/readout references, delivered evidence for Adaeze's R0–R3 design; Nicole should not be credited with originating that design.
+- The six-horizon Transformer/dense-price work and the 33-task program (PR #72–79 and NEXT_PHASE_PLAN.md) organized competing explanations: evaluation, optimization, available price signal, text content and cross-period transfer. Task count is a plan scope, not 33 independent scientific findings.
+- The event-conditioned volatility/semantic package (PR #124–129), subsequent source restoration and frozen new-period check (PR #139, `c0386ac`) combined revised methods with auditable selection and validation. These build on earlier team Fed sources, CNN/scorer and market-time work; the package does not identify isolated component effects.
+- Final synthesis reconciles limitations, attribution, reproducibility and deliverable evidence. AI-assisted coding, execution, analysis and writing must remain disclosed.
+
+This evidence supports presenting Nicole's case for leading authorship to the team. Git commit authorship alone is not proof of sole intellectual ownership; GPU provision, update counts and quantity of activity do not by themselves justify first authorship. Do not attach an unverified approximately 90-update claim to the earlier CNN.

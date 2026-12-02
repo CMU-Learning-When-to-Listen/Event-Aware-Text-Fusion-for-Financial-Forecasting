@@ -1,0 +1,24 @@
+{
+  "verified_date": "2026-12-02",
+  "parent_folder_id": "1gE2j360oEht0x4o85SQ7YgDwMeL754iN",
+  "format": "raw DOCX, no native conversion",
+  "files": [
+    {
+      "id": "1HszUEFZeFz5AbE9vWNrByJAP_UMUfL_G",
+      "file_name": "GS-Fuse_Presentation_Discussion_ZH_v2_2026-12-02.docx",
+      "size_bytes": 954421,
+      "sha256": "702cd79629f1e4ddc8c9a6aa8dc1acf192ea4167889585ad5903f4d1ceccaea6",
+      "metadata_and_download_match": true,
+      "url": "https://drive.google.com/file/d/1HszUEFZeFz5AbE9vWNrByJAP_UMUfL_G/view"
+    },
+    {
+      "id": "1jFbei05XoqZ14dK5Cnuc3KpEUOGNbWoh",
+      "file_name": "GS-Fuse_Presentation_Discussion_EN_v2_2026-12-02.docx",
+      "size_bytes": 954902,
+      "sha256": "ca107ee0aa88c49f1721136d2b68328452f886061e3b703a805b074d0d564bac",
+      "metadata_and_download_match": true,
+      "url": "https://drive.google.com/file/d/1jFbei05XoqZ14dK5Cnuc3KpEUOGNbWoh/view"
+    }
+  ],
+  "no_raw_cache_weights_or_render_uploads": true
+}
