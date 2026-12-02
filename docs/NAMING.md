@@ -324,3 +324,14 @@ whose nearest distinct same-document paragraph differs by at most10% in cached
 Qwen content-token count; ties use earliest paragraph order. These are fixed
 training-input sensitivity subsets for `fed-text-semantic-counterfactual-v1`,
 not source-certified benchmarks or independent price evaluation cohorts.
+
+## Volatility-aware semantic innovation package (planned)
+
+`none+VolatilityScaleTransformer128x4~none~OrderedQuantiles` is the paired global/local
+causal-scale price architecture in `volatility-semantic-innovation-v1`; input clock,
+raw targets and underlying DEC cohort remain unchanged.
+`Qwen3-Embedding-0.6B(frozen)+VolatilityScaleTransformer128x4(frozen)~CurrentPriorInnovation~ExactNullResidual`
+adds current/prior/change semantics above a separately frozen metadata reference.
+Its exact-null construction and unbounded location are a new architecture, not a
+rename of the previous bounded event tail. These are planned implementation IDs,
+not executed or improved forecasts.

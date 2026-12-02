@@ -1,3 +1,13 @@
+# December1 resumed: substantial controlled model package
+
+The user resumed work through the original33 tasks. Price normalization and
+explicit semantic-innovation source is being prepared under a fixed protocol;
+no new training result is claimed. Existing paragraph experiments are complete
+and did not establish a useful text gain. Current priorities are the new
+controlled package and closure of the original remaining acceptance gates, not
+formatting or another depth sweep. The bounded-work ledger is27 DONE/4 PARTIAL/2
+unexecuted; supplier-clock and historical-version caveats remain explicit.
+
 # December1 safe pause after completed paragraph batch
 
 All three H200 paragraph training arms and the fixed policy-paragraph inference

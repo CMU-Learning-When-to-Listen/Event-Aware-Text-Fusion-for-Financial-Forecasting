@@ -1,8 +1,8 @@
 {
   "title": "GS-Fuse Research Home",
-  "stage": "按用户要求安全暂停；本批训练及云端记录已完成",
-  "overview": "三臂完整段落联合训练、内容诊断和12条W&B记录均已核验，仍未建立可靠文本预测优势。33项清单现为23项限定验收完成、8项部分完成、2项尚未执行。本项目没有运行或排队中的GPU作业；恢复后继续原清单中的数据、独立评估与交付验收。",
-  "updated_at": "2026-12-01T22:58:07+00:00",
+  "stage": "恢复研究：执行大幅结构调整方案并收尾原清单",
+  "overview": "先前完整段落模型没有达到改善目标。正在准备波动尺度自适应价格主干与显式文本变化分支，保留原20/30分钟评价。原清单中4项既有审计、开发协议、叙述和交付工作完成限定验收，现为27项完成、4项部分完成、2项尚未执行；这不是预测成功比例。",
+  "updated_at": "2026-12-02T04:53:29+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
     {
@@ -45,6 +45,30 @@
     }
   ],
   "experiments": [
+    {
+      "id": "volatility-semantic-innovation-v1",
+      "kind": "Experiment",
+      "title": "Volatility-aware price representation and exact-null semantic innovation",
+      "owner": "Nicole",
+      "status": "planned",
+      "question": "Can a volatility-aware foundation and an unbounded, explicit current-prior semantic innovation improve the original event-return forecast beyond a separately frozen price+metadata reference?",
+      "configuration": "Matched global/local128d four-block price training on144244/36032 windows, then Local metadata and exact-null semantic stages on114/56 events. Full6-horizon supervision; primary20/30 rawMAE unchanged. Fixed full205201/170 refit and later paragraph-eligible development scoring follow model freezing.",
+      "finding": "Source implementation is in progress. Prior hard-cap and global-scale limits motivate a new package; neither has been established as the cause of previous failures. No new results yet.",
+      "limitations": "Reused development is not independent confirmation. Changes form a representation/fusion package. The engineering advance target is5% relative primary MAE gain and positive paired intervals, not economic significance. Historical clock/text availability remain conditional.",
+      "related": [
+        "event-distribution-paragraph-train-v1",
+        "calendar-risk-quantiles-v1",
+        "event-distribution-full-refit-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Fixed substantial-design protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/volatility-semantic-innovation-v1/README.md"
+        }
+      ],
+      "figure": null,
+      "updated_at": "2026-12-02T04:53:29.778090+00:00"
+    },
     {
       "id": "fed-text-semantic-counterfactual-v1",
       "kind": "Experiment",
