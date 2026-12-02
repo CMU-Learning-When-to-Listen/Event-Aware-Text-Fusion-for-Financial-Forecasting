@@ -1,0 +1,27 @@
+{
+  "document_type_counts": {
+    "fed_speech": 107,
+    "fed_testimony": 3,
+    "fomc_minutes": 14
+  },
+  "documents": 124,
+  "documents_with_normalized_remaining_candidates": 124,
+  "documents_with_policy_candidate_unresolved": 60,
+  "interpretation": "All 124 flagged documents were processed, not all manually adjudicated. Keyword matches and chart cues are heuristic; some flagged spans are extraction artifacts, headings, references or previously public appendices. Unresolved cases remain and are not established substantive omissions.",
+  "known_specific_review": [
+    {
+      "event_id": "min_20160127",
+      "finding": "The longer-run policy goals appendix is in the source extraction and was excluded from model text. The Fed published the revised strategy before the minutes release; publication of the strategy is distinct from original-byte time certification.",
+      "publisher_evidence_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20160127b.htm"
+    }
+  ],
+  "method": "NFKC and hyphen/line normalization, 5gram heuristic, compact 40-character windows, keyword/cue categories; classification not manual or proof of missing content",
+  "private_ledger_sha256": "38bba872da9661b66b6f78ec84345e1095362f497641a6c53c322cef71a22e11",
+  "release_time_source_bytes_certified": false,
+  "sentence_categories": {
+    "header_table_citation_or_chart_cue": 60,
+    "other_unresolved": 132,
+    "policy_economic_candidate_unresolved": 116,
+    "probable_spacing_or_extraction_alignment": 13
+  }
+}
