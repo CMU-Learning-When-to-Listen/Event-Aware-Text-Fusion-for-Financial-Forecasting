@@ -19,6 +19,7 @@ Validation events are never used for any choice. Test events are not loaded.
 import argparse
 import gzip
 import json
+import re
 import time
 from pathlib import Path
 
@@ -26,6 +27,18 @@ import numpy as np
 import torch
 from torch import nn
 from transformers import AutoModel, AutoTokenizer
+
+
+MONTHS = ("January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|"
+          "Aug|Sep|Sept|Oct|Nov|Dec")
+
+
+def mask(text):
+    """Remove dates and numbers (same rule as label_camef_direction.py --mask)."""
+    text = re.sub(rf"\b({MONTHS})\b\.?(\s+\d{{1,2}}(st|nd|rd|th)?)?(,?\s+(19|20)\d\d)?", "[DATE]", text)
+    text = re.sub(r"\b(19|20)\d\d\b", "[YEAR]", text)
+    text = re.sub(r"\d[\d,\.]*", "#", text)
+    return text
 
 
 def load_texts(path):
@@ -109,6 +122,8 @@ def main():
     ap.add_argument("--eval-every", type=float, default=0.5, help="fraction of an epoch between evaluations")
     ap.add_argument("--lora-r", type=int, default=16)
     ap.add_argument("--limit-steps", type=int, default=0, help="smoke test: stop after this many steps")
+    ap.add_argument("--mask", action="store_true", help="remove dates and numbers from all texts")
+    ap.add_argument("--save-final", action="store_true", help="also store validation predictions of the last step (no early stopping)")
     args = ap.parse_args()
     out = Path(args.out)
     if out.exists():
@@ -126,6 +141,8 @@ def main():
     texts_by_id = load_texts(args.texts)
     keep = np.array([e in texts_by_id for e in eid])
     texts = [texts_by_id.get(e, "") for e in eid]
+    if args.mask:
+        texts = [mask(t) for t in texts]
     if args.backbone == "qwen":
         texts = [f"Event summary:\n{t}\nEffect on markets:" for t in texts]
 
@@ -205,7 +222,10 @@ def main():
         if args.limit_steps and step >= args.limit_steps:
             break
     out.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(out, val_event_id=eid[va], val_pred=best["val"], best_step=best["step"], best_gain=best["gain"],
+    extra = {}
+    if args.save_final and not args.limit_steps:
+        extra["val_final"] = predict(net, tok, texts, list(va), args)
+    np.savez(out, val_event_id=eid[va], val_pred=best["val"], **extra, best_step=best["step"], best_gain=best["gain"],
              trace=np.array(trace), args=json.dumps(vars(args)), seconds=time.time() - t0)
     print("saved", out, "best step", best["step"], "gain", best["gain"], flush=True)
 
