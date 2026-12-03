@@ -18,7 +18,7 @@
   "macro_expansion": {
     "expectations_available": false,
     "head": "043177498ef8d66d61a60fcc7cd5500b2e10d1eb",
-    "pr": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/pull/51",
+    "pr": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/pull/51",
     "status": "owner draft: timestamp population only; text audit still in progress; do not duplicate or count as ready text",
     "train_open_rows": 1255,
     "train_rel5_rows": 140,

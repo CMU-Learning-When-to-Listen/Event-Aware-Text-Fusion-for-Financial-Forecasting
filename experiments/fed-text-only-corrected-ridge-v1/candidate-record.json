@@ -15,15 +15,15 @@
   "evidence": [
     {
       "label": "Fixed protocol",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-text-only-corrected-ridge-v1/README.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/fed-text-only-corrected-ridge-v1/README.md"
     },
     {
       "label": "Training-fold fit and frozen prediction",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/fed_text_only_corrected_ridge.py"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/scripts/fed_text_only_corrected_ridge.py"
     },
     {
       "label": "Separate guarded development score",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/score_fed_text_only_corrected_ridge.py"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/scripts/score_fed_text_only_corrected_ridge.py"
     }
   ],
   "figure": null,

@@ -1,7 +1,7 @@
 # Revised prompt to send to Nicole's agent
 
 Continue Adaeze's campaign from branch adaeze/controlled-improvement-campaign,
-PR #34 in DaezeI/11785-GS-Fuse-Submission-Public. Read AGENTS.md,
+PR #34 in CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting. Read AGENTS.md,
 docs/experiments/AUDIT_FIRST_AND_COMPACT_V2.md and
 experiments/improvement-v1/matrix.json. This supersedes
 the previous immediate six-full-run launch. Adaeze owns this campaign; keep

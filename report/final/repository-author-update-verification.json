@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02",
+  "repository": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting",
+  "author_order": [
+    "Yuening Lyu (Nicole)",
+    "Adaeze Ilodianya (Adaeze)",
+    "Ziyun Chen (Jessica)",
+    "Zhaohan Liu (Joye)"
+  ],
+  "artifacts": [
+    {
+      "artifact": "gs-fuse-presentation-discussion.docx",
+      "language": "zh",
+      "sha256": "d801b2aed1bf4905cca60e58f16aa132954ab09235cf557cf4604d0b83dfdc86",
+      "size_bytes": 953202,
+      "pages_rendered_and_visually_reviewed": 18,
+      "unique_external_hyperlink_targets": 20
+    },
+    {
+      "artifact": "gs-fuse-presentation-discussion-en.docx",
+      "language": "en",
+      "sha256": "860aa1ff48074323ee8d0397385b768d33e020e9ad0f45fa3a67982be2ffb743",
+      "size_bytes": 953722,
+      "pages_rendered_and_visually_reviewed": 19,
+      "unique_external_hyperlink_targets": 20
+    },
+    {
+      "artifact": "gs-fuse-recording-script-and-slide-plan.docx",
+      "language": "en",
+      "sha256": "1bedfc1efd14ec3173fea7cf55294d01c686ee0370a1332314e2278969e2c2ba",
+      "size_bytes": 863402,
+      "pages_rendered_and_visually_reviewed": 11,
+      "unique_external_hyperlink_targets": 23
+    }
+  ],
+  "checks": {
+    "research_records_validated": 110,
+    "old_repository_links_in_tracked_text": 0,
+    "native_docx_hyperlinks_and_author_order": "passed",
+    "pdf_link_annotation_changes_preserve_all_page_pixels": true,
+    "pptx_link_changes_preserve_all_visible_slide_parts": true
+  },
+  "preserved": [
+    "Submitted midterm PDF",
+    "Original commented Google Doc",
+    "Historical data/compute backup bundles",
+    "Untracked user slide drafts and tmp files"
+  ],
+  "local_skill_updated": "nicole-gpu-research/references/project-continuity.md"
+}

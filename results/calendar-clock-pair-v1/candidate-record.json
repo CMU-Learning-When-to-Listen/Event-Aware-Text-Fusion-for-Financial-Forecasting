@@ -9,25 +9,25 @@
   "finding": "DEC/EMB score MAE10.435477/10.435110bp; paired gain-0.000367bp, 10-date CI[-0.011832,0.010980]. DEC gain over Persistence0.014012bp; over TrainMedian0.004312bp with CI[-0.009158,0.018350].",
   "limitations": "Single seed; reused former training-era dates; overlapping windows; clock-specific input RMS. No resolved clock difference or improvement over TrainMedian; does not establish absence of price information. No original validation or market test scored.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-clock-pair-v1/learning-curves.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/calendar-clock-pair-v1/learning-curves.png",
     "alt": "Fit normalized SmoothL1 and select mean bp MAE by completed epoch for DEC and EMB clocks, with selected epochs; score unused in selection."
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-clock-pair-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-clock-pair-v1/summary.md"
     },
     {
       "label": "Metrics and epoch curves",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-clock-pair-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-clock-pair-v1/metrics.json"
     },
     {
       "label": "Paired intervals",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-clock-pair-v1/comparison.csv"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-clock-pair-v1/comparison.csv"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-clock-pair-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-clock-pair-v1/provenance.json"
     }
   ],
   "related": [

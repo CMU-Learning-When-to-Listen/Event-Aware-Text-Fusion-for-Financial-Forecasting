@@ -1,6 +1,6 @@
 'use strict';
 
-const REMOTE = 'https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/research_home/records.json';
+const REMOTE = 'https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/research_home/records.json';
 const statusLabel = (value) => ({ completed: 'Completed', running: 'Running', queued: 'Queued', submitted: 'Submitted', planned: 'Planned', awaiting_evidence: 'Awaiting evidence', failed: 'Failed', canceled: 'Canceled' }[String(value || '').toLowerCase()] || text(value, 'Status not reported'));
 const $ = (id) => document.getElementById(id);
 const text = (value, fallback = 'Not reported.') => typeof value === 'string' && value.trim() ? value.trim() : fallback;

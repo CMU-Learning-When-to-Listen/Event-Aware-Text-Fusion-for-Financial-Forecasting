@@ -3,24 +3,24 @@
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-refit-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/event-distribution-full-refit-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-refit-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/event-distribution-full-refit-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-refit-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/event-distribution-full-refit-v1/provenance.json"
     },
     {
       "label": "Cloud verification",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/updates/2026-12-01-event-wandb-cloud-verification.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/docs/updates/2026-12-01-event-wandb-cloud-verification.md"
     }
   ],
   "figure": {
     "alt": "Six frozen forecast MAEs and exploratory paired text-versus-metadata intervals.",
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/event-distribution-full-refit-v1/figure.png"
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/event-distribution-full-refit-v1/figure.png"
   },
   "finding": "No reliable signed-return advantage over simple references. Primary joint text versus metadata gain +0.166052 bp; 5-date interval [-0.2877, +0.5445] and 10-date interval [-0.1959, +0.5434]. Joint text MAE 20.191992 versus joint price 18.295773 bp.",
   "id": "event-distribution-full-refit-v1",

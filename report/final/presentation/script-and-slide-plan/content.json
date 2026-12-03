@@ -1,10 +1,10 @@
 {
   "title": "GS-Fuse Presentation Script and Slide Plan",
   "authors": [
-    "Nicole Lyu",
-    "Adaeze Ilodianya",
-    "Zhaohan Liu",
-    "Ziyun Chen"
+    "Yuening Lyu (Nicole)",
+    "Adaeze Ilodianya (Adaeze)",
+    "Ziyun Chen (Jessica)",
+    "Zhaohan Liu (Joye)"
   ],
   "rehearsal_target_seconds": 310,
   "words": 663,
@@ -16,7 +16,7 @@
         "Learning When to Listen",
         "Event-Aware Text Fusion for Financial Forecasting",
         "Team 23",
-        "Nicole Lyu, Adaeze Ilodianya, Zhaohan Liu, Ziyun Chen",
+        "Yuening Lyu (Nicole), Adaeze Ilodianya (Adaeze), Ziyun Chen (Jessica), Zhaohan Liu (Joye)",
         "Can announcement wording improve a forecast beyond recent prices?"
       ],
       "script": "Hello, we are Team 23. Our project asks a simple question: can the wording of an economic announcement help predict financial changes beyond what recent prices already tell us? Imagine the Federal Reserve releases a statement. Prices may move immediately, but does reading the statement help predict what happens next? We tested that question by reproducing an existing system, checking its weaknesses, and building two further studies.",

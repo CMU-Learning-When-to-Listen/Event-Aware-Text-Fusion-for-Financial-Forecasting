@@ -9,29 +9,29 @@
   "finding": "DEC Ridge/GBDT MAE10.462573/10.461622bp; EMB10.461808/10.454189bp;TrainMedian10.439788bp. Both references trail TrainMedian; Transformer advantage over TrainMedian remains unresolved.",
   "limitations": "Former training-era development; correlated windows and prior project exposure; squared-error objectives; bounded fixed candidates, not exhaustive tuning. No original validation or market test scored.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-price-baselines-v1/paired-gains.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/calendar-price-baselines-v1/paired-gains.png",
     "alt": "Paired10-date-block intervals of Ridge,GBDT and Transformer MAE gain over fit-only median for DEC and EMB; Transformer crosses zero, references below zero."
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-price-baselines-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-price-baselines-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-price-baselines-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-price-baselines-v1/metrics.json"
     },
     {
       "label": "Paired contrasts",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-price-baselines-v1/comparison.csv"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-price-baselines-v1/comparison.csv"
     },
     {
       "label": "Diagnostic groups",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-price-baselines-v1/groups.csv"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-price-baselines-v1/groups.csv"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-price-baselines-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-price-baselines-v1/provenance.json"
     }
   ],
   "related": [

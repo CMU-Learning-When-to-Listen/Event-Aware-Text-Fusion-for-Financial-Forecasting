@@ -9,25 +9,25 @@
   "finding": "15 of 15 statement bodies yield a target range and action; one post-release archive capture matches current normalized minutes paragraphs and numeric occurrences.",
   "limitations": "One of 31 sources has a verified same-day capture 608 seconds after release; no release-time or five-minute version verified. Normalized paragraph and numeric equality do not imply byte equality; PDF checks are partial; embeddings, truncation and surprise were not measured.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-version-information-v1/figure.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-text-version-information-v1/figure.png",
     "alt": "Counts of policy directions in current statement bodies; this figure makes no version claim."
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-version-information-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-version-information-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-version-information-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-version-information-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-version-information-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-version-information-v1/provenance.json"
     },
     {
       "label": "Archive comparison",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-version-information-v1/archive-capture-comparison.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-version-information-v1/archive-capture-comparison.json"
     }
   ],
   "related": [

@@ -9,7 +9,7 @@ umask 007
 RUN_ROOT=/work/hdd/bjjg/gs-fuse/runs/adaeze/return-r0-r3-v1
 REPO_ROOT="$RUN_ROOT/repo"
 LOG_ROOT="$RUN_ROOT/logs"
-REPO_URL=https://github.com/DaezeI/11785-GS-Fuse-Submission-Public.git
+REPO_URL=https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting.git
 SNAPSHOT=/work/hdd/bjjg/gs-fuse/data/snapshots/c1-screened-return-v1
 SNAPSHOT_SHA=049aa089d2eaa77644be5deba3abad3fa33c0a18b4375553664cafc71370c2bf
 SUPERSEDED_JOBS=(24050724 24051590)

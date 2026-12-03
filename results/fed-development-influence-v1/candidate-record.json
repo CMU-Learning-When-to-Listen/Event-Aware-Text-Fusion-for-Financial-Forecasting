@@ -9,21 +9,21 @@
   "finding": "All 125 single-date deletions retain global gain signs; Delta absolute contributions concentrate 19.95%/55.91%/76.17% in top 1/5/10 dates. Both contrasts vary in direction across years and event types.",
   "limitations": "Repeatedly reused development set, small and overlapping groups, multiple comparisons, no independence or retuning; date diagnostics private. Historical custom raw-content-v1 encoding; corrected-cache results remain pending.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-development-influence-v1/figure.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-development-influence-v1/figure.png",
     "alt": "Ranges of paired gain after removing each whole date, and full-cohort gains."
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-development-influence-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-development-influence-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-development-influence-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-development-influence-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-development-influence-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-development-influence-v1/provenance.json"
     }
   ],
   "related": [

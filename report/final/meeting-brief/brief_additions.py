@@ -2,7 +2,7 @@
 from brief_layout import *
 
 PROJECT_LINKS = [
- ('GitHub — canonical project record', 'GitHub — 项目正式记录', 'https://github.com/DaezeI/11785-GS-Fuse-Submission-Public',
+ ('GitHub — canonical project record', 'GitHub — 项目正式记录', 'https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting',
   'Versioned code, protocols, results and writing. Use main for the current shared version.', '代码、协议、结果与写作的版本记录；main是当前共享版本。'),
  ('Research Home — readable overview', 'Research Home — 项目概览', 'https://gs-fuse-research.twiggydonkey4.chatgpt.site',
   'Plain-language findings and experiment navigation. Access may require the authorized account; underlying records live on GitHub.', '通俗结论与实验导航；可能需要授权账号。底层记录在GitHub。'),
@@ -20,21 +20,21 @@ PROJECT_LINKS = [
   'Report and figure exports. Existing PDFs include earlier December 1 drafts; verify the date and use current GitHub sources for revisions.', '报告与图表导出；现有PDF包含12月1日旧草稿。核对日期，修改时以GitHub现行源文件为准。'),
  ('03 Presentation', '03 Presentation — 展示材料', 'https://drive.google.com/drive/folders/1gE2j360oEht0x4o85SQ7YgDwMeL754iN',
   'Presentation discussion documents and subsequent recording/deck exports. A discussion brief is not a submitted video.', '展示讨论稿及后续演示／录制导出；讨论稿不等于已提交视频。'),
- ('Current Word briefs and editable sources', '当前Word讨论稿及可修改源文件', 'https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/tree/main/report/final/meeting-brief',
+ ('Current Word briefs and editable sources', '当前Word讨论稿及可修改源文件', 'https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/tree/main/report/final/meeting-brief',
   'Chinese and English DOCX, narration, history review and verification. Download a DOCX using GitHub’s raw/download control.', '中英文Word、口述稿、历史复核与核验记录；用GitHub下载按钮获取Word。'),
- ('Display figures — PNG, SVG and PDF', '展示图 — PNG、SVG与PDF', 'https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/tree/main/report/final/meeting-brief/figures',
+ ('Display figures — PNG, SVG and PDF', '展示图 — PNG、SVG与PDF', 'https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/tree/main/report/final/meeting-brief/figures',
   'Three matched, high-resolution figures for the talk. Captions retain units, cohorts and limitations.', '三张统一风格高清图；保留单位、样本范围和限制。'),
- ('Original 33-task plan and dispositions', '原33项计划与逐项验收', 'https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/NEXT_PHASE_PLAN.md',
+ ('Original 33-task plan and dispositions', '原33项计划与逐项验收', 'https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/docs/NEXT_PHASE_PLAN.md',
   'Acceptance criteria and evidence links. Current status is 30 bounded completions, two partial confirmations and one conditional non-applicability.', '验收条件与证据链接；当前为30项限定完成、2项确认部分完成、1项条件不适用。'),
- ('Results index', '全部结果索引', 'https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/README.md',
+ ('Results index', '全部结果索引', 'https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/README.md',
   'Find individual experiment families, controls and limitations without searching chats.', '直接查找各实验家族、对照与局限，无需翻聊天记录。'),
- ('Latest model protocol', '最新模型协议', 'https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/volatility-semantic-innovation-v1/README.md',
+ ('Latest model protocol', '最新模型协议', 'https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/volatility-semantic-innovation-v1/README.md',
   'Inputs, model components, training, selection and refit rules for the final volatility/semantic package.', '最终波动率／语义方案的输入、组件、训练、选择及重拟合规则。'),
- ('Latest model results', '最新模型结果', 'https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/volatility-semantic-innovation-v1/summary.md',
+ ('Latest model results', '最新模型结果', 'https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/volatility-semantic-innovation-v1/summary.md',
   'Repeated-development scores, fitting/selection separation and uncertainty.', '重复使用开发集上的结果、拟合与选择差距及不确定性。'),
- ('Frozen eight-date conditional check', '冻结八日条件检查', 'https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-spx-conditional-forward-2026-v1/summary.md',
+ ('Frozen eight-date conditional check', '冻结八日条件检查', 'https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-spx-conditional-forward-2026-v1/summary.md',
   'New-period comparisons, independent metric recomputation and why strict confirmation remains incomplete.', '新时期比较、独立指标复算，以及严格确认仍未完成的原因。'),
- ('Whole-project history and attribution', '全项目历史与贡献依据', 'https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/report/final/meeting-brief/history-review.md',
+ ('Whole-project history and attribution', '全项目历史与贡献依据', 'https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/report/final/meeting-brief/history-review.md',
   'Reproduction-to-redesign history, teammate credit and claim boundaries; includes the first-author discussion evidence.', '从复现到重设计的历史、团队贡献与主张边界；含第一作者讨论依据。'),
  ('Original GS-Fuse paper', 'GS-Fuse原论文', 'https://arxiv.org/html/2605.28520v1',
   'Prior work we reproduced and extended. Problems in our old split do not establish defects in every original-paper experiment.', '本项目复现与扩展的前作；我们旧划分的问题不代表原论文所有实验都有同样问题。'),
@@ -55,7 +55,7 @@ def project_links(lang):
 
 def contribution_case(lang):
  zh=lang=='zh'
- h('Nicole的研究主导贡献：第一作者讨论依据' if zh else 'Nicole’s research leadership and the first-author discussion')
+ h('Nicole的研究主导贡献与已确认署名' if zh else 'Nicole’s research leadership and agreed authorship')
  p('Nicole Lyu主导的后期工作，将“给原模型增加文字模块”推进成一套可反驳、可复算的研究设计：先排除评估与训练路径的问题，再构造信息增量对照，最后要求冻结方法经受新时期检验。这是研究问题、方法和证据标准的系统重设计，贡献不依赖某一次模型是否取得正结果。' if zh else
    'Nicole Lyu led the later transition from adding text components to designing a falsifiable study: first audit evaluation and learning, then test whether text adds predictive information under controlled comparisons, and finally test frozen methods on later dates. This work spans scientific formulation, method design, validation and interpretation. Its contribution is the coherent research program and evidence, rather than a claim that one architecture succeeded.')
  table(['前期成果与保留贡献','当时尚未回答的问题','Nicole主导的推进'] if zh else ['Earlier team foundation','Question still open','Nicole-led addition'],[
@@ -66,11 +66,11 @@ def contribution_case(lang):
   ('已有融合结果及官方文字来源。','拟合改善能否迁移？缺失内容、历史可得性与重复开发会不会影响解释？','组织33项研究计划、语义残差及波动率设计；补查来源、修复附录，冻结并复算新八日结果。') if zh else
   ('Earlier fusion results and official text-source work.','Would fitting gains transfer, and could omissions, uncertain availability or reused development distort the conclusion?','Organized the 33-task program, semantic-residual/volatility design, appendix restoration and frozen eight-date check with independent recomputation.')
  ],[2.05,2.1,2.35])
- sub('建议在组会中这样说明' if zh else 'Suggested wording for the team discussion')
- p('“在团队完成初期复现与融合探索后，我主导了后期研究问题的重构、33项实验与审计体系、价格和文本方案的重新设计，以及最终验证和证据叙述。我希望团队基于概念设计、方法、验证、分析与主要写作的持续投入，讨论由我担任第一作者；其他成员的原始贡献继续明确保留。”' if zh else
-   '“After the team established the reproduction and early fusion experiments, I led the later research redesign, the 33-task experimental and audit program, the revised price/text methodology, and the synthesis of validation evidence. I propose that the team discuss my first authorship based on these sustained contributions to conceptualization, methodology, validation, analysis and writing, while preserving full credit for everyone’s earlier work.”')
- p('这是贡献依据与署名建议，并非团队已经同意的作者顺序。Adaeze设计R0–R3等早期对照；Zhaohan/Joye贡献融合、缓存与追踪；Ziyun/Jessica贡献Q-Former修复与官方Fed数据。AI参与代码、执行、分析与写作，应如实披露。提交数量或GPU资源投入不单独构成第一作者依据。' if zh else
-   'This is a contribution-based proposal, not an agreed authorship decision. Adaeze designed R0–R3 and early controls; Zhaohan/Joye contributed fusion, caching and tracking; Ziyun/Jessica contributed Q-Former repairs and official Fed data. AI-assisted implementation, execution, analysis and writing must be disclosed. Commit counts and compute provision alone do not establish first authorship.')
+ sub('团队贡献说明' if zh else 'Team contribution statement')
+ p('“在团队完成初期复现与融合探索后，我主导了后期研究问题的重构、33项实验与审计体系、价格和文本方案的重新设计，以及最终验证和证据叙述。团队已确认由我担任第一作者；其他成员的原始贡献继续明确保留。”' if zh else
+   '“After the team established the reproduction and early fusion experiments, I led the later research redesign, the 33-task experimental and audit program, the revised price/text methodology, and the synthesis of validation evidence. The team has agreed that I will be first author, while preserving full credit for everyone’s earlier work.”')
+ p('团队已于2026年12月2日确认署名顺序：Yuening Lyu (Nicole)、Adaeze Ilodianya (Adaeze)、Ziyun Chen (Jessica)、Zhaohan Liu (Joye)。Adaeze设计R0–R3等早期对照；Zhaohan/Joye贡献融合、缓存与追踪；Ziyun/Jessica贡献Q-Former修复与官方Fed数据。AI参与代码、执行、分析与写作，应如实披露。提交数量或GPU资源投入不单独构成第一作者依据。' if zh else
+   'The team has agreed the following author order as of December 2, 2026: Yuening Lyu (Nicole), Adaeze Ilodianya (Adaeze), Ziyun Chen (Jessica), Zhaohan Liu (Joye). Adaeze designed R0–R3 and early controls; Zhaohan/Joye contributed fusion, caching and tracking; Ziyun/Jessica contributed Q-Former repairs and official Fed data. AI-assisted implementation, execution, analysis and writing must be disclosed. Commit counts and compute provision alone do not establish first authorship.')
  source('贡献归属与具体PR依据' if zh else 'History and specific attribution evidence','report/final/meeting-brief/history-review.md')
 
 if __name__=='__main__':

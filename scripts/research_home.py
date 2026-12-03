@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "research_home/records.json"
-REPOSITORY = "DaezeI/11785-GS-Fuse-Submission-Public"
+REPOSITORY = "CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting"
 STATUSES = {
     "completed", "queued", "running", "submitted", "planned",
     "awaiting_evidence", "failed", "canceled",

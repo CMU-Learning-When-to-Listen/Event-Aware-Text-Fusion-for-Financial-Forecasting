@@ -9,25 +9,25 @@
   "finding": "Feature-MSE10.464674bp versus raw-MSE10.461622: no resolved gain. Feature-MAE10.434025 improves0.030649bp over feature-MSE,10-date CI[0.005154,0.066125]; gain0.005764 over TrainMedian CI[-0.009068,0.022112]. CalendarMedian10.449179 trails TrainMedian10.439788.",
   "limitations": "Reused old-training-era score is exploratory; overlapping windows, unadjusted multiple contrasts; fixed iteration budget does not establish convergence; feature package does not identify individual feature effects. No original validation or market test scored.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-price-features-v1/feature-loss-comparison.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/calendar-price-features-v1/feature-loss-comparison.png",
     "alt": "Horizon MAEs and paired10-date-block feature/loss contrasts; absolute-error training improves versus squared error but its gain over fit median remains unresolved."
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-price-features-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-price-features-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-price-features-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-price-features-v1/metrics.json"
     },
     {
       "label": "Paired contrasts",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-price-features-v1/comparison.csv"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-price-features-v1/comparison.csv"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-price-features-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-price-features-v1/provenance.json"
     }
   ],
   "related": [

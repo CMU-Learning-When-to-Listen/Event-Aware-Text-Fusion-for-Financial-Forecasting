@@ -9,25 +9,25 @@
   "finding": "Both select alpha 10000. Metadata MAE 18.3138 bp; text plus metadata 18.9739 bp; paired gain -0.6602 bp with exploratory 5/10-date intervals below zero.",
   "limitations": "Text arm includes metadata and availability; this linear family does not isolate the price backbone or exclude text information in other models. Previously exposed development, selected hyperparameters, no multiplicity adjustment or independent confirmation.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-only-corrected-ridge-v1/figure.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-text-only-corrected-ridge-v1/figure.png",
     "alt": "No-price metadata and text-plus-metadata MAE with paired 5- and 10-date exploratory intervals."
   },
   "evidence": [
     {
       "label": "Results and limitations",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-only-corrected-ridge-v1/summary.md"
     },
     {
       "label": "Metrics and selection",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-only-corrected-ridge-v1/metrics.json"
     },
     {
       "label": "Independent replay",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/verification.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-only-corrected-ridge-v1/verification.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-only-corrected-ridge-v1/provenance.json"
     }
   ],
   "related": [

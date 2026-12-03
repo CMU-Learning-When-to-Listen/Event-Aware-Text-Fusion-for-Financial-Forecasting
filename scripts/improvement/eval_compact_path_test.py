@@ -23,7 +23,7 @@ VAL_COUNT, TEST_COUNT, TEST_DATES, WIDTH = 2302, 2236, 845, 32
 R3 = {
     "path_mae_bp": 80.61504705986441,
     "zero_path_mae_bp": 80.48726445009157,
-    "source": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/"
+    "source": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/"
               "results/adaeze-screened-r3-h200-v2/metrics.json",
 }
 # Freeze the six choices already reported from the RTX 4060 validation run.

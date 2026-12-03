@@ -9,21 +9,21 @@
   "finding": "The correct article showed no clear forecasting advantage at any of the three forecast lengths. At 140 bars, the correct article\u2019s estimated improvement in mean squared error was +0.0085% (95% interval -0.0061% to +0.0244%).",
   "limitations": "Each interval describes one trained model and three shuffle draws. Training effects can vary across seeds. The release times of retained articles remain unverified. The shuffled article is a diagnostic comparison and can come from later test dates. The article-free controls remove text during prediction. Training a price-only model is a separate comparison.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/screened-price-seed1-v1/text-control-gains.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/screened-price-seed1-v1/text-control-gains.png",
     "alt": "Paired text-control improvements with date-block intervals across three forecast horizons"
   },
   "evidence": [
     {
       "label": "Result summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/screened-price-seed1-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/screened-price-seed1-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/screened-price-seed1-v1/metrics.csv"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/screened-price-seed1-v1/metrics.csv"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/screened-price-seed1-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/screened-price-seed1-v1/provenance.json"
     }
   ],
   "related": [

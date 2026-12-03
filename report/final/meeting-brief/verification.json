@@ -1,35 +1,31 @@
 {
-  "version": 2,
+  "version": 3,
   "verified_date": "2026-12-02",
   "artifacts": [
     {
       "artifact": "gs-fuse-presentation-discussion.docx",
       "language": "zh",
-      "sha256": "702cd79629f1e4ddc8c9a6aa8dc1acf192ea4167889585ad5903f4d1ceccaea6",
-      "size_bytes": 954421,
+      "sha256": "d801b2aed1bf4905cca60e58f16aa132954ab09235cf557cf4604d0b83dfdc86",
+      "size_bytes": 953202,
       "pages_rendered_and_visually_reviewed": 18,
-      "visual_review": "Review agent, all final page images",
-      "project_map_links_present": 18,
       "unique_external_hyperlink_targets": 20
     },
     {
       "artifact": "gs-fuse-presentation-discussion-en.docx",
       "language": "en",
-      "sha256": "ca107ee0aa88c49f1721136d2b68328452f886061e3b703a805b074d0d564bac",
-      "size_bytes": 954902,
+      "sha256": "860aa1ff48074323ee8d0397385b768d33e020e9ad0f45fa3a67982be2ffb743",
+      "size_bytes": 953722,
       "pages_rendered_and_visually_reviewed": 19,
-      "visual_review": "Root agent, all final page images",
-      "project_map_links_present": 18,
       "unique_external_hyperlink_targets": 20
     }
   ],
   "render_backend": "Codex bundled LibreOffice and documents renderer; local CJK fonts explicitly configured",
-  "review_scope": "Every final page image checked for glyphs, figure presence, clipping, tables, headings, page flow and footers. Native hyperlink relationships and repository-relative paths checked separately.",
+  "review_scope": "All 18 Chinese and 19 English pages visually reviewed; final changed pages rechecked and all other pages pixel-matched. Native links and repository paths checked.",
   "narration_words": 530,
   "target_video_duration": "4:45; actual timed rehearsal remains required",
   "scientific_review": "Whole-history audit and attribution review; additional English research/novice review with corrections in review-log.md",
-  "author_order": "Nicole Lyu, Adaeze Ilodianya, Zhaohan Liu, Ziyun Chen",
-  "authorship_scope": "Proposed first-author discussion; team agreement not claimed. Historical submitted midterm unchanged.",
+  "author_order": "Yuening Lyu (Nicole), Adaeze Ilodianya (Adaeze), Ziyun Chen (Jessica), Zhaohan Liu (Joye)",
+  "authorship_scope": "Team-agreed order reported by Nicole on December 2, 2026; historical submitted midterm preserved.",
   "drive_receipt": "drive-export-verification.json",
   "not_claimed": [
     "Actual external professor review",

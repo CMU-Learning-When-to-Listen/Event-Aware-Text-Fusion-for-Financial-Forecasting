@@ -1,6 +1,6 @@
 # C1 implementation and Delta handoff — November 10, 2026
 
-Nicole's [C1 implementation PR](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/pull/4)
+Nicole's [C1 implementation PR](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/pull/4)
 connects the committed C1 manifest to GS-Fuse training, Stage-1 sliding
 windows, and paired text controls. It preserves the old entrypoint behavior
 unless the C1 option is selected. The implementation, tests, exact emitted

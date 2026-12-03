@@ -9,25 +9,25 @@
   "finding": "Mean MAE(bp): TrainMedian18.302051, metadata18.293886, TFIDF18.293621, Qwen first2048 18.382404, Qwen full18.402560. Full versus prefix gain-0.020155bp, ten-date95%CI[-0.279987,0.237144]. No resolved text advantage over metadata.",
   "limitations": "Reused exploratory validation; small event counts and category shift; every Ridge selected the strongest fixed regularization; squared-loss fit/MAE selection; pooled chunks lose order; pretrained knowledge may postdate historical targets. This does not evaluate joint conditional text value or semantic quality. No final test.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-information-v1/text-reference-mae.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-text-information-v1/text-reference-mae.png",
     "alt": "Six forecasts on139 validation release instants and paired text-versus-metadata MAE gains. All ten-date block text-gain intervals cross zero; MAE axis is zoomed."
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-information-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-information-v1/summary.md"
     },
     {
       "label": "Metrics, audit and training-fold selection",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-information-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-information-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-information-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-information-v1/provenance.json"
     },
     {
       "label": "Fixed protocol",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-text-information-v1/README.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/fed-text-information-v1/README.md"
     }
   ],
   "related": [

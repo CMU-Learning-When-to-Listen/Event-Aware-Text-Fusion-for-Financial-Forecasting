@@ -1,7 +1,7 @@
 # GS-Fuse Master Change Ledger & Pipeline Audit
 
-**Last Updated:** November 18, 2026  
-**Repository:** `DaezeI/11785-GS-Fuse-Submission-Public`  
+**Last Updated:** November 18, 2026
+**Repository:** `CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting`
 **Purpose:** Single unified register documenting every architectural, data, and protocol change made across all team streams, why each was made, code locations, experimental outcomes, and remaining pipeline vulnerabilities.
 
 ---

@@ -7,7 +7,7 @@ using the merged protocol from `main`.
 
 ## 1. Provenance and fixed invariants
 
-- **Repository and commit:** `DaezeI/11785-GS-Fuse-Submission-Public`, submitted from merged `main`.
+- **Repository and commit:** `CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting`, submitted from merged `main`.
 - **Run root:** `/work/hdd/bjjg/gs-fuse/runs/adaeze/return-r0-r3-v1`
 - **Frozen snapshot:** `/work/hdd/bjjg/gs-fuse/data/snapshots/c1-screened-return-v1`
 - **Required content SHA-256:** `049aa089d2eaa77644be5deba3abad3fa33c0a18b4375553664cafc71370c2bf`

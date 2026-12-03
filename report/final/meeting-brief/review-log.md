@@ -17,3 +17,7 @@ The English guide adds a concrete forecast clock and definitions of OHLC, return
 All 18 final Chinese pages were visually reviewed with the actual rendered page images by the review agent; the root reviewed all 19 final English page images. Figure visibility, glyphs, tables, page flow and headers/footers were checked. A detached source-only English page found during drafting was removed by shortening prose and adjusting the method figure; the final render has no such page. Fine figure footnotes require enlargement in Word; the standalone high-resolution figures are directly linked.
 
 Native Word hyperlink relationships were inspected: both guides contain all 18 project-map destinations, with 20 unique external targets in total. Repository-relative target paths exist locally; Drive folder names/IDs were read back without altering sharing. Both final DOCX exports were uploaded to 03 Presentation, redownloaded and matched to local SHA-256 and Drive metadata. Verification does not imply every recipient has private W&B/Drive access or that all historical source timing is certified.
+
+## December 2 — agreed authors and canonical repository
+
+The team confirmed the author order in docs/TEAM_AUTHORS.md. Earlier author-order proposal wording is superseded. Maintained sources and project navigation use the transferred organization/repository; submitted historical documents and experiment attribution remain unchanged. The prior figure-label erratum is corrected in the maintained 20/30-minute MAE figure.

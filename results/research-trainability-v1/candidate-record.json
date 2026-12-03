@@ -9,21 +9,21 @@
   "finding": "All three declared training tolerances passed after 700/250/200 updates. Train MSE / zero MSE: 0.000798869 / 0.007958837 / 0.000002414983. Synthetic unseen-input ratio 0.01048126.",
   "limitations": "Debug recipe differs from production. Does not establish full-size production convergence or market gain. No market validation or test scored.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/research-trainability-v1/training-curves.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/research-trainability-v1/training-curves.png",
     "alt": "Three aggregate debugging training MSE ratios versus optimizer updates; not market validation scores."
   },
   "evidence": [
     {
       "label": "Diagnostic summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/research-trainability-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/research-trainability-v1/summary.md"
     },
     {
       "label": "Original numeric metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/research-trainability-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/research-trainability-v1/metrics.json"
     },
     {
       "label": "Hashes and verification",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/research-trainability-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/research-trainability-v1/provenance.json"
     }
   ],
   "related": [

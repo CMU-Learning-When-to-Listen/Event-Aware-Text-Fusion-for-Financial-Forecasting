@@ -16,19 +16,19 @@
   "evidence": [
     {
       "label": "Findings and limits",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-spx-conditional-forward-2026-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-spx-conditional-forward-2026-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-spx-conditional-forward-2026-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-spx-conditional-forward-2026-v1/metrics.json"
     },
     {
       "label": "Provenance and gates",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-spx-conditional-forward-2026-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-spx-conditional-forward-2026-v1/provenance.json"
     }
   ],
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-spx-conditional-forward-2026-v1/figure.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-spx-conditional-forward-2026-v1/figure.png",
     "alt": "Frozen eight-date errors and paired exploratory contrasts. Local price does not beat persistence; no-price text has a positive point contrast with an interval crossing zero."
   },
   "updated_at": "2026-12-02T07:05:53+00:00"

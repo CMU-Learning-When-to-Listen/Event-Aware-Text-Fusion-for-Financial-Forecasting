@@ -6,7 +6,7 @@ language('en')
 d.core_properties.title='GS-Fuse Presentation Discussion Guide — English'
 p('GS-Fuse Presentation Guide','Title')
 p('Learning When to Listen: Event-Aware Text Fusion for Financial Forecasting','Subtitle')
-p('CMU 11-785, Team 23\nNicole Lyu, Adaeze Ilodianya, Zhaohan Liu, Ziyun Chen\nEvidence reviewed through December 2, 2026')
+p('CMU 11-785, Team 23\nYuening Lyu (Nicole), Adaeze Ilodianya (Adaeze)\nZiyun Chen (Jessica), Zhaohan Liu (Joye)\nEvidence reviewed through December 2, 2026')
 h('The story we recommend telling')
 p('Can an economic announcement tell us something about future market movements that recent prices have not already revealed? We began by reproducing a published price-and-text model. We then found an evaluation problem, rebuilt the comparisons and tested a more targeted forecasting design.')
 p('Our strongest contribution is a reproducible investigation of what a text-fusion result actually establishes. The tested designs have not established reliable additional forecasting value from text. We can explain what was built, what the evidence rules out within its scope, and what remains unresolved.')
@@ -20,7 +20,7 @@ table(['Part','Read this to…'],[
 explain('For a first-time reader:', 'Read A and the beginning of B before the script. For slide production, use the storyboard and three figure files; technical details are in D.')
 explain('Status:', '30 tasks have bounded acceptance, F01/F02 remain partial strict-confirmation tasks, and F03 is conditionally inapplicable. This is not 33/33 and is not a percentage of research success.')
 explain('Deadline:', 'Friday, December 4, 2026, 6:00 p.m. Eastern. Maximum video length: five minutes. We suggest rehearsing toward 4:45.')
-p('This is a meeting and presentation guide, not the final 8–10-page course report, an agreed author-order decision, or a submitted recording.')
+p('This is a meeting and presentation guide, not the final 8–10-page course report or a submitted recording. The author order follows the team’s December 2 agreement.')
 
 page();part('A  RESEARCH STORY AND CONTRIBUTIONS');h('From a promising idea to a testable research question')
 sub('The starting idea')
@@ -73,7 +73,7 @@ table(['Dataset or decision','What it is used for'],[
  ('Reused development','Data already inspected across experiments. Useful for diagnostics, but it cannot become a fresh test again simply by renaming it.'),
  ('Frozen later-date check','Choose methods and prediction rules before opening the new outcomes, then score without fitting or choosing a new winner.')
 ],[1.55,4.95])
-p('The final native text run completed 200 passes and 800 updates. Its six-horizon training MAE fell from 27.129 to 2.568 bp, while selection MAE rose from 13.652 to 16.907 bp. Selection retained pass zero. This is evidence that this text path can fit data; it does not establish useful predictions on later events or prove that all possible training recipes have been exhausted.')
+p('The final native text run completed 200 passes and 800 updates. Its 20/30-minute training MAE fell from 27.129 to 2.568 bp, while selection MAE rose from 13.652 to 16.907 bp. Selection retained pass zero. This is evidence that this text path can fit data; it does not establish useful predictions on later events or prove that all possible training recipes have been exhausted.')
 p('The program also checked tiny-sample fitting, gradients and input sensitivity. Synthetic tests insert a known learnable relationship and check whether training recovers it. Passing rules out some implementation failures; it does not establish a market signal.')
 source('Training and selection results','results/volatility-semantic-innovation-v1/summary.md')
 
@@ -196,7 +196,7 @@ sub('Scientific and audience checks')
 p('The whole-history review distinguished predecessor work, proposals, merged implementation, smoke tests and measured results. Later source and metric checks preserved the distinction between screened C1, reused Fed development and the conditional new-period check. The English revision adds definitions, an explicit prediction clock and a separate technical appendix for readers new to the topic.')
 p('Review perspectives include a first-time student audience, a course-grading reader and a skeptical research reader. These are AI-assisted editorial checks, not actual professor approval or a guarantee of marks. Corrections and verification status are retained with the sources.')
 sub('Tasks the team must actually perform')
-for x in ['Confirm the name order and agree the final contribution/authorship statement; the historical submitted midterm remains unchanged.',
+for x in ['Use the agreed author order and verify individual contribution descriptions; the historical submitted midterm remains unchanged.',
           'Select the figures and simplify slide text while preserving units, sample labels and the +5-minute decision clock.',
           'Read the narration aloud, time it, rehearse transitions and keep the complete recording within five minutes.',
           'Check audio, figure readability and the opening title/team/name slide in the recorded file.',

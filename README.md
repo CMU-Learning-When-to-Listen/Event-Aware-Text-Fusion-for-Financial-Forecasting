@@ -5,6 +5,15 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 For final-paper evidence and writing, start with [results/README.md](results/README.md)
 and [docs/FINAL_DELIVERY_WORKFLOW.md](docs/FINAL_DELIVERY_WORKFLOW.md).
 The [next-phase plan](docs/NEXT_PHASE_PLAN.md) explains what is ready and what to do next.
+## Authors
+
+1. Yuening Lyu (Nicole)
+2. Adaeze Ilodianya (Adaeze)
+3. Ziyun Chen (Jessica)
+4. Zhaohan Liu (Joye)
+
+Author order agreed by the team on December 2, 2026. See [team names and attribution](docs/TEAM_AUTHORS.md).
+
 ## Event-Driven S&P 500 Market Forecasting via Multimodal Gated Fusion
 
 > **Current team progress:** [PROJECT_STATUS.md](PROJECT_STATUS.md) records
@@ -30,15 +39,15 @@ The [next-phase plan](docs/NEXT_PHASE_PLAN.md) explains what is ready and what t
 > November 4 agreement to use **C1 as the main split**, ownership, service setup,
 > dependencies, and next actions. **Agents: read [AGENTS.md](AGENTS.md).**
 >
-> **Current shared code:** [`main`](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/tree/main).
+> **Current shared code:** [`main`](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/tree/main).
 > **Shared model runs:** [Joye's W&B project](https://forge.coreweave.com/wandb/zhaohan2-carnegie-mellon-university/11785-GS-Fuse).
 > **C1 integration is in `main`:** historical commands/results below do not
 > establish that a particular checkpoint used C1. Verify its training history
 > before treating an old model as a C1 result.
 
 > **Course:** CMU 11-785 Intro to Deep Learning (Fall 2026)  
-> **Team GitHub:** [DaezeI/11785-GS-Fuse-Submission-Public](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public)<br>
-> **Historical model-development branch:** [`feat/moe-qformer-wandb-cache`](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/tree/feat/moe-qformer-wandb-cache) (integrated into `main`)<br>
+> **Team GitHub:** [CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting)<br>
+> **Historical model-development branch:** [`feat/moe-qformer-wandb-cache`](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/tree/feat/moe-qformer-wandb-cache) (integrated into `main`)<br>
 > **Separate historical Adaeze baseline W&B project:** `ailodian-carnegie-mellon-university/11785-GS-Fuse-Baseline`<br>
 > **Anchor Paper:** *GS-Fuse: Granger-Supervised Gated Fusion and Multi-Granularity Alignment for Event-Driven Financial Forecasting* (ACM SIGKDD 2026)  
 
@@ -198,7 +207,7 @@ python train.py \
 ---
 
 ### 5.2 Fusion Variants & Interpretability Suite (`feat/moe-qformer-wandb-cache`)
-On branch [`feat/moe-qformer-wandb-cache`](https://github.com/DaezeI/11785-GS-Fuse/tree/feat/moe-qformer-wandb-cache), we explored two architectural extensions and conducted an interpretability study across 200 evenly-spaced test events:
+On branch [`feat/moe-qformer-wandb-cache`](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/tree/feat/moe-qformer-wandb-cache), we explored two architectural extensions and conducted an interpretability study across 200 evenly-spaced test events:
 
 | Model Variant | Test MSE ($H=35$) | Test MSE ($H=70$) | Test MSE ($H=140$) | Test DHR ($H=140$) | Val MSE ($H=140$) | Text Gain |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |

@@ -9,21 +9,21 @@
   "finding": "All5arms execute250full-batch updates. MLP-Text fit MAE27.10531\u219211.60094bp, dev13.87548\u219219.72887bp;all select update0. Final validation18.479602bp equals inherited forecast; no language effect identified.",
   "limitations": "171training documents;inherited checkpoint;prior development exposure;reused validation. All final corrections zero, so zero contrasts do not establish absence of language information. No independent test.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-joint-reader-pilot-v1/reader-curves.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-joint-reader-pilot-v1/reader-curves.png",
     "alt": "Training MAE decreases but temporal development MAE stays above the inherited forecast; all selected heads use zero updates."
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-joint-reader-pilot-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-joint-reader-pilot-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-joint-reader-pilot-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-joint-reader-pilot-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-joint-reader-pilot-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-joint-reader-pilot-v1/provenance.json"
     }
   ],
   "related": [

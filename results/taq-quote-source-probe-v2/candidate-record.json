@@ -9,21 +9,21 @@
   "finding": "388,257 rows, 69,529 Arca updates; all Arca updates pass the conservative rule; initial state unknown for 3.781376 ms.",
   "limitations": "Development sample only; not NBBO or certified real-time replay; 256 ns timestamp quantization, initial state and historical corrections unverified.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/taq-quote-source-probe-v2/figure.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/taq-quote-source-probe-v2/figure.png",
     "alt": "Counts of all participant and Arca quote messages in the five-minute development probe."
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/taq-quote-source-probe-v2/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/taq-quote-source-probe-v2/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/taq-quote-source-probe-v2/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/taq-quote-source-probe-v2/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/taq-quote-source-probe-v2/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/taq-quote-source-probe-v2/provenance.json"
     }
   ],
   "related": [],

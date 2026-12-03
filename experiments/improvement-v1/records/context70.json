@@ -12,15 +12,15 @@
   "evidence": [
     {
       "label": "Committed configuration matrix",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/improvement-v1/matrix.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/improvement-v1/matrix.json"
     },
     {
       "label": "Full design and acceptance gates",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/experiments/IMPROVEMENT_CAMPAIGN_V1.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/docs/experiments/IMPROVEMENT_CAMPAIGN_V1.md"
     },
     {
       "label": "Audit-first and laptop model revision",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/experiments/AUDIT_FIRST_AND_COMPACT_V2.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/docs/experiments/AUDIT_FIRST_AND_COMPACT_V2.md"
     }
   ],
   "figure": null,

@@ -18,7 +18,7 @@ three-stage 16-event GPU smoke and a separate inference-only structured-metrics
 replay. See the [result note](analysis/text_value/ADAEZE_RETURN_SPEED_SMOKE.md).
 The scores cover only eight validation/test events and are not a full C1 result.
 
-**November 16 return integration merge:** [PR #8](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/pull/8)
+**November 16 return integration merge:** [PR #8](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/pull/8)
 merged to `main` as `f0ac8ef`, including the runtime fixes, frozen-input audit,
 and controlled R0–R3 protocol. Exact head `e0daa50` passed compilation, 30
 affected tests, and 25 required text-value checks on Delta before merge. The
@@ -34,7 +34,7 @@ plan and pending handoffs explicit. Coding agents should also read [AGENTS.md](A
 
 **Current status:** [PROJECT_STATUS.md](PROJECT_STATUS.md) tracks progress and
 handoffs after this November 4 workflow. Nicole's tested C1 integration and
-smoke controls merged in [PR #4](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/pull/4).
+smoke controls merged in [PR #4](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/pull/4).
 See the [C1 protocol](analysis/text_value/C1_PROTOCOL.md),
 [smoke results](analysis/text_value/C1_SMOKE_RESULTS.md), and
 [November 11 run plan](analysis/text_value/C1_FULL_SENSITIVITY_PLAN.md).
@@ -52,7 +52,7 @@ main model experiments. See [current status](PROJECT_STATUS.md).
 found 198 C1 validation and 684 test Reuters-dateline conflicts, plus one
 source-verified non-Reuters test conflict. The original full C1 training job was
 canceled. A separate date-screened sensitivity manifest and replacement scripts
-were merged in [PR #7](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/pull/7).
+were merged in [PR #7](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/pull/7).
 Its real-input audit passed; a brief Delta administrator hold cleared, and the queued full job is eligible for GPU scheduling. The original C1
 manifest remains the historical split definition, not a timing-safe run input.
 
@@ -64,7 +64,7 @@ manifest remains the historical split definition, not a timing-safe run input.
 | C2 | Optional additional historical stress test; no required run agreed. | Finish the common C1 setup first. C2 needs separate training and validation. |
 | C3 | Outside the immediate plan. | Preserve its existing manifest; no new C3 experiment is required by this agreement. |
 | Work ownership | The TA-meeting split in Section 4. | Four diagnostic streams, with shared dependencies below. |
-| Nicole's initial contribution | [PR 1](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/pull/1) merged into `main`. | The audit, analysis, inference tools, tests, and results are available to everyone. |
+| Nicole's initial contribution | [PR 1](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/pull/1) merged into `main`. | The audit, analysis, inference tools, tests, and results are available to everyone. |
 | C1 training integration | **Implemented, tested, and merged in PR #4 on November 11.** | Normal training, smoke training, and paired evaluation now use the same opt-in C1 loader in `main`. |
 | Nicole's full-model text-control evaluation | **Eight-event smoke completed on a new 16-training-event checkpoint.** | Correct, three shuffled seeds, and two separate article-free modes ran; these are execution checks, not a C1 benchmark. |
 | Jessica's text padding-mask fix | **Merged to `main` in commit `96cc6d7` on November 9.** | Her change propagates the tokenizer padding mask and adds three CPU unit tests. Her PR says full-model validation was not yet run; ask her to link any relevant Q-Former analysis missing from GitHub before assigning more work. |
@@ -449,7 +449,7 @@ separate, and distinguish both from a separately trained price-only model.
 
 ### Start here, regardless of owner
 
-1. Read [merged PR #4](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/pull/4),
+1. Read [merged PR #4](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/pull/4),
    the [C1 protocol](analysis/text_value/C1_PROTOCOL.md), and the
    [smoke result](analysis/text_value/C1_SMOKE_RESULTS.md). The C1 code is now
    in `main`. In a fresh checkout, fetch `main` and create **your own** work
@@ -555,7 +555,7 @@ controls and a bounded explanation in Adaeze's own PR when ready.
 
 **Already done:** Jessica's padding-mask fix and three CPU tests landed in
 `main` through merge commit `96cc6d7`. Do not ask her to redo that work.
-Her [padding-fix PR](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/pull/2)
+Her [padding-fix PR](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/pull/2)
 explicitly reported that the fix had not yet been run on the full model at
 that time. No post-fix full-model analysis is linked in the repository as of
 this review. Ask her to link any relevant Q-Former results missing from GitHub;

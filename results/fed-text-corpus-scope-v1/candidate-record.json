@@ -3,24 +3,24 @@
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-corpus-scope-v1/summary.md"
     },
     {
       "label": "Aggregates",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/aggregates.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-corpus-scope-v1/aggregates.json"
     },
     {
       "label": "Analyzer",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/analyze.py"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-corpus-scope-v1/analyze.py"
     },
     {
       "label": "Training paragraph recovery and source scope",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-source-paragraph-probe-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-source-paragraph-probe-v1/summary.md"
     }
   ],
   "figure": {
     "alt": "Counts of equal stored source and model texts, token lengths and prior historical evidence classifications.",
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-corpus-scope-v1/figure.png"
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-text-corpus-scope-v1/figure.png"
   },
   "finding": "All 320 text pairs pass stored SHA checks and ledger joins; 148 pairs are identical, 133 exceed 2,048 tokens, and original-builder single-newline boundaries recover 312 documents exactly. The 31 recent-candidate timing and version ledgers have no type/date matches in this historical cohort.",
   "id": "fed-text-corpus-scope-v1",

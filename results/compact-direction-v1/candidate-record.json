@@ -10,25 +10,25 @@
   "finding": "Penalty raised path MAE from 82.626 to 82.674 bp and lowered H140 direction hit rate by 1.173 percentage points. Both effects had the same sign in every seed; H35/H70 direction barely changed. Keep Smooth L1 as the default.",
   "limitations": "Validation only, no text or test scoring; one loss form, weight, set of horizons and checkpoint selector; no paired uncertainty interval.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/compact-direction-v1/direction-changes.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/compact-direction-v1/direction-changes.png",
     "alt": "With the sign penalty, mean validation direction accuracy moved −0.043, +0.043 and −1.173 percentage points at H35, H70 and H140."
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/compact-direction-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/compact-direction-v1/summary.md"
     },
     {
       "label": "Numeric validation metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/compact-direction-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/compact-direction-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/compact-direction-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/compact-direction-v1/provenance.json"
     },
     {
       "label": "Runbook",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/compact-direction-v1/README.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/compact-direction-v1/README.md"
     }
   ],
   "related": [

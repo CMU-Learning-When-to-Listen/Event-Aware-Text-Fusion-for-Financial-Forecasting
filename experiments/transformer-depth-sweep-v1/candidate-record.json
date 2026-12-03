@@ -12,11 +12,11 @@
   "evidence": [
     {
       "label": "Fixed depth-comparison protocol",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/transformer-depth-sweep-v1/README.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/transformer-depth-sweep-v1/README.md"
     },
     {
       "label": "Completed depth4 reference",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/shared-token-transformer-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/shared-token-transformer-v1/summary.md"
     }
   ],
   "related": [

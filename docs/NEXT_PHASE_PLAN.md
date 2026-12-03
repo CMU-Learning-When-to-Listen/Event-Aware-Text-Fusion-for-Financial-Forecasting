@@ -640,7 +640,7 @@ with positive exploratory date-block intervals; this is a separate conditional-r
 and prepares112 strictly past statement/minute differences; return-value testing of differences
 is still pending. [Reaction timing](../results/fed-reaction-timing-v1/summary.md) is descriptive only.
 
-Gate D resource review: existing [owner PR51](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/pull/51)
+Gate D resource review: existing [owner PR51](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/pull/51)
 at043177498ef8d66d61a60fcc7cd5500b2e10d1eb advertises1395/276/326 timestamp-only macro rows,
 mostly08:30 OPEN decisions. Its text audit is still marked in progress and no verified text-cohort
 counts are supplied. Do not equate these counts with ready language supervision or duplicate the

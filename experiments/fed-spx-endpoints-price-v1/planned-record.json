@@ -11,8 +11,8 @@
   "limitations": "Validation only; price-eligible cohort. The text comparison uses a future common, timing-verified cohort.",
   "figure": null,
   "evidence": [
-    {"label": "Run protocol", "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-spx-endpoints-price-v1/README.md"},
-    {"label": "Frozen config", "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-spx-endpoints-price-v1/config.json"}
+    {"label": "Run protocol", "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/fed-spx-endpoints-price-v1/README.md"},
+    {"label": "Frozen config", "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/fed-spx-endpoints-price-v1/config.json"}
   ],
   "related": ["fed-spx-price-baselines-v1"]
 }

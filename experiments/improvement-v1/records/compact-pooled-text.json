@@ -12,23 +12,23 @@
   "evidence": [
     {
       "label": "Audit-first multimodal laptop protocol",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/experiments/AUDIT_FIRST_AND_COMPACT_V2.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/docs/experiments/AUDIT_FIRST_AND_COMPACT_V2.md"
     },
     {
       "label": "Compact price/text trainer",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/improvement/train_compact.py"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/scripts/improvement/train_compact.py"
     },
     {
       "label": "Frozen feature export",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/improvement/compact_features.py"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/scripts/improvement/compact_features.py"
     },
     {
       "label": "Exact local GPU run steps",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/improvement-v1/LOCAL_GPU_RUNBOOK.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/improvement-v1/LOCAL_GPU_RUNBOOK.md"
     },
     {
       "label": "Synthetic RTX4060 execution timing, not quality",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/improvement-v1/compact-4060-multimodal-synthetic.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/improvement-v1/compact-4060-multimodal-synthetic.json"
     }
   ],
   "figure": null,

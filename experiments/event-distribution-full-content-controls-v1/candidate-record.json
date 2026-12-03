@@ -15,15 +15,15 @@
   "evidence": [
     {
       "label": "Fixed protocol",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-full-content-controls-v1/README.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/event-distribution-full-content-controls-v1/README.md"
     },
     {
       "label": "Target-free mapping and prediction",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/event_distribution_full_content_controls.py"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/scripts/event_distribution_full_content_controls.py"
     },
     {
       "label": "Separate guarded score",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/score_event_distribution_full_content_controls.py"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/scripts/score_event_distribution_full_content_controls.py"
     }
   ],
   "figure": null,

@@ -34,8 +34,8 @@ zero-return baseline is 80.487 bp. These are descriptive references, not a
 statistical head-to-head. Published provenance confirms the same snapshot,
 manifest, timing policy, return anchor and units, and event count. The private
 R3 per-event predictions were not available for exact ID/order verification.
-See [R3 metrics](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/adaeze-screened-r3-h200-v2/metrics.json)
-and [R3 provenance](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/adaeze-screened-r3-h200-v2/provenance.json). Keep the existing timing screen and document that availability
+See [R3 metrics](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/adaeze-screened-r3-h200-v2/metrics.json)
+and [R3 provenance](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/adaeze-screened-r3-h200-v2/provenance.json). Keep the existing timing screen and document that availability
 of the text at forecast time is unverified. The compact encoder reads archived
 summary text; it does not run Llama or load its embeddings.
 

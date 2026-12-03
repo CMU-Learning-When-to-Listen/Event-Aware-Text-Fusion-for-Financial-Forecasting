@@ -9,25 +9,25 @@
   "finding": "All arms select alpha 10000. PriceMetadata 15.5021 bp; continuous full 17.1661, full paragraph 16.8767, paragraph prefix 17.0368. No text arm beats the price/metadata reference.",
   "limitations": "Same folds select and report alpha; repeated training-period development, no independent confirmation. Paragraph boundaries are builder-normalized, not certified PDF layout or historical availability; segmentation and coverage vary.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-paragraph-comparison-v1/figure.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-qwen-paragraph-comparison-v1/figure.png",
     "alt": "Four matched models on three reused training-period folds and pooled MAE at selected alpha 10000."
   },
   "evidence": [
     {
       "label": "Results and limitations",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-paragraph-comparison-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-paragraph-comparison-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-paragraph-comparison-v1/provenance.json"
     },
     {
       "label": "Independent aggregation",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/verification.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-paragraph-comparison-v1/verification.json"
     }
   ],
   "related": [
