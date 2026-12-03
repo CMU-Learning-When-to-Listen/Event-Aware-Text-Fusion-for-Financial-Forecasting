@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning When to Listen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a recorded research talk with a financial-newspaper graphics desk
+   IDEA a detective story on a newspaper page: three hypotheses, each tested and closed
+   PICTURE per scene one large chart or mechanism that animates once into its final state
+   COLOUR white ground, ink, slate for data, red for the thing that matters, pale slate panels
+   TYPE Source Serif 4 600 display + Inter
+   LAYOUT one scene per screen; title row across the top, picture beneath; stacks below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#55606a,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#6fb3d4);--panel:light-dark(#e3ecf0,#18262e);--rule:light-dark(#c9d5db,#2b3d47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,76px)}
+h2{font-size:clamp(30px,3.6vw,50px)}
+p{margin:0}
+.scene{scroll-snap-align:start;min-height:100svh;display:flex;align-items:center;padding:clamp(28px,4vw,64px) max(5vw,16px);border-bottom:1px solid var(--rule)}
+.wrap{width:100%;max-width:1240px;margin:0 auto;display:grid;gap:clamp(18px,2.4vw,32px)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:15px;padding:4px 12px;justify-self:start}
+.lede{font-size:clamp(18px,1.6vw,22px);color:var(--mute);max-width:62ch}
+.big{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(40px,5vw,68px);line-height:1;color:var(--red);white-space:nowrap}
+.htlr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.htlr div{padding:10px 14px 0 0;font-size:15px;line-height:1.4}
+.htlr b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.htlr div:last-child b{color:var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center}
+.panel{background:var(--panel);padding:clamp(16px,2vw,26px)}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:14px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.panel svg text{stroke:var(--panel)}
+.note{font-size:13px;color:var(--mute)}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:16px}
+.bar{height:26px;background:var(--slate)}
+.bar.r{background:var(--red)}
+.val{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.col{border-top:4px solid var(--slate);padding-top:12px;display:grid;gap:6px;align-content:start}
+.col.r{border-color:var(--red)}
+.col h3{font:600 22px/1.2 "Source Serif 4",Georgia,serif;margin:0}
+.col p{font-size:16px}
+.arch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
+.box{background:var(--panel);padding:10px 12px;font-size:15px;line-height:1.35;position:relative}
+.box b{display:block}
+.box.t{border-left:4px solid var(--red)}
+.box.p{border-left:4px solid var(--slate)}
+.box:not(:last-child)::after{content:"";position:absolute;right:-8px;top:50%;border:6px solid transparent;border-left-color:var(--mute);transform:translate(50%,-50%)}
+.checks{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.checks li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;font-size:16px;border-top:1px solid var(--rule);padding-top:8px}
+.checks span{font-weight:600;color:var(--slate);white-space:nowrap}
+.checks span.r{color:var(--red)}
+.quote{font:600 clamp(18px,1.8vw,24px)/1.4 "Source Serif 4",Georgia,serif;min-height:6.2em;border-left:4px solid var(--red);padding-left:16px}
+.quote i{display:inline-block;width:2px;height:1em;background:var(--red);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.names{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px}
+.names b{font-weight:600}
+nav{position:fixed;right:16px;bottom:16px;display:flex;gap:6px;align-items:center;background:color-mix(in srgb,var(--bg) 88%,transparent);padding:6px;border:1px solid var(--rule);z-index:5;transition:opacity .3s}
+nav button{min-width:44px;height:44px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;padding:0 12px}
+nav button:hover{border-color:var(--ink)}
+nav button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+nav output{font-size:14px;color:var(--mute);padding:0 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+body.rec nav{opacity:0;pointer-events:none}
+/* motion: each scene animates once into its final state when it becomes active */
+.js .scene:not(.on) .bar{width:0!important}
+.bar{transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.js .scene:not(.on) .rise{opacity:0;transform:translateY(14px)}
+.rise{transition:opacity .7s,transform .7s}
+.rise.d1{transition-delay:.5s}.rise.d2{transition-delay:1.1s}.rise.d3{transition-delay:1.7s}.rise.d4{transition-delay:2.3s}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.arch{grid-template-columns:minmax(0,1fr)}.box:not(:last-child)::after{right:50%;top:auto;bottom:-8px;border-left-color:transparent;border-top-color:var(--mute);transform:translate(50%,50%)}}
+@media(max-width:600px){html{scroll-snap-type:none}.scene{min-height:auto}.htlr,.cols{grid-template-columns:minmax(0,1fr)}.htlr div{border-top:1px solid var(--rule);padding:8px 0}.row{grid-template-columns:7.5em minmax(0,1fr) 4.5em;font-size:14px}.fig{min-height:260px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar,.rise{transition:none}.quote i{animation:none}}
+</style>
+</head>
+<body>
+
+<section class="scene" id="title">
+ <div class="wrap">
+  <span class="tab">Team 23 · 11-785 Introduction to Deep Learning</span>
+  <h1>Learning when to listen</h1>
+  <p class="lede">Event-aware text fusion for financial forecasting. When the Fed speaks, markets move within minutes. Do the words add anything beyond recent prices?</p>
+  <div class="two">
+   <div class="panel"><div class="fig" style="min-height:280px"><svg id="hook"></svg></div><p class="note">Illustrative S&amp;P 500 five-minute path, not real data.</p></div>
+   <div style="display:grid;gap:16px">
+    <p class="note">Example release wording</p>
+    <p class="quote" id="type" data-text="The Committee decided to maintain the target range for the federal funds rate and will continue to assess incoming information for the economic outlook."></p>
+   </div>
+  </div>
+  <div class="names"><b>Ziyun Chen</b><b>Adaeze Ilodianya</b><b>Zhaohan Liu</b><b>Nicole Lyu</b></div>
+ </div>
+</section>
+
+<section class="scene" id="setup">
+ <div class="wrap">
+  <span class="tab">Starting point</span>
+  <h2>Our reproduction of GS-Fuse found text made no difference. Each idea was a guess at why.</h2>
+  <p class="lede">GS-Fuse (KDD 2026) combines price and text through a learned gate that decides how much to listen to language. We score mean absolute error in basis points: lower is better, one basis point is 0.01%. Two baselines anchor every test: predicting no move, and the same model given the wrong text.</p>
+  <div class="cols">
+   <div class="col rise d1"><h3>Idea 1: the test is broken</h3><p>Audit the split, rebuild it, rerun matched wrong-article controls.</p></div>
+   <div class="col rise d2"><h3>Idea 2: wrong reader, wrong timing</h3><p>A model built for Fed releases, with an exact information clock, and tests of our own explanations.</p></div>
+   <div class="col r rise d3"><h3>Idea 3: too little data</h3><p>Thousands of event summaries, a fine-tuned reader and strict controls.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="scene" id="idea1">
+ <div class="wrap">
+  <span class="tab">Idea 1 · Evaluation</span>
+  <h2>The test was leaking. Fixing it still left text with nothing to add.</h2>
+  <div class="htlr"><div><b>Hypothesis</b>Leaked price windows hide what text does.</div><div><b>Test</b>Audit overlap; rebuild a chronological split; wrong-article controls.</div><div><b>Result</b>Leak removed; correct and wrong articles score the same.</div><div><b>Lesson</b>The problem was not only the test.</div></div>
+  <div class="two">
+   <div class="panel"><div class="fig"><svg id="leak"></svg></div><p class="note">Schematic windows. The 90.7% overlap and split sizes are measured.</p></div>
+   <div style="display:grid;gap:18px">
+    <div><p class="big">90.7%</p><p>of old test events shared an exact price window with training.</p></div>
+    <div class="rows">
+     <p class="note">Return MAE on 2,236 screened test events (bp)</p>
+     <div class="row"><span>Correct article</span><div class="bar" style="width:94.8%"></div><span class="val">80.615</span></div>
+     <div class="row"><span>Wrong article</span><div class="bar" style="width:94.8%"></div><span class="val">80.618</span></div>
+     <div class="row"><span>Predict no move</span><div class="bar r" style="width:94.7%"></div><span class="val">80.487</span></div>
+     <p class="note">Same checkpoint; the paired interval crossed zero.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="scene" id="idea2">
+ <div class="wrap">
+  <span class="tab">Idea 2 · Model</span>
+  <h2>A model built for Fed releases, with exactly what was knowable at 2:05</h2>
+  <div class="panel"><div class="fig" style="min-height:220px"><svg id="clock"></svg></div><p class="note">Illustrative bars. Decision five minutes after release, with 35 completed bars of history; targets 20 and 30 minutes later.</p></div>
+  <div class="arch">
+   <div class="box p rise d1"><b>35 price bars</b>past-only, volatility-scaled</div>
+   <div class="box p rise d1"><b>Price Transformer</b>128-dim, 4 blocks</div>
+   <div class="box t rise d2"><b>Release paragraphs</b>Qwen3 embeddings, full document</div>
+   <div class="box t rise d2"><b>Event tokens</b>price-conditioned queries read the text</div>
+   <div class="box rise d3"><b>Forecast</b>price path + text correction, 6 horizons</div>
+  </div>
+ </div>
+</section>
+
+<section class="scene" id="checks">
+ <div class="wrap">
+  <span class="tab">Idea 2 · Testing our own explanations</span>
+  <h2>It could learn. It memorized instead.</h2>
+  <div class="two">
+   <div class="panel"><div class="fig"><svg id="memo"></svg></div><p class="note">Fed text head: two endpoints over 800 updates, not a full learning curve.</p></div>
+   <ul class="checks">
+    <li class="rise d1"><span>Fixed</span>2,048-token cut: 62 of 171 training releases were longer. Now full documents.</li>
+    <li class="rise d1"><span>Fixed</span>Missing end-of-text marker in our Qwen embeddings.</li>
+    <li class="rise d2"><span>Yes</span>Can the text path learn? It recovers a planted synthetic signal.</li>
+    <li class="rise d3"><span class="r">No gain</span>Is the embedding the bottleneck? Parsed policy facts fed directly: −0.013 bp.</li>
+    <li class="rise d4"><span class="r">Off</span>Selection keeps update zero, so the text correction is switched off.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="scene" id="frozen">
+ <div class="wrap">
+  <span class="tab">Idea 2 · Frozen check</span>
+  <h2>Frozen before outcomes, scored on eight new 2026 Fed dates: nothing confirmed</h2>
+  <div class="htlr"><div><b>Rule</b>Code, models and score fixed before any 2026 outcome was opened.</div><div><b>Price</b>LocalPrice 9.422 bp vs Persistence 9.235 bp.</div><div><b>Text</b>Text + metadata 9.101 bp vs metadata 9.674 bp.</div><div><b>Lesson</b>A lead to follow, not a gain: eight dates are too few.</div></div>
+  <div class="panel"><div class="fig" style="min-height:240px"><svg id="ci"></svg></div><p class="note">Gain = reference minus candidate MAE; positive favours the candidate. Exploratory 5-date-block 95% intervals.</p></div>
+ </div>
+</section>
+
+<section class="scene" id="idea3">
+ <div class="wrap">
+  <span class="tab">Idea 3 · Data</span>
+  <h2>With more data and a fine-tuned reader, a small signal survived its controls</h2>
+  <div class="htlr"><div><b>Hypothesis</b>171 releases are too few to learn from.</div><div><b>Test</b>8,462 event summaries; RoBERTa-large fine-tuned end to end; dates and numbers removed; shuffled-text control.</div><div><b>Result</b>Next-session error 2.5% lower; control at zero.</div><div><b>Lesson</b>Our one surviving lead, validation only.</div></div>
+  <div class="two">
+   <div class="panel"><div class="fig"><svg id="forest"></svg></div><p class="note">Zhaohan Liu's CAMEF study. Gain in % of a no-text baseline's MSE, mean of four targets, 5 seeds, 97.5% block-bootstrap intervals; controls shown as points.</p></div>
+   <div style="display:grid;gap:14px">
+    <div><p class="big">+2.5%</p><p>next-session gain with dates and numbers masked. Unmasked it was +4.1%, so about 60% survives masking.</p></div>
+    <ul class="checks">
+     <li><span class="r">Caveat</span>Validation window only; weaker in 2020.</li>
+     <li><span class="r">Caveat</span>Larger next session than same session, not yet explained.</li>
+     <li><span class="r">Caveat</span>Different data and daily targets, so not a Fed result.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="scene" id="close">
+ <div class="wrap">
+  <span class="tab">What we learned</span>
+  <h2>With small event sets, text is easy to memorize and hard to generalize. Our only signal appeared with more data and stricter controls.</h2>
+  <div class="cols">
+   <div class="col rise d1"><h3>We can say</h3><p>Across about ten Fed designs, no reliable text gain. Text paths memorize. Simple baselines are hard to beat.</p></div>
+   <div class="col rise d2"><h3>We cannot say</h3><p>That text is useless. Samples are small, release-time versions are uncertified, and PDF-only tables were missing.</p></div>
+   <div class="col r rise d3"><h3>Next</h3><p>Test the fine-tuned reader on held-out data, and build a larger Fed set with verified release times.</p></div>
+  </div>
+ </div>
+</section>
+
+<nav aria-label="Scenes"><button id="prev" aria-label="Previous scene">←</button><output id="count">1 / 8</output><button id="next" aria-label="Next scene">→</button><button id="replay">Replay</button><button id="hide" title="Hide controls for recording (H)">Hide</button></nav>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+const scenes=[...document.querySelectorAll('.scene')];
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const draws={};
+const anim=(el,len,ms,delay=0)=>{if(reduce)return;el.style.strokeDasharray=len;el.style.strokeDashoffset=len;el.getBoundingClientRect();el.style.transition=`stroke-dashoffset ${ms}ms ease ${delay}ms`;el.style.strokeDashoffset=0};
+const fade=(els,step,base=0)=>{if(reduce)return;els.forEach((e,i)=>{e.style.opacity=0;e.style.transition=`opacity .35s ${base+i*step}ms`;e.getBoundingClientRect();e.style.opacity=1})};
+const sz=s=>[s.clientWidth,s.clientHeight];
+
+draws.hook=(s,play)=>{const[W,H]=sz(s);const n=60,rel=40,m=24;seed=11;let y=0,pts=[];for(let i=0;i<n;i++){const v=i<rel?.4:i<rel+4?2.6:1.1;y+=(rnd()-.5)*v+(i>=rel&&i<rel+3?-1.4:0);pts.push(y)}
+ const lo=Math.min(...pts),hi=Math.max(...pts),X=i=>m+i*(W-2*m)/(n-1),Y=v=>m+(hi-v)*(H-2*m-20)/(hi-lo);
+ const d=pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+ s.innerHTML=`<line x1="${X(rel)}" x2="${X(rel)}" y1="${m-8}" y2="${H-14}" stroke="${css('--red')}" stroke-width="2"/><text x="${X(rel)+8}" y="${m+6}">2:00 statement</text><path id="hp" d="${d}" fill="none" stroke="${css('--slate')}" stroke-width="3" stroke-linejoin="round"/><text x="${m}" y="${H-2}" fill="${css('--mute')}">time, five-minute bars</text>`;
+ if(play)anim(s.querySelector('#hp'),s.querySelector('#hp').getTotalLength(),2600)};
+
+draws.leak=(s,play)=>{const[W,H]=sz(s);const m=12,lw=W-2*m;seed=5;const r1=H*.12,r2=H*.62;let h=`<text x="${m}" y="${r1-10}">Old split: train and test windows interleaved</text><text x="${m}" y="${r2-10}">Screened C1: purged chronological blocks</text>`;
+ const tw=[];for(let i=0;i<28;i++)tw.push(m+rnd()*(lw-30));
+ tw.forEach(x=>h+=`<rect x="${x}" y="${r1}" width="28" height="12" fill="${css('--slate')}" opacity=".55"/>`);
+ const te=[];for(let i=0;i<20;i++){const red=i!==4&&i!==13;const x=red?tw[i]+(rnd()-.5)*6:m+rnd()*(lw-30);te.push(`<rect class="te" x="${x}" y="${r1+20}" width="28" height="12" fill="${red?css('--red'):css('--slate')}"/>`)}
+ h+=te.join('')+`<text x="${m}" y="${r1+52}" fill="${css('--mute')}">red: test window also in training</text>`;
+ const tot=6167+2302+2236,g=10,u=(lw-2*g)/tot;let x=m;[['Train 6,167',6167,.55],['Val 2,302',2302,.8],['Test 2,236',2236,1]].forEach(([l,v,o])=>{h+=`<rect class="blk" x="${x}" y="${r2}" width="${v*u}" height="30" fill="${css('--slate')}" opacity="${o}"/><text x="${x+6}" y="${r2+52}">${l}</text>`;x+=v*u+g});
+ s.innerHTML=h;if(play){fade([...s.querySelectorAll('.te')],70);fade([...s.querySelectorAll('.blk')],250,1700)}};
+
+draws.clock=(s,play)=>{const[W,H]=sz(s);const m=16,nb=20,slots=nb+7,bw=(W-2*m)/slots;seed=3;let h='',p=0;const by=H-46,rel=nb-1,cs=[];
+ for(let i=0;i<nb;i++){const o=p,c=p+(rnd()-.5)*5-(i===rel?9:0);cs.push([o,c]);p=c}
+ const lo=Math.min(...cs.flat()),hi=Math.max(...cs.flat()),Yc=v=>30+(hi-v)*(by-70)/(hi-lo);
+ cs.forEach(([o,c],i)=>{const a=Yc(Math.max(o,c)),z=Yc(Math.min(o,c));h+=`<rect x="${m+i*bw+2}" y="${a}" width="${bw-4}" height="${Math.max(3,z-a)}" fill="${i===rel?css('--red'):css('--slate')}"/>`});
+ const X=i=>m+i*bw,dec=X(nb),t20=X(nb+4),t30=X(nb+6);
+ h+=`<rect x="${dec}" y="10" width="${X(slots)-dec}" height="${by-6}" fill="${css('--rule')}" opacity=".45"/><line x1="${X(rel)}" x2="${X(rel)}" y1="6" y2="${by+6}" stroke="${css('--red')}" stroke-width="2"/><text x="${X(rel)-6}" y="${by+26}" text-anchor="end">2:00 release</text>
+ <line class="ph" x1="${dec}" x2="${dec}" y1="6" y2="${by+6}" stroke="${css('--ink')}" stroke-width="3"/><text x="${dec+6}" y="${by+26}">2:05 decide</text>
+ ${[t20,t30].map((x,i)=>`<circle class="tg" cx="${x+bw/2}" cy="${by-90}" r="8" fill="none" stroke="${css('--red')}" stroke-width="3"/><text x="${x+bw/2}" y="${by-108}" text-anchor="middle">+${i?30:20} min</text>`).join('')}
+ <text x="${m}" y="${by+26}" fill="${css('--mute')}">… 35 completed bars</text>`;
+ s.innerHTML=h;if(play&&!reduce){const ph=s.querySelector('.ph');ph.style.transform=`translateX(${-dec+m}px)`;ph.getBoundingClientRect();ph.style.transition='transform 1.8s ease';ph.style.transform='none';fade([...s.querySelectorAll('.tg')],400,1900)}};
+
+draws.memo=(s,play)=>{const[W,H]=sz(s);const l=W<520?40:56,r=W<520?60:150,t=24,b=40,Y=v=>t+(30-v)*(H-t-b)/30,X0=l,X1=W-r;
+ let h=[0,10,20,30].map(v=>`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--rule')}"/><text x="${l-8}" y="${Y(v)+5}" text-anchor="end">${v}</text>`).join('');
+ h+=`<text x="${X0}" y="${H-12}">start</text><text x="${X1}" y="${H-12}" text-anchor="end">800 updates</text><text x="${l}" y="12" fill="${css('--mute')}">MAE, bp</text>`;
+ const L=[['Fit data',27.129,2.568,'--slate'],['Selection',13.652,16.907,'--red']];
+ L.forEach(([n,a,z,c],i)=>{h+=`<line class="ml" x1="${X0}" y1="${Y(a)}" x2="${X1}" y2="${Y(z)}" stroke="${css(c)}" stroke-width="4"/><circle cx="${X0}" cy="${Y(a)}" r="5" fill="${css(c)}"/><circle class="me" cx="${X1}" cy="${Y(z)}" r="5" fill="${css(c)}"/><text class="me" x="${X1+10}" y="${Y(z)+5}">${W<520?z.toFixed(1):n+' '+z.toFixed(1)}</text><text x="${X0+8}" y="${Y(a)+(i?20:-10)}">${a.toFixed(1)}</text>`});
+ s.innerHTML=h;if(play){s.querySelectorAll('.ml').forEach(e=>anim(e,e.getTotalLength(),1800));fade([...s.querySelectorAll('.me')],0,1800)}};
+
+const interval=(s,play,rows,lo,hi,unit)=>{const[W,H]=sz(s);const lab=W<520?120:300,r=20,X=v=>lab+(v-lo)*(W-lab-r)/(hi-lo),rh=(H-40)/rows.length;
+ let h=`<line x1="${X(0)}" x2="${X(0)}" y1="4" y2="${H-30}" stroke="${css('--ink')}" stroke-width="2"/>`;
+ for(let v=Math.ceil(lo);v<=hi;v++)h+=`<text x="${X(v)}" y="${H-8}" text-anchor="middle" fill="${css('--mute')}">${v>0?'+':''}${v}${unit}</text>`;
+ rows.forEach(([n,p,a,z,c],i)=>{const y=12+rh*i+rh/2;h+=`<text x="0" y="${y+5}">${W<520?n.split(' · ')[0]:n}</text>`;if(a!=null)h+=`<line class="iv" data-x="${X(p)}" x1="${X(a)}" x2="${X(z)}" y1="${y}" y2="${y}" stroke="${css(c)}" stroke-width="4" stroke-linecap="round"/>`;h+=`<circle class="pt" data-x="${X(p)}" cx="${X(p)}" cy="${y}" r="8" fill="${css(c)}"/>`});
+ s.innerHTML=h;if(play&&!reduce){s.querySelectorAll('.pt').forEach(e=>{e.setAttribute('cx',X(0));e.getBoundingClientRect();e.style.transition='cx 1.2s ease';e.setAttribute('cx',e.dataset.x);e.style.cx=e.dataset.x+'px'});fade([...s.querySelectorAll('.iv')],200,1100)}};
+
+draws.ci=(s,play)=>interval(s,play,[['Text + metadata vs metadata · no price',0.573,-0.305,1.451,'--red'],['LocalPrice vs Persistence',-0.187,-0.531,0.157,'--slate']],-1,2,' bp');
+draws.forest=(s,play)=>interval(s,play,[['Real text · next session',2.49,1.55,3.26,'--red'],['Shuffled control · next session',0.04,null,null,'--mute'],['Real text · same session',0.49,0.03,0.88,'--red'],['Shuffled control · same session',-0.08,null,null,'--mute']],-1,4,'%');
+
+const typeIt=play=>{const q=document.getElementById('type'),t=q.dataset.text;if(!play||reduce){q.textContent=t;return}clearInterval(q._t);let i=0;q.innerHTML='<i></i>';q._t=setInterval(()=>{i+=2;q.innerHTML=t.slice(0,i).replace(/&/g,'&amp;')+(i<t.length?'<i></i>':'');if(i>=t.length)clearInterval(q._t)},35)};
+
+const ids=['hook','leak','clock','memo','ci','forest'];
+const redraw=play=>id=>{const s=document.getElementById(id);if(s&&s.clientWidth)draws[id](s,play)};
+const ro=new ResizeObserver(es=>es.forEach(e=>redraw(false)(e.target.id)));
+ids.forEach(id=>ro.observe(document.getElementById(id)));
+typeIt(false);
+
+let cur=0;
+const play=sc=>{sc.classList.remove('on');sc.getBoundingClientRect();sc.classList.add('on');sc.querySelectorAll('svg[id]').forEach(s=>redraw(true)(s.id));if(sc.id==='title')typeIt(true)};
+const count=document.getElementById('count');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cur=scenes.indexOf(e.target);count.textContent=`${cur+1} / ${scenes.length}`;if(!e.target.classList.contains('on'))play(e.target)}}),{threshold:.55});
+scenes.forEach(sc=>io.observe(sc));
+if(reduce)scenes.forEach(sc=>sc.classList.add('on'));
+const go=i=>{i=Math.max(0,Math.min(scenes.length-1,i));cur=i;count.textContent=`${i+1} / ${scenes.length}`;scenes[i].scrollIntoView({behavior:reduce?'auto':'smooth'})};
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('replay').onclick=()=>play(scenes[cur]);
+const hide=()=>document.body.classList.toggle('rec');
+document.getElementById('hide').onclick=hide;
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;const k=e.key;
+ if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='ArrowDown'){e.preventDefault();go(cur+1)}
+ else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'){e.preventDefault();go(cur-1)}
+ else if(k==='r'||k==='R')play(scenes[cur]);else if(k==='h'||k==='H')hide()});
+}
+</script>
+</body>
+</html>
