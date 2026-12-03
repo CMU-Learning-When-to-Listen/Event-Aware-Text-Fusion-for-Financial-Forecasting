@@ -16,11 +16,11 @@
   "evidence": [
     {
       "label": "Fixed paragraph reader protocol",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-paragraph-reader-train-v1/README.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/fed-paragraph-reader-train-v1/README.md"
     },
     {
       "label": "Audit and guarded execution",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_fed_paragraph_reader_train.py"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/scripts/run_fed_paragraph_reader_train.py"
     }
   ],
   "figure": null,

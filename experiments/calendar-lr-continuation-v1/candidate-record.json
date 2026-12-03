@@ -9,21 +9,21 @@
   "finding": "At epoch25 the original cosine schedule has lower fit/selection MAE (12.445185/6.609677bp) than the fixed3e-5 continuation (12.542941/6.622122bp). Both fork from the same epoch15 state; training is still improving at the boundary.",
   "limitations": "Fit/select diagnostic only, with no independent outcomes. A bounded ten-epoch response does not certify convergence. The native cache and H200 trajectory are not claimed to reproduce L4 numerics.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-lr-continuation-v1/figure.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/calendar-lr-continuation-v1/figure.png",
     "alt": "Shared-prefix fit and selection MAE with original cosine versus fixed lower learning rate through epoch25."
   },
   "evidence": [
     {
       "label": "Verified comparison",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-lr-continuation-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-lr-continuation-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-lr-continuation-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-lr-continuation-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-lr-continuation-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-lr-continuation-v1/provenance.json"
     }
   ],
   "related": [

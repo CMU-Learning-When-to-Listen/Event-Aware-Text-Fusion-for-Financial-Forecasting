@@ -9,21 +9,21 @@
   "finding": "All arms select alpha10000. Full17.2402bp is lower than Prefix17.3882, but both exceed PriceMetadata15.6300 and fold directions vary.27 solver certificates and saved-prediction aggregation passed.",
   "limitations": "Coverage and chunking/pooling change together; not isolated truncation causality. Same folds select and report alpha; previously exposed development, no validation/test or independent confirmation. Token blocks are not literal paragraphs.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-truncation-train-v1/figure.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-qwen-truncation-train-v1/figure.png",
     "alt": "Three original-training folds and pooled MAE at selected alpha10000; both corrected text references exceed price plus metadata."
   },
   "evidence": [
     {
       "label": "Bounded comparison and limits",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-truncation-train-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-truncation-train-v1/summary.md"
     },
     {
       "label": "All folds and fixed alpha results",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-truncation-train-v1/aggregate/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-truncation-train-v1/aggregate/metrics.json"
     },
     {
       "label": "Input and source fingerprints",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-truncation-train-v1/aggregate/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-truncation-train-v1/aggregate/provenance.json"
     }
   ],
   "related": [

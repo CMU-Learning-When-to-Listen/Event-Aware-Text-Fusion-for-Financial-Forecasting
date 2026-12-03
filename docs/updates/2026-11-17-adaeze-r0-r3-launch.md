@@ -6,7 +6,7 @@ campaign from `main`. All operations ran from the clean checkout at
 
 ## 1. Provenance and fixed invariants
 
-- **Repository and commit:** `DaezeI/11785-GS-Fuse-Submission-Public`, submitted from merged `main`.
+- **Repository and commit:** `CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting`, submitted from merged `main`.
 - **Run root:** `/work/hdd/bjjg/gs-fuse/runs/adaeze/return-r0-r3-v1`
 - **Source commit record:** `/work/hdd/bjjg/gs-fuse/runs/adaeze/return-r0-r3-v1/source_commit.txt`
 - **Job ID record:** `/work/hdd/bjjg/gs-fuse/runs/adaeze/return-r0-r3-v1/job_ids.env`

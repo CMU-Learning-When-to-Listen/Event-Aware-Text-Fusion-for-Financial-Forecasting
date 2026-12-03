@@ -16,31 +16,31 @@
   "evidence": [
     {
       "label": "Summary and limits",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/volatility-semantic-innovation-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/volatility-semantic-innovation-v1/summary.md"
     },
     {
       "label": "Verified metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/volatility-semantic-innovation-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/volatility-semantic-innovation-v1/metrics.json"
     },
     {
       "label": "Checkpoints and data provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/volatility-semantic-innovation-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/volatility-semantic-innovation-v1/provenance.json"
     },
     {
       "label": "Actual training trajectories",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/volatility-semantic-innovation-v1/native-aggregate.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/volatility-semantic-innovation-v1/native-aggregate.json"
     },
     {
       "label": "W&B cloud verification",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/updates/2026-12-02-volatility-wandb-cloud-verification.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/docs/updates/2026-12-02-volatility-wandb-cloud-verification.md"
     },
     {
       "label": "Fixed protocol",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/volatility-semantic-innovation-v1/README.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/volatility-semantic-innovation-v1/README.md"
     }
   ],
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/volatility-semantic-innovation-v1/figure.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/volatility-semantic-innovation-v1/figure.png",
     "alt": "Repeated-development MAE and interval pinball; text equals metadata after zero selection, and trained local intervals match the initial local-scale baseline."
   },
   "updated_at": "2026-12-02T05:28:00.010030+00:00"

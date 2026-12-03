@@ -15,11 +15,11 @@
   "evidence": [
     {
       "label": "Fixed source-restoration protocol",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-sep-text-restoration-v1/README.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/fed-sep-text-restoration-v1/README.md"
     },
     {
       "label": "Source audit and fingerprints",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-sep-text-restoration-v1/source-audit.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/fed-sep-text-restoration-v1/source-audit.json"
     }
   ],
   "figure": null,

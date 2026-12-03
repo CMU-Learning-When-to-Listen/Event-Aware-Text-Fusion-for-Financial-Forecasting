@@ -9,21 +9,21 @@
   "finding": "Both fit balanced synthetic price\u00d7text MSE<.001; real4train-document smoke covers1/1/4/17chunks, correct6\u00d7128queries and exact mask/no-text behavior.",
   "limitations": "Synthetic4cases do not establish market learning/generalization. Real smoke uses inputs only. Fold-specific price pretraining and matched market evaluation remain pending.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/forecast-text-adapter-check-v1/interaction-curves.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/forecast-text-adapter-check-v1/interaction-curves.png",
     "alt": "Future-token text readers pass CPU functionality checks"
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/forecast-text-adapter-check-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/forecast-text-adapter-check-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/forecast-text-adapter-check-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/forecast-text-adapter-check-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/forecast-text-adapter-check-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/forecast-text-adapter-check-v1/provenance.json"
     }
   ],
   "related": [

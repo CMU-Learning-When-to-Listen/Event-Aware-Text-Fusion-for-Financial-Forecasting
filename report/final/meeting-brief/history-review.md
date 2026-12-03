@@ -24,9 +24,9 @@ Scope: read-only review of complete local commit history from 2026-10-21, GitHub
 
 Tell the whole-team progression: reproduction and infrastructure, split and controls, team-specific architecture/return investigations, and later Fed price/text redesign plus new-period conditional check. Attribute confidently only where repository evidence supports it; omit unrun/queued work. For a 4:45 recording prioritize the main evidentiary arc over listing every experiment. Maintain dedicated test/development labels, horizons and units on each figure, and show the +5-minute time zero. No slide should collapse unrelated outcomes into one chart.
 
-## Contribution-based first-author discussion (December 2 revision)
+## Research leadership and agreed authorship (December 2 revision)
 
-The revised meeting briefs put Nicole Lyu first at her request and propose a team authorship discussion; they do not assert that the team has agreed an author order. The historical submitted midterm PDF and its author list are unchanged.
+The team has now agreed the author order: Yuening Lyu (Nicole), Adaeze Ilodianya (Adaeze), Ziyun Chen (Jessica), Zhaohan Liu (Joye). This supersedes the earlier proposal language. The historical submitted midterm PDF and its author list are unchanged.
 
 Nicole's strongest evidence is sustained scientific formulation, methodology, validation, analysis and synthesis across the transition from reproduction to controlled research:
 
@@ -36,4 +36,4 @@ Nicole's strongest evidence is sustained scientific formulation, methodology, va
 - The event-conditioned volatility/semantic package (PR #124–129), subsequent source restoration and frozen new-period check (PR #139, `c0386ac`) combined revised methods with auditable selection and validation. These build on earlier team Fed sources, CNN/scorer and market-time work; the package does not identify isolated component effects.
 - Final synthesis reconciles limitations, attribution, reproducibility and deliverable evidence. AI-assisted coding, execution, analysis and writing must remain disclosed.
 
-This evidence supports presenting Nicole's case for leading authorship to the team. Git commit authorship alone is not proof of sole intellectual ownership; GPU provision, update counts and quantity of activity do not by themselves justify first authorship. Do not attach an unverified approximately 90-update claim to the earlier CNN.
+This evidence documents Nicole's research leadership; the author order is now agreed by the team. Git commit authorship alone is not proof of sole intellectual ownership; GPU provision, update counts and quantity of activity do not by themselves justify first authorship. Do not attach an unverified approximately 90-update claim to the earlier CNN.

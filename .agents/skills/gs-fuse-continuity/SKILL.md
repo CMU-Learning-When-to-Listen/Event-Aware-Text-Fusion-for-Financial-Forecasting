@@ -5,7 +5,7 @@ description: Resume, maintain, and close CMU GS-Fuse research and development se
 
 # GS-Fuse continuity
 
-Project: https://github.com/DaezeI/11785-GS-Fuse-Submission-Public
+Project: https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting
 
 ## Source of truth and access
 

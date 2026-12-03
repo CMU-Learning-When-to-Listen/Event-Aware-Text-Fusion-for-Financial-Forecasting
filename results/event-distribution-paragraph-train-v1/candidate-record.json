@@ -16,19 +16,19 @@
   "evidence": [
     {
       "label": "Three-arm result and limits",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-paragraph-train-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/event-distribution-paragraph-train-v1/summary.md"
     },
     {
       "label": "Metrics and training curves",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-paragraph-train-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/event-distribution-paragraph-train-v1/metrics.json"
     },
     {
       "label": "Source and execution provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-paragraph-train-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/event-distribution-paragraph-train-v1/provenance.json"
     }
   ],
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/event-distribution-paragraph-train-v1/figure.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/event-distribution-paragraph-train-v1/figure.png",
     "alt": "Paragraph event-arm fit and selection curves, median MAE and secondary pinball on repeated inner development."
   },
   "updated_at": "2026-12-01T22:31:15.377988+00:00"

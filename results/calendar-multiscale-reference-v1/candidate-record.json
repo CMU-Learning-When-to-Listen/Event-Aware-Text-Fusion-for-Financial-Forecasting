@@ -9,21 +9,21 @@
   "finding": "Multiscale vs short gains +0.01242/+0.00456/\u22120.00240 bp; both arms trail TrainMedian in all folds.",
   "limitations": "Previously exposed development, not independent tests; complete 20-session support excludes missing and boundary windows; inferred bar times; SPX cash single series; package comparison, not component attribution.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-multiscale-reference-v1/paired-gains.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/calendar-multiscale-reference-v1/paired-gains.png",
     "alt": "Three development periods of paired 10-date-block multiscale versus short Ridge MAE gains."
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-multiscale-reference-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-multiscale-reference-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-multiscale-reference-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-multiscale-reference-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-multiscale-reference-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-multiscale-reference-v1/provenance.json"
     }
   ],
   "related": [

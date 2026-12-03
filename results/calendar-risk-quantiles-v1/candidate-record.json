@@ -9,21 +9,21 @@
   "finding": "Mean pinball TrainQuantiles3.659464,PastRMS3.364175,GBDT3.313953bp. GBDT gain0.345511bp(9.44%) versus unconditional;0.050222bp versus pastRMS;10-date intervals positive.",
   "limitations": "Reused development period, correlated windows, fixed recipes and conditional exploratory intervals. Separate risk result; no text value, signed-MAE improvement, profit or independent confirmation claim.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-risk-quantiles-v1/risk-comparison.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/calendar-risk-quantiles-v1/risk-comparison.png",
     "alt": "Fixed quantile losses and paired date-block gains; risk task separate from signed return MAE."
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-risk-quantiles-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-risk-quantiles-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-risk-quantiles-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-risk-quantiles-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-risk-quantiles-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-risk-quantiles-v1/provenance.json"
     }
   ],
   "related": [

@@ -14,11 +14,11 @@ Continue work in this existing checkout:
 C:\Users\Adaeze Ilodianya\Documents\Fall 2026\11785 Intro to Deep Learning\GS-FUSE-main\11785-GS-Fuse-Submission-Public
 ```
 
-Repository: https://github.com/DaezeI/11785-GS-Fuse-Submission-Public
+Repository: https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting
 
 Branch: `adaeze/controlled-improvement-campaign`
 
-PR: https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/pull/34
+PR: https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/pull/34
 
 Read AGENTS.md and the required workflow/skill files. Then read this handoff,
 `docs/experiments/AUDIT_FIRST_AND_COMPACT_V2.md`, and the compact model/trainer.

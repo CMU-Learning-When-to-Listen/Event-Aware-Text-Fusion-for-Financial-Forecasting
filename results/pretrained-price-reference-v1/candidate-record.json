@@ -9,21 +9,21 @@
   "finding": "512-context MAE is below 35-context in all three periods, but both exceed all three simple matched references in each period.",
   "limitations": "Previously exposed development periods; unknown pretraining contamination; differing history lengths, channels and training information; unadjusted exploratory intervals; no held-out original validation or market test.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/pretrained-price-reference-v1/mae-by-fold.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/pretrained-price-reference-v1/mae-by-fold.png",
     "alt": "Mean matched six-horizon errors for two Chronos-Bolt history lengths and three simple references across three development periods."
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/pretrained-price-reference-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/pretrained-price-reference-v1/summary.md"
     },
     {
       "label": "Metrics and paired intervals",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/pretrained-price-reference-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/pretrained-price-reference-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/pretrained-price-reference-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/pretrained-price-reference-v1/provenance.json"
     }
   ],
   "related": [

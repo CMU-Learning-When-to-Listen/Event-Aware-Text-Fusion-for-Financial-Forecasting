@@ -13,11 +13,11 @@
   "evidence": [
     {
       "label": "Runbook and predeclared comparison",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/compact-direction-v1/README.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/compact-direction-v1/README.md"
     },
     {
       "label": "Trainer",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/improvement/train_compact_direction_ablation.py"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/scripts/improvement/train_compact_direction_ablation.py"
     }
   ],
   "related": [

@@ -17,18 +17,18 @@ price history.
   processing lag and chronological purged split. Its bar-start convention is
   supported by the close and announcement-reaction checks. The source file
   does not document its clock or when a bar reached a user.
-  [Alignment and clock audit](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/a4269dce74eb0cc829fa6772b049eed7ed463abd/docs/updates/2026-11-22-fed-price-alignment.md)
+  [Alignment and clock audit](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/a4269dce74eb0cc829fa6772b049eed7ed463abd/docs/updates/2026-11-22-fed-price-alignment.md)
 - **Existing baseline results.** Repeating the last pre-release Close beat
   ridge on the 140-bar path across 215 main validation rows. This establishes
   the result for those two price forecasts. Keep the overnight-spanning
   full-path task as a supporting experiment with its own target and metrics.
-  [Price-only result pack](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/96c4e3caec22edfc12713360186d177aa2e93bb6/results/fed-spx-price-baselines-v1/summary.md)
+  [Price-only result pack](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/96c4e3caec22edfc12713360186d177aa2e93bb6/results/fed-spx-price-baselines-v1/summary.md)
 - **Learned baseline.** Reuse the compact causal CNN from Adaeze's merged
   laptop-GPU work, with a two-output Close-return head and fresh training on the
   approved Fed/SPX rows. The earlier compact run used screened C1 and archived
   summaries. Its architecture transfers to this experiment. Its checkpoints
   and scores belong to the earlier cohort and target.
-  [Merged laptop model](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/pull/34)
+  [Merged laptop model](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/pull/34)
   · [Architecture](../../experiments/improvement-v1/COMPACT_ARCHITECTURE.md)
 
 ## Proposed target and clock
@@ -133,7 +133,7 @@ rows include 95 speeches, 21 testimonies and 18 FOMC statements. The number
 that passes exact text-version review remains unknown. The alignment CSV hash
 was `0ab047bf9f918d798bd1c4f4eac8c6d59e0317c8d36fcb25c81a6801cfee0270`.
 The price and catalog hashes matched the
-[v1 input audit](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/a4269dce74eb0cc829fa6772b049eed7ed463abd/analysis/macro_releases/price_alignment_v1/price_alignment_audit_v1.json).
+[v1 input audit](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/a4269dce74eb0cc829fa6772b049eed7ed463abd/analysis/macro_releases/price_alignment_v1/price_alignment_audit_v1.json).
 
 ## Model, targets and scoring
 

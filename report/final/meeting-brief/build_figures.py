@@ -36,7 +36,7 @@ save(f,'01-research-design')
 # 2. Training endpoints. Do not imply that endpoint lines show a complete curve.
 n=read('volatility-semantic-innovation-v1','native-aggregate.json')['event']['text']
 f=canvas('02  Training diagnosis','Fitting improves; later-period selection does not','Same text recipe, 114 fit documents and 56 later selection documents. Endpoints shown, not the full learning curve.')
-a=f.add_axes([.075,.19,.53,.56]);a.set_xlim(-.12,1.18);a.set_ylim(0,32);a.set_xticks([0,1],['Before updates','After 200 passes']);a.set_ylabel('Mean six-horizon MAE (bp)');a.spines[['top','right','left']].set_visible(False);a.grid(axis='y',color=GRID,lw=.7);a.set_axisbelow(True)
+a=f.add_axes([.075,.19,.53,.56]);a.set_xlim(-.12,1.18);a.set_ylim(0,32);a.set_xticks([0,1],['Before updates','After 200 passes']);a.set_ylabel('20/30-minute MAE (bp)');a.spines[['top','right','left']].set_visible(False);a.grid(axis='y',color=GRID,lw=.7);a.set_axisbelow(True)
 for vals,color,label in [([n['fit_at_zero_bp'],n['fit_at_200_bp']],TEAL,'Fit'),([n['selected_dev_mae_bp'],n['dev_at_200_bp']],AMBER,'Later selection')]:
  a.plot([0,1],vals,color=color,lw=3,marker='o',ms=8)
  for x,y in enumerate(vals):a.annotate(f'{y:.2f}',(x,y),xytext=(0,12 if label=='Fit' else -22),textcoords='offset points',ha='center',fontsize=13,color=color,weight='bold')

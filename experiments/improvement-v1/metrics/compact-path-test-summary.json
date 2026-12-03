@@ -134,7 +134,7 @@
   "published_r3": {
     "path_mae_bp": 80.61504705986441,
     "zero_path_mae_bp": 80.48726445009157,
-    "source": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/adaeze-screened-r3-h200-v2/metrics.json",
+    "source": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/adaeze-screened-r3-h200-v2/metrics.json",
     "local_minus_r3_zero_mae_bp": 1.7873162505566142e-08,
     "zero_matches": true,
     "caveat": "Same published C1 snapshot, manifest, timing and scoring metric; R3 per-event predictions are not available here for an independent ID check."

@@ -30,7 +30,7 @@ no committed pass result or emitted-window artifact for the screened subset.
 The screened audit therefore remains unverified from repository evidence.
 
 Nicole's branch `nicole/c1-article-date-audit` at `316455d` adds the
-[article-date audit](https://github.com/DaezeI/11785-GS-Fuse/blob/316455d/analysis/text_value/ARTICLE_DATE_AUDIT.md),
+[article-date audit](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/316455d/analysis/text_value/ARTICLE_DATE_AUDIT.md),
 screened manifest, audit tests, and replacement launch scripts. These changes
 are not in the inspected shared `main`. Her audit records:
 

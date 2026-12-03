@@ -12,7 +12,7 @@ SL=DATA['slides']
 language('en')
 d.core_properties.title='GS-Fuse Recording Script and Slide Plan'
 d.core_properties.subject='Plain-language English script and exact eight-slide production handoff'
-GITHUB='https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/'
+GITHUB='https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/'
 JOYE='f6760f6e3954743627580eaece3643ab81dd2b13'
 PACK=GITHUB+'tree/main/report/final/presentation/script-and-slide-plan'
 ASSET=GITHUB+'raw/refs/heads/main/report/final/presentation/script-and-slide-plan/assets/'
@@ -37,7 +37,7 @@ def slidehead(n):sub(f"Slide {n} — {SL[n-1]['title']}")
 
 p('GS-Fuse Recording Plan','Title')
 p('Complete English script and exact eight-slide instructions','Subtitle')
-p('Learning When to Listen: Event-Aware Text Fusion for Financial Forecasting\nTeam 23\nNicole Lyu, Adaeze Ilodianya, Zhaohan Liu, Ziyun Chen\nWorking copy, December 2, 2026')
+p('Learning When to Listen: Event-Aware Text Fusion for Financial Forecasting\nTeam 23\nYuening Lyu (Nicole), Adaeze Ilodianya (Adaeze)\nZiyun Chen (Jessica), Zhaohan Liu (Joye)\nWorking copy, December 2, 2026')
 h('Use this copy to build the presentation')
 p('This version integrates the earlier team work, the later Fed investigation and Joye/Zhaohan’s new daily-market experiment. It is a focused production guide; the longer meeting document remains background reading. The original shared Google Doc is unchanged.')
 note('Read aloud:', 'Only the paragraphs in Part A. All timing, slide instructions, source labels and notes are preparation material.')
@@ -126,7 +126,7 @@ note('Keep even when cutting:', 'The first five-minute reaction is already obser
 page();part('C  HANDOFF TO THE SLIDE-MAKING CHAT');h('Copy this request into the new chat')
 prompt='''Create an editable eight-slide English presentation from the attached GS-Fuse Recording Script and Slide Plan. Follow the exact slide order and the “Exact text” blocks in Part B. Put the corresponding Part A paragraph in each slide’s speaker notes. Use the supplied three figures or rebuild them faithfully from the stated data. The audience is undergraduate students who have never seen the project. Use the plain labels in this guide, with no unexplained jargon or extra claims.
 
-Use a polished 16:9 design: white background, navy headings, teal highlights, restrained amber for the later-selection curve, generous spacing, large type and short lines. Keep the four names in the specified order, with Nicole Lyu first. All four names and the full project title must appear on Slide 1.
+Use a polished 16:9 design: white background, navy headings, teal highlights, restrained amber for the later-selection curve, generous spacing, large type and short lines. Keep the four names in the specified order, with Yuening Lyu (Nicole) first. All four names and the full project title must appear on Slide 1.
 
 Make simple native diagrams for Slides 2–4; do not invent price observations or announcement quotations. Slides 5–7 have embedded reference figures plus downloadable assets. Keep the task names, units, sample sizes and limitations with the figures. Do not combine the minute-level Fed errors and the daily-market percentage gain on one numerical axis. The daily +2.49% is squared-error reduction, not trading profit or direction accuracy.
 

@@ -262,8 +262,8 @@ def main():
     ]
     (out / "summary.md").write_text("\n".join(lines) + "\n")
     if not a.historical_replay:
-        root = f"https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/screened-price-seed{a.seed}-v1/"
-        raw = f"https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/screened-price-seed{a.seed}-v1/"
+        root = f"https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/screened-price-seed{a.seed}-v1/"
+        raw = f"https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/screened-price-seed{a.seed}-v1/"
         record = {
             "id": f"screened-price-seed{a.seed}-v1",
             "title": (

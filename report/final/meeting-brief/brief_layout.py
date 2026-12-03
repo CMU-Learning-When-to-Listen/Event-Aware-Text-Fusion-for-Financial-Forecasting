@@ -7,7 +7,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).parent
-BASE='https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/'
+BASE='https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/'
 d=Document();sec=d.sections[0];sec.page_width=Inches(8.5);sec.page_height=Inches(11)
 for k in ('top_margin','bottom_margin','left_margin','right_margin'):setattr(sec,k,Inches(1))
 for st in d.styles:
@@ -38,7 +38,7 @@ def part(text):
  global current_part,part_changed
  current_part=text;part_changed=True
 
-d.core_properties.title='GS-Fuse presentation discussion brief';d.core_properties.subject='Five-minute video plan and evidence for the final report';d.core_properties.author='CMU 11-785 Team 23';d.core_properties.keywords='GS-Fuse, reproducibility, presentation, evidence'
+d.core_properties.title='GS-Fuse presentation discussion brief';d.core_properties.subject='Five-minute video plan and evidence for the final report';d.core_properties.author='Yuening Lyu (Nicole), Adaeze Ilodianya (Adaeze), Ziyun Chen (Jessica), Zhaohan Liu (Joye)';d.core_properties.keywords='GS-Fuse, reproducibility, presentation, evidence'
 def p(text='',style=None):return d.add_paragraph(text,style)
 pending_break=False
 def h(text):

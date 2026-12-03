@@ -16,23 +16,23 @@
   "evidence": [
     {
       "label": "PhaseA findings and limitations",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-semantic-counterfactual-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-semantic-counterfactual-v1/summary.md"
     },
     {
       "label": "Aggregate sensitivity",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-semantic-counterfactual-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-semantic-counterfactual-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-semantic-counterfactual-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-text-semantic-counterfactual-v1/provenance.json"
     },
     {
       "label": "Deferred numeric/directional edit feasibility",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-policy-edit-feasibility-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-policy-edit-feasibility-v1/summary.md"
     }
   ],
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-semantic-counterfactual-v1/figure.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-text-semantic-counterfactual-v1/figure.png",
     "alt": "Fit-only Native fixed-slot sensitivity, with60 policy events and13 controls matched within10% of cached token length."
   },
   "updated_at": "2026-12-01T22:58:07.939222+00:00"

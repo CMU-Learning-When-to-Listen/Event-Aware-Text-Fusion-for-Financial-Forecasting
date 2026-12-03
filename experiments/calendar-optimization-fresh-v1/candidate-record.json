@@ -12,15 +12,15 @@
   "evidence": [
     {
       "label": "Fresh-input successor protocol",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/calendar-optimization-v1/README.md#fresh-input-successor-cpu-checked-gpu-execution-pending"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/calendar-optimization-v1/README.md#fresh-input-successor-cpu-checked-gpu-execution-pending"
     },
     {
       "label": "Fresh cache runner",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_calendar_optimization_fresh.py"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/scripts/run_calendar_optimization_fresh.py"
     },
     {
       "label": "Colab hardware preflight (GPU execution unverified)",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/notebooks/colab_research_preflight.ipynb"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/notebooks/colab_research_preflight.ipynb"
     }
   ],
   "related": [

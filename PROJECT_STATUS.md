@@ -473,7 +473,7 @@ announcement-timing comparison.
 ## Where we stand
 
 **C1 is the agreed main split, and its training/evaluation code is in `main`.**
-Nicole's [PR #4](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/pull/4)
+Nicole's [PR #4](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/pull/4)
 connected the manifest to all three training stages and paired text controls.
 The real-input audit emitted 6,167 train, 2,500 validation, and 2,921 test
 events with no exclusions or shared input-plus-target bars across partitions.
@@ -492,7 +492,7 @@ properly trained model.
 | Full C1 text comparison | Nicole's full screened-price reference and both paired evaluations completed on her personal GPU resource. Both evaluations covered all 2,236 test examples with three shuffle draws. Her superseded Delta duplicates were canceled without starting. See the [result pack](results/screened-price-v1/summary.md). | Interpret the paired findings, preserve the large artifacts, and add missing reference analyses before broader claims. |
 | Return-task integration and R0–R3 campaign | PRs #8 and #11–#13 merged to `main`. Frozen date-screened full training for R0 (`24055020`), R1 (`24055021`), and R2 (`24055022`) **completed `0:0`** (~7h 35m each), producing verified 1.8 GB checkpoints on 2,302 validation and 2,236 test events. Test MAE is 80.92 bp (R0), 81.08 bp (R1), and 81.08 bp (R2); test DHR is 50.5%–52.9%. Differences between R0–R2 are negligible ($\Delta\text{MAE} < 0.16\text{ bp}$, R1 vs R2 $\Delta\text{MAE} < 0.003\text{ bp}$). R3 full training (`24055023`) and paired control evaluations (`24055024`–`24055031`) are queued on Delta (`gpuA100x4`). See [R0–R2 results handoff](docs/updates/2026-11-18-adaeze-r0-r2-results.md). | Monitor queue for R3 training dispatch and paired zero-token/bypass evaluations. |
 | Publication-time validity | Five source-checked test records have corrected calendar dates but no verified release times. The [evidence ledger](analysis/text_value/c1_article_date_policy_v1.csv) excludes those five and 878 more Reuters candidates; 10,705 retained records still have unknown release times. The screen retains 6,167 / 2,302 / 2,236 train/validation/test events. | Label the dependent run a date-screened sensitivity comparison. Do not claim publication-time-safe C1. |
-| Jessica's padding fix | Merged to `main` in [commit `96cc6d7`](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/commit/96cc6d7900dedd8b867b39a951045fe3804aa778) with three CPU tests. | Ask for links to any Q-Former analysis missing from GitHub before assigning further work. |
+| Jessica's padding fix | Merged to `main` in [commit `96cc6d7`](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/commit/96cc6d7900dedd8b867b39a951045fe3804aa778) with three CPU tests. | Ask for links to any Q-Former analysis missing from GitHub before assigning further work. |
 | Gate, MoE, Q-Former diagnostics | Adaeze, Joye, and Jessica retain their existing streams. The inspected November 11 team job scripts used the earlier split; their outputs are historical diagnostics, not the C1 baseline. | Keep each checkpoint/split identity explicit; use the [owner handoff](TEAM_WORKFLOW.md#9-immediate-next-actions-agent-handoff-for-wednesday-november-11). |
 
 Historical queue observation before Nicole migrated the price reference:

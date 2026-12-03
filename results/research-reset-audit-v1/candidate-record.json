@@ -9,17 +9,17 @@
   "finding": "166/172 reserved documents reuse direct label-price bars in old test support;154 have all3Close bars in old target windows. Only4documents/3dates avoid examined full support; exact cumulative-return pairs differ.",
   "limitations": "Covers the examined prior C1 campaign, not all project or pretrained exposure. Nonoverlap of4documents is insufficient independent confirmation. Clock conventions remain inferred; no testlabels scored.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/research-reset-audit-v1/holdout-exposure.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/research-reset-audit-v1/holdout-exposure.png",
     "alt": "Counts of reserved Fed documents reusing old C1 support; rows overlap and are not a partition."
   },
   "evidence": [
     {
       "label": "Audit explanation",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/research-reset-audit-v1/README.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/research-reset-audit-v1/README.md"
     },
     {
       "label": "Timestamp counts, source hashes and limits",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/research-reset-audit-v1/holdout-exposure.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/research-reset-audit-v1/holdout-exposure.json"
     }
   ],
   "related": [

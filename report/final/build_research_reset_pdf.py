@@ -22,7 +22,7 @@ commit = args.evidence_commit or subprocess.check_output(
     ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
 if not re.fullmatch('[0-9a-f]{40}', commit):
     raise ValueError('Use a full evidence commit SHA')
-BASE = f'https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/{commit}/'
+BASE = f'https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/{commit}/'
 
 
 def link(match):

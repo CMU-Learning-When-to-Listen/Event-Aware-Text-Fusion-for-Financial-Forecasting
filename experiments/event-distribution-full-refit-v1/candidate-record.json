@@ -14,19 +14,19 @@
   "evidence": [
     {
       "label": "Frozen full-refit protocol",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/event-distribution-full-refit-v1/README.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/event-distribution-full-refit-v1/README.md"
     },
     {
       "label": "Full-training input builder",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/prepare_event_distribution_full_refit.py"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/scripts/prepare_event_distribution_full_refit.py"
     },
     {
       "label": "Fixed-pass full-pipeline execution",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_event_distribution_full_refit.py"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/scripts/run_event_distribution_full_refit.py"
     },
     {
       "label": "Frozen repeated-development scoring",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/score_event_distribution_full_refit.py"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/scripts/score_event_distribution_full_refit.py"
     }
   ],
   "updated_at": "2026-12-01T20:17:49.585408+00:00",

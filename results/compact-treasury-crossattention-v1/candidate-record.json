@@ -3,24 +3,24 @@
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/compact-treasury-crossattention-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/compact-treasury-crossattention-v1/summary.md"
     },
     {
       "label": "Exact sanitized metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/compact-treasury-crossattention-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/compact-treasury-crossattention-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/compact-treasury-crossattention-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/compact-treasury-crossattention-v1/provenance.json"
     },
     {
       "label": "Protocol and command",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/improvement-v1/COMPACT_TREASURY_CROSSATTENTION_PROTOCOL.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/improvement-v1/COMPACT_TREASURY_CROSSATTENTION_PROTOCOL.md"
     }
   ],
   "figure": {
     "alt": "Validation MAE: no change 9.950 bp, frozen yields 11.830, pooled 11.787 ungated and 11.810 gated, cross-attention 12.200 ungated and 11.976 gated.",
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/compact-treasury-crossattention-v1/validation-mae.png"
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/compact-treasury-crossattention-v1/validation-mae.png"
   },
   "finding": "No change led at 9.950 bp MAE. Cross-attention was 0.413 bp worse than pooled without a gate, and 0.166 bp worse with one. The gate softened the cross-attention penalty but did not rescue it. Prior-statement text matched or slightly beat the current statement in all four cells.",
   "id": "compact-treasury-crossattention-v1",

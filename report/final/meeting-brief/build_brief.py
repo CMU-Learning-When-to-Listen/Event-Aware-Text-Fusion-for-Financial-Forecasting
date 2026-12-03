@@ -2,7 +2,7 @@
 from brief_layout import *
 # 1. Client/meeting orientation.
 p('GS-Fuse 展示讨论稿','Title');p('Learning When to Listen: Event-Aware Text Fusion for Financial Forecasting')
-p('CMU 11-785，Team 23\nNicole Lyu、Adaeze Ilodianya、Zhaohan Liu、Ziyun Chen\n证据截至 2026年12月2日；供组会决定五分钟视频的内容与分工。')
+p('CMU 11-785，Team 23\nYuening Lyu (Nicole)、Adaeze Ilodianya (Adaeze)\nZiyun Chen (Jessica)、Zhaohan Liu (Joye)\n证据截至 2026年12月2日；供组会决定五分钟视频的内容与分工。')
 p('阅读地图','Heading 2')
 table(['分区','解决什么问题'],[('A 研究故事与贡献','先读：研究动机、前期缺口、Nicole主导的重设计及团队分工。'),('B 方法与证据','模型如何预测；结果到底支持什么；关键术语与例子。'),('C 五分钟展示','时间安排、英语口述稿与录制要求。'),('D 查证与交付','33项状态、报告要求、方法细节、项目链接与Drive文件夹用途。')],[1.5,5])
 page();part('A  研究故事与贡献');h('建议讲什么故事')

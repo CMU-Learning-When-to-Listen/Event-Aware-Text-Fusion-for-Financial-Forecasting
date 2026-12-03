@@ -9,21 +9,21 @@
   "finding": "The text-head full-training Smooth L1 fell 10.33% over ten extra updates, while validation MAE20 rose from 25.0641 to 26.1795 bp. The price extension increased training loss by 1.71%. The original price loader selected 978 announcement windows despite 225,561 training-period price bars.",
   "limitations": "CPU replay, not original W&B history or exact optimizer-state resume; original CUDA validation traces are reproduced within 0.000417 bp. Ten extra updates cannot certify convergence or generalization. The original selected checkpoints were preserved.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-training-diagnostics-v1/training-curves.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-training-diagnostics-v1/training-curves.png",
     "alt": "Full-training and validation Smooth L1 during CPU replays, and ten-update extension close-ups."
   },
   "evidence": [
     {
       "label": "Diagnostic and selection audit",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-training-diagnostics-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-training-diagnostics-v1/summary.md"
     },
     {
       "label": "Measured metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-training-diagnostics-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-training-diagnostics-v1/metrics.json"
     },
     {
       "label": "Reproducible diagnostic runner",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/diagnose_fed_training.py"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/scripts/diagnose_fed_training.py"
     },
     {
       "label": "Verified aggregate Drive backup",

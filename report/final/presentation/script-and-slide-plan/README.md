@@ -4,7 +4,7 @@ Use `gs-fuse-recording-script-and-slide-plan.docx` to prepare the final presenta
 
 The 663-word script uses everyday language and targets approximately 5:10 at 128 words per minute before pauses. That is a rehearsal length, not an acceptable final submission duration or a measured recording. The course maximum remains five minutes. Two optional cuts remove 41 words; actual timed rehearsal remains necessary.
 
-The 11-page guide contains the full script, exact visible text and visual instructions for eight slides, three embedded display figures, source links, a cut list, and a copy-ready request for a new slide-making chat. Nicole Lyu is first in the four-person name list. No PPT or video is represented as created or submitted.
+The 11-page guide contains the full script, exact visible text and visual instructions for eight slides, three embedded display figures, source links, a cut list, and a copy-ready request for a new slide-making chat. The agreed author order is Yuening Lyu (Nicole), Adaeze Ilodianya (Adaeze), Ziyun Chen (Jessica), Zhaohan Liu (Joye). No PPT or video is represented as created or submitted.
 
 `content.json` contains the script and slide wording. `figure-data.json` contains the committed training curve and the derived daily display values. `assets/` supplies PNG, SVG and PDF versions of the method diagram, restored-text training curve, and masked-text daily result. Rebuild with the bundled Python and `python-docx` using `build_document.py`; use a Matplotlib environment for `build_figures.py`. The document builder reuses the native Word layout under `report/final/meeting-brief/`.
 

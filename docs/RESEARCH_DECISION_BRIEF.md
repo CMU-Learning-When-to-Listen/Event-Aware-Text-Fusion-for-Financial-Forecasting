@@ -280,7 +280,7 @@ baseline result and prediction-change check are conditional on seed 0.
   independently trained price-only model is still missing. The early
   implementation's so-called TS-only features could contain text. Both
   screened price runs used commit
-  [bb09396](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/bb09396881cc92c5e654c4210944ce5c6da17ced/model/gs_fuse.py#L1064),
+  [bb09396](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/bb09396881cc92c5e654c4210944ce5c6da17ced/model/gs_fuse.py#L1064),
   which already computes the gate target from price features before text
   attention. Its internal strict branch still shares a decoder trained with
   articles. The historical implementation issue cannot explain these newer

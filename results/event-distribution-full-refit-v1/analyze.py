@@ -204,14 +204,14 @@ These prior-selected budgets differ between arms; the resulting comparisons do n
 
 Intervals use 2,000 circular date-block resamples with fixed 5- and 10-date blocks and no multiple-comparison correction. Development outcomes were repeatedly examined; timestamps, bar labels and historical text versions remain uncertain. No independent confirmation, reliable economic benefit or profitability follows from this result. All six horizons, distribution diagnostics and predeclared paired comparisons remain in [metrics](metrics.json), with non-secret source and artifact hashes in [provenance](provenance.json). Private event predictions, outcomes and model weights are not published.
 """
-    baseurl='https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/'+CAMPAIGN+'/'
+    baseurl='https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/'+CAMPAIGN+'/'
     candidate={'id':CAMPAIGN,'kind':'Experiment','title':'Full-training event distribution refit','owner':'Nicole','status':'completed',
       'question':'Does matched text improve 20/30-minute cumulative-return MAE after the fixed full-training refit?',
       'configuration':'205201 full-period price windows; joint/detached foundations 9/19 passes; 171 event documents with fixed 20/20/30/40 passes; frozen 149-document reused development comparison.',
       'finding':f"No reliable signed-return advantage over simple references. Primary joint text versus metadata gain {primary['5']['gain_bp']:+.6f} bp; 5-date interval {fmt_interval(primary['5'])} and 10-date interval {fmt_interval(primary['10'])}. Joint text MAE {score['metrics']['joint-Text']['primary_20_30_mae_bp']:.6f} versus joint price {score['metrics']['joint-Price']['primary_20_30_mae_bp']:.6f} bp.",
       'limitations':'Repeated development, no resolved advantage over simple constants, unequal selected refit budgets, package-level changes, uncertain historical text/bar timing, unadjusted intervals; no independent confirmation.',
       'evidence':[{'label':'Summary','url':baseurl+'summary.md'},{'label':'Metrics','url':baseurl+'metrics.json'},{'label':'Provenance','url':baseurl+'provenance.json'}],
-      'figure':{'alt':'Six frozen forecast MAEs and exploratory paired text-versus-metadata intervals.','url':'https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/'+CAMPAIGN+'/figure.png'},
+      'figure':{'alt':'Six frozen forecast MAEs and exploratory paired text-versus-metadata intervals.','url':'https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/'+CAMPAIGN+'/figure.png'},
       'related':['event-distribution-fusion-v1'],'updated_at':datetime.now(timezone.utc).isoformat()}
     (a.out/'metrics.json').write_text(json.dumps(result,indent=2,sort_keys=True,allow_nan=False)+'\n');(a.out/'provenance.json').write_text(json.dumps(provenance,indent=2,sort_keys=True,allow_nan=False)+'\n')
     (a.out/'summary.md').write_text(summary);(a.out/'candidate-record.json').write_text(json.dumps(candidate,indent=2,sort_keys=True,allow_nan=False)+'\n')

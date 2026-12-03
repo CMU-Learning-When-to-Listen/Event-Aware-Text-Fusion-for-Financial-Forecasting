@@ -16,23 +16,23 @@
   "evidence": [
     {
       "label": "Post-result supplement and limits",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/metrics.json"
     },
     {
       "label": "Independent verification",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/verification.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/verification.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/provenance.json"
     }
   ],
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-paragraph-prefix-supplement-v1/figure.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-qwen-paragraph-prefix-supplement-v1/figure.png",
     "alt": "Five matched selected-alpha training-fold forecasts, including the post-result single-pass prefix supplement."
   },
   "updated_at": "2026-12-01T22:23:00.659594+00:00"

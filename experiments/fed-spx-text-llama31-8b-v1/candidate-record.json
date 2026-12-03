@@ -12,19 +12,19 @@
   "evidence": [
     {
       "label": "Exact 8B pilot protocol",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-spx-text-llama31-8b-v1/README.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/fed-spx-text-llama31-8b-v1/README.md"
     },
     {
       "label": "Owner task #55",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/issues/55"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/issues/55"
     },
     {
       "label": "Paired scorer and forecast format (#54)",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-spx-paired-scorer-v1/README.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-spx-paired-scorer-v1/README.md"
     },
     {
       "label": "Real-input preflight",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-spx-text-llama31-8b-v1/input-preflight.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/fed-spx-text-llama31-8b-v1/input-preflight.json"
     }
   ],
   "related": [],

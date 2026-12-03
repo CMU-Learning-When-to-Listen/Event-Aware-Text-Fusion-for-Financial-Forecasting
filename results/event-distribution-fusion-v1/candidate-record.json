@@ -3,32 +3,32 @@
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/event-distribution-fusion-v1/summary.md"
     },
     {
       "label": "Final metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/final-metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/event-distribution-fusion-v1/final-metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/event-distribution-fusion-v1/provenance.json"
     },
     {
       "label": "Internal selection",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/internal-selection.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/event-distribution-fusion-v1/internal-selection.md"
     },
     {
       "label": "Target-free fixed-weight content sensitivity",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/content-sensitivity.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/event-distribution-fusion-v1/content-sensitivity.json"
     },
     {
       "label": "Cloud verification",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/updates/2026-12-01-event-wandb-cloud-verification.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/docs/updates/2026-12-01-event-wandb-cloud-verification.md"
     }
   ],
   "figure": {
     "alt": "Six price, metadata and text forecast MAEs and exploratory paired text-versus-metadata intervals on reused development.",
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/event-distribution-fusion-v1/final-figure.png"
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/event-distribution-fusion-v1/final-figure.png"
   },
   "finding": "On 149 reused development documents, joint price/metadata/text MAE 18.493/19.384/19.643 bp; detached price/metadata/text 18.341/21.523/22.045 bp. Text improves neither matched metadata nor price; primary paired intervals cross zero.",
   "id": "event-distribution-fusion-v1",

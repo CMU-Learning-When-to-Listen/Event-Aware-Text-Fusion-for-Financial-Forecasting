@@ -9,21 +9,21 @@
   "finding": "History reassignment changes mean output0.582bp; all expected module/input gradient groups finite and nonzero; final future-token centered RMS0.0511 and effective rank3.011. Functional dependence exists; market predictive value remains unresolved.",
   "limitations": "One selected checkpoint and training-only sample; perturbations can be out of distribution; effective rank depends on centering/sample. No validation/score/final-test evaluation or convergence claim.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-representation-diagnostics-v1/diagnostics.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/calendar-representation-diagnostics-v1/diagnostics.png",
     "alt": "Centered hidden RMS and inference intervention output changes for the selected DEC checkpoint."
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-representation-diagnostics-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-representation-diagnostics-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-representation-diagnostics-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-representation-diagnostics-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-representation-diagnostics-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/calendar-representation-diagnostics-v1/provenance.json"
     }
   ],
   "related": [

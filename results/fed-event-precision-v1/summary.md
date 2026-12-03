@@ -51,7 +51,7 @@ not an encoder-training-cutoff certificate or proof of data independence.
 Asset missingness and contemporaneous text eligibility were deliberately not
 inspected; these are maximum date counts. No financial outcome cells were extracted.
 
-Owner [PR51](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/pull/51)
+Owner [PR51](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/pull/51)
 still advertises timestamp-only macro counts and an in-progress text audit.
 Its1395 training rows(1255OPEN/140REL5) cannot be counted as ready language
 supervision. Its early-morning OPEN decisions also differ from release+5 timing.

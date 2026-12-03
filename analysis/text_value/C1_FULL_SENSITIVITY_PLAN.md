@@ -4,7 +4,7 @@
 found in the original validation and test entries. Training job `23812725`
 was put on a user hold; its dependent jobs must not be used as the full C1
 comparison. See the [article-date audit and screened manifest](ARTICLE_DATE_AUDIT.md)
-and [draft PR #7](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/pull/7).
+and [draft PR #7](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/pull/7).
 This page preserves the November 11 submission record.
 
 **Status:** Slurm jobs submitted November 11, 2026. At the November 12 check,

@@ -9,25 +9,25 @@
   "finding": "Completed 1,000 full-batch updates, scheduler exit 0 in 31m32s. Selected update 50 has mean six-horizon MAE 11.689790 bp versus Persistence 11.706526 bp (0.143% lower). All six conditional date-block intervals exclude zero but do not adjust checkpoint selection. Training loss continued falling through update 1,000 while late validation error increased; longer fitting did not improve validation.",
   "limitations": "Exploratory reused validation with checkpoint selection; conditional bootstrap does not adjust selection. Adjacent rolling windows overlap. Architecture, six-target objective, batch and optimizer settings change together. No text experiment or reserved-test scoring.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/shared-token-transformer-v1/learning-curves.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/shared-token-transformer-v1/learning-curves.png",
     "alt": "Full-data training loss continues downward, while mean six-horizon validation MAE worsens late; selected checkpoint is update50."
   },
   "evidence": [
     {
       "label": "Completed result and interpretation",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/shared-token-transformer-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/shared-token-transformer-v1/summary.md"
     },
     {
       "label": "Six-horizon metrics and conditional intervals",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/shared-token-transformer-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/shared-token-transformer-v1/metrics.json"
     },
     {
       "label": "Full-data learning curves",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/shared-token-transformer-v1/learning-curves.csv"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/shared-token-transformer-v1/learning-curves.csv"
     },
     {
       "label": "Fixed training protocol",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/shared-token-transformer-v1/README.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/shared-token-transformer-v1/README.md"
     },
     {
       "label": "Verified aggregate Drive backup",

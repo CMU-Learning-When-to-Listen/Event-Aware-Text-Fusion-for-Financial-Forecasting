@@ -9,21 +9,21 @@
   "finding": "All ten evaluated reader arms selected zero updates. Corrected features reduced fitting error but did not beat the frozen-price inner-development reference; all matched price/metadata traces agree.",
   "limitations": "114 fit/57 inner-development documents from original training; inherited price checkpoint; previously examined development dates; evaluation every25 updates. No original validation/test, final refit, or independent text-value confirmation.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-reader-train-v2/figure.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-qwen-reader-train-v2/figure.png",
     "alt": "Fitting and later training-period development curves for five reader arms under raw and default framing; every evaluated optimum is at update0."
   },
   "evidence": [
     {
       "label": "Verified result and limits",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-reader-train-v2/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-reader-train-v2/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-reader-train-v2/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-reader-train-v2/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-reader-train-v2/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-reader-train-v2/provenance.json"
     }
   ],
   "related": [

@@ -38,7 +38,7 @@ Overall and horizon metrics are kept separate because their exact definitions ar
 
 ## A code issue identified during review
 
-The existing built-in time-series-only comparison receives `analysis["s_vec_residual"]` after time-series tokens have attended to article tokens. That input therefore already contains text information. This occurs in both gate supervision and built-in modality scoring. See the reference implementation at [fusion](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/02f2b742960384161a7ea0c79aacabb9eea43d9b/model/gs_fuse.py#L929), [gate target](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/02f2b742960384161a7ea0c79aacabb9eea43d9b/model/gs_fuse.py#L1996), and [modality score](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/02f2b742960384161a7ea0c79aacabb9eea43d9b/model/gs_fuse.py#L2435).
+The existing built-in time-series-only comparison receives `analysis["s_vec_residual"]` after time-series tokens have attended to article tokens. That input therefore already contains text information. This occurs in both gate supervision and built-in modality scoring. See the reference implementation at [fusion](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/02f2b742960384161a7ea0c79aacabb9eea43d9b/model/gs_fuse.py#L929), [gate target](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/02f2b742960384161a7ea0c79aacabb9eea43d9b/model/gs_fuse.py#L1996), and [modality score](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/02f2b742960384161a7ea0c79aacabb9eea43d9b/model/gs_fuse.py#L2435).
 
 ```mermaid
 flowchart LR
@@ -65,7 +65,7 @@ From the repository root, using Python with NumPy and Matplotlib:
 python scripts/summarize_text_controls.py
 ```
 
-It reads the already committed `task2_shuffled_text/outputs/task2_shuffled_text_control.json` and regenerates the CSV, JSON, and chart here. It needs no model weights, GPU, raw financial data, or Drive login. [Open the CPU notebook in Colab](https://colab.research.google.com/github/DaezeI/11785-GS-Fuse-Submission-Public/blob/nicole/text-value-audit/analysis/text_value/Reproduce.ipynb).
+It reads the already committed `task2_shuffled_text/outputs/task2_shuffled_text_control.json` and regenerates the CSV, JSON, and chart here. It needs no model weights, GPU, raw financial data, or Drive login. [Open the CPU notebook in Colab](https://colab.research.google.com/github/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/nicole/text-value-audit/analysis/text_value/Reproduce.ipynb).
 
 The decomposition is:
 

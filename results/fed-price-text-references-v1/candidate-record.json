@@ -9,21 +9,21 @@
   "finding": "Price+metadata18.338819bp;full18.457273;change18.266538. Change gain0.072281bp,10-dateCI[-0.061149,0.210708];all fixed paired contrasts unresolved.",
   "limitations": "Reused validation, small shifted event coverage, squared fit/MAE selection, strong regularization, linear interactions and encoder vintage/scope. No independent test or nonlinear text-value conclusion.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-price-text-references-v1/reference-comparison.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-price-text-references-v1/reference-comparison.png",
     "alt": "Same-event reference MAEs and paired text contrasts with intervals crossing zero."
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-price-text-references-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-price-text-references-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-price-text-references-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-price-text-references-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-price-text-references-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-price-text-references-v1/provenance.json"
     }
   ],
   "related": [

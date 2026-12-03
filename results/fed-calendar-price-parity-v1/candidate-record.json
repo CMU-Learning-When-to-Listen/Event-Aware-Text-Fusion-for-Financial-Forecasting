@@ -9,21 +9,21 @@
   "finding": "All171/149 documents retained;26train/53val histories change;20/30minute targets exactly equal locally; zero shared train/val support.",
   "limitations": "New price-input cohort; old forecasts cannot be reused as matched new-input references. Inferred bar convention; no fitting or final test.",
   "figure": {
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-calendar-price-parity-v1/price-parity.png",
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-calendar-price-parity-v1/price-parity.png",
     "alt": "Strict Fed price parity preserves labels but changes histories"
   },
   "evidence": [
     {
       "label": "Summary",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-calendar-price-parity-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-calendar-price-parity-v1/summary.md"
     },
     {
       "label": "Metrics",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-calendar-price-parity-v1/metrics.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-calendar-price-parity-v1/metrics.json"
     },
     {
       "label": "Provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-calendar-price-parity-v1/provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-calendar-price-parity-v1/provenance.json"
     }
   ],
   "related": [

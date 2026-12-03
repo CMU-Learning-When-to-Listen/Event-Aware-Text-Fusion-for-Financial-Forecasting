@@ -4,7 +4,7 @@
     {
       "label_en": "GitHub — canonical project record",
       "label_zh": "GitHub — 项目正式记录",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public",
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting",
       "purpose_en": "Versioned code, protocols, results and writing. Use main for the current shared version.",
       "purpose_zh": "代码、协议、结果与写作的版本记录；main是当前共享版本。"
     },
@@ -67,56 +67,56 @@
     {
       "label_en": "Current Word briefs and editable sources",
       "label_zh": "当前Word讨论稿及可修改源文件",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/tree/main/report/final/meeting-brief",
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/tree/main/report/final/meeting-brief",
       "purpose_en": "Chinese and English DOCX, narration, history review and verification. Download a DOCX using GitHub’s raw/download control.",
       "purpose_zh": "中英文Word、口述稿、历史复核与核验记录；用GitHub下载按钮获取Word。"
     },
     {
       "label_en": "Display figures — PNG, SVG and PDF",
       "label_zh": "展示图 — PNG、SVG与PDF",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/tree/main/report/final/meeting-brief/figures",
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/tree/main/report/final/meeting-brief/figures",
       "purpose_en": "Three matched, high-resolution figures for the talk. Captions retain units, cohorts and limitations.",
       "purpose_zh": "三张统一风格高清图；保留单位、样本范围和限制。"
     },
     {
       "label_en": "Original 33-task plan and dispositions",
       "label_zh": "原33项计划与逐项验收",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/NEXT_PHASE_PLAN.md",
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/docs/NEXT_PHASE_PLAN.md",
       "purpose_en": "Acceptance criteria and evidence links. Current status is 30 bounded completions, two partial confirmations and one conditional non-applicability.",
       "purpose_zh": "验收条件与证据链接；当前为30项限定完成、2项确认部分完成、1项条件不适用。"
     },
     {
       "label_en": "Results index",
       "label_zh": "全部结果索引",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/README.md",
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/README.md",
       "purpose_en": "Find individual experiment families, controls and limitations without searching chats.",
       "purpose_zh": "直接查找各实验家族、对照与局限，无需翻聊天记录。"
     },
     {
       "label_en": "Latest model protocol",
       "label_zh": "最新模型协议",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/volatility-semantic-innovation-v1/README.md",
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/volatility-semantic-innovation-v1/README.md",
       "purpose_en": "Inputs, model components, training, selection and refit rules for the final volatility/semantic package.",
       "purpose_zh": "最终波动率／语义方案的输入、组件、训练、选择及重拟合规则。"
     },
     {
       "label_en": "Latest model results",
       "label_zh": "最新模型结果",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/volatility-semantic-innovation-v1/summary.md",
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/volatility-semantic-innovation-v1/summary.md",
       "purpose_en": "Repeated-development scores, fitting/selection separation and uncertainty.",
       "purpose_zh": "重复使用开发集上的结果、拟合与选择差距及不确定性。"
     },
     {
       "label_en": "Frozen eight-date conditional check",
       "label_zh": "冻结八日条件检查",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-spx-conditional-forward-2026-v1/summary.md",
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-spx-conditional-forward-2026-v1/summary.md",
       "purpose_en": "New-period comparisons, independent metric recomputation and why strict confirmation remains incomplete.",
       "purpose_zh": "新时期比较、独立指标复算，以及严格确认仍未完成的原因。"
     },
     {
       "label_en": "Whole-project history and attribution",
       "label_zh": "全项目历史与贡献依据",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/report/final/meeting-brief/history-review.md",
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/report/final/meeting-brief/history-review.md",
       "purpose_en": "Reproduction-to-redesign history, teammate credit and claim boundaries; includes the first-author discussion evidence.",
       "purpose_zh": "从复现到重设计的历史、团队贡献与主张边界；含第一作者讨论依据。"
     },

@@ -15,28 +15,28 @@
   "evidence": [
     {
       "label": "Fixed paragraph protocol",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-qwen-paragraph-train-v1/README.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/fed-qwen-paragraph-train-v1/README.md"
     },
     {
       "label": "Hash-pinned paragraph encoder",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/encode_fed_qwen_paragraphs.py"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/scripts/encode_fed_qwen_paragraphs.py"
     },
     {
       "label": "Paragraph recovery proof",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-source-paragraph-probe-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-source-paragraph-probe-v1/summary.md"
     },
     {
       "label": "Encoding provenance",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/encoding-provenance.json"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-paragraph-comparison-v1/encoding-provenance.json"
     },
     {
       "label": "Matched downstream result",
-      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/summary.md"
+      "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/fed-qwen-paragraph-comparison-v1/summary.md"
     }
   ],
   "figure": {
     "alt": "Completed matched paragraph and continuous-representation comparison on original-training folds.",
-    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-paragraph-comparison-v1/figure.png"
+    "url": "https://raw.githubusercontent.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/main/results/fed-qwen-paragraph-comparison-v1/figure.png"
   },
   "updated_at": "2026-12-01T21:42:35.364425+00:00"
 }

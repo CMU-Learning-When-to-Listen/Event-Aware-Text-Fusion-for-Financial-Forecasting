@@ -36,7 +36,7 @@ direction accuracy and results by event group. [Figure](article-comparison.png)
 
 Adaeze’s R3 adds a learned last-value shortcut to R2’s return model. This
 replay used the exact executable source revision of her Delta campaign,
-[e051195](https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/tree/e051195ce50f496c8877f724e8dc16a28c0ff6b8),
+[e051195](https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/tree/e051195ce50f496c8877f724e8dc16a28c0ff6b8),
 and matched the [owner's training protocol](../../docs/ADAEZE_R0_R3_DELTA_RUNBOOK.md).
 It trained with batch size 8, seed 0, and two epochs per stage. The first
 epoch had the lowest validation task loss, so its checkpoint was used.

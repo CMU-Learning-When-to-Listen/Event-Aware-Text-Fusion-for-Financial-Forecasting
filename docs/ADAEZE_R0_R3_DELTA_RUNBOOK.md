@@ -45,7 +45,7 @@ one-command launcher.
 
 ## 1. Source of truth and non-negotiable inputs
 
-- Repository: `DaezeI/11785-GS-Fuse-Submission-Public`
+- Repository: `CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting`
 - Start from the current remote `main`; never start these runs from
   `adaeze/pr8-speed-smoke` or another pre-merge branch.
 - Frozen snapshot:
@@ -168,7 +168,7 @@ SNAPSHOT_SHA=049aa089d2eaa77644be5deba3abad3fa33c0a18b4375553664cafc71370c2bf
 test ! -e "$RUN_ROOT"
 mkdir -p "$LOG_ROOT"
 
-git clone https://github.com/DaezeI/11785-GS-Fuse-Submission-Public.git "$REPO_ROOT"
+git clone https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting.git "$REPO_ROOT"
 cd "$REPO_ROOT"
 git fetch origin main
 RUN_COMMIT=$(git rev-parse origin/main)
