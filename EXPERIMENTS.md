@@ -218,3 +218,7 @@ owner handoffs and how these feed the paper and presentation.
 ## Direction fine-tuning (residual-exclusive end-to-end reader) — completed, validation only
 
 **Completed, exploratory, formal pass for P1 with unresolved confounds:** [CAMEF direction fine-tuning](results/camef-direction-ft-v1/summary.md). RoBERTa-large (10 seeds) gives a small same-session gain over the no-text baseline (+0.82%, interval above zero) and over the pair-broken control, concentrated in 2017-2019 (2020 point estimate +0.10%, interval includes zero); the next-session aggregate gain is larger (+4.2%, driven by log VIX and market). Qwen2.5-7B LoRA never left epoch 0 (P2 uninformative). Event summaries contain dates and numbers and the control is effectively a no-training arm, so the gain is not attributed to news direction. No test row used.
+
+## Direction fine-tuning confirmation (masked text, matched controls) — completed, validation only
+
+**Completed, exploratory, both primaries pass (P3 marginal), confounds remain:** [Masked-text confirmation](results/camef-direction-ft-confirm-v1/summary.md). With dates and numbers removed, RoBERTa-large keeps +0.49% (same session) and +2.49% (next session) of baseline MSE over 5 seeds; trained pair-broken controls (masked and unmasked) are at zero. Masking removes about 40% of the unmasked gain. Topic-word regime information, event-date alignment and lookahead are not excluded; the effect is mostly in 2017-2019. A lead for an independent-window test, not a finding. No test row used.
