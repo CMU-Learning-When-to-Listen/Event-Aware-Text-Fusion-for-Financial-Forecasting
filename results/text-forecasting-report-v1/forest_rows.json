@@ -1,0 +1,121 @@
+[
+ [
+  "Daily panel, frozen roberta: pooled PLS, h=1",
+  -0.10188205205689183,
+  -2.54207434456545,
+  2.310227505276373,
+  "daily"
+ ],
+ [
+  "Daily panel, frozen roberta: stress-gated novelty, log VIX h=5",
+  0.05864584003800173,
+  -0.15500437658566646,
+  0.2736307595564482,
+  "daily"
+ ],
+ [
+  "Daily panel, frozen qwen: pooled PLS, h=1",
+  -1.666495319049742,
+  -4.810980439095976,
+  1.4360561751779735,
+  "daily"
+ ],
+ [
+  "Daily panel, frozen qwen: stress-gated novelty, log VIX h=5",
+  -0.15323455203013198,
+  -0.5151506094544681,
+  0.20326459463050175,
+  "daily"
+ ],
+ [
+  "Zero-shot labels 2017-19: same session, aggregate",
+  2.9426632995406004,
+  1.1057464841902302,
+  4.740647316503172,
+  "zs"
+ ],
+ [
+  "Zero-shot labels 2017-19: next session, aggregate",
+  5.184286143498302,
+  1.6572576926546478,
+  8.881470443383904,
+  "zs"
+ ],
+ [
+  "Zero-shot labels 2017-19: next session, industries",
+  1.308952315429792,
+  0.6252321056463747,
+  2.00159584331488,
+  "zs"
+ ],
+ [
+  "Zero-shot labels 2020 only: same session, aggregate",
+  -1.4640470457518802,
+  -3.752232834953021,
+  0.3098013865377102,
+  "zs"
+ ],
+ [
+  "Zero-shot labels 2020 only: next session, aggregate",
+  3.1675003819921312,
+  -0.6629879145476127,
+  8.101754090970125,
+  "zs"
+ ],
+ [
+  "Fine-tuned RoBERTa 2017-20: same session",
+  0.818930911067187,
+  0.18232614837542188,
+  1.433489776726401,
+  "ft"
+ ],
+ [
+  "Fine-tuned RoBERTa 2020 only: same session",
+  0.0984025199290211,
+  -0.6938117937647929,
+  0.840564330994176,
+  "ft"
+ ],
+ [
+  "Fine-tuned RoBERTa 2017-20: next session",
+  4.226873107049131,
+  2.8096625644832542,
+  5.870770173787764,
+  "ft"
+ ],
+ [
+  "Fine-tuned RoBERTa 2020 only: next session",
+  2.1450498453171214,
+  0.46460036896696355,
+  4.031022088921372,
+  "ft"
+ ],
+ [
+  "Fine-tuned RoBERTa, masked 2017-20: same session",
+  0.4935255779579384,
+  0.027496782239839312,
+  0.9319841435598838,
+  "mft"
+ ],
+ [
+  "Fine-tuned RoBERTa, masked 2020 only: same session",
+  0.03717245194949953,
+  -0.552048870554014,
+  0.5972283690218003,
+  "mft"
+ ],
+ [
+  "Fine-tuned RoBERTa, masked 2017-20: next session",
+  2.487477824397413,
+  1.6487189449374189,
+  3.4719300361600256,
+  "mft"
+ ],
+ [
+  "Fine-tuned RoBERTa, masked 2020 only: next session",
+  1.158889302350978,
+  0.2502097250621439,
+  2.2019441191838847,
+  "mft"
+ ]
+]
