@@ -1,0 +1,95 @@
+{
+  "dense_manifest_sha256": "5ff111fd1a6e2cb5b75222d3d7f76a344dbd933f7101b0a50da6330a1efc41f4",
+  "development_audit_sha256": "265954387569a13a9819f501ba94f74476eefeb064c9547ed7f5d89f5287a915",
+  "development_features_sha256": "bc526969ad69cf2f0df011599344e36f7fa3ab380efb5cfe08e07901c553ad49",
+  "development_labels_opened_during_prediction": false,
+  "development_labels_sha256": "18279c1f4a5ba88ab0849e371abaf39d9482ac7bff08cb299c9fbb1e949205c1",
+  "freeze_sha256": "25f1e7c6da1bc8672afae5c128636de89faeee878a36a1f6279c989bc70a8fe2",
+  "frozen_prediction_receipt_sha256": "4a84f8df64077ae9dd650f57a6a4710dcee6811c523d5324210cd05f4ceb4ac9",
+  "frozen_predictions_sha256": "cb77b9359a138263bfe0a8140df430f01c688a247f8bcf1e73774eafd65bfbfc",
+  "input_sha256": {
+    "alignment": "0ab047bf9f918d798bd1c4f4eac8c6d59e0317c8d36fcb25c81a6801cfee0270",
+    "emb_val": "60a95ad266c9845971bee1a110b82e66361b509ef3ddd21ec5e5cbaa8bdf270f",
+    "price": "6a873b1d72d27f9188c6bf12acb756775916be8ed9ff42d9e9dd98028f68de2a",
+    "train_jsonl": "7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc5760",
+    "train_qwen": "a6984387a100fcd5df0f05d94c682875e846eebdc93930216e6fcd451283abc4",
+    "val_jsonl": "b2e52208741d3b1a4f32d55e5cd06292b275eaa92028b81b1d4aff8abd0495be",
+    "val_qwen": "8a55e6fe5fa726f7a902350cb26248fe97c5297460be9340ec375c0b3e47727a"
+  },
+  "limitations": "Repeatedly exposed development outcomes, selection effects and information-clock/version uncertainty; no independent confirmation or causal component attribution.",
+  "metadata_scaler_max_absolute_diff": {
+    "mean": 1.8157108705452174e-07,
+    "scale": 9.971477821224539e-08
+  },
+  "metadata_scaler_shared": true,
+  "pair_initial_and_base_fingerprints_match": true,
+  "refits": {
+    "detached-Metadata": {
+      "checkpoint_sha256": "d6e214cf416899dbd6a4f8f3bfb7ae1ae8fa7e5c656bff9143e1df5b5460904b",
+      "examples_seen": 5130,
+      "final_tensor_sha256": "4167bceb67fc7cfed09e085f2da9fcb723721a60e20f9b4970a83d2c98946ef2",
+      "foundation_sha256": "c5efca977a21a9f87f4a37832ba1ced1d818d518643034c8ff42066020104786",
+      "frozen_base_tensor_sha256": "569b847ec48b2904a53b4a1e7d53b832a21d5e2c5bb5c0d590cc4235a5d4214e",
+      "initial_tensor_sha256": "75b47ee084c4926260c96b3ab61dd062445392259c14590b8852957ea4bd867a",
+      "optimizer_updates": 180,
+      "replay_seen": 368640,
+      "selected_passes": 30
+    },
+    "detached-Text": {
+      "checkpoint_sha256": "b5af4868245ee6abac4574c7c61289b9079aa4d0b763272368044f33f25404c0",
+      "examples_seen": 6840,
+      "final_tensor_sha256": "d15a1e83c7bc97bbee55d5bec67cb2941d8fd08bd9a35ef966f081933415b260",
+      "foundation_sha256": "c5efca977a21a9f87f4a37832ba1ced1d818d518643034c8ff42066020104786",
+      "frozen_base_tensor_sha256": "569b847ec48b2904a53b4a1e7d53b832a21d5e2c5bb5c0d590cc4235a5d4214e",
+      "initial_tensor_sha256": "75b47ee084c4926260c96b3ab61dd062445392259c14590b8852957ea4bd867a",
+      "optimizer_updates": 240,
+      "replay_seen": 491520,
+      "selected_passes": 40
+    },
+    "joint-Metadata": {
+      "checkpoint_sha256": "069ce82d3b6da5bd88b6d51cd19200015e22eda72bbc2a301b0ec67b349300a9",
+      "examples_seen": 3420,
+      "final_tensor_sha256": "b031320ad7846e125dcb38fda0679aeefff9d2910ae61416246b805b496b8c81",
+      "foundation_sha256": "e10b4b7f4dea5eba6c45d085c7abb65907ad25851bb094930aa417d26f7e99d7",
+      "frozen_base_tensor_sha256": "020e015c6df0e27614e01f76814f1b7abb77a11ee19ed355213224db8c9afae6",
+      "initial_tensor_sha256": "a41ad2d5e976a319cb8c59c5e5c22e3df899bffb89a9589f65eae6e68b12e72c",
+      "optimizer_updates": 120,
+      "replay_seen": 245760,
+      "selected_passes": 20
+    },
+    "joint-Text": {
+      "checkpoint_sha256": "0f7098d1a16ce06cd189a7ca37338d9ac05907bcdb1ef4b691083993e5a5beeb",
+      "examples_seen": 3420,
+      "final_tensor_sha256": "678997e4cae6311f0cca501fd045020d6b39d7ab429c8683f1b4efec70542799",
+      "foundation_sha256": "e10b4b7f4dea5eba6c45d085c7abb65907ad25851bb094930aa417d26f7e99d7",
+      "frozen_base_tensor_sha256": "020e015c6df0e27614e01f76814f1b7abb77a11ee19ed355213224db8c9afae6",
+      "initial_tensor_sha256": "a41ad2d5e976a319cb8c59c5e5c22e3df899bffb89a9589f65eae6e68b12e72c",
+      "optimizer_updates": 120,
+      "replay_seen": 245760,
+      "selected_passes": 20
+    }
+  },
+  "runtime": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA H200",
+    "torch": "2.8.0+cu128"
+  },
+  "schema": "event-distribution-final-provenance-v1",
+  "scored_private_arrays_sha256": "a15b041125e29048d5cc896c721ecb9347208b8d5e96ac16e1fed9c522135d47",
+  "selection_sha256": "56c90638dbdcb8b8b0d9de0970d75754a48bf45c726c847d262c26dacf62379f",
+  "source_commit": "b5574777223d659b97c6a753a1e9c4e323e70df0",
+  "source_metrics_sha256": "24eecf1b8340e817c38914e535f1f1c72cfafb1cf087b2c7368110fb8ac66b13",
+  "source_sha256": {
+    "model/event_distribution_fusion.py": "3b9ef777cdb3312f0e48ada0b6486dda121c1b1f6d2678a9729b864641548af0",
+    "model/prediction_token_transformer.py": "4ca79cfc25c7f09564906fae230b9cd39a182676eef16082aebb918eee95c032",
+    "scripts/prepare_event_distribution_development.py": "08eec75dd2856b904d6bc572b0629316d88f88dbe5dbccddcf717aa819b2902b",
+    "scripts/prepare_event_distribution_inputs.py": "f174b4b8bf00bcf6112a15498bf4f7a10a4775697fd62e2de5927c81e6263642",
+    "scripts/run_event_distribution_adaptation.py": "c6e13aa687f28af3a1b97a33a03c52c62b522f44a81e2142cbc851979323dfde",
+    "scripts/run_event_distribution_refit.py": "27fa0c8113d7547db36c644b9fafd6a60c0ba5666308f01df7b17a8bdc586a77",
+    "scripts/run_event_distribution_score.py": "dab787934a4187e4316e65879f96ffc01188751d564c7f39dbb4821ace512163"
+  },
+  "train_event_audit_sha256": "242eddcd479978dd1ac9dcd490c87930e2d4dd5525f4174695f72a0c7c0af5e8",
+  "train_event_pack_sha256": "b02d173eebce08db22261a6fc7bcc6704d662df345caa88e292baef4ea5abf0b",
+  "verification": "CPU recomputation of saved arrays; independently implemented same fixed RNG, 2000 circular date-block percentile resamples. No refit, selection, model inference or scoring gate rerun.",
+  "wandb": "Ten new runs: cloud sync pending; do not treat as uploaded."
+}

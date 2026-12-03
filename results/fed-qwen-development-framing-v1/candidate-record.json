@@ -1,0 +1,34 @@
+{
+  "id": "fed-qwen-development-framing-v1",
+  "title": "Matched Qwen framing follow-through on reused development",
+  "owner": "Nicole",
+  "kind": "Experiment",
+  "status": "completed",
+  "question": "Does model-default input framing improve fixed downstream price/text references on the same exposed development cohort?",
+  "configuration": "Paired frozen Qwen3-Embedding-0.6B encodings for 149 documents and 510 matched content chunks; five train-only Ridge heads selected from three fixed alphas plus training median.",
+  "finding": "Default Delta matched the no-text reference (18.335 versus 18.339 bp MAE); its paired 10-date interval includes zero. Default Full scored 18.986 bp, and the framing contrast with raw Full has an interval spanning zero.",
+  "limitations": "Previously exposed development outcomes; exploratory intervals are not independent confirmation or adjusted for multiplicity. Text timing, encoder vintage and price clock remain limitations.",
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-development-framing-v1/figure.png",
+    "alt": "Weighted MAE for six fixed references and paired 10-date uncertainty intervals on reused development."
+  },
+  "evidence": [
+    {
+      "label": "Summary",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-development-framing-v1/summary.md"
+    },
+    {
+      "label": "Metrics",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-development-framing-v1/metrics.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-development-framing-v1/provenance.json"
+    }
+  ],
+  "related": [
+    "fed-qwen-framing-train-h200-v2",
+    "fed-price-text-references-v1"
+  ],
+  "updated_at": "2026-12-01T19:05:19.668829+00:00"
+}

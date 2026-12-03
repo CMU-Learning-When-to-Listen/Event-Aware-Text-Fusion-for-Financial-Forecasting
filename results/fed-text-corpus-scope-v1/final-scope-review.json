@@ -1,0 +1,41 @@
+{
+  "scope": {
+    "used_stored_documents": 320,
+    "train": 171,
+    "development": 149,
+    "previously_flagged_documents": 124,
+    "candidate_records": 321
+  },
+  "candidate_categories": {
+    "represented": 13,
+    "metadata": 191,
+    "prose": 32,
+    "partial": 4,
+    "structured": 72,
+    "mixed": 8,
+    "unresolved": 1
+  },
+  "documents_with_candidate_category": {
+    "represented": 6,
+    "metadata": 119,
+    "prose": 4,
+    "partial": 3,
+    "structured": 17,
+    "mixed": 6,
+    "unresolved": 1
+  },
+  "review_basis_counts": {
+    "normalized_string_match": 13,
+    "manual_candidate_context": 308
+  },
+  "remaining_unresolved_candidate_records": 1,
+  "exact_normalized_checks_passed": 13,
+  "limitations": [
+    "Candidate counts are not independent omissions; documents can occur in multiple categories.",
+    "Stored source is itself an extraction; figures and original source completeness remain uncertain.",
+    "Historical availability and exact decision-time bytes are not universally certified.",
+    "SEP and structure examples overlap candidate review and must not be summed as independent omissions."
+  ],
+  "ledger_sha256": "03b6e5b7b3b4a0039d31cb25f3413133ebbd8a7f31083e5b6bc56676e0760f2d",
+  "prior_ledger_sha256": "b0617d51af9493283cac20c8d67e3b2cc0378da41cee9223eb7dd29f783e05fb"
+}

@@ -1,0 +1,313 @@
+{
+  "analyzer_sha256": "8339d6b07314909538d630b3621bc75361cf3e34421008ebda79751790963da3",
+  "duplicates": {
+    "model_exact": {
+      "documents_in_duplicate_groups": 0,
+      "duplicate_groups": 0
+    },
+    "model_normalized": {
+      "documents_in_duplicate_groups": 0,
+      "duplicate_groups": 0
+    },
+    "source_exact": {
+      "documents_in_duplicate_groups": 0,
+      "duplicate_groups": 0
+    },
+    "source_normalized": {
+      "documents_in_duplicate_groups": 0,
+      "duplicate_groups": 0
+    }
+  },
+  "evidence_interpretation": {
+    "exact_original_document_bytes_before_decision_newly_certified": 0,
+    "fingerprints_match": 320,
+    "independent_actual_publication_instant_newly_certified": 0,
+    "ledger_joined_ids": 320,
+    "near_capture_note": "Count uses ledger-reported capture within five minutes and matching model-text fingerprint under prior normalized-body extraction; not full-page byte equality or exact first-publication time.",
+    "recent_join_rule": "event type plus release date; 31 recent candidate evidence is a separate population, not a blanket certificate.",
+    "scheduled_cutoff_metadata_present": 320,
+    "strict_certification_note": "No new independent first-publication instant or original document byte-level before-decision certification was established by this metadata audit; per-row status is not assessed rather than false. Prior ledger classes retain distinct retrospective evidence tiers, including before-cutoff archives; no raw snapshot re-verification was performed here."
+  },
+  "input_sha256": {
+    "merged_ledger": "c15c5d2bcadfa0989c23d38859c07ca82f081dec31399bd67a12ae7a2d18b26f",
+    "recent_metadata": "dc71becc1ac30aa1b9e2498265784451c7887403498890996790e494f2093bcc",
+    "recent_version_rows": "edbc86e9619e681da14a75ff62e253687be93a36c1ba68a3b6449be871324aff",
+    "train_qwen": "a6984387a100fcd5df0f05d94c682875e846eebdc93930216e6fcd451283abc4",
+    "train_text": "7d34c2a1f5a34ded2bc459cf1894f390048b2cb760479cd5475dc70aa7fc5760",
+    "val_qwen": "8a55e6fe5fa726f7a902350cb26248fe97c5297460be9340ec375c0b3e47727a",
+    "val_text": "b2e52208741d3b1a4f32d55e5cd06292b275eaa92028b81b1d4aff8abd0495be"
+  },
+  "limitations": "The legacy blank-line block proxy is not a paragraph measure; source-aware single-newline boundaries recover builder output, but do not certify original-release structure or availability. Differences and repeated normalized blocks are descriptive, not proof of information leakage, semantic loss, usefulness, or release-time availability. Fingerprints identify different objects across evidence classes; actual historical release time and exact bytes remain incompletely certified.",
+  "paragraphs": {
+    "cross_document_fraction": 0.0,
+    "documents_with_only_one_block": 312,
+    "occurrences_in_repeated_blocks_anywhere": 2,
+    "occurrences_shared_across_documents": 0,
+    "rule": "legacy blank-line-separated model_text blocks; this is NOT the source paragraph delimiter; retained for comparison only",
+    "total_occurrences": 435,
+    "within_doc_duplicate_occurrences": 1
+  },
+  "private_row_audit_sha256": "9f4c7af812be4482ecce656540e3b5683c3adde087e36c600a4a912f815eada7",
+  "schema": "fed-text-corpus-scope-v1",
+  "scope": "171 train and 149 previously exposed development documents; no labels or predictions",
+  "source_aware_paragraphs": {
+    "builder_sha256": "82da5eac0df305fa1abc6fb65cbe55a784d870b804cd72d29a1822d312cd8548",
+    "correction": "Previous blank-line proxy did not recognize builder single-newline separators; this is a method correction, not a text change.",
+    "exact_reassembly_documents": 312,
+    "known_documents": 312,
+    "known_paragraphs": 9391,
+    "method": "Original builder joins normalized HTML/statement/archived paragraphs with one newline; split on that newline, then join verbatim. PDF clean_text fallback newlines are line breaks and are excluded.",
+    "normalized_nonempty_paragraphs": 9391,
+    "normalized_paragraph_occurrences_shared_across_documents": 2236,
+    "normalized_paragraph_occurrences_shared_across_documents_fraction": 0.2381003088063039,
+    "other_unknown_documents": 0,
+    "pdf_fallback_sha256": "5fcf26b2eec0b7bd866aa1871a845013986baf5cdfce19a489140c1a2888fd84",
+    "statement_extractor_sha256": "9c349af651dd1dad298e9d7fe30df19de802d65b9053a2afd05afecdc3d4bad8",
+    "unknown_pdf_fallback_documents": 8
+  },
+  "splits": {
+    "all": {
+      "byte_equal_source_model": 148,
+      "chunks": 1089,
+      "content_token_sum": 935946,
+      "content_tokens": {
+        "0": 31.0,
+        "100": 30160.0,
+        "25": 449.0,
+        "50": 987.0,
+        "75": 4103.25,
+        "90": 9108.0,
+        "99": 14996.310000000001
+      },
+      "documents": 320,
+      "event_types": {
+        "fed_board_monetary_release": 43,
+        "fed_speech": 122,
+        "fed_testimony": 12,
+        "fomc_minutes": 38,
+        "fomc_statement": 105
+      },
+      "evidence_classes": {
+        "eligible_A_official_record_plus_near_time_capture": 6,
+        "eligible_B_official_record_only": 107,
+        "eligible_archived_copy_before_cutoff": 2,
+        "eligible_document_release_line_release_day_capture": 43,
+        "eligible_document_release_line_unmodified_file": 124,
+        "eligible_official_release_record_unmodified_file": 38
+      },
+      "framed_chunk_token_sum": 937035,
+      "hash_verified_source_and_model": 320,
+      "ledger_matched_fingerprint_capture_within_5min": 12,
+      "ledger_release_clock_field_present": 273,
+      "model_chars": {
+        "0": 130.0,
+        "100": 118472.0,
+        "25": 2555.5,
+        "50": 5257.0,
+        "75": 20233.5,
+        "90": 49645.70000000002,
+        "99": 82158.15000000001
+      },
+      "model_content_tokens_gt_2048": 133,
+      "model_empty": 0,
+      "model_text_source_classes": {
+        "released PDF, headers removed and hyphenation joined": 8,
+        "same as text": 148,
+        "web page; every paragraph found in the released PDF": 164
+      },
+      "normalized_equal_source_model": 149,
+      "other_unknown_documents": 0,
+      "pdf_line_fallback_unknown_documents": 8,
+      "recent_audit_type_date_joins": 0,
+      "recent_version_type_date_joins": 0,
+      "source_aware_line_paragraph_documents": 312,
+      "source_aware_line_paragraphs": 9391,
+      "source_chars": {
+        "0": 130.0,
+        "100": 120372.0,
+        "25": 2569.75,
+        "50": 5499.5,
+        "75": 22861.5,
+        "90": 62617.70000000003,
+        "99": 110074.78
+      },
+      "source_model_normalized_multiset_dice": {
+        "0": 0.6101743767113417,
+        "100": 1.0,
+        "25": 0.9586824140390909,
+        "50": 0.9841462314236857,
+        "75": 1.0,
+        "90": 1.0,
+        "99": 1.0
+      },
+      "text_source_classes": {
+        "House witness PDF body": 8,
+        "minutes statement body": 105,
+        "release-day archive copy": 43,
+        "released PDF": 164
+      }
+    },
+    "development": {
+      "byte_equal_source_model": 51,
+      "chunks": 510,
+      "content_token_sum": 433255,
+      "content_tokens": {
+        "0": 31.0,
+        "100": 30160.0,
+        "25": 380.0,
+        "50": 1765.0,
+        "75": 3985.0,
+        "90": 6487.400000000006,
+        "99": 15490.160000000009
+      },
+      "documents": 149,
+      "event_types": {
+        "fed_board_monetary_release": 33,
+        "fed_speech": 76,
+        "fed_testimony": 11,
+        "fomc_minutes": 11,
+        "fomc_statement": 18
+      },
+      "evidence_classes": {
+        "eligible_A_official_record_plus_near_time_capture": 3,
+        "eligible_B_official_record_only": 22,
+        "eligible_archived_copy_before_cutoff": 2,
+        "eligible_document_release_line_release_day_capture": 33,
+        "eligible_document_release_line_unmodified_file": 78,
+        "eligible_official_release_record_unmodified_file": 11
+      },
+      "framed_chunk_token_sum": 433765,
+      "hash_verified_source_and_model": 149,
+      "ledger_matched_fingerprint_capture_within_5min": 12,
+      "ledger_release_clock_field_present": 112,
+      "model_chars": {
+        "0": 130.0,
+        "100": 118472.0,
+        "25": 2028.0,
+        "50": 9578.0,
+        "75": 19481.0,
+        "90": 31030.200000000026,
+        "99": 84876.12000000005
+      },
+      "model_content_tokens_gt_2048": 71,
+      "model_empty": 0,
+      "model_text_source_classes": {
+        "released PDF, headers removed and hyphenation joined": 7,
+        "same as text": 51,
+        "web page; every paragraph found in the released PDF": 91
+      },
+      "normalized_equal_source_model": 52,
+      "other_unknown_documents": 0,
+      "pdf_line_fallback_unknown_documents": 7,
+      "recent_audit_type_date_joins": 0,
+      "recent_version_type_date_joins": 0,
+      "source_aware_line_paragraph_documents": 142,
+      "source_aware_line_paragraphs": 4032,
+      "source_chars": {
+        "0": 130.0,
+        "100": 120372.0,
+        "25": 2065.0,
+        "50": 10080.0,
+        "75": 21210.0,
+        "90": 33294.80000000002,
+        "99": 111772.84000000016
+      },
+      "source_model_normalized_multiset_dice": {
+        "0": 0.6565287915652879,
+        "100": 1.0,
+        "25": 0.959445037353255,
+        "50": 0.9765807962529274,
+        "75": 1.0,
+        "90": 1.0,
+        "99": 1.0
+      },
+      "text_source_classes": {
+        "House witness PDF body": 7,
+        "minutes statement body": 18,
+        "release-day archive copy": 33,
+        "released PDF": 91
+      }
+    },
+    "train": {
+      "byte_equal_source_model": 97,
+      "chunks": 579,
+      "content_token_sum": 502691,
+      "content_tokens": {
+        "0": 34.0,
+        "100": 16838.0,
+        "25": 472.0,
+        "50": 673.0,
+        "75": 4501.0,
+        "90": 9343.0,
+        "99": 14739.1
+      },
+      "documents": 171,
+      "event_types": {
+        "fed_board_monetary_release": 10,
+        "fed_speech": 46,
+        "fed_testimony": 1,
+        "fomc_minutes": 27,
+        "fomc_statement": 87
+      },
+      "evidence_classes": {
+        "eligible_A_official_record_plus_near_time_capture": 3,
+        "eligible_B_official_record_only": 85,
+        "eligible_document_release_line_release_day_capture": 10,
+        "eligible_document_release_line_unmodified_file": 46,
+        "eligible_official_release_record_unmodified_file": 27
+      },
+      "framed_chunk_token_sum": 503270,
+      "hash_verified_source_and_model": 171,
+      "ledger_matched_fingerprint_capture_within_5min": 0,
+      "ledger_release_clock_field_present": 161,
+      "model_chars": {
+        "0": 149.0,
+        "100": 92524.0,
+        "25": 2735.0,
+        "50": 3918.0,
+        "75": 22215.5,
+        "90": 51181.0,
+        "99": 81331.8
+      },
+      "model_content_tokens_gt_2048": 62,
+      "model_empty": 0,
+      "model_text_source_classes": {
+        "released PDF, headers removed and hyphenation joined": 1,
+        "same as text": 97,
+        "web page; every paragraph found in the released PDF": 73
+      },
+      "normalized_equal_source_model": 97,
+      "other_unknown_documents": 0,
+      "pdf_line_fallback_unknown_documents": 1,
+      "recent_audit_type_date_joins": 0,
+      "recent_version_type_date_joins": 0,
+      "source_aware_line_paragraph_documents": 170,
+      "source_aware_line_paragraphs": 5359,
+      "source_chars": {
+        "0": 149.0,
+        "100": 110429.0,
+        "25": 2735.0,
+        "50": 4010.0,
+        "75": 24463.5,
+        "90": 87889.0,
+        "99": 109902.40000000001
+      },
+      "source_model_normalized_multiset_dice": {
+        "0": 0.6101743767113417,
+        "100": 1.0,
+        "25": 0.9581602307020427,
+        "50": 1.0,
+        "75": 1.0,
+        "90": 1.0,
+        "99": 1.0
+      },
+      "text_source_classes": {
+        "House witness PDF body": 1,
+        "minutes statement body": 87,
+        "release-day archive copy": 10,
+        "released PDF": 73
+      }
+    }
+  },
+  "status": "partial"
+}

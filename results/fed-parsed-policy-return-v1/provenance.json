@@ -1,0 +1,43 @@
+{
+  "analysis_script_sha256": "7ac61c77f8dd83bf2bce8468b760f53e2e68dc5f59bc39a3612df53d01b34298",
+  "bootstrap": {
+    "date_block_lengths": [
+      5,
+      10
+    ],
+    "draws": 2000,
+    "seed": 20261128
+  },
+  "certificates": {
+    "count": 16,
+    "max_gap": 3.484665889175176e-10
+  },
+  "evaluation_metrics_sha256": "0405d743ff0c6921d95762883a84db28e7aadf0baf609451849b1979aedb2f88",
+  "execution_code_commit": "1ee431749fe3a63e22b1eee1ea40f1d1383f28ec",
+  "fit_counts": {
+    "fit": 70,
+    "late": 57,
+    "refit": 114,
+    "selection": 44
+  },
+  "frozen_model_sha256": "d11f6a5c32257dbc9e6e426a2a3a1edf2457fb9d66794c69ed3fe826fd951511",
+  "id": "fed-parsed-policy-return-v1",
+  "late_target_sha256": "6c66dbaf46ef15afdf991014711f6bde6edbd9a0cc5fa1323801ced257f9b47c",
+  "late_targets_physically_absent_during_selection": true,
+  "manifest_sha256": "b66094bc56f9e6b2fc10dacbda853194faba8d72b532dc25dce28557d117e28c",
+  "private_event_rows_exported": false,
+  "private_prediction_sha256": "ef1ca8a38524a9938469dd4a2487dbbfb5dd24a57e4a1bb3edaa306da45eea63",
+  "runner_source_sha256": "add22ae24e451c883a6bc1ff8c44cfe6f0b9e26735c4ed55ac02b70f8bf4d168",
+  "selected_prediction_replay": "Parent independently recomputed both heads from saved coefficients with exact equality to saved forecasts",
+  "selection_sha256": "8d5fff22cc1c5990c5f306339bbaea8faaaf90b0d920f3db9f5093b2c7982382",
+  "source_sha256": {
+    "scripts/audit_fed_text_semantics.py": "0d4878e4b8b0815631a80f550dcff3dcd24299983d2e3eda82712649b0836970",
+    "scripts/encode_fed_qwen_chunks.py": "458f89ef033529db0e456e46f5f623bacb24e558d9a3d78d5ece8449a337f231",
+    "scripts/run_fed_convex_mae_reference.py": "3f622d02af39c34218b8feda62299e5aed36e3d2b555acd6b4b1b89c36fa70ed",
+    "scripts/run_fed_joint_reader_pilot.py": "5e980341b89fe2b2db75f089d6eae0701a99f915e0b1eee572f69d0e1fcfc705",
+    "scripts/run_fed_parsed_policy_return.py": "add22ae24e451c883a6bc1ff8c44cfe6f0b9e26735c4ed55ac02b70f8bf4d168",
+    "scripts/run_fed_price_text_references.py": "94fd06b2fe3bf76347f9616c7ff047d2a4994649e9f9fe01df9e65caae26378f",
+    "scripts/run_fed_text_information.py": "d8c9827f99af715b99ce79251adb41f911e58c75f0260167d533662b26816378"
+  },
+  "validation_or_test_opened": false
+}

@@ -1,0 +1,234 @@
+{
+  "baselines": {
+    "DenseTrainMedian": {
+      "mae_by_horizon_bp": {
+        "20": 13.040294704351657,
+        "30": 14.695135508020043
+      },
+      "mean_mae_bp": 13.86771510618585
+    },
+    "FrozenPrice": {
+      "mae_by_horizon_bp": {
+        "20": 13.074721972325019,
+        "30": 14.697393132639784
+      },
+      "mean_mae_bp": 13.886057552482402
+    },
+    "Persistence": {
+      "mae_by_horizon_bp": {
+        "20": 13.068684548671756,
+        "30": 14.751527000750814
+      },
+      "mean_mae_bp": 13.910105774711285
+    }
+  },
+  "development_dates": 55,
+  "development_documents": 57,
+  "development_instants": 56,
+  "gain_definition": "baseline MAE minus candidate MAE in bp; equal mean of 20/30-minute errors",
+  "independent_confirmation": false,
+  "limitations": [
+    "Development outcomes select stopping and are reused for these descriptive comparisons.",
+    "Small event sample, overlapping exposures and correlated releases limit precision; intervals condition on selected fits.",
+    "Date-block bootstrap uses 2000 circular draws and is exploratory with no multiplicity correction.",
+    "A zero-width interval for identical zero-correction forecasts is algebraic identity, not precision about the information value of text.",
+    "Historical project exposure and modern encoder vintage limit inference; no independent confirmation."
+  ],
+  "paired_gain": {
+    "Attn-Text_vs_Attn-Metadata": {
+      "10": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.0,
+        "identical_selected_forecasts": true,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.0,
+        "identical_selected_forecasts": true,
+        "resamples": 2000
+      }
+    },
+    "Attn-Text_vs_PriceOnly": {
+      "10": {
+        "ci95_bp": [
+          -1.2924714786898006,
+          0.8045979044817643
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.06255709592785154,
+        "identical_selected_forecasts": false,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -1.3837995314936746,
+          0.8578254711898889
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.06255709592785154,
+        "identical_selected_forecasts": false,
+        "resamples": 2000
+      }
+    },
+    "MLP-Text_vs_MLP-Metadata": {
+      "10": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.0,
+        "identical_selected_forecasts": true,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          0.0,
+          0.0
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.0,
+        "identical_selected_forecasts": true,
+        "resamples": 2000
+      }
+    },
+    "MLP-Text_vs_PriceOnly": {
+      "10": {
+        "ci95_bp": [
+          -1.2924714786898006,
+          0.8045979044817643
+        ],
+        "date_block_length": 10,
+        "gain_bp": -0.06255709592785154,
+        "identical_selected_forecasts": false,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -1.3837995314936746,
+          0.8578254711898889
+        ],
+        "date_block_length": 5,
+        "gain_bp": -0.06255709592785154,
+        "identical_selected_forecasts": false,
+        "resamples": 2000
+      }
+    },
+    "PriceOnly_vs_DenseTrainMedian": {
+      "10": {
+        "ci95_bp": [
+          -0.8040557320215741,
+          1.295372012746152
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.044214643378137464,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.8782235210980478,
+          1.307101721730482
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.044214643378137464,
+        "resamples": 2000
+      }
+    },
+    "PriceOnly_vs_FrozenPrice": {
+      "10": {
+        "ci95_bp": [
+          -0.8045979044817645,
+          1.2924714786898004
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.06255709592785154,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.857825471189889,
+          1.3837995314936726
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.06255709592785154,
+        "resamples": 2000
+      }
+    },
+    "PriceOnly_vs_Persistence": {
+      "10": {
+        "ci95_bp": [
+          -0.78068531172725,
+          1.342656725949255
+        ],
+        "date_block_length": 10,
+        "gain_bp": 0.08660531762455191,
+        "resamples": 2000
+      },
+      "5": {
+        "ci95_bp": [
+          -0.8620740272766342,
+          1.3880371854623028
+        ],
+        "date_block_length": 5,
+        "gain_bp": 0.08660531762455191,
+        "resamples": 2000
+      }
+    }
+  },
+  "run_id": "fed-dec-reader-train-v1",
+  "selected_development_metrics": {
+    "Attn-Metadata": {
+      "mae_by_horizon_bp": {
+        "20": 13.074721972325019,
+        "30": 14.697393132639784
+      },
+      "mean_mae_bp": 13.886057552482402
+    },
+    "Attn-Text": {
+      "mae_by_horizon_bp": {
+        "20": 13.074721972325019,
+        "30": 14.697393132639784
+      },
+      "mean_mae_bp": 13.886057552482402
+    },
+    "MLP-Metadata": {
+      "mae_by_horizon_bp": {
+        "20": 13.074721972325019,
+        "30": 14.697393132639784
+      },
+      "mean_mae_bp": 13.886057552482402
+    },
+    "MLP-Text": {
+      "mae_by_horizon_bp": {
+        "20": 13.074721972325019,
+        "30": 14.697393132639784
+      },
+      "mean_mae_bp": 13.886057552482402
+    },
+    "PriceOnly": {
+      "mae_by_horizon_bp": {
+        "20": 13.372874403372407,
+        "30": 14.274126522243023
+      },
+      "mean_mae_bp": 13.823500462807715
+    }
+  },
+  "selected_updates": {
+    "Attn-Metadata": 0,
+    "Attn-Text": 0,
+    "MLP-Metadata": 0,
+    "MLP-Text": 0,
+    "PriceOnly": 125
+  },
+  "selection_on_same_development_events": true,
+  "status": "completed_train_only_selection"
+}

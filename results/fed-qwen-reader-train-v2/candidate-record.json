@@ -1,0 +1,34 @@
+{
+  "id": "fed-qwen-reader-train-v2",
+  "title": "Train-only joint-reader comparison of matched Qwen framing",
+  "owner": "Nicole",
+  "kind": "Experiment",
+  "status": "completed",
+  "question": "Does corrected text framing change the development behavior of fixed joint readers with the same inherited price representation?",
+  "configuration": "Two paired training caches; unchanged five reader arms and pre2018 fit/2018-May2019 inner development; equal-instant20/30-minute MAE; CPU FP32; no final refit or validation files.",
+  "finding": "All ten evaluated reader arms selected zero updates. Corrected features reduced fitting error but did not beat the frozen-price inner-development reference; all matched price/metadata traces agree.",
+  "limitations": "114 fit/57 inner-development documents from original training; inherited price checkpoint; previously examined development dates; evaluation every25 updates. No original validation/test, final refit, or independent text-value confirmation.",
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-reader-train-v2/figure.png",
+    "alt": "Fitting and later training-period development curves for five reader arms under raw and default framing; every evaluated optimum is at update0."
+  },
+  "evidence": [
+    {
+      "label": "Verified result and limits",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-reader-train-v2/summary.md"
+    },
+    {
+      "label": "Metrics",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-reader-train-v2/metrics.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-reader-train-v2/provenance.json"
+    }
+  ],
+  "related": [
+    "fed-qwen-framing-train-h200-v2",
+    "fed-joint-reader-pilot-v1"
+  ],
+  "updated_at": "2026-12-01T06:49:55.918447+00:00"
+}

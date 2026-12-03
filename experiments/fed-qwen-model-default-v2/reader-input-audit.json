@@ -1,0 +1,18 @@
+{
+  "source_commit": "9d6a5765f33f6ddc3287e587b45ff23aa4e51f29",
+  "price_checkpoint_sha256": "861c4c06d69bad815d6cf6b6cb79b12ed1f1319961262f021b847722addbb3c6",
+  "train_price_sha256": "30d50d2b954bcec22ef58324c353c1753a2dadb807cde1c77e0cb6a0981dd00d",
+  "qwen_training_cache_sha256": {
+    "model-default-v2": "a6984387a100fcd5df0f05d94c682875e846eebdc93930216e6fcd451283abc4",
+    "raw-content-v1": "b0e6fe4afa0eaf964bf0080a086d834bc12d79c42c4dc3abfa3666651ea1bda9"
+  },
+  "training_documents": 171,
+  "fit_documents": 114,
+  "inner_development_documents": 57,
+  "fit_release_dates": 110,
+  "inner_development_release_dates": 55,
+  "inner_shared_price_bar_endpoints": 0,
+  "validation_files_opened": false,
+  "test_opened": false,
+  "status": "paired_real_input_audits_passed"
+}

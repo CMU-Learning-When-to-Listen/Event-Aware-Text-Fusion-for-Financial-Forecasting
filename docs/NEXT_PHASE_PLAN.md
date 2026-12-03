@@ -1,13 +1,203 @@
+## December2: completed model package and material text-coverage repair
+
+
+December2 research closeout: **30 bounded task acceptances complete; F01 and F02 remain PARTIAL; F03 is conditionally inapplicable.** The [eight-date free-source forward check](../results/fed-spx-conditional-forward-2026-v1/summary.md) completed without refitting, with forecasts frozen before outcomes. LocalPrice's previous point advantage did not transfer:9.421733bp versus Persistence9.235015bp. The separate no-price text-plus-metadata reference has a+0.572782bp metadata contrast with an exploratory interval crossing zero. Current text versions, archive/live-arrival assumptions and only eight independent dates prevent strict confirmation. These are remaining acceptance gaps, not GPU blockers, and this is not33/33 complete or a positive text result. All purchases remain prohibited.
+
+Earlier December2 resumed execution (superseded by the closeout above): the two-case joint-policy diagnostic is independently recomputed and W&B cloud-verified. The320-text scope audit is reconciled. D01 and E05 are accepted as bounded audit/diagnostic tasks; this explicitly supersedes the earlier stricter partial interpretation without claiming historical availability certification or general semantic correctness. Current ledger:30 DONE,1 PARTIAL (F01),2 conditional unexecuted (F02/F03). A no-fit, free-source eight-date conditional forward check is frozen before new price values/outcomes; it does not clear independent-confirmation source eligibility. No purchases are authorized.
+
+
+The [volatility/semantic package](../results/volatility-semantic-innovation-v1/summary.md) completed its full fixed protocol. The Text head can fit the training targets, but checkpoint selection rejected every learned correction; later Text and Metadata equal Local Price. Its2.20% descriptive price gain over Persistence is unresolved at both date-block lengths. Local interval improvement versus Global is not an advantage over the initial local-scale interval. The [SEP text-restoration comparison](../results/fed-sep-text-restoration-v1/summary.md) has also completed:20 source appendices were restored with unchanged model/optimizer, but selection still chose zero correction and later forecasts equal the prior model. Current bounded ledger:28 DONE/3 PARTIAL/2 unexecuted; independent confirmation remains unavailable.
+
 # Current priority: diagnose and rebuild the forecasting experiment
 
-Updated November 29, 2026. This section supersedes the older next-step list below.
+Updated December 1, 2026. This section supersedes the older next-step list below.
 Owner: Nicole's research agent. Status: **diagnosis advanced; primary research success unestablished**.
 The user authorizes autonomous follow-up experiments and **two concurrent single-GPU jobs** on
 Nicole's personal GPU resource. The earlier one-GPU restriction is superseded.
 Use bounded batches with decisions between them, without asking the user to specify each experiment.
 GPU availability does not remove the need to control model-call/token cost.
 
-## November29: execute high-value CPU work before the next GPU campaign
+## Resumed overnight direction: one substantial package, original endpoints
+
+The user resumed work and prioritizes completion of the original33 tasks and a
+substantial model experiment over additional formatting. The next locked package
+is [volatility-aware semantic innovation](../experiments/volatility-semantic-innovation-v1/README.md):
+causal local-volatility price normalization with explicit scale conditioning,
+a separately frozen metadata reference, and full-rank current/prior/change text
+features whose contribution is exactly zero at null semantics. It removes the
+old hard location cap and uses all six targets; primary event scoring remains
+weighted20/30 raw MAE. Its5% relative improvement target is an engineering
+advance rule, not a trading or independent-confirmation claim. No new result yet.
+
+Four earlier partial statuses were held open by separate downstream gates.
+Review of their original bounded acceptance supports closing A03's conditional
+calendar/label audit, A06's development protocol/failure map, F04's evidence
+narrative, and F05's delivery of completed batches. This records already finished
+work, not four new experiments or successful input certification. Current
+acceptance is28 DONE/3 PARTIAL/2 unexecuted. A05 is complete as a bounded exposure audit; D01, E05 and F01 retain real
+remaining work; F02/F03 retain their stated prerequisites.
+
+## Latest December1 decision: bounded text controls completed
+
+The [literal-paragraph reader comparison](../results/fed-paragraph-reader-train-v1/summary.md)
+completed the selected-DEC MLP/attention and metadata-control comparison on114
+fit/56 inner-development events. Both text heads and both controls select zero;
+E01 is complete as a bounded negative diagnostic. The [full-refit content
+controls](../results/event-distribution-full-content-controls-v1/summary.md)
+compare real text with semantic-zero on149 previously exposed events and an
+earlier matched donor on142; both5/10-date intervals cross zero. The independently
+trained [no-price text-plus-metadata reference](../results/fed-text-only-corrected-ridge-v1/summary.md)
+scores18.9739bp versus18.3138bp for metadata alone on those reused149 events;
+its exploratory paired intervals exclude zero in the negative direction. These
+bounded controls complete E04, not independent confirmation or a general claim
+that text has no information. The new three-arm paragraph event experiment
+has [completed all three fits](../results/event-distribution-paragraph-train-v1/summary.md).
+Primary TextStd32-versus-Metadata gain is−0.028369bp; both5/10-date intervals
+cross zero on the same56 checkpoint-selection documents. Native text is also
+unresolved versus metadata. All arms fit the synthetic signal, while market
+fitting improves without later-period predictive improvement. This does not
+identify a cause or certify absence of text information.
+
+The [170-document paragraph comparison](../results/fed-qwen-paragraph-comparison-v1/summary.md)
+compares full paragraphs with a paragraph-chunk-pooled 2048-token prefix, but the
+old single-embedding First2048 comparison used171 documents. The
+[post-result supplement](../results/fed-qwen-paragraph-prefix-supplement-v1/summary.md)
+now completes that same170-document comparison:17.312674bp for single-pass
+First2048 versus16.876695 for full paragraphs and15.502094 for PriceMetadata.
+D02 meets bounded acceptance; this selected-fold result is not independent confirmation.
+The current ledger is23 DONE/8 PARTIAL/2 unexecuted; F02 remains an unexecuted
+independent-confirmation gate. These counts are not a research-success measure.
+
+## Earlier December1 decision: full-price-period refit completed
+
+The [full-period event-distribution refit](../results/event-distribution-full-refit-v1/summary.md)
+completed two foundations on all205,201 original-training price windows and four
+171-event refits. On149 previously exposed development documents, joint
+Price/Metadata/Text 20/30-minute MAE is18.295773/20.358044/20.191992bp. The
+predeclared Text-versus-Metadata gain is+0.166052bp; both5/10-date intervals
+cross zero. Both price foundations also have intervals crossing zero against
+Persistence and both training medians. No reliable incremental text benefit or
+price advantage over those constants is established, and this is not independent
+confirmation. Coverage, scaling and replay population change together relative
+to the earlier fixed-foundation package; do not attribute differences to a single factor.
+
+The [320-document stored-corpus audit](../results/fed-text-corpus-scope-v1/summary.md)
+verifies stored fingerprints and token accounting but does not certify exact
+historical bytes or first availability at decision time; D01 remains PARTIAL.
+At that checkpoint the ledger was20 DONE/10 PARTIAL/3 unexecuted, not a success percentage.
+The [same-architecture frozen-tail control](../results/event-distribution-frozen-tail-v1/summary.md)
+completed200 passes and800 updates per arm with matched initialization, inputs and recipe.
+The price foundation and copied tail hashes remained fixed; all four paired5/10-date
+intervals on the same57 selection documents cross zero. This does not establish
+generalization or a fixed-duration causal effect; E03 is DONE within its bounded acceptance.
+All16 current W&B runs,36 artifact entries and1,176 history rows are
+[cloud-verified](updates/2026-12-01-event-wandb-cloud-verification.md). The essential
+aggregate backup is241,320bytes, with Drive metadata readback verified.
+
+## Earlier December1 decision: integrated experiment completed
+
+The [distribution-aware event-token experiment](../results/event-distribution-fusion-v1/summary.md)
+completed both60-epoch dense foundations, all four200-pass event selections,
+full171-document refits and one frozen149-document development comparison.
+For the primary joint foundation, Price/Metadata/Text MAE is18.4931/19.3843/19.6428bp.
+Text versus Metadata gain is−0.2585bp; both5/10-date exploratory intervals cross
+zero. Neither pair establishes text value, and event adaptation worsens the
+observed price reference. The tested package is rejected as a forecasting
+improvement; more GPU capacity is not evidence for continuing this recipe.
+
+E02 now has bounded implementation and evaluation acceptance: six price-conditioned
+queries read ordered/aged semantic chunks through the copied two-block tail.
+This accepts the executed mechanism and negative result, not a positive claim.
+At this earlier checkpoint E03 was PARTIAL: top-tail adaptation had executed,
+but the subsequent same-architecture frozen-tail control had not yet been run.
+Current ledger:19 DONE,11 PARTIAL,3 unexecuted. This is task acceptance, not
+research-success percentage. The primary scientific goal remains unachieved.
+
+The [corrected full/prefix comparison](../results/fed-qwen-truncation-train-v1/summary.md)
+also completed on original-training folds. Full pooled MAE17.2402bp is lower
+than prefix17.3882, but both exceed PriceMetadata15.6300; direction differs by
+fold. D02 remains PARTIAL because token chunks are not literal paragraphs and
+coverage changes together with chunking/pooling. The separate
+[149-document framing comparison](../results/fed-qwen-development-framing-v1/summary.md)
+is complete, with no resolved default-framing gain. No repeated encoding run
+is needed to reproduce these cached comparisons.
+
+The target-free content probe completed with exact prediction replay and
+measurable responses to semantic removal/order; response did not establish
+useful semantics. Publish this evidence. The [full-price-period refit](../experiments/event-distribution-full-refit-v1/README.md)
+is still required by the final-pipeline contract: the completed171-event
+refits kept early price foundations fixed. Its budgets are frozen in complete
+passes, with no new selection on57/149 events. New10-run tracking logs are retained offline pending the browser
+upload setting; the older10 cloud runs were already independently verified.
+Keep source-clock/version and independent-cohort limitations explicit. No
+original-test confirmation or trading-profit claim follows from this batch.
+
+## December1: late training and corrected text diagnostics completed
+
+The December1 source-availability check found no new confirmation-ready evidence:
+the owner macro-expansion PR remains an unchanged draft with timestamp-only
+candidates and an unfinished text audit. Scoped project Drive metadata searches
+found no newly verified intraday coverage or release-time archive; empty connector
+folder results are not proof that no file exists. The institutional quote-source
+route remains available, but candidate chronology, text-version assumptions and
+independence still require a separately frozen confirmation cohort.
+
+The subsequent controlled learning-rate comparison and original60-epoch
+continuation are now complete. The same cosine trajectory improves fit MAE
+from12.445185bp at epoch25 to11.659571bp at60, while select MAE worsens from
+6.609677 to6.676368bp; epoch25 remains the selected checkpoint. This resolves
+the bounded late-rate-response diagnostic, not a proof of global convergence.
+See [the full trajectory](../results/calendar-full-schedule-v1/summary.md).
+B05's [fit-only gradient diagnostic](../results/price-loss-influence-v1/summary.md)
+is also complete: SmoothL1 emphasizes large moves more strongly, but the
+largest1% contribute2.38% of summed readout norms (1.30% under MAE), not most
+of the mass. Norm sums do not identify net optimizer influence or causation.
+B05/B06 are complete within their bounded acceptances. The [matched calendar and
+residual diagnostic](../results/fed-dec-calendar-diagnostic-v1/summary.md) also
+completes A04; D03 has its bounded lexical, category, numeric and policy-change
+probes. Current ledger:19 DONE,11 PARTIAL,3 unexecuted. Those items depend on prerequisites or conditional gates; these
+counts describe task acceptance, not research success.
+The subsequent [selected-DEC reader comparison](../results/fed-dec-reader-train-v1/summary.md)
+also completed. PriceOnly selects125 updates; both text and both metadata heads
+select0. No original validation/test was opened. The price-only gain is small
+and statistically unresolved on reused development dates. Next prioritize
+information/content and event/confirmation-data checks; no additional neural
+capacity is justified by these results.
+
+The [same-device raw/default framing pair](../results/fed-qwen-framing-train-h200-v2/summary.md)
+completed on one H200, followed by CPU category probes. All171 training documents
+and579 chunks matched; both cache hashes and category metrics were verified.
+The category evidence is mixed, not a market forecasting result. D02 remains
+partial pending its matched predictive comparison; D03 is complete as a bounded
+probe, without establishing reliable semantic recovery. The subsequent training-only
+paired reader selection is also complete: all ten
+arms retain the zero-update reference despite lower fitting error. No final
+refit or historical validation was opened. The subsequent DEC comparison
+rebuilt its matched event cache and reached the same zero-correction outcome
+for text, while its small price-only calibration selected a nonzero update.
+
+## Historical November30: fixed price comparison completed
+
+The seven predeclared recipes completed on one L4 with a common native input
+cache and a newly trained reference. The selected aligned-MAE recipe scored
+10.433961bp, versus10.435478 for the fresh reference and10.439788 for TrainMedian
+on the previously exposed development period. The small differences do not
+establish useful predictive gain or independent confirmation.
+See the [complete aggregate evidence and curves](../results/calendar-optimization-colab-v1/analysis.md).
+
+B04 is complete within its bounded comparison. B05 is partial: loss/gradient
+scale and clipping were measured, but individual outlier influence is unresolved.
+B06 remains partial; stopping preceded substantial learning-rate reduction and
+does not prove convergence. Current ledger: **14 DONE,15 PARTIAL,4 unexecuted**.
+These counts are task coverage, not research success.
+
+Next: the prepared same-device raw/default text-framing comparison, keeping
+all training documents, model weights and batching fixed. Only training text
+is permitted in this stage. The updated notebook supervisor retains the
+credit/time boundary and preserves other coursework sessions. Historical
+November29 notes below describe what was pending at that time.
+
+## Historical November29: CPU work before the next GPU campaign
 
 Colab is now an additional execution route to assess.
 The [hardware preflight](COLAB_RESEARCH_PREFLIGHT.md) is CPU-checked but has not
@@ -39,8 +229,8 @@ completed397.62s of CPU inference, with94,760 matched windows and no baseline wi
 The [official source audit](../results/fed-recent-source-audit-v1/summary.md) verifies
 release dates/times for31 FOMC candidates,24 after the encoding-artifact-date scenario;
 release-day text versions and price coverage remain unresolved. The quote probe is
-only source development, not confirmation data. Current ledger is13 DONE,14 PARTIAL,
-6 unexecuted; neither these counts nor the completed diagnostics establish text benefit.
+only source development, not confirmation data. Current ledger is14 DONE,15 PARTIAL,
+4 unexecuted; neither these counts nor the completed diagnostics establish text benefit.
 
 The [selection/refit contract](FINAL_MODEL_SELECTION_CONTRACT.md) fixes the remaining
 ordering; neither final refitting nor independent confirmation has run.
@@ -214,10 +404,10 @@ names in [NAMING](NAMING.md) are not runnable or completed experiments.
 |---|---|---|
 | A01 DONE | Read actual CNN/Transformer/text forwards, dense loader, loss, batch and saved curves. | Distinguish executed code from proposal; findings above link to sources. |
 | A02 DONE | Recompute prediction amplitude, correlation and MAE from all three saved selected validation forecasts. | Same 40,548 times/targets; SHA fingerprints and reproducible aggregate output; no test labels. |
-| A03 PARTIAL | Audit price bar clock, close availability, early-close/16:00 handling, missing bars, overnight support and all horizons on hand-worked examples. | Calendar-valid support, exact expected labels and no cross-split bar sharing; a defect blocks dependent fits until fixed/versioned. |
-| A04 PARTIAL | Compare against training-fitted zero/median/calendar baselines; inspect residuals and error by year, time of day, lagged volatility and event type. | Separate improvements from constant drift and price-dependent information. All bins use information available at the decision time. |
-| A05 PARTIAL | Measure temporal precision and sample concentration: unique dates/releases, shared instants, overlap and regime coverage. Audit prior exposure of proposed holdout dates across earlier project campaigns. | No claim of independent test merely because a new script has not loaded those labels. Report detectable effect before increasing model complexity. |
-| A06 PARTIAL | Build the evidence-to-hypothesis table and freeze primary metrics, development folds, selection rule and stopping criteria. | Multiple run protocols are frozen and the failure map is updated; campaign-wide meaningful effect, precision and confirmation decisions remain open. Existing validation remains exploratory. |
+| A03 DONE | Audit price bar clock, close availability, early-close/16:00 handling, missing bars, overnight support and all horizons on hand-worked examples. | The conditional calendar/endpoint audit, worked examples and repairs are complete: [clock audit](../results/research-reset-audit-v1/clock-audit.json), [matched clock comparison](../results/calendar-clock-pair-v1/summary.md) and [calendar label parity](../results/fed-calendar-price-parity-v1/summary.md). Bar-start/ET and upstream arrival semantics remain inferred, not supplier-certified; completion does not clear the independent-source gate. |
+| A04 DONE | Compare against training-fitted zero/median/calendar baselines; inspect residuals and error by year, time of day, lagged volatility and event type. | [Matched calendar replay and event diagnostics](../results/fed-dec-calendar-diagnostic-v1/summary.md), together with the [dense baseline analysis](../results/calendar-price-baselines-v1/summary.md), complete this bounded comparison. Bins use decision-time information; release availability and bar labels remain inferred. Reused development and small groups prevent independent or subgroup claims. |
+| A05 DONE | Measure temporal precision and sample concentration: unique dates/releases, shared instants, overlap and regime coverage. Audit prior exposure of proposed holdout dates across earlier project campaigns. | The [precision study](../results/fed-event-precision-v1/summary.md) and [bounded exposure inventory](../results/fed-event-precision-v1/prior-exposure-inventory.md) cover public records and51 remote/44 private directories. Twelve archives lack event IDs and have only adjacent older metadata; cloud/pretrained/other aliases remain outside scope. Audit completion does not certify an untouched cohort; F01 retains that gate. |
+| A06 DONE | Build the evidence-to-hypothesis table and freeze primary metrics, development folds, selection rule and stopping criteria. | Development protocols, endpoints, chronological folds, selection/stop rules and evidence-to-hypothesis map are fixed in the individual protocols and [model-selection contract](FINAL_MODEL_SELECTION_CONTRACT.md). The new package has a declared engineering advance rule. F01 still requires a final eligible cohort/candidate and confirmation freeze; this completion does not claim that freeze exists. |
 
 **Gate A:** proceed with corrected common inputs and a declared evaluation protocol. Do not wait for
 a positive price result before doing independent text diagnostics. Failures here prompt repair, not
@@ -230,9 +420,9 @@ another depth run.
 | B01 DONE | On 32–64 distinct training windows, disable regularization and fit the six targets; test known synthetic price signals and a synthetic price×text interaction. | Substantial loss reduction approaching the finite-sample interpolation floor; finite nonzero gradients in intended modules. Failure diagnoses implementation/optimization before real-market conclusions. |
 | B02 DONE | Audit input sensitivity, embeddings, hidden-feature variance/rank, gradients per block, prediction-token differences and output changes under history perturbation. | Separate output shrinkage from inaccessible inputs, dead paths or genuinely invariant representations. Attention plots alone do not count as explanation. |
 | B03 DONE | Compare original embargo and last-completed-bar inputs at identical anchors/labels; keep text latency unchanged. | Completed matched calendar-clock development pair: [result](../results/calendar-clock-pair-v1/summary.md). No resolved DEC/EMB difference; improvement over TrainMedian uncertain. Bounded diagnostic, not causal root identification. |
-| B04 | Compare full-batch with 2,048 and 8,192 examples/update and two learning rates on inner development data. | Curves against updates, examples and GPU time; avoid attributing recipe differences to batch alone. Do not repeat full d4/d8/d12 sweep. |
-| B05 | Compare current normalized SmoothL1 with MAE in bp divided by one fixed global scale. | Same horizon weighting at training/selection for the aligned arm; assess gradient scale and outlier behavior explicitly. |
-| B06 PARTIAL | Track train objective against corresponding constant predictors, train/validation gap, clipping fraction and progress after learning-rate reduction. | Clock-pair and reader curves exist; the pending B04/B05 optimization package and its complete diagnostics remain unverified. Convergence is measured, not inferred from count. |
+| B04 DONE | Compare full-batch with 2,048 and 8,192 examples/update and two learning rates on inner development data. | The seven fixed recipes and update/example/optimizer-time curves are verified in [the Colab result](../results/calendar-optimization-colab-v1/analysis.md). Unequal update counts and stopping exposure remain explicit; no pure batch effect or convergence is claimed. Do not repeat full d4/d8/d12 sweep. |
+| B05 DONE | Compare current normalized SmoothL1 with MAE in bp divided by one fixed global scale. | The fixed optimization comparison and [per-example gradient diagnostic](../results/price-loss-influence-v1/summary.md) are complete. All-fit readout gradients and1024 sampled full-network gradients quantify relative norm mass at one checkpoint. This does not identify causal training effects or prove forecast improvement. |
+| B06 DONE | Track train objective against corresponding constant predictors, train/validation gap, clipping fraction and progress after learning-rate reduction. | The matched late-rate comparison and original60-epoch continuation are complete: [full trajectory](../results/calendar-full-schedule-v1/summary.md). Fit continues improving while selection worsens; epoch25 remains best. Constant references and clipping are recorded. This is bounded diagnostic acceptance, not a global convergence certificate. |
 
 **Gate B:** identify a functioning training recipe and whether the information restriction matters.
 If training cannot learn synthetic/finite-sample targets, stop market fits and fix that path. If training
@@ -256,9 +446,9 @@ independent text test; consider richer covariates or asset coverage rather than 
 
 | ID | Task | Acceptance / next decision |
 |---|---|---|
-| D01 PARTIAL | Audit document type, release/availability time, exact version, boilerplate, duplicates and omitted sections for all current train/validation texts. | Reuse existing timing evidence; inspect unresolved rows rather than redoing the entire archive. Separate speeches, statements, minutes and administrative releases. |
-| D02 PARTIAL | Compare full-document paragraph encoding with existing 2,048-token head truncation using a pinned Qwen3-Embedding-0.6B encoder. | Preserve paragraph order, masks, timestamps and token accounting; no unreported tail loss. Use official embedding pooling, cache once per content/model hash. The historical cache omits model-default input framing; corrected real-corpus encoding remains pending. |
-| D03 PARTIAL | Build a low-capacity TF-IDF reference and probes for known document categories, numbers and policy-language changes. | Demonstrate that representations retain relevant distinctions; semantic probe success does not establish return predictability. Training vocabulary and projections are fold-local. |
+| D01 DONE | Audit document type, release/availability time, exact version, boilerplate, duplicates and omitted sections for all current train/validation texts. | The [final320-document reconciliation](../results/fed-text-corpus-scope-v1/final-scope-review.md) covers all categories and124 flagged documents. DONE means completing the audit and reporting unknowns, explicitly superseding the earlier interpretation that required resolving all historical versions/availability. Eight paragraph-boundary fallbacks and one figure excerpt remain unresolved; historical availability certification is not achieved and stays a limitation under F01. |
+| D02 DONE | Compare full-document paragraph encoding with existing 2,048-token head truncation using a pinned Qwen3-Embedding-0.6B encoder. | The [paragraph comparison](../results/fed-qwen-paragraph-comparison-v1/summary.md) evaluates 170 documents and 128 out-of-fold events with full-paragraph and paragraph-prefix-2048 pooled representations; neither improves PriceMetadata. The [post-result same-cohort single-pass First2048 supplement](../results/fed-qwen-paragraph-prefix-supplement-v1/summary.md) completes the literal comparison on the same170 documents/128 OOF events:17.312674bp versus full paragraph16.876695 and PriceMetadata15.502094. Fold direction is inconsistent; this is a selection-biased representation-package comparison, not independent evidence. Builder boundaries and source availability remain conditional under D01. |
+| D03 DONE | Build a low-capacity TF-IDF reference and probes for known document categories, numbers and policy-language changes. | Bounded [lexical](../results/fed-lexical-reference-v1/summary.md), [category](../results/fed-qwen-framing-train-h200-v2/summary.md), [numeric](../results/fed-numeric-content-probe-v1/summary.md), and [past-only policy-change](../results/fed-parsed-policy-return-v1/summary.md) analyses are complete. The numeric probe has only11 later statements and strong era confounding; the change comparison does not establish reliable semantic decoding. Completion does not require a positive result or imply return predictability. |
 | D04 DONE | Construct changes relative to previous same-kind releases using only previously public documents; separate repeated language from new content. | Call these textual changes/novelty, not measured monetary surprise unless expectations are observed. No future-document retrieval. |
 | D05 DONE | Compare text-only, metadata-only and price+metadata predictions on identical events. | Bounded [text-only/metadata](../results/fed-text-information-v1/summary.md), [price+metadata/text-change](../results/fed-price-text-references-v1/summary.md) and [reader](../results/fed-joint-reader-pilot-v1/summary.md) references completed on the same171/149 documents and unchanged20/30minute labels. No resolved text benefit; this does not clear the final E-stage gate. |
 | D06 DONE | Examine the release-to-decision first reaction separately from the subsequent 5–30-minute target. | Use post-release prices only as diagnostic outcomes. A contemporaneous explanatory result is not a tradable forecast. No selecting windows/events because realized returns were large. |
@@ -272,11 +462,11 @@ committing to that separate dataset. More overlapping price windows do not manuf
 
 | ID | Task | Acceptance / next decision |
 |---|---|---|
-| E01 PARTIAL | Use the selected dense-price representation and frozen paragraph embeddings; compare the implemented joint MLP with a small cross-attention residual adapter. | Same price weights, text encoder/coverage, train events and endpoint. First isolate fusion; distinguish a multi-change package from a component ablation. |
-| E02 PARTIAL | Let six price-conditioned forecast tokens query paragraph vectors projected to128d, carrying paragraph order and document age; shared linear residual readout. | One shared prediction parameter remains replicated across six future positions. Begin with one small cross-attention block; masks forbid future text. This is representation-level joint conditioning, not full token-level LLM early fusion. |
-| E03 | Compare fully frozen price encoding with top-block adaptation only if the joint adapter shows useful development signal. | Trainable parameter count and effective event count reported; dense price fitting uses all price windows, text loss only legitimate text-bearing events. |
-| E04 PARTIAL | Evaluate real text, past-only matched reassignment, removed text, event metadata, and separately trained price-only/text-only references. | Linear and pilot references/interventions exist, but all final neural corrections are zero. Informative controls for a useful nonzero joint candidate and the final matched campaign remain open. |
-| E05 | Check numeric/directional edits and removal of high-content paragraphs, with controlled counterfactuals. | Show that the trained joint predictor responds to relevant changes and not merely length/boilerplate. Explain failures without cherry-picking examples. |
+| E01 DONE | Use the selected dense-price representation and frozen paragraph embeddings; compare the implemented joint MLP with a small cross-attention residual adapter. | The [literal-paragraph reader comparison](../results/fed-paragraph-reader-train-v1/summary.md) completed both readers and matched metadata controls on the same114 fit/56 inner-development events, using the selected DEC foundation and frozen normalized-paragraph embeddings. All four select zero correction; replay, curves and source hashes were verified. This bounded negative result is not independent confirmation. |
+| E02 DONE | Let six price-conditioned forecast tokens query paragraph vectors projected to128d, carrying order and document age; shared linear residual readout. | The [completed event-token package](../results/event-distribution-fusion-v1/summary.md) preserves one repeated prediction parameter, all ordered/aged token chunks, semantic-zero paired slots and no future text. Full training/refit/frozen development evaluation and replay checks passed. This accepts the bounded mechanism/evaluation; the result is negative and is not a component causal proof or independent text confirmation. |
+| E03 DONE | Compare fully frozen price encoding with top-block adaptation only if the joint adapter shows useful development signal. | The user authorized the comparison. The [same-architecture frozen-tail control](../results/event-distribution-frozen-tail-v1/summary.md) completed200 passes and800 updates per arm with matched initialization, data and recipe; base and tail hashes remained fixed. All four paired5/10-date intervals on the same57 selection documents cross zero. This bounded acceptance does not establish generalization or a fixed-duration causal effect. |
+| E04 DONE | Evaluate real text, past-only matched reassignment, removed text, event metadata, and separately trained price-only/text-only references. | The [full-refit controls](../results/event-distribution-full-content-controls-v1/summary.md) evaluate real versus semantic-zero on149 and past-only matched reassignment on142; both paired intervals cross zero. The [no-price corrected text-plus-metadata reference](../results/fed-text-only-corrected-ridge-v1/summary.md) and [earlier pure-text references](../results/fed-text-information-v1/summary.md) complement separately trained price and metadata references. The older pure-text Qwen uses historical custom framing; corrected no-price text includes metadata. These bounded controls do not establish a text benefit, and independent confirmation remains under F02. |
+| E05 DONE | Check numeric/directional edits and removal of high-content paragraphs, with controlled counterfactuals. | [PhaseA](../results/fed-text-semantic-counterfactual-v1/summary.md) completes60 policy-removal and13 matched controls;18 unary edits fail the context gate. The [later joint-policy check](../results/fed-joint-policy-sensitivity-v1/summary.md) adds two source/vote-coherent numeric/action edits with token, encoder-identity and wording controls. This completes the bounded diagnostic, explicitly superseding the earlier partial interpretation. Two related fit examples cannot isolate numeric/action components or establish semantic correctness, economic direction, forecasting accuracy or generalization. |
 
 **Gate E:** advance only a small frozen candidate set to confirmation. If text encoding is sensible but
 all adequately trained matched approaches fail, report the precision of that negative result and decide
@@ -287,11 +477,11 @@ until an old validation set happens to improve.
 
 | ID | Task | Acceptance / next decision |
 |---|---|---|
-| F01 PARTIAL | Lock task/cohort, candidate, preprocessing, event weights, endpoint and evaluation code; finish the holdout-exposure audit. | Exact C1/Fed timestamp exposure audit is complete; broader project exposure, a suitable confirmation source and final candidate freeze remain open. Old validation cannot become a new test. |
-| F02 | Run the predeclared forward confirmation once; quantify paired date/event-block uncertainty and sensitivity to extreme periods. | Improvement must survive the frozen comparison, not just checkpoint selection; keep absolute and relative effect sizes. |
-| F03 | Evaluate trading relevance only if executable instrument, costs, latency and position rules exist. | Cash SPX is not itself an executable instrument; predictive MAE does not establish net profit. No fabricated transaction-cost claims. |
-| F04 PARTIAL | Produce one causal argument per engineering change, a failure map, generated result tables and a concise final narrative. | Failure map and evidence-linked client brief exist; final scientific narrative awaits open gates. Package comparisons are not component causal proofs. |
-| F05 PARTIAL | Publish code/configs/aggregate results through reviewed PRs; verify backups and update Research Home after merge. | Completed batches are checked, merged and aggregate-backed-up; final campaign/deliverables remain unfinished. Private prices, forecasts, embeddings and weights stay off public Git. |
+| F01 PARTIAL | Lock task/cohort, candidate, preprocessing, event weights, endpoint and evaluation code; finish the holdout-exposure audit. | The [eight-date protocol](../experiments/fed-spx-conditional-forward-2026-v1/README.md) freezes all operational inputs/candidates before numeric new prices. Known exposed dates are excluded and source/model hashes pass. Source accuracy/live availability and exact release-time text bytes are not certified; the bounded exposure audit is not universal pretraining/alias clearance. Strict independent-source eligibility remains unmet. |
+| F02 PARTIAL | Run the predeclared forward confirmation once; quantify paired date/event-block uncertainty and sensitivity to extreme periods. | The [conditional eight-date forward check](../results/fed-spx-conditional-forward-2026-v1/summary.md) ran once, before-outcome prediction freeze verified, with5000 paired BASIC replicates, all8 leave-one-date-out, event-type and early/late checks. This is executed conditional evidence, not the original eligible confirmation:10-date block is impossible with8dates, source eligibility under F01 is unmet, and no positive confirmation rule passes. |
+| F03 CONDITIONALLY INAPPLICABLE | Evaluate trading relevance only if executable instrument, costs, latency and position rules exist. | Reviewed and not executed: cash SPX is not directly tradeable, and no matching quotes/costs/latency/position protocol is available. Do not convert MAE to net-profit claims or buy a feed. This conditional disposition is not counted among30 completed task acceptances. |
+| F04 DONE | Produce one causal argument per engineering change, a failure map, generated result tables and a concise final narrative. | The [development narrative](../report/final/research-reset-draft.md), its12-row engineering hypothesis/evidence/limitations map and [JSON-generated evidence tables](../report/final/evidence-table.md) are complete for observed results. The editable v6 presentation is source-checked. Course-format finalization is separate from this bounded narrative; strict eligible F02 confirmation remains unmet despite the executed conditional check, and package effects are not isolated causal proofs. |
+| F05 DONE | Publish code/configs/aggregate results through reviewed PRs; verify backups and update Research Home after merge. | Completed batches were independently checked and merged; latest12 W&B records and59 artifact entries were [cloud-verified](updates/2026-12-01-paragraph-wandb-cloud-verification.md), and essential Drive backup metadata were [read back](updates/2026-12-01-paragraph-essential-backup.json). This closes delivery for completed work; every new batch retains the same standing delivery obligation. It does not claim all private weights were copied to Drive. |
 
 ## Two-GPU execution and token budget
 
@@ -326,12 +516,11 @@ spawn several agents for the same question, copy the entire history into routine
 LLM per data row when deterministic code suffices. This session delegated the saved-prediction
 verification to one GPT-6.1-Sol subagent. No numerical token budget was specified by the user.
 
-## Immediate continuation
+## Historical immediate continuation
 
-Next executable work is A05/GateD/F01: event coverage, precision and an independent confirmation
-source decision, with metadata/development evidence only. B01/B02/D02 are completed; do not repeat
-them as preparation. B04/B05 remain prepared but not submitted pending resource recovery.
-Do not reopen the completed depth campaign or ask the user which isolated tweak to try.
+At that earlier checkpoint the next planned work was A05/GateD/F01, and some
+then-current status labels differed. The latest decision and acceptance table
+above supersede this historical continuation; in particular D02 remains partial.
 
 ---
 
@@ -500,3 +689,22 @@ failure to select useful adaptation. The prepared dense-price optimization remai
 pending resource recovery. In parallel, audit additional timestamped language
 coverage and expectations; preserve owner PR51 and do not call timestamp-only
 macro counts ready language supervision. All current findings remain exploratory.
+
+## December1 safe-pause checkpoint
+
+The three paragraph-event fits, synthetic functional check and policy-paragraph
+PhaseA inference all completed on Nicole's personal GPU resource; no project
+training is left running or queued. E05 is partial, bringing bounded acceptance
+to23 DONE/8 PARTIAL/2 unexecuted. All12 records in the latest
+[W&B batch](updates/2026-12-01-paragraph-wandb-cloud-verification.md) were verified
+finished, with59 source-matched artifact entries. The narrative and editable
+10-slide v6 are updated; the older exported PDF is not yet regenerated.
+
+On resumption, prioritize the original remaining acceptance and research-data
+decisions: A03 price-clock provenance; A05 cohort precision/exposure closure;
+A06 final decision/stop rules; D01 historical version/availability; E05 valid
+semantic contrasts; F01 candidate/cohort freeze; F04 final narrative/export
+acceptance; F05 final evidence delivery. F02 remains unexecuted without an
+eligible independent cohort; F03 remains conditional on an executable instrument
+and costs. Use the original row requirements, not another depth sweep or local
+formatting pass. A completed audit must not be confused with certified inputs.

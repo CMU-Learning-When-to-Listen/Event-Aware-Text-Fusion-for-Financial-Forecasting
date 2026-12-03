@@ -1,0 +1,22 @@
+# Paragraph event-token training: three-arm inner development
+
+The predeclared primary comparison did not establish a signed-return MAE benefit. On the same 56 previously exposed inner-development documents, TextStd32 versus Metadata has gain **−0.028369 bp** (positive favors TextStd32); exploratory 95% intervals are **[−0.459021, 0.407393]** with five-date blocks and **[−0.354483, 0.306372]** with ten-date blocks. Both cross zero. These same documents selected each checkpoint, so the result is selection-biased development evidence, not independent confirmation.
+
+| Arm | Selected pass | 20/30 median MAE (bp) | 20/30 mean pinball (bp) |
+|---|---:|---:|---:|
+| Immutable price foundation | 0 | 13.486282 | 4.262210 |
+| Metadata | 10 | 13.457913 | 4.519149 |
+| TextNative, scale 1 | 10 | 13.458012 | 4.518426 |
+| TextStd32, scale 32 | 0 | 13.486282 | 4.262210 |
+
+![Fit and inner-development curves, selected median MAE and secondary pinball for the three paragraph arms.](figure.png)
+
+TextStd32 selected the zero-update candidate. Its median and quantile forecasts are therefore exactly the immutable price forecasts, and TextStd32-versus-Price has a zero gain and [0, 0] interval **by construction**. That algebraic equality is not evidence of zero uncertainty about text or that language contains no information. The secondary TextNative-versus-Metadata MAE gain is −0.000098 bp, with five-/ten-date intervals [−0.013233, 0.011212] / [−0.009246, 0.008701]. TextStd32 versus TextNative gain is −0.028270 bp, with [−0.468531, 0.419228] / [−0.362962, 0.315765]. Every nontrivial paired 20/30 median interval against Price also crosses zero. All intervals use 2,000 circular date-block resamples and have no multiple-comparison adjustment.
+
+For the separately declared risk question, the table reports the mean proper pinball score across quantiles .1/.5/.9 at 20/30 minutes; lower is better. TextStd32-versus-Metadata pinball gain is +0.256939 bp with five-/ten-date intervals [−0.170926, 0.633175] / [−0.139486, 0.628393], both crossing zero. The selected 80% intervals have 70.0% coverage and 34.6982 bp mean width for Price/TextStd32, versus 96.36% and 66.9532 bp for Metadata. Coverage alone is not a proper forecast score and cannot establish risk success. Per-quantile scores, all-six-horizon summaries and all predeclared paired intervals are retained in [metrics](metrics.json); risk findings do not replace the primary signed-MAE outcome.
+
+All arms use the same 114 fit/56 inner-development split, original selected joint price foundation, metadata and 144,244-window dense replay, with 5,359 ordered builder-normalized paragraph chunks. Their fixed 200 passes and 800 updates completed. Selection uses the earliest lowest 20/30 median MAE at update zero or each ten-pass checkpoint. At pass 200, fit MAE for Metadata/TextNative/TextStd32 was 17.1164/16.1464/14.7460 bp, while corresponding development MAE was 17.4088/18.2322/18.2834 bp. Fitting continues to change and the update budget does not prove convergence; the different selected passes prevent a fixed-duration causal claim. The scale-32 choice was fixed from unlabeled input geometry and the prior pilot; it was not chosen from the 149-document development scores.
+
+The independent collector verified 26 local/remote file hashes, all three zero scheduler exits, identical 56-document outcomes and weights, and exact common initial price predictions and quantiles. The analyzer verified the frozen source, input and checkpoints, original initial tensor, immutable price tensors, complete curves and finite positive gradient norms, and selected-checkpoint receipts. The source GPU jobs reported zero maximum selected-prediction replay difference; this CPU analysis did **not** independently repeat GPU inference. Each run used one H200 with BF16 autocast; elapsed time was 38.36/40.59/38.56 seconds for Metadata/TextNative/TextStd32, with peak allocated memory about 2.02 GB each. [Provenance](provenance.json) records full fingerprints and runtime.
+
+The cohort and paragraph segmentation differ from the earlier 171-document continuous-chunk experiment, so their contrast is a package comparison. Original PDF layout and release-time source bytes remain uncertified, and `model_text` may omit appendices. The 56 selection documents and broader historical development were repeatedly examined; no 149-document score, independent confirmation or trading-profit result was produced by this experiment.

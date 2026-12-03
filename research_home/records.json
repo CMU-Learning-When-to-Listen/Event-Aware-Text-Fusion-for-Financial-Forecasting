@@ -1,10 +1,18 @@
 {
   "title": "GS-Fuse Research Home",
-  "stage": "关键假设验证中：文本预测收益尚未证实",
-  "overview": "文本预测收益仍未证实。整日报价质量、31份官方文本与评估门禁已完成限定检查；独立确认的版本、覆盖和候选条件仍未落实。Colab硬件检查本已准备但尚未分配或使用资源；三页开发报告已从现有证据生成，主结论与确认仍待完成。",
-  "updated_at": "2026-11-30T03:22:49+00:00",
+  "stage": "研究实验与展示讨论稿已核验；严格确认缺口明确保留",
+  "overview": "30项限定验收完成，F01/F02严格确认仍部分完成，F03交易分支不适用。新八日检查已独立复算；局部价格优势未复现，独立无价格文本参考只有未确认的正点估计。已完成全项目历史核查、14页Word讨论稿、530词讲稿及三张展示图，并经多轮内容和逐页检查。没有GPU作业待跑；未购买任何东西。 W&B新评估34个数值及7个文件已云端读回；最终必要备份仅1.07MB，41个文件已整包下载和逐项校验，未备份缓存或权重。",
+  "updated_at": "2026-12-02T07:41:05+00:00",
   "source_url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/research_home/records.json",
   "links": [
+    {
+      "label": "Five-minute presentation discussion brief",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/report/final/meeting-brief/README.md"
+    },
+    {
+      "label": "Verified essential Drive backup",
+      "url": "https://drive.google.com/file/d/13EXmdngdJlEQ7wQ_WD1WhQf4XzAYvuCx/view"
+    },
     {
       "label": "Experiment register",
       "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/EXPERIMENTS.md"
@@ -28,49 +36,1114 @@
   ],
   "next": [
     {
-      "title": "按明确证据等级核定确认样本",
-      "reason": "整日报价质量已检查，但SPY与cash SPX不同，事件覆盖和历史文本版本仍未核定。候选尚未锁定，不提前读取新确认结果。"
+      "title": "团队讨论与实际录制",
+      "reason": "按4:45目标排练，核对成员贡献，12月4日18:00EST前提交不超过5分钟的视频。Word已备好，未制作PPT或代替团队录制。"
     },
     {
-      "title": "检查Colab资源并执行固定输入比较",
-      "reason": "专用Colab硬件检查本已准备，实际GPU、可用额度和执行仍待核验。七个方案和新参考共用固定输入，精度改变需统一重跑，继续保留单卡限制。"
-    },
-    {
-      "title": "按锁定顺序完成最终重训与独立确认",
-      "reason": "已经明确先选方案再用全部允许训练数据重训，避免价格预训练标签进入读取头选择期；无可用非零文本候选或独立样本时不宣称成功。"
+      "title": "研究结论保留边界",
+      "reason": "独立确认仍需更多日期及可追溯信息时点；不能把任务数、训练拟合或次要点估计当作研究成功。"
     }
   ],
   "experiments": [
+    {
+      "id": "fed-spx-conditional-forward-2026-v1",
+      "kind": "Experiment",
+      "title": "Frozen check on eight new Fed release dates",
+      "owner": "Nicole",
+      "status": "completed",
+      "question": "Does the previously frozen local-volatility/text package transfer to eight later release dates without refitting?",
+      "configuration": "Eight fixed2026 cash-SPX dates, release+5minute decision,35 completed OHLC bars and six horizons; no fit or model selection. Frozen Qwen full-text-plus-metadata/no-price Ridge partner.",
+      "finding": "新时期八个公告日上，已选局部波动率价格方案MAE9.421733bp，Persistence9.235015bp；旧开发期的点估计优势未复现。独立的无价格文本加元信息参考较元信息单独降低0.572782bp，但小样本区间跨零，不能确认文本收益。",
+      "limitations": "Conditional third-party rounded index source; current Fed bytes not historically certified; eight dates make10-date block ineligible. Zero selected fusion readouts imply exact algebraic equality. No model selected from these scores; no independent-confirmation or trading claim.",
+      "related": [
+        "volatility-semantic-innovation-v1",
+        "fed-sep-text-restoration-v1",
+        "fed-text-only-corrected-ridge-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Findings and limits",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-spx-conditional-forward-2026-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-spx-conditional-forward-2026-v1/metrics.json"
+        },
+        {
+          "label": "Provenance and gates",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-spx-conditional-forward-2026-v1/provenance.json"
+        }
+      ],
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-spx-conditional-forward-2026-v1/figure.png",
+        "alt": "Frozen eight-date errors and paired exploratory contrasts. Local price does not beat persistence; no-price text has a positive point contrast with an interval crossing zero."
+      },
+      "updated_at": "2026-12-02T07:05:53+00:00"
+    },
+    {
+      "id": "fed-joint-policy-sensitivity-v1",
+      "title": "Two controlled policy-text edits show small forecast responses",
+      "kind": "Experiment",
+      "status": "completed",
+      "owner": "Nicole",
+      "question": "How do fixed predictors respond to jointly edited policy action and target wording compared with a wording control?",
+      "configuration": "Two predeclared related fit cases; fixed selected states, equal token counts and encoder identity check; joint action/rate edit and maintain-to-keep control. No fitting or outcome scoring.",
+      "finding": "TextNative mean absolute 20/30-minute median change was 0.002286 bp for the joint edit and 0.001891 bp for the wording control. Metadata and zero-update TextStd32 were invariant. Alongside earlier paragraph-removal controls, the check completes the bounded E05 diagnostic.",
+      "limitations": "Two similar non-independent fit cases; joint action and target changes cannot be separated and the wording control may not be semantically inert. Producer-reported embedding distances cannot be independently reconstructed because vectors were not retained. The result does not establish semantic correctness, economic direction, forecasting accuracy or generalization. Historical availability is not certified.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-joint-policy-sensitivity-v1/figure.png",
+        "alt": "Two panels compare producer-reported encoder cosine distance and independently recomputed mean absolute 20/30-minute median prediction changes for a joint policy edit and a wording control, averaged over two related fit cases."
+      },
+      "evidence": [
+        {
+          "label": "Bounded findings and limitations",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-joint-policy-sensitivity-v1/summary.md"
+        },
+        {
+          "label": "Aggregate metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-joint-policy-sensitivity-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-joint-policy-sensitivity-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "fed-text-semantic-counterfactual-v1"
+      ],
+      "updated_at": "2026-12-02T06:57:18Z"
+    },
+    {
+      "id": "fed-sep-text-restoration-v1",
+      "kind": "Experiment",
+      "title": "Restore omitted economic-projection appendix text",
+      "owner": "Nicole",
+      "status": "completed",
+      "question": "Does adding publisher-linked SEP text omitted from the existing minutes body improve the same frozen-reference return predictor?",
+      "configuration": "Append audited SEP prose and table-text blocks to16 original-training documents; keep170 events, all nonsemantic inputs, Qwen revision, initial parameters and200-pass recipe fixed. Four later additions remain separate until the new candidate is frozen.",
+      "finding": "补全16篇训练、4篇开发公告的附录后，200轮训练将拟合MAE降至2.320bp，但选择期仍选择零修正。142篇重复开发样本的补全文本、原文本、公告信息与价格预测完全相同，20/30分钟MAE18.118385bp。源内容缺失确实存在，但这次修复未产生被选中的预测改善。",
+      "limitations": "Current HTML/PDF textual agreement is not independent historical availability certification. Table-text membership does not certify cell coordinates; figures are not transcribed. All development is previously exposed. No promised gain or full-source completeness claim.",
+      "related": [
+        "volatility-semantic-innovation-v1",
+        "fed-text-corpus-scope-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Fixed source-restoration protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-sep-text-restoration-v1/README.md"
+        },
+        {
+          "label": "Source audit and fingerprints",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-sep-text-restoration-v1/source-audit.json"
+        },
+        {
+          "label": "Completed paired result",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-sep-text-restoration-v1/summary.md"
+        },
+        {
+          "label": "W&B delivery verified",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/updates/2026-12-02-sep-wandb-cloud-verification.md"
+        }
+      ],
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-sep-text-restoration-v1/figure.png",
+        "alt": "Restored-text training loss falls while held-out chronological selection retains the zero-update baseline."
+      },
+      "updated_at": "2026-12-02T05:40:00.832018+00:00"
+    },
+    {
+      "id": "volatility-semantic-innovation-v1",
+      "kind": "Experiment",
+      "title": "Volatility-aware price representation and exact-null semantic innovation",
+      "owner": "Nicole",
+      "status": "completed",
+      "question": "Can a volatility-aware foundation and an unbounded, explicit current-prior semantic innovation improve the original event-return forecast beyond a separately frozen price+metadata reference?",
+      "configuration": "Matched global/local128d four-block price training on144244/36032 windows, then Local metadata and exact-null semantic stages on114/56 events. Full6-horizon supervision; primary20/30 rawMAE unchanged. Fixed full205201/170 refit and later paragraph-eligible development scoring follow model freezing.",
+      "finding": "On142 reused-development documents, Local MAE18.118385bp versus Persistence18.525132 is a descriptive2.20% gain; both5/10-date intervals cross zero. Metadata and Text selected zero corrections and equal Local exactly. Local interval score beats Global but not the initial local-scale interval; no learned risk or text benefit is established.",
+      "limitations": "Repeatedly exposed development, no independent confirmation. Zero Text/Metadata intervals are algebraic consequences of zero-correction selection, not evidence that all text lacks information. Publisher timing remains conditional; the subsequent SEP source-restoration experiment is separate.",
+      "related": [
+        "event-distribution-paragraph-train-v1",
+        "calendar-risk-quantiles-v1",
+        "event-distribution-full-refit-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Summary and limits",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/volatility-semantic-innovation-v1/summary.md"
+        },
+        {
+          "label": "Verified metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/volatility-semantic-innovation-v1/metrics.json"
+        },
+        {
+          "label": "Checkpoints and data provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/volatility-semantic-innovation-v1/provenance.json"
+        },
+        {
+          "label": "Actual training trajectories",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/volatility-semantic-innovation-v1/native-aggregate.json"
+        },
+        {
+          "label": "W&B cloud verification",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/updates/2026-12-02-volatility-wandb-cloud-verification.md"
+        },
+        {
+          "label": "Fixed protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/volatility-semantic-innovation-v1/README.md"
+        }
+      ],
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/volatility-semantic-innovation-v1/figure.png",
+        "alt": "Repeated-development MAE and interval pinball; text equals metadata after zero selection, and trained local intervals match the initial local-scale baseline."
+      },
+      "updated_at": "2026-12-02T05:28:00.010030+00:00"
+    },
+    {
+      "id": "fed-text-semantic-counterfactual-v1",
+      "kind": "Experiment",
+      "title": "Fit-only policy-paragraph content interventions",
+      "owner": "Nicole",
+      "status": "completed",
+      "question": "How do the locked paragraph predictors respond to policy-paragraph semantic removal and a matched within-document control?",
+      "configuration": "PhaseA only:60 policy-clause fit documents and13 same-document controls within10% of cached Qwen token count; current-slot semantic zero and swap, original Metadata/Native/Std32 selected states, fixed layout and past context. No fitting or outcome scoring.",
+      "finding": "PhaseA fixed-weight inference completed: policy-slot semantic zero changes Native 20/30 median predictions by mean0.008374bp over60 fit documents. The13 matched subset shows mean0.008548/0.005932/0.001819bp changes for policy zero/control zero/swap. Metadata and zero-head Std32 are exactly invariant. E05 remains PARTIAL; numeric/directional edits are not executed.",
+      "limitations": "Fit-only descriptive sensitivity, not predictive or causal evidence. Slot zeroing is artificial; different paragraphs and positions need not have equal information. The trusted weight extractor materializes previously exposed saved development objects without using them; inference uses only exported weights and non-target input fields. E05 can at most advance to partial acceptance in this phase. All18 literal edits retain tokenizer counts but none pass the conservative context/ambiguity gates; rejection is not proof all are contradictory. No edited embeddings or market forecasts were evaluated. This phase alone did not complete E05. The later fed-joint-policy-sensitivity-v1 supplies two coherent joint edits; bounded diagnostic completion does not establish general semantic or economic correctness.",
+      "related": [
+        "event-distribution-paragraph-train-v1",
+        "fed-paragraph-reader-train-v1",
+        "fed-text-corpus-scope-v1"
+      ],
+      "evidence": [
+        {
+          "label": "PhaseA findings and limitations",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-semantic-counterfactual-v1/summary.md"
+        },
+        {
+          "label": "Aggregate sensitivity",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-semantic-counterfactual-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-semantic-counterfactual-v1/provenance.json"
+        },
+        {
+          "label": "Deferred numeric/directional edit feasibility",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-policy-edit-feasibility-v1/summary.md"
+        }
+      ],
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-semantic-counterfactual-v1/figure.png",
+        "alt": "Fit-only Native fixed-slot sensitivity, with60 policy events and13 controls matched within10% of cached token length."
+      },
+      "updated_at": "2026-12-01T22:58:07.939222+00:00"
+    },
+    {
+      "id": "fed-qwen-paragraph-prefix-supplement-v1",
+      "kind": "Experiment",
+      "title": "Same-cohort single-pass First2048 supplement",
+      "owner": "Nicole",
+      "status": "completed",
+      "question": "How does the existing single-pass First2048 reference compare with full-paragraph encoding on the same 170 original-training documents?",
+      "configuration": "One post-result fixed Ridge arm on 170 training documents, three support-purged folds and 128 out-of-fold events; nine fits using alpha 1/100/10000 with original price/metadata/availability and weighted scaling. Original four-arm outputs unchanged.",
+      "finding": "Single-pass First2048 selected alpha 10000 and scored 17.3127 bp versus full paragraph 16.8767 and PriceMetadata 15.5021 bp on the same OOF events. Nine certificates and independent saved-prediction aggregation passed.",
+      "limitations": "Specified after the original four-arm outcomes; the same exposed folds select and report alpha. Full paragraphs and single-pass prefix differ in coverage, segmentation and pooling; this is not independent confirmation or an isolated causal estimate.",
+      "related": [
+        "fed-qwen-paragraph-comparison-v1",
+        "fed-qwen-paragraph-train-v1",
+        "fed-qwen-truncation-train-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Post-result supplement and limits",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/metrics.json"
+        },
+        {
+          "label": "Independent verification",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/verification.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/provenance.json"
+        }
+      ],
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-paragraph-prefix-supplement-v1/figure.png",
+        "alt": "Five matched selected-alpha training-fold forecasts, including the post-result single-pass prefix supplement."
+      },
+      "updated_at": "2026-12-01T22:23:00.659594+00:00"
+    },
+    {
+      "id": "event-distribution-paragraph-train-v1",
+      "kind": "Experiment",
+      "title": "Event-token training with normalized paragraphs",
+      "owner": "Nicole",
+      "status": "completed",
+      "question": "Does paragraph-token text improve a matched metadata event model on the same original-training chronology?",
+      "configuration": "Three matched Metadata, TextNative and TextStd32 arms; 114 fit/56 repeatedly exposed inner development, original joint foundation and dense replay, 200 passes/800 updates each, checkpoint selection includes zero.",
+      "finding": "Primary TextStd32 versus Metadata 20/30 MAE gain is -0.028369 bp with 5/10-date intervals crossing zero. TextStd32 selected zero and exactly matches the immutable price prediction. Secondary proper pinball contrast is also unresolved.",
+      "limitations": "Same 56 events select and score checkpoints, no independent confirmation or multiplicity correction. Zero TextStd32 versus Price is algebraic equality, not proof of absent text information. Normalized paragraph boundaries and source availability are not fully certified.",
+      "related": [
+        "event-distribution-fusion-v1",
+        "fed-qwen-paragraph-train-v1",
+        "fed-paragraph-reader-train-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Three-arm result and limits",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-paragraph-train-v1/summary.md"
+        },
+        {
+          "label": "Metrics and training curves",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-paragraph-train-v1/metrics.json"
+        },
+        {
+          "label": "Source and execution provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-paragraph-train-v1/provenance.json"
+        }
+      ],
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/event-distribution-paragraph-train-v1/figure.png",
+        "alt": "Paragraph event-arm fit and selection curves, median MAE and secondary pinball on repeated inner development."
+      },
+      "updated_at": "2026-12-01T22:31:15.377988+00:00"
+    },
+    {
+      "configuration": "Frozen selected DEC epoch25 price states; 170 builder-paragraph documents, 114 fit / 56 development; five fixed CPU FP32 readers, zero-correction candidate and original pilot optimizer/stopping rules.",
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-paragraph-reader-train-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-paragraph-reader-train-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-paragraph-reader-train-v1/provenance.json"
+        },
+        {
+          "label": "Verifier",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-paragraph-reader-train-v1/verify.py"
+        }
+      ],
+      "figure": {
+        "alt": "Five fixed reader development traces and selected errors on 56 reused training-period events.",
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-paragraph-reader-train-v1/figure.png"
+      },
+      "finding": "PriceOnly selected 125 updates, MAE 13.504908 bp; all four text/metadata heads selected zero and identical 13.581364 bp forecasts. No nonzero text correction was selected.",
+      "id": "fed-paragraph-reader-train-v1",
+      "kind": "Experiment",
+      "limitations": "Zero text/control contrasts are identical predictions by construction, not proof of absent text information. Same reused development events select checkpoints. One unknown paragraph-boundary document excluded; no isolated segmentation claim or independent confirmation.",
+      "owner": "Nicole",
+      "question": "Do fixed full-paragraph MLP or attention readers improve over matched metadata on original-training-period development?",
+      "related": [
+        "fed-dec-reader-train-v1",
+        "fed-qwen-paragraph-comparison-v1",
+        "fed-text-corpus-scope-v1"
+      ],
+      "status": "completed",
+      "title": "Selected DEC reader comparison with literal paragraphs",
+      "updated_at": "2026-12-01T21:57:09.456741+00:00"
+    },
+    {
+      "id": "fed-qwen-paragraph-comparison-v1",
+      "title": "Normalized paragraphs on original-training price/text folds",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Do fixed normalized-paragraph text representations improve matched original-training price/metadata forecasts?",
+      "configuration": "170 original-training EMB documents, three pre-existing support-purged folds, 128 out-of-fold documents; four fixed arms, fold-local weighted scaling and LSQR alpha 1/100/10000.",
+      "finding": "All arms select alpha 10000. PriceMetadata 15.5021 bp; continuous full 17.1661, full paragraph 16.8767, paragraph prefix 17.0368. No text arm beats the price/metadata reference.",
+      "limitations": "Same folds select and report alpha; repeated training-period development, no independent confirmation. Paragraph boundaries are builder-normalized, not certified PDF layout or historical availability; segmentation and coverage vary.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-paragraph-comparison-v1/figure.png",
+        "alt": "Four matched models on three reused training-period folds and pooled MAE at selected alpha 10000."
+      },
+      "evidence": [
+        {
+          "label": "Results and limitations",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/provenance.json"
+        },
+        {
+          "label": "Independent aggregation",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/verification.json"
+        }
+      ],
+      "related": [
+        "fed-qwen-paragraph-train-v1",
+        "fed-qwen-truncation-train-v1",
+        "fed-text-corpus-scope-v1"
+      ],
+      "updated_at": "2026-12-01T21:18:19.281397+00:00"
+    },
+    {
+      "id": "fed-text-only-corrected-ridge-v1",
+      "title": "Corrected full text without a price backbone",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Does corrected full Qwen text improve a fixed metadata-only linear forecast without any price inputs?",
+      "configuration": "171 original-training documents, three support-purged folds, Ridge alpha 1/100/10000; two no-price heads frozen before scoring 149 previously exposed development documents.",
+      "finding": "Both select alpha 10000. Metadata MAE 18.3138 bp; text plus metadata 18.9739 bp; paired gain -0.6602 bp with exploratory 5/10-date intervals below zero.",
+      "limitations": "Text arm includes metadata and availability; this linear family does not isolate the price backbone or exclude text information in other models. Previously exposed development, selected hyperparameters, no multiplicity adjustment or independent confirmation.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-only-corrected-ridge-v1/figure.png",
+        "alt": "No-price metadata and text-plus-metadata MAE with paired 5- and 10-date exploratory intervals."
+      },
+      "evidence": [
+        {
+          "label": "Results and limitations",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/summary.md"
+        },
+        {
+          "label": "Metrics and selection",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/metrics.json"
+        },
+        {
+          "label": "Independent replay",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/verification.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "fed-qwen-development-framing-v1",
+        "event-distribution-full-refit-v1",
+        "fed-text-information-v1"
+      ],
+      "updated_at": "2026-12-01T21:39:22.421811+00:00"
+    },
+    {
+      "id": "fed-qwen-paragraph-train-v1",
+      "kind": "Experiment",
+      "title": "Matched stored-paragraph coverage comparison",
+      "owner": "Nicole",
+      "status": "completed",
+      "question": "Does encoding complete recovered builder paragraphs preserve more useful training-period information than the matched paragraph-prefix budget or old continuous chunks?",
+      "configuration": "Pinned model-default Qwen snapshot;170 original-training documents with5359 losslessly recovered builder paragraphs, one unknown PDF-line fallback excluded before encoding; FullParagraph/ParagraphPrefix2048, then fixed original three purged chronological folds with matched PriceMetadata/FullToken references.",
+      "finding": "The pinned encoder completed170 training documents and5359 full builder-paragraph chunks plus61 partial prefix chunks, with exact source reconstruction and independently checked unit vectors/pooling. The linked fixed170-document/128-OOF downstream comparison found no text advantage over PriceMetadata.",
+      "limitations": "One unknown-boundary PDF-line document was excluded before encoding. Builder paragraphs do not certify original PDF layout, complete appendices or release-time bytes. Downstream alpha selection and evaluation reuse the same training-era folds; no149-event/test outcomes were used.",
+      "related": [
+        "fed-text-corpus-scope-v1",
+        "fed-qwen-truncation-train-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Fixed paragraph protocol",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-qwen-paragraph-train-v1/README.md"
+        },
+        {
+          "label": "Hash-pinned paragraph encoder",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/encode_fed_qwen_paragraphs.py"
+        },
+        {
+          "label": "Paragraph recovery proof",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-source-paragraph-probe-v1/summary.md"
+        },
+        {
+          "label": "Encoding provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/encoding-provenance.json"
+        },
+        {
+          "label": "Matched downstream result",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-comparison-v1/summary.md"
+        }
+      ],
+      "figure": {
+        "alt": "Completed matched paragraph and continuous-representation comparison on original-training folds.",
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-paragraph-comparison-v1/figure.png"
+      },
+      "updated_at": "2026-12-01T21:42:35.364425+00:00"
+    },
+    {
+      "id": "event-distribution-full-content-controls-v1",
+      "kind": "Experiment",
+      "title": "Frozen full-refit text-content controls",
+      "owner": "Nicole",
+      "status": "completed",
+      "question": "Does genuine text outperform semantic-zero and strictly past-only text replacements at the same full-refit weights?",
+      "configuration": "Frozen joint full-refit Text/Metadata; real and semantic-zero on149 reused-development documents, strictly earlier same-kind/same-chunk-count donor on142. Original weights preserved within subsets; all predictions and receipt frozen before campaign scoring.",
+      "finding": "Real text has no resolved advantage: semantic-zero gain -0.028570 bp and prior-donor gain -0.011220 bp, with both5/10-date intervals crossing zero. Metadata forecasts are exactly invariant across all conditions.",
+      "limitations": "Reused development with exploratory unadjusted date-block intervals; seven events lack a matching prior donor. Input interventions do not identify market causality or prove absence of text information.",
+      "related": [
+        "event-distribution-full-refit-v1",
+        "event-distribution-fusion-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Verified comparison",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-content-controls-v1/summary.md"
+        },
+        {
+          "label": "Aggregate metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-content-controls-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-content-controls-v1/provenance.json"
+        },
+        {
+          "label": "Independent verifier",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-content-controls-v1/verify.py"
+        }
+      ],
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/event-distribution-full-content-controls-v1/figure.png",
+        "alt": "Paired real-text gain versus zero semantics and prior-only text donors; uncertainty crosses zero."
+      },
+      "updated_at": "2026-12-01T22:16:40.669635+00:00"
+    },
+    {
+      "id": "event-distribution-frozen-tail-v1",
+      "kind": "Experiment",
+      "title": "Matched frozen versus adapted event-tail mechanism",
+      "owner": "Nicole",
+      "status": "completed",
+      "question": "Does adapting the copied price tail explain the fitting or inner-development behavior, compared with the same event-token architecture whose copied tail is frozen?",
+      "configuration": "Same joint foundation and114/57 training chronology; Metadata/Text frozen-copy-tail arms completed200 passes/800 updates with56851 new trainable parameters, matched to original adapted-tail counterparts.",
+      "finding": "No resolved frozen-tail advantage on the same57 inner-development documents: frozen Metadata/Text MAE13.657/13.779bp versus adapted13.619/13.621bp. All four paired5/10-date intervals cross zero.",
+      "limitations": "The same57 repeatedly exposed documents select checkpoints and report the comparison; selected durations differ. No independent inference, fixed-duration causal effect or evidence of absent text information. New tracking logs are offline pending the next cloud batch. W&B source/cloud history values and all artifact bytes plus original-run associations were independently verified; the cloud run-state API returns HTTP500, so finished state remains unverified.",
+      "related": [
+        "event-distribution-fusion-v1",
+        "event-distribution-full-refit-v1"
+      ],
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-frozen-tail-v1/summary.md"
+        },
+        {
+          "label": "Metrics and complete frozen traces",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-frozen-tail-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-frozen-tail-v1/provenance.json"
+        },
+        {
+          "label": "Independent analyzer",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-frozen-tail-v1/analyze.py"
+        }
+      ],
+      "figure": {
+        "alt": "Frozen-tail selection curves and four selected inner-development MAEs on the same57 documents.",
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/event-distribution-frozen-tail-v1/figure.png"
+      },
+      "updated_at": "2026-12-01T21:13:17.765430+00:00"
+    },
+    {
+      "configuration": "Audit existing 171 training and 149 development text records, pinned Qwen chunk metadata and existing event evidence ledgers; no return labels, new source fetches or model predictions.",
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/summary.md"
+        },
+        {
+          "label": "Aggregates",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/aggregates.json"
+        },
+        {
+          "label": "Analyzer",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/analyze.py"
+        },
+        {
+          "label": "Training paragraph recovery and source scope",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-source-paragraph-probe-v1/summary.md"
+        },
+        {
+          "label": "Reconciled source evidence and unresolved differences",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/evidence-reconciliation.md"
+        },
+        {
+          "label": "Verified list/table omissions and tested extractor",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/source-structure-supplement.md"
+        },
+        {
+          "label": "Final bounded scope reconciliation",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-corpus-scope-v1/final-scope-review.md"
+        }
+      ],
+      "figure": {
+        "alt": "Counts of equal stored source and model texts, token lengths and prior historical evidence classifications.",
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-corpus-scope-v1/figure.png"
+      },
+      "finding": "已完成320篇存储文本的限定来源审计与124篇候选差异核对，明确记录缺失正文、列表/表格和未决图示；D01按完成审计并报告未知项验收。历史文本版本与决策时点可用性仍未全面认证，不能据此批准独立确认。",
+      "id": "fed-text-corpus-scope-v1",
+      "kind": "Audit",
+      "limitations": "The earlier blank-line proxy was incorrect for paragraph boundaries; 8 PDF-line fallback texts remain unresolved. Existing ledger tiers do not independently certify first-publication time or all exact decision-time bytes. D01 remains partial and raw archives were not reverified.",
+      "owner": "Nicole",
+      "question": "What source/model text scope and historical version evidence exists for the full 320-document cohort?",
+      "related": [
+        "fed-text-semantics-v1",
+        "fed-text-version-information-v1",
+        "fed-recent-source-audit-v1"
+      ],
+      "status": "awaiting_evidence",
+      "title": "Stored Fed text scope and provenance coverage",
+      "updated_at": "2026-12-02T05:36:19.565974+00:00"
+    },
+    {
+      "configuration": "205201 full-period price windows; joint/detached foundations 9/19 passes; 171 event documents with fixed 20/20/30/40 passes; frozen 149-document reused development comparison.",
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-refit-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-refit-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-full-refit-v1/provenance.json"
+        },
+        {
+          "label": "Cloud verification",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/updates/2026-12-01-event-wandb-cloud-verification.md"
+        }
+      ],
+      "figure": {
+        "alt": "Six frozen forecast MAEs and exploratory paired text-versus-metadata intervals.",
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/event-distribution-full-refit-v1/figure.png"
+      },
+      "finding": "No reliable signed-return advantage over simple references. Primary joint text versus metadata gain +0.166052 bp; 5-date interval [-0.2877, +0.5445] and 10-date interval [-0.1959, +0.5434]. Joint text MAE 20.191992 versus joint price 18.295773 bp.",
+      "id": "event-distribution-full-refit-v1",
+      "kind": "Experiment",
+      "limitations": "Repeated development, no resolved advantage over simple constants, unequal selected refit budgets, package-level changes, uncertain historical text/bar timing, unadjusted intervals; no independent confirmation.",
+      "owner": "Nicole",
+      "question": "Does matched text improve 20/30-minute cumulative-return MAE after the fixed full-training refit?",
+      "related": [
+        "event-distribution-fusion-v1"
+      ],
+      "status": "completed",
+      "title": "Full-training event distribution refit",
+      "updated_at": "2026-12-01T20:49:21.724686+00:00"
+    },
+    {
+      "id": "fed-qwen-truncation-train-v1",
+      "title": "Corrected Qwen full versus prefix on original-training price/metadata folds",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Does complete corrected Qwen content improve fixed price/metadata return forecasts relative to a2048-token prefix on the same original-training chronology?",
+      "configuration": "171 EMB original-training documents; three expanding full-support-purged folds/129 out-of-fold documents; shared price/metadata/availability, fold-local weighted scaling, fixed alpha1/100/10000 LSQR Ridge. Complete token-weighted1024-chunk pooling versus a single2048-token prefix embedding.",
+      "finding": "All arms select alpha10000. Full17.2402bp is lower than Prefix17.3882, but both exceed PriceMetadata15.6300 and fold directions vary.27 solver certificates and saved-prediction aggregation passed.",
+      "limitations": "Coverage and chunking/pooling change together; not isolated truncation causality. Same folds select and report alpha; previously exposed development, no validation/test or independent confirmation. Token blocks are not literal paragraphs.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-truncation-train-v1/figure.png",
+        "alt": "Three original-training folds and pooled MAE at selected alpha10000; both corrected text references exceed price plus metadata."
+      },
+      "evidence": [
+        {
+          "label": "Bounded comparison and limits",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-truncation-train-v1/summary.md"
+        },
+        {
+          "label": "All folds and fixed alpha results",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-truncation-train-v1/aggregate/metrics.json"
+        },
+        {
+          "label": "Input and source fingerprints",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-truncation-train-v1/aggregate/provenance.json"
+        }
+      ],
+      "related": [
+        "fed-qwen-development-framing-v1",
+        "fed-text-information-v1",
+        "event-distribution-fusion-v1"
+      ],
+      "updated_at": "2026-12-01T19:53:21.936963+00:00"
+    },
+    {
+      "configuration": "Fixed early dense foundations (144244 fit windows;60 training epochs with later dense selection), joint/detached auxiliary gradients, matched semantic-zero/real-text copied-tail adaptation, full171-event-module refits and frozen149-document development scoring. The distinct full-price-period final-pipeline refit is recorded in event-distribution-full-refit-v1.",
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/summary.md"
+        },
+        {
+          "label": "Final metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/final-metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/provenance.json"
+        },
+        {
+          "label": "Internal selection",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/internal-selection.md"
+        },
+        {
+          "label": "Target-free fixed-weight content sensitivity",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/event-distribution-fusion-v1/content-sensitivity.json"
+        },
+        {
+          "label": "Cloud verification",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/docs/updates/2026-12-01-event-wandb-cloud-verification.md"
+        }
+      ],
+      "figure": {
+        "alt": "Six price, metadata and text forecast MAEs and exploratory paired text-versus-metadata intervals on reused development.",
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/event-distribution-fusion-v1/final-figure.png"
+      },
+      "finding": "On 149 reused development documents, joint price/metadata/text MAE 18.493/19.384/19.643 bp; detached price/metadata/text 18.341/21.523/22.045 bp. Text improves neither matched metadata nor price; primary paired intervals cross zero.",
+      "id": "event-distribution-fusion-v1",
+      "kind": "Experiment",
+      "limitations": "Previously exposed development outcomes; selection and different refit durations, text version and information-clock uncertainty; exploratory intervals lack multiplicity correction. No independent confirmation or causal component attribution. All ten source tracking runs and their 30 artifact files have been verified in the private cloud project; this does not change the scientific outcome.",
+      "owner": "Nicole",
+      "question": "Do joint risk-supervised price representations and event-token fusion improve 20/30-minute forecasts over matched metadata?",
+      "related": [
+        "fed-dec-reader-train-v1",
+        "calendar-risk-quantiles-v1",
+        "fed-qwen-development-framing-v1"
+      ],
+      "status": "completed",
+      "title": "Event distribution fusion on reused development",
+      "updated_at": "2026-12-01T20:49:21.725501+00:00"
+    },
+    {
+      "id": "fed-qwen-development-framing-v1",
+      "title": "Matched Qwen framing follow-through on reused development",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Does model-default input framing improve fixed downstream price/text references on the same exposed development cohort?",
+      "configuration": "Paired frozen Qwen3-Embedding-0.6B encodings for 149 documents and 510 matched content chunks; five train-only Ridge heads selected from three fixed alphas plus training median.",
+      "finding": "Default Delta matched the no-text reference (18.335 versus 18.339 bp MAE); its paired 10-date interval includes zero. Default Full scored 18.986 bp, and the framing contrast with raw Full has an interval spanning zero.",
+      "limitations": "Previously exposed development outcomes; exploratory intervals are not independent confirmation or adjusted for multiplicity. Text timing, encoder vintage and price clock remain limitations.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-development-framing-v1/figure.png",
+        "alt": "Weighted MAE for six fixed references and paired 10-date uncertainty intervals on reused development."
+      },
+      "evidence": [
+        {
+          "label": "Summary",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-development-framing-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-development-framing-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-development-framing-v1/provenance.json"
+        }
+      ],
+      "related": [
+        "fed-qwen-framing-train-h200-v2",
+        "fed-price-text-references-v1"
+      ],
+      "updated_at": "2026-12-01T19:05:19.668829+00:00"
+    },
+    {
+      "id": "price-loss-influence-v1",
+      "title": "Inspect outlier influence under matched frozen price losses",
+      "owner": "Nicole",
+      "kind": "Diagnostic",
+      "status": "completed",
+      "question": "How do SmoothL1 and aligned-MAE per-example gradients differ at the same selected price weights, especially on large-return windows?",
+      "configuration": "Fixed selected128d-depth4 checkpoint; all144244 fit-only windows for analytic readout gradients;1024 metadata-spaced examples for full-parameter norms; FP32 eval, oneH200, no updates or selection arrays.",
+      "finding": "Across all144244 fit windows, the largest-return1% accounts for2.38% of summed SmoothL1 readout-gradient norms versus1.30% under aligned MAE. A fixed1024-window full-gradient sample shows the same weighting direction; norm sums do not determine the net update.",
+      "limitations": "One frozen checkpoint in FP32 eval; gradient-norm mass ignores cancellation and AdamW dynamics. Full-network observations are a1024-example metadata sample, not allfit. No optimizer, later-cohort or forecasting comparison.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/price-loss-influence-v1/norm-mass.png",
+        "alt": "SmoothL1 concentrates more summed individual gradient norms in higher-return strata; population readout and1024-window full-network sample are separated."
+      },
+      "evidence": [
+        {
+          "label": "Loss-influence result",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/price-loss-influence-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/price-loss-influence-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/price-loss-influence-v1/provenance.json"
+        },
+        {
+          "label": "Verified W&B run",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/price-loss-influence-v1"
+        }
+      ],
+      "related": [
+        "calendar-full-schedule-v1",
+        "calendar-optimization-colab-v1"
+      ],
+      "updated_at": "2026-12-01T18:34:16.434073+00:00"
+    },
+    {
+      "id": "fed-parsed-policy-return-v1",
+      "title": "Test directly parsed policy content in matched return heads",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Do explicit current policy-rate targets, actions and past-only changes improve return prediction beyond matched price/metadata and extraction-availability controls?",
+      "configuration": "All171 original-training events; frozen DEC price reference; matched convex MAE+L2 residual heads; zero correction and alpha1/100/10000; pre2016 fit,2016–2017 selection, frozen refit then57 later original-training events.",
+      "finding": "Both arms select penalty10000 on earlier data. On57 later original-training events, parsed fields give14.063282bp versus14.050743bp for matched metadata/masks: gain−0.012540bp with exploratory10-date interval[−0.029129,0.002994]. No improvement.",
+      "limitations": "Previously exposed development dates, sparse parsed facts and strong shrinkage. The interval concerns these fitted predictors, not all possible text information. No original validation/test or independent confirmation; changes are not observed market surprises.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-parsed-policy-return-v1/comparison.png",
+        "alt": "Both arms select strong regularization; parsed policy fields do not improve later development MAE."
+      },
+      "evidence": [
+        {
+          "label": "Direct parsed-content result",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-parsed-policy-return-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-parsed-policy-return-v1/metrics.json"
+        },
+        {
+          "label": "Frozen selection and certificates",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-parsed-policy-return-v1/selection.json"
+        },
+        {
+          "label": "Verified W&B run",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/fed-parsed-policy-return-v1"
+        }
+      ],
+      "related": [
+        "fed-numeric-content-probe-v1",
+        "fed-dec-reader-train-v1"
+      ],
+      "updated_at": "2026-12-01T18:34:16.369634+00:00"
+    },
+    {
+      "id": "fed-numeric-content-probe-v1",
+      "title": "Recover explicit policy-rate numbers from training-text embeddings",
+      "owner": "Nicole",
+      "kind": "Diagnostic",
+      "status": "completed",
+      "question": "Can a fixed low-capacity probe recover explicitly stated policy-rate bounds from the cached raw/default text representations?",
+      "configuration": "Conservative original-training statements only; pre2018 fit and later original-training evaluation; fixed Ridge alpha100, fit-only transforms, fit-median and past-public-target references; no market labels.",
+      "finding": "71 conservative statement labels permit60 fit/11 later training examples. Mean target-bound MAE is0.661pp for raw and1.078pp for default Qwen probes, versus0.091pp for the previous public parsed target. Fixed convex solutions and an independent rerun are verified.",
+      "limitations": "Only11 later training statements,10 unseen exact target ranges and strong era confounding. The prior-target reference uses parsed public labels; zero oracle error is by construction. No inference of absent numeric information or market predictability.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-numeric-content-probe-v1/figure.png",
+        "alt": "On11 later training statements, fixed embedding numeric probes trail the previous public parsed target; this is not a market forecast."
+      },
+      "evidence": [
+        {
+          "label": "Numeric-content result",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-numeric-content-probe-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-numeric-content-probe-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-numeric-content-probe-v1/provenance.json"
+        },
+        {
+          "label": "Verified W&B run",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/fed-numeric-content-probe-v1"
+        }
+      ],
+      "related": [
+        "fed-qwen-framing-train-h200-v2",
+        "fed-dec-reader-train-v1"
+      ],
+      "updated_at": "2026-12-01T18:34:16.304372+00:00"
+    },
+    {
+      "id": "fed-dec-reader-train-v1",
+      "title": "Train-only joint readers with the selected DEC price representation",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Does corrected text add information beyond the selected DEC price reference and event metadata on fixed original-training chronology?",
+      "configuration": "Epoch25 selected price weights from the completed60-epoch trajectory; new matching DEC event inputs; corrected Qwen token chunks; five fixed CPU reader arms,20/30-minute MAE,114fit/57inner-development documents; no original validation/test.",
+      "finding": "PriceOnly selects125 updates, with development MAE13.823500bp; both text and both metadata heads select0 updates,13.886058bp. Text fitting error falls strongly but later-event accuracy does not improve.",
+      "limitations": "57 development documents/55 dates; same outcomes select stopping. Identical zero-correction text/metadata forecasts create a degenerate zero gain interval, not evidence of absent language information. PriceOnly gains are small with broad exploratory intervals. No original validation/test or independent confirmation.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-dec-reader-train-v1/learning-curves.png",
+        "alt": "Text heads reduce fitting error but all trained text checkpoints have worse later-event errors than zero correction."
+      },
+      "evidence": [
+        {
+          "label": "Verified joint-reader result",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-dec-reader-train-v1/summary.md"
+        },
+        {
+          "label": "Metrics and paired uncertainty",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-dec-reader-train-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-dec-reader-train-v1/provenance.json"
+        },
+        {
+          "label": "Verified W&B run",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/fed-dec-reader-train-v1"
+        },
+        {
+          "label": "Matched calendar and residual audit",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-dec-calendar-diagnostic-v1/summary.md"
+        }
+      ],
+      "related": [
+        "calendar-full-schedule-v1",
+        "fed-qwen-framing-train-h200-v2",
+        "fed-qwen-reader-train-v2"
+      ],
+      "updated_at": "2026-12-01T18:39:14.682314+00:00"
+    },
+    {
+      "id": "calendar-full-schedule-v1",
+      "title": "Finish the original dense-price cosine schedule",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Does the dense-price reference stabilize when its original 60-epoch schedule is actually completed?",
+      "configuration": "Continue the verified epoch25 cosine checkpoint to epoch60 on one H200. Same model, fit/select cache, optimizer, order, RNG and original learning-rate schedule; no new candidate. Fit2008–2015, select2016–2017 only.",
+      "finding": "The original60-epoch trajectory lowers fit MAE from12.445185 to11.659571bp after epoch25, but selection MAE worsens from6.609677 to6.676368bp. Epoch25 remains best; continuing this trajectory did not improve the selected forecast.",
+      "limitations": "Fit/select diagnostic only. Training loss still moves; no global convergence certificate or independent forecast claim. Selection is reused; compare neither unequal-exposure LR branches nor absolute error levels across different periods.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-full-schedule-v1/trajectory.png",
+        "alt": "Complete60-epoch fit and selection curves: fitting improves after25 while the selection minimum stays at25."
+      },
+      "evidence": [
+        {
+          "label": "Verified complete trajectory",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-full-schedule-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-full-schedule-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-full-schedule-v1/provenance.json"
+        },
+        {
+          "label": "Verified W&B run",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/calendar-full-schedule-v1"
+        }
+      ],
+      "related": [
+        "calendar-lr-continuation-v1"
+      ],
+      "updated_at": "2026-12-01T18:34:15.972510+00:00"
+    },
+    {
+      "id": "calendar-lr-continuation-v1",
+      "title": "Late learning-rate response from a shared dense-price prefix",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "After an identical 15-epoch price-training prefix, does a fixed lower learning rate improve fitting and selection behavior over continuing the original schedule?",
+      "configuration": "One shared H200 prefix, then two one-GPU branches for ten additional complete epochs. Batch2048, aligned MAE, same data/order/optimizer state. Original60-epoch cosine versus fixed3e-5. Fit through2015, select2016-2017 only.",
+      "finding": "At epoch25 the original cosine schedule has lower fit/selection MAE (12.445185/6.609677bp) than the fixed3e-5 continuation (12.542941/6.622122bp). Both fork from the same epoch15 state; training is still improving at the boundary.",
+      "limitations": "Fit/select diagnostic only, with no independent outcomes. A bounded ten-epoch response does not certify convergence. The native cache and H200 trajectory are not claimed to reproduce L4 numerics.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-lr-continuation-v1/figure.png",
+        "alt": "Shared-prefix fit and selection MAE with original cosine versus fixed lower learning rate through epoch25."
+      },
+      "evidence": [
+        {
+          "label": "Verified comparison",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-lr-continuation-v1/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-lr-continuation-v1/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-lr-continuation-v1/provenance.json"
+        },
+        {
+          "label": "W&B prefix",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/calendar-lr-prefix-v1"
+        },
+        {
+          "label": "W&B cosine",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/calendar-lr-cosine-v1"
+        },
+        {
+          "label": "W&B reduced",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/calendar-lr-reduced-v1"
+        }
+      ],
+      "related": [
+        "calendar-optimization-colab-v1"
+      ],
+      "updated_at": "2026-12-01T18:39:14.607409+00:00"
+    },
+    {
+      "id": "fed-qwen-reader-train-v2",
+      "title": "Train-only joint-reader comparison of matched Qwen framing",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Does corrected text framing change the development behavior of fixed joint readers with the same inherited price representation?",
+      "configuration": "Two paired training caches; unchanged five reader arms and pre2018 fit/2018-May2019 inner development; equal-instant20/30-minute MAE; CPU FP32; no final refit or validation files.",
+      "finding": "All ten evaluated reader arms selected zero updates. Corrected features reduced fitting error but did not beat the frozen-price inner-development reference; all matched price/metadata traces agree.",
+      "limitations": "114 fit/57 inner-development documents from original training; inherited price checkpoint; previously examined development dates; evaluation every25 updates. No original validation/test, final refit, or independent text-value confirmation.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-reader-train-v2/figure.png",
+        "alt": "Fitting and later training-period development curves for five reader arms under raw and default framing; every evaluated optimum is at update0."
+      },
+      "evidence": [
+        {
+          "label": "Verified result and limits",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-reader-train-v2/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-reader-train-v2/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-reader-train-v2/provenance.json"
+        },
+        {
+          "label": "Verified W&B run",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/fed-qwen-reader-train-v2"
+        }
+      ],
+      "related": [
+        "fed-qwen-framing-train-h200-v2",
+        "fed-joint-reader-pilot-v1"
+      ],
+      "updated_at": "2026-12-01T18:34:16.239427+00:00"
+    },
+    {
+      "id": "fed-qwen-framing-train-h200-v2",
+      "title": "Same-device train-only Qwen framing comparison",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "How does model-default framing change representations of the same 171 training documents on one hardware/software stack?",
+      "configuration": "Two sequential frozen Qwen3-Embedding-0.6B encodings; H200, BF16, batch8, 1024 content-token chunks; train only; existing ten-file pinned model snapshot; 3000-second process budget.",
+      "finding": "Both train-only encodings and category probes completed. Framing substantially changes vectors; prefix accuracy rose from77.6% to81.6%, while full-content macro F1 fell from62.99% to59.95%. No market outcomes were evaluated.",
+      "limitations": "Mixed category results do not establish uniformly better semantics or forecasting. 171 original-training texts; fixed historical chronology; source timing/completeness and encoder vintage remain limits.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-framing-train-h200-v2/figure.png",
+        "alt": "Matched vector similarity and category accuracy/macro F1 for raw and default Qwen framing; no market returns evaluated."
+      },
+      "evidence": [
+        {
+          "label": "Verified result and limits",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-framing-train-h200-v2/summary.md"
+        },
+        {
+          "label": "Metrics",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-framing-train-h200-v2/metrics.json"
+        },
+        {
+          "label": "Provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-framing-train-h200-v2/provenance.json"
+        },
+        {
+          "label": "Verified W&B run",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/fed-qwen-framing-train-h200-v2"
+        }
+      ],
+      "related": [
+        "fed-qwen-coverage-v1",
+        "qwen-input-policy-probe-v1"
+      ],
+      "updated_at": "2026-12-01T18:34:16.172449+00:00"
+    },
+    {
+      "id": "calendar-optimization-colab-v1",
+      "title": "Fixed-input price optimization on Colab",
+      "owner": "Nicole",
+      "kind": "Experiment",
+      "status": "completed",
+      "question": "Can a bounded optimization recipe improve temporal price MAE beyond the matched fresh reference and fixed train median?",
+      "configuration": "Seven fixed candidates, including a newly trained reference, share a pinned fit/select input cache for SPX-PX6-CAL-GRID5-DEC-v1. Architecture none+Transformer128x4~none~none; fit through 2015 and select 2016–17; unchanged per-arm optimization budget.",
+      "finding": "Seven fixed recipes completed. The select-chosen MAE recipe scored 10.433961bp on exposed development, versus fresh reference10.435478, TrainMedian10.439788 and Persistence10.449489. The 0.005828bp gain over TrainMedian is small and lacks paired uncertainty or independent confirmation.",
+      "limitations": "Exposed development only, no original validation/test evaluation and no paired confidence intervals. Full-batch received24/29 updates versus324–1349 minibatch updates; all stopped by select patience. Finite logs and checkpoints do not prove convergence or useful predictive advantage.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-optimization-colab-v1/selection-and-development.png",
+        "alt": "Seven selection recipes and the frozen development contrast shown as MAE differences from TrainMedian in basis points. Differences are small; no confidence intervals or independent confirmation."
+      },
+      "evidence": [
+        {
+          "label": "Complete results and training diagnosis",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-optimization-colab-v1/analysis.md"
+        },
+        {
+          "label": "Aggregate metrics and provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-optimization-colab-v1/metrics.json"
+        },
+        {
+          "label": "Reproducible JSON/CSV evidence",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/tree/main/results/calendar-optimization-colab-v1/evidence"
+        },
+        {
+          "label": "Private W&B session",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/a1faf87d466451e79a046b51"
+        },
+        {
+          "label": "Verified aggregate Drive backup",
+          "url": "https://drive.google.com/file/d/14QxQZm1LZGXEb-AEYu07ymhieDa8LhhH/view"
+        }
+      ],
+      "related": [
+        "calendar-optimization-fresh-v1"
+      ],
+      "updated_at": "2026-11-30T08:23:37.703088+00:00"
+    },
     {
       "id": "calendar-optimization-fresh-v1",
       "title": "Fresh-input fixed optimization comparison",
       "owner": "Nicole",
       "kind": "Experiment",
-      "status": "planned",
+      "status": "completed",
       "question": "Can a bounded optimization recipe improve temporal price MAE beyond the matched fresh reference and fixed train median?",
       "configuration": "Seven fixed candidates, including a newly trained reference, share a pinned fit/select input cache for SPX-PX6-CAL-GRID5-DEC-v1. Architecture none+Transformer128x4~none~none; fit through 2015 and select 2016–17; unchanged per-arm optimization budget.",
-      "finding": "CPU cache and entrypoint preflight prepared; no candidate training or development scoring performed. Pending GPU availability and execution-platform preflight.",
-      "limitations": "Planned work is not an experiment result. Historical reference checkpoint is not reused. The 2018–May 2019 score period was previously inspected and is not independent confirmation; no original validation or final test scored.",
-      "figure": null,
+      "finding": "Protocol completed through calendar-optimization-colab-v1; this is the same measurement, not an independent replicate. Seven fixed recipes completed. The select-chosen MAE recipe scored 10.433961bp on exposed development, versus fresh reference10.435478, TrainMedian10.439788 and Persistence10.449489. The 0.005828bp gain over TrainMedian is small and lacks paired uncertainty or independent confirmation.",
+      "limitations": "Exposed development only, no original validation/test evaluation and no paired confidence intervals. Full-batch received24/29 updates versus324–1349 minibatch updates; all stopped by select patience. Finite logs and checkpoints do not prove convergence or useful predictive advantage.",
+      "figure": {
+        "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/calendar-optimization-colab-v1/selection-and-development.png",
+        "alt": "Seven selection recipes and the frozen development contrast shown as MAE differences from TrainMedian in basis points. Differences are small; no confidence intervals or independent confirmation."
+      },
       "evidence": [
         {
-          "label": "Fresh-input successor protocol",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/calendar-optimization-v1/README.md#fresh-input-successor-cpu-checked-gpu-execution-pending"
+          "label": "Complete results and training diagnosis",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-optimization-colab-v1/analysis.md"
         },
         {
-          "label": "Fresh cache runner",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_calendar_optimization_fresh.py"
+          "label": "Aggregate metrics and provenance",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/calendar-optimization-colab-v1/metrics.json"
         },
         {
-          "label": "Colab hardware preflight (GPU execution unverified)",
-          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/notebooks/colab_research_preflight.ipynb"
+          "label": "Reproducible JSON/CSV evidence",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/tree/main/results/calendar-optimization-colab-v1/evidence"
+        },
+        {
+          "label": "Private W&B session",
+          "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/a1faf87d466451e79a046b51"
         }
       ],
       "related": [
         "calendar-optimization-v1",
-        "calendar-clock-pair-v1"
+        "calendar-clock-pair-v1",
+        "calendar-optimization-colab-v1"
       ],
-      "updated_at": "2026-11-30T03:22:49+00:00"
+      "updated_at": "2026-11-30T08:12:39.891546+00:00"
     },
     {
       "id": "taq-full-session-quality-v1",
@@ -135,12 +1208,16 @@
         {
           "label": "Archive comparison",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-version-information-v1/archive-capture-comparison.json"
+        },
+        {
+          "label": "Recent official record comparison",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-recent-statement-record-probe-v1/summary.md"
         }
       ],
       "related": [
         "fed-recent-source-audit-v1"
       ],
-      "updated_at": "2026-11-30T02:44:12+00:00"
+      "updated_at": "2026-12-01T18:39:14.744524+00:00"
     },
     {
       "id": "fed-recent-source-audit-v1",
@@ -412,8 +1489,8 @@
       "status": "completed",
       "question": "Can the current event sample distinguish a provisional1% gain, and can candidate external data confirm the unchanged forecasting task?",
       "configuration": "Existing171train documents;fixed3forward folds and alpha10000 Ridge references;5/10event-date blocks;5000draw conditional location-shift planning;no val/test inputs.",
-      "finding": "Train-only fixed-reference planning: full-text pooled detectable gain7.33–8.50%, text-change1.94–2.13%, under explicit80%/95% location-shift scenarios. USMPD windows lack current target parity; CMU/WRDS entitlement is next to verify.",
-      "limitations": "Candidate-dependent reused-development planning, heterogeneous eras and few blocks; no universal power/sample-size guarantee. No independent confirmation or new predictive gain. School access unverified.",
+      "finding": "Original conditional precision estimates remain7.33–8.50% for pooled full text and1.94–2.13% for text change under the stated location-shift assumptions. Bounded public/local/remote exposure review is complete: the31 recent candidates are known as metadata, with no matches in the examined outcome-identity fields. This does not clear an independent test; twelve anonymous artifacts and external/pretrained scope remain limited.",
+      "limitations": "Conditional reused-development planning, not a universal power guarantee. File nonmatches do not prove absence of exposure. New cash-SPX entitlement and historical timing are not certified; USMPD window returns do not match the original task.",
       "figure": {
         "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-event-precision-v1/precision-and-coverage.png",
         "alt": "Event documents are concentrated by category; conditional detectable gain scenarios exceed the provisional1% goal across fixed forward references."
@@ -434,13 +1511,17 @@
         {
           "label": "Provenance",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-event-precision-v1/provenance.json"
+        },
+        {
+          "label": "Bounded exposure inventory",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-event-precision-v1/prior-exposure-inventory.md"
         }
       ],
       "related": [
         "fed-price-text-references-v1",
         "research-reset-audit-v1"
       ],
-      "updated_at": "2026-11-29T02:25:42.135523+00:00"
+      "updated_at": "2026-12-02T05:28:10.494783+00:00"
     },
     {
       "id": "fed-joint-reader-pilot-v1",
@@ -602,13 +1683,17 @@
         {
           "label": "Timestamp counts, source hashes and limits",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/research-reset-audit-v1/holdout-exposure.json"
+        },
+        {
+          "label": "Original archive lineage and unresolved vendor clock",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/research-reset-audit-v1/price-provenance-followup.md"
         }
       ],
       "related": [
         "calendar-clock-pair-v1",
         "fed-text-information-v1"
       ],
-      "updated_at": "2026-11-28T17:58:52.046865+00:00"
+      "updated_at": "2026-11-30T08:23:37.627535+00:00"
     },
     {
       "id": "fed-reaction-timing-v1",
@@ -687,7 +1772,7 @@
       "question": "Do frozen text representations retain document-category distinctions, and can strictly past same-kind text-difference features be prepared without future inputs?",
       "configuration": "171 train documents only; fixed alpha100 RidgeClassifier, three expanding date folds, instant weights; majority/TF-IDF/Qwen prefix/full; statement/minutes strict-past differences; source6616900. No return targets or validation text.",
       "finding": "Held-forward training-document category accuracy: majority/TF-IDF0.376, Qwen prefix0.776, Qwen full0.808; fixed-five-type macroF1 0.1093/0.1093/0.6058/0.6299. 112/114 statement/minutes documents have valid prior texts. Source/model strings identical97/171; extra source-PDF numeric content remains after format normalization, concentrated in minutes appendices.",
-      "limitations": "Category separability does not establish number/policy-surprise retention or return value. Speech/testimony classes appear before training examples in later folds. Nearest prior is limited to the archive. Difference features only prepared, no return model. Full token coverage applies to frozen model_text, not every source-PDF appendix; novelty/availability of extra PDF material is unresolved. Subsequent input audit: Qwen caches used custom raw-content-v1 without the pinned tokenizer default terminal marker; these are not model-default encoding results. Corrected-cache market comparison is pending.",
+      "limitations": "Category separability does not establish number/policy-surprise retention or return value. Speech/testimony classes appear before training examples in later folds. Nearest prior is limited to the archive. Difference features only prepared, no return model. Full token coverage applies to frozen model_text, not every source-PDF appendix; novelty/availability of extra PDF material is unresolved. Subsequent input audit: Qwen caches used custom raw-content-v1 without the pinned tokenizer default terminal marker; these are not model-default encoding results. Corrected-cache market comparison is pending. D01 remains partial: recorded URLs and timestamps are not a new availability or version check.",
       "figure": {
         "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-semantics-v1/category-and-history.png",
         "alt": "Train-only category accuracy/macroF1 for four fixed forecasts and strict-past predecessor availability for87 statements and27 minutes. Category discrimination is a limited probe, not financial forecasting evidence."
@@ -708,6 +1793,10 @@
         {
           "label": "Protocol",
           "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-text-semantics-v1/README.md"
+        },
+        {
+          "label": "Original training-source readiness inventory",
+          "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-semantics-v1/original-source-readiness.md"
         }
       ],
       "related": [

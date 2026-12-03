@@ -1,3 +1,80 @@
+## December2 completed volatility model comparison and source repair
+
+## December 2: source-restoration experiment completed
+
+The [SEP restoration comparison](results/fed-sep-text-restoration-v1/summary.md) is complete. Its fixed native text run completed200 passes/800 updates, reducing fit MAE27.129→2.320bp but increasing final selection MAE13.652→15.241bp; selection retains pass0. The fixed full refit and142-document frozen score reproduce the prior Local/Metadata/body-only Text exactly (18.118385bp). All original vectors and nonsemantic inputs were independently reconstructed and compared; this is reused development, not independent confirmation. Two new W&B runs and12 artifacts are [cloud verified](docs/updates/2026-12-02-sep-wandb-cloud-verification.md).
+
+The larger [volatility-aware design](results/volatility-semantic-innovation-v1/summary.md) has already completed all training and scoring. Its2.20% descriptive gain over Persistence is unresolved by both date-block intervals; no text or learned interval-score gain is accepted. The [320-document evidence reconciliation](results/fed-text-corpus-scope-v1/evidence-reconciliation.md) preserves original evidence strengths and identifies unresolved scope differences. Ledger remains28 bounded DONE/3 PARTIAL/2 conditional unexecuted. New-period data access and valid semantic counterfactuals remain active work; GPU capacity is available, not the limiting prerequisite.
+
+
+The [completed package](results/volatility-semantic-innovation-v1/summary.md) reports a2.20% nominal Local price gain with unresolved intervals and zero selected semantic correction. Its learned local interval does not beat the initial local-scale baseline. The follow-up [SEP restoration](experiments/fed-sep-text-restoration-v1/README.md) changes only audited text coverage; no outcome is claimed yet.
+
+## December2 volatility-aware semantic innovation — in progress
+
+The [fixed package](experiments/volatility-semantic-innovation-v1/README.md) compares global/local causal volatility conditioning, then trains a frozen-reference exact-null semantic residual. Two native price jobs are running; event selection, full refit and reused-development evaluation remain pending. No new completed forecasting result is claimed.
+
+## December1 text and content controls — completed development comparisons
+
+The [literal-paragraph reader](results/fed-paragraph-reader-train-v1/summary.md)
+completed its matched MLP/attention comparison with selected DEC price features
+on114 fit/56 inner-development events; both text heads and both metadata
+partners select zero. The [170-document paragraph Ridge comparison](results/fed-qwen-paragraph-comparison-v1/summary.md)
+tests a paragraph-pooled 2048-token prefix but not the old single-pass First2048
+on that same cohort. D02 remains partial pending the latter comparison.
+
+The [full-refit content controls](results/event-distribution-full-content-controls-v1/summary.md)
+evaluate real versus zero semantic inputs on149 exposed development documents
+and past-only matched reassignment on142; neither gain is resolved. The
+[no-price text-plus-metadata reference](results/fed-text-only-corrected-ridge-v1/summary.md)
+scores18.9739bp versus18.3138bp for metadata alone on the same reused149-event
+period. Those results are bounded development evidence, not independent
+confirmation or evidence that all text is uninformative. The separate three-arm
+[paragraph event-token experiment](experiments/event-distribution-paragraph-train-v1/README.md)
+is planned; no training results are available.
+
+## December1 frozen event-tail control — completed internal comparison
+
+The [same-architecture frozen-tail control](results/event-distribution-frozen-tail-v1/summary.md)
+completed200 passes and800 updates per arm. All paired intervals cross zero on
+the reused57-document selection set; the result is not independent confirmation.
+
+## December1 full-price-period event refit — completed development batch
+
+`event-distribution-full-refit-v1` completed two fixed-pass foundations on all
+205,201 permitted original-training price windows, four171-document event
+refits and a frozen149-document reused-development comparison. Joint
+Price/Metadata/Text 20/30-minute MAE is18.295773/20.358044/20.191992bp;
+Text-versus-Metadata gain+0.166052bp has5/10-date intervals crossing zero.
+Neither price foundation has a resolved gain over Persistence or the training
+medians. No independent confirmation or incremental text benefit is established.
+[Results, curves and provenance](results/event-distribution-full-refit-v1/summary.md).
+
+The [stored Fed corpus scope audit](results/fed-text-corpus-scope-v1/summary.md)
+checks all320 stored documents and existing evidence without market outcomes;
+D01 remains partial because original bytes and actual first availability are not
+fully certified.
+
+## December1 integrated event-token forecasting — completed development batch
+
+`event-distribution-fusion-v1` completed paired joint/detached quantile foundations
+and semantic-zero Metadata/real Text tail adaptations with dense replay. All
+four selected durations were transferred as full171-event passes; all weights
+and preprocessing froze before one149-event development comparison. Primary
+joint Text MAE19.6428bp exceeds Metadata19.3843 and Price18.4931. The text-content
+gain interval spans zero at both declared date-block lengths. This is a negative
+package result on reused development, not independent confirmation.
+[Results, curves and fingerprints](results/event-distribution-fusion-v1/summary.md).
+
+`fed-qwen-truncation-train-v1` completes a separate original-training-only
+corrected Prefix2048/Full/PriceMetadata Ridge comparison. Full is modestly lower
+than Prefix at the selected alpha but both trail PriceMetadata, with inconsistent
+fold direction; coverage and chunking/pooling change together.
+[Bounded comparison](results/fed-qwen-truncation-train-v1/summary.md).
+
+## November30 fixed-input price optimization - completed
+
+Seven predeclared recipes share the same native fit/select cache and newly trained reference. The selected MAE recipe scored10.433961bp on exposed development versus10.435478 for the fresh reference and10.439788 for TrainMedian. Differences are small, with no paired interval or independent confirmation. Finite logs and checkpoints were verified; unequal update counts and continued training movement preclude a general convergence claim. [Results, curves and provenance](results/calendar-optimization-colab-v1/summary.md).
+
 ## November 27 controlled Transformer depth comparison — completed
 
 Nicole completed depths4/8/12 with identical width, data, six-target loss, full batch204,694, 1,000 updates and optimizer recipe. Depths8/12 shared one H200; the canceled sequential attempt is excluded. Selected validation MAE11.689790/11.692259/11.687593 bp gives no clear depth benefit: all paired primary mean-MAE intervals span zero. Deeper fits lower training loss but worsen late validation. [Result and provenance](results/transformer-depth-sweep-v2/summary.md).
@@ -170,6 +247,48 @@ and an actual audit-only entry point pass. GPU/runtime preflight is pending.
 
 ## Entry template for future work
 
+## Finish the original dense-price schedule — December 1
+
+`price-loss-influence-v1` completed the bounded B05 diagnostic on one frozen
+checkpoint: all144,244 fit readout gradients and1,024 metadata-selected full
+gradients. Large moves carry more norm mass under SmoothL1 than MAE; this is
+not a net-update or causal training claim. [Result](results/price-loss-influence-v1/summary.md).
+
+`fed-parsed-policy-return-v1` completed the separately frozen direct-content
+comparison. Both certified convex heads select10000; later original-training
+MAE is14.050743bp for metadata/masks and14.063282bp with parsed fields added.
+The tiny negative paired gain is unresolved and does not establish the general
+information value of text. All16 solves pass certificates; selection/refit
+finished before the separate late target file was made available.
+[Result](results/fed-parsed-policy-return-v1/summary.md).
+
+`fed-numeric-content-probe-v1` completed a fixed training-text-only probe of
+explicit policy-rate bounds:71 labeled statements,60 fit and11 later training
+statements. Raw/default Qwen Ridge probes have0.661/1.078 percentage-point MAE,
+versus0.091 for the previous public parsed target. The small, era-confounded
+diagnostic is not a return result or proof of absent numeric information.
+[Result](results/fed-numeric-content-probe-v1/summary.md).
+
+`fed-dec-reader-train-v1` completed an audited, original-training-only
+five-arm comparison on the selected DEC price weights. It rebuilds matched
+event inputs and retains the corrected token-chunk cache. It does not reuse
+historical EMB hidden states or open original validation/test.
+[Result](results/fed-dec-reader-train-v1/summary.md): PriceOnly selects125 updates,
+while both text and both metadata heads select0. Strong text fitting does not
+improve later-event accuracy. PriceOnly's small improvement remains uncertain.
+[Protocol](experiments/fed-dec-reader-train-v1/README.md).
+
+`calendar-full-schedule-v1` completed the verified epoch25 cosine checkpoint
+through its originally specified epoch60 schedule. Model, fit/select inputs,
+optimizer, shuffle/RNG state and learning-rate trajectory are preserved. This
+is a continuation, not a new hyperparameter candidate. One H200 was used
+on Nicole's personal GPU resource. No 2018–2019 score or final outcomes are
+opened. Fit MAE improved to11.659571bp at60, but selection MAE worsened to
+6.676368bp; epoch25 remains the selected minimum. Continued training did not
+improve the selected forecast, and convergence is not certified. See the
+[result](results/calendar-full-schedule-v1/summary.md) and
+[pinned protocol](experiments/calendar-full-schedule-v1/README.md).
+
 Copy this block into a focused result note linked from the index:
 
 ```text
@@ -222,3 +341,22 @@ owner handoffs and how these feed the paper and presentation.
 ## Direction fine-tuning confirmation (masked text, matched controls) — completed, validation only
 
 **Completed, exploratory, both primaries pass (P3 marginal), confounds remain:** [Masked-text confirmation](results/camef-direction-ft-confirm-v1/summary.md). With dates and numbers removed, RoBERTa-large keeps +0.49% (same session) and +2.49% (next session) of baseline MSE over 5 seeds; trained pair-broken controls (masked and unmasked) are at zero. Masking removes about 40% of the unmasked gain. Topic-word regime information, event-date alignment and lookahead are not excluded; the effect is mostly in 2017-2019. A lead for an independent-window test, not a finding. No test row used.
+
+`fed-qwen-development-framing-v1` has a reviewed [staged downstream Ridge
+protocol](experiments/qwen-framing-frozen-ridge-v1/README.md) and passing
+synthetic ordering and parity tests. It fixes common price/metadata features and
+compares raw/default Full and Delta text arms using training-only selection,
+then requires frozen heads before one score on the previously exposed validation
+events. Actual downstream preparation, fitting, replay and scoring are pending;
+this preparation is not an independent test or a predictive finding.
+
+## Integrated distribution-aware event-token model
+
+`event-distribution-fusion-v1` is a new, finite [2x2 package](experiments/event-distribution-fusion-v1/README.md): auxiliary risk gradients to the price state versus detached width calibration, crossed with metadata-matched semantic-zero versus real text. It uses an immutable dense foundation, copied two-block early-fusion tail and dense replay. CPU mechanism/provenance tests pass; real CUDA smoke and training remain pending. Primary signed-return MAE and the33-task evaluation framework are retained; no predicted success is claimed.
+
+
+### December2 conditional external-period closeout
+
+[fed-spx-conditional-forward-2026-v1](results/fed-spx-conditional-forward-2026-v1/summary.md), owner Nicole: fixed eight2026 release dates, no-fit/no-purchase comparison, committed source`c0386ac931a93273c0e155c6c6566e64d9c974f9`, H200 exit0. Text predictions frozen before new market values, all forecasts before targets. Primary Text/Metadata are exactly equal through verified zero readouts. Local price does not beat Persistence; no-price text-plus-metadata secondary point gain remains unresolved. Source assumptions andN8prevent strict independent confirmation. [Protocol](experiments/fed-spx-conditional-forward-2026-v1/README.md), [metrics](results/fed-spx-conditional-forward-2026-v1/metrics.json), [provenance](results/fed-spx-conditional-forward-2026-v1/provenance.json). No model selected after this score.
+
+[fed-joint-policy-sensitivity-v1](results/fed-joint-policy-sensitivity-v1/summary.md) independently recomputed two coherent fit-only joint action/rate edits versus wording controls; TextNative response0.002286bp versus0.001891bp control, not an accuracy result. [Final corpus reconciliation](results/fed-text-corpus-scope-v1/final-scope-review.md) completes boundedD01 audit with explicit source/availability unknowns.

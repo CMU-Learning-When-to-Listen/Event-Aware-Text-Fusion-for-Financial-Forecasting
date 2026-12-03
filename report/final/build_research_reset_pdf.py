@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render the canonical Markdown narrative as a development-only PDF."""
 from pathlib import Path
+import argparse
 import re
 import shutil
 import subprocess
@@ -14,7 +15,14 @@ TEX = shutil.which('pdflatex')
 if not PANDOC or not TEX:
     missing = ', '.join(name for name, value in [('pandoc', PANDOC), ('pdflatex', TEX)] if not value)
     raise SystemExit(f'Missing required executable(s): {missing}. Add them to PATH and retry.')
-BASE = 'https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/0856c9915ffdf602021a01e2d5b152efb1763f41/'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--evidence-commit')
+args = parser.parse_args()
+commit = args.evidence_commit or subprocess.check_output(
+    ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+if not re.fullmatch('[0-9a-f]{40}', commit):
+    raise ValueError('Use a full evidence commit SHA')
+BASE = f'https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/{commit}/'
 
 
 def link(match):
@@ -24,12 +32,29 @@ def link(match):
     target = (SOURCE.parent / destination).resolve().relative_to(ROOT)
     if not (ROOT / target).is_file():
         raise FileNotFoundError(target)
+    subprocess.run(['git', 'cat-file', '-e', f'{commit}:{target.as_posix()}'],
+                   cwd=ROOT, check=True, capture_output=True)
     return f'[{match.group(1)}]({BASE}{target.as_posix()})'
+
+
+def wrap_identifier(match):
+    escapes = {
+        '~': r'\textasciitilde{}\allowbreak{}',
+        '+': r'+\allowbreak{}', ')': r')\allowbreak{}',
+        '-': r'-\allowbreak{}', '_': r'\_\allowbreak{}',
+    }
+    text = ''.join(escapes.get(char, char) for char in match.group(1))
+    return r'`\texttt{' + text + r'}`{=latex}'
 
 
 with tempfile.TemporaryDirectory(prefix='gs-fuse-pdf-') as temp:
     temp = Path(temp)
     source = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', link, SOURCE.read_text())
+    # Long architecture IDs must wrap rather than extend beyond the page.
+    # Only simple identifier characters are admitted into the raw TeX span.
+    source = re.sub(
+        r'`([A-Za-z0-9+~()._=-]{71,})`',
+        wrap_identifier, source)
     # PDF engine uses ASCII punctuation; mathematical minus signs remain visible.
     source = source.replace('—', '--').replace('–', '-').replace('‑', '-').replace('−', '-')
     (temp / 'draft.md').write_text(source)

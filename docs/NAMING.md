@@ -255,3 +255,90 @@ event-trained references, not replacements for dense Transformer pretraining.
 language channels. `[language=removed]` and `[language=past-same-kind]` denote
 inference interventions on the same fitted text head. See the
 [frozen pilot protocol](FED_JOINT_READER_PILOT.md).
+
+## Distribution-aware event-token experiment
+
+`event-distribution-fusion-v1` retains the dense
+`SPX-PX6-CAL-GRID5-DEC-v1` and event `FED-PX6TX-ALL-CAL-REL5-DEC-train-v1`
+cohorts. The latter retains the171 original-training documents with35 bars
+through the decision anchor and six future targets, aligned to the pinned
+corrected Qwen cache. Its price foundation ID is
+`none+DistributionTransformer128x4~none~OrderedQuantiles`;
+`[aux=joint]` and `[aux=detached]` specify whether outer-quantile loss gradients
+enter the price representation. Both variants train the same width head.
+
+The event architecture ID is
+`Qwen3-Embedding-0.6B(frozen)+DistributionTransformer128x4(frozen)~EventTokenTail2~BoundedResidualQuantiles`.
+It preserves the full immutable price foundation and adapts a copy of its last
+two blocks with dense replay. `[text=semantic-zero]` denotes the separately
+trained Metadata arm: all semantic channels are zero while token slots,
+masking, ages, order, availability and event metadata match the Text arm.
+This is a matched architecture control, not an event-free price baseline.
+See the [frozen experiment design](../experiments/event-distribution-fusion-v1/README.md).
+
+`Qwen3-Embedding-0.6B(frozen)+DistributionTransformer128x4(frozen)~EventTokenTail2(frozen)~BoundedResidualQuantiles`
+is the opt-in copied-tail-frozen variant: event projections and readouts train,
+while the copied tail and immutable foundation remain frozen. Its separately
+trained `[text=semantic-zero]` partner retains the same slots and metadata.
+See the [matched control protocol](../experiments/event-distribution-frozen-tail-v1/README.md).
+
+`FED-PX6TX-ALL-CAL-REL5-DEC-dev-v1` retains the149 historically exposed
+development documents from the EMB parity cohort, replacing history with
+35 completed DEC bars through the decision anchor and preserving all six
+future targets. The20/30-minute outcomes, identities and anchors must match
+the EMB reference; full train/development physical support must be disjoint.
+It is development evidence, not a new independent test.
+
+`Qwen3-Embedding-0.6B(frozen)+PriceFeatures~First2048~Ridge` is the
+corrected prefix-plus-price reference in `fed-qwen-truncation-train-v1`. Its
+paired full-content architecture is the existing
+`Qwen3-Embedding-0.6B(frozen)+PriceFeatures~TokenWeightedPool~Ridge`. Both
+retain the same event metadata/availability and original-training EMB folds.
+
+`FED-PX6TX-ALL-CAL-REL5-EMB-train-PARA170-v1` is the original-training EMB
+cohort of 170 documents with recoverable builder-normalized paragraph spans;
+the one document with unknown PDF-line boundaries is excluded in advance.
+`Qwen3-Embedding-0.6B(frozen)+PriceFeatures~ParagraphTokenWeightedPool~Ridge`
+and `Qwen3-Embedding-0.6B(frozen)+PriceFeatures~ParagraphPrefix2048~Ridge`
+name the proposed full and prefix paragraph representations with the same price
+and metadata inputs. [Protocol](../experiments/fed-qwen-paragraph-train-v1/README.md).
+
+## Selected DEC original-training paragraph readers
+
+`FED-PX6TX-ALL-CAL-REL5-DEC-train-PARA170-v1` is the original171-document
+DEC training cohort intersected with170 verified builder-paragraph documents,
+excluding the one PDF-line fallback before fitting. The original114/57
+fit/development membership is intersected rather than repartitioned; the
+expected114/56 support and donor audit must pass. `fed-paragraph-reader-train-v1`
+uses the existing frozen selected-DEC price states and the five previously
+defined PriceOnly/MLP/attention architecture IDs. New paragraph content and
+changed membership are a package relative to the older171-document chunk pilot.
+
+## Fit-only policy-paragraph intervention subsets
+
+`FED-PX6TX-ALL-CAL-REL5-DEC-fit-POLICY60-v1` restricts the original
+114 fit events in `FED-PX6TX-ALL-CAL-REL5-DEC-train-PARA170-v1` to60 statements
+with one explicit policy-rate clause contained in one recovered paragraph.
+`FED-PX6TX-ALL-CAL-REL5-DEC-fit-POLICY13-MATCH10-v1` restricts those60 to13
+whose nearest distinct same-document paragraph differs by at most10% in cached
+Qwen content-token count; ties use earliest paragraph order. These are fixed
+training-input sensitivity subsets for `fed-text-semantic-counterfactual-v1`,
+not source-certified benchmarks or independent price evaluation cohorts.
+
+## Volatility-aware semantic innovation package (planned)
+
+`none+VolatilityScaleTransformer128x4~none~OrderedQuantiles` is the paired global/local
+causal-scale price architecture in `volatility-semantic-innovation-v1`; input clock,
+raw targets and underlying DEC cohort remain unchanged.
+`Qwen3-Embedding-0.6B(frozen)+VolatilityScaleTransformer128x4(frozen)~CurrentPriorInnovation~ExactNullResidual`
+adds current/prior/change semantics above a separately frozen metadata reference.
+Its exact-null construction and unbounded location are a new architecture, not a
+rename of the previous bounded event tail. These are planned implementation IDs,
+not executed or improved forecasts.
+
+### SEP text-restoration input cohorts
+
+- `FED-PX6TX-ALL-CAL-REL5-DEC-train-PARA170-SEP16-v1`: the unchanged170 original-training events with audited SEP text blocks appended to16 existing paragraph banks.
+- `FED-PX6TX-ALL-CAL-REL5-DEC-val-PARA142-SEP4-v1`: the unchanged142 later eligible events with four SEP additions, encoded only after the restored candidate freezes. Previously exposed development, not independent confirmation.
+
+Architecture remains `Qwen3-Embedding-0.6B(frozen)+VolatilityScaleTransformer128x4(frozen)~CurrentPriorInnovation~ExactNullResidual`; only semantic input coverage changes.

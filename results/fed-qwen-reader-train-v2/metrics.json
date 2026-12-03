@@ -1,0 +1,124 @@
+{
+  "arms": {
+    "model-default-v2": {
+      "Attn-Metadata": {
+        "best_evaluated_inner_dev_mae_bp": 13.875481605529785,
+        "completed_updates": 250,
+        "final_inner_dev_mae_bp": 21.379972457885742,
+        "final_train_mae_bp": 23.015520095825195,
+        "initial_inner_dev_mae_bp": 13.875481605529785,
+        "initial_train_mae_bp": 27.10530662536621,
+        "selected_update": 0
+      },
+      "Attn-Text": {
+        "best_evaluated_inner_dev_mae_bp": 13.875481605529785,
+        "completed_updates": 250,
+        "final_inner_dev_mae_bp": 18.112903594970703,
+        "final_train_mae_bp": 10.701604843139648,
+        "initial_inner_dev_mae_bp": 13.875481605529785,
+        "initial_train_mae_bp": 27.10530662536621,
+        "selected_update": 0
+      },
+      "MLP-Metadata": {
+        "best_evaluated_inner_dev_mae_bp": 13.875481605529785,
+        "completed_updates": 250,
+        "final_inner_dev_mae_bp": 18.414663314819336,
+        "final_train_mae_bp": 23.58868980407715,
+        "initial_inner_dev_mae_bp": 13.875481605529785,
+        "initial_train_mae_bp": 27.10530662536621,
+        "selected_update": 0
+      },
+      "MLP-Text": {
+        "best_evaluated_inner_dev_mae_bp": 13.875481605529785,
+        "completed_updates": 250,
+        "final_inner_dev_mae_bp": 23.076974868774414,
+        "final_train_mae_bp": 11.401591300964355,
+        "initial_inner_dev_mae_bp": 13.875481605529785,
+        "initial_train_mae_bp": 27.10530662536621,
+        "selected_update": 0
+      },
+      "PriceOnly": {
+        "best_evaluated_inner_dev_mae_bp": 13.875481605529785,
+        "completed_updates": 250,
+        "final_inner_dev_mae_bp": 16.1283016204834,
+        "final_train_mae_bp": 25.94220733642578,
+        "initial_inner_dev_mae_bp": 13.875481605529785,
+        "initial_train_mae_bp": 27.10530662536621,
+        "selected_update": 0
+      }
+    },
+    "raw-content-v1": {
+      "Attn-Metadata": {
+        "best_evaluated_inner_dev_mae_bp": 13.875481605529785,
+        "completed_updates": 250,
+        "final_inner_dev_mae_bp": 21.379972457885742,
+        "final_train_mae_bp": 23.015520095825195,
+        "initial_inner_dev_mae_bp": 13.875481605529785,
+        "initial_train_mae_bp": 27.10530662536621,
+        "selected_update": 0
+      },
+      "Attn-Text": {
+        "best_evaluated_inner_dev_mae_bp": 13.875481605529785,
+        "completed_updates": 250,
+        "final_inner_dev_mae_bp": 21.34337043762207,
+        "final_train_mae_bp": 11.598102569580078,
+        "initial_inner_dev_mae_bp": 13.875481605529785,
+        "initial_train_mae_bp": 27.10530662536621,
+        "selected_update": 0
+      },
+      "MLP-Metadata": {
+        "best_evaluated_inner_dev_mae_bp": 13.875481605529785,
+        "completed_updates": 250,
+        "final_inner_dev_mae_bp": 18.414663314819336,
+        "final_train_mae_bp": 23.58868980407715,
+        "initial_inner_dev_mae_bp": 13.875481605529785,
+        "initial_train_mae_bp": 27.10530662536621,
+        "selected_update": 0
+      },
+      "MLP-Text": {
+        "best_evaluated_inner_dev_mae_bp": 13.875481605529785,
+        "completed_updates": 250,
+        "final_inner_dev_mae_bp": 19.728853225708008,
+        "final_train_mae_bp": 11.600940704345703,
+        "initial_inner_dev_mae_bp": 13.875481605529785,
+        "initial_train_mae_bp": 27.10530662536621,
+        "selected_update": 0
+      },
+      "PriceOnly": {
+        "best_evaluated_inner_dev_mae_bp": 13.875481605529785,
+        "completed_updates": 250,
+        "final_inner_dev_mae_bp": 16.1283016204834,
+        "final_train_mae_bp": 25.94220733642578,
+        "initial_inner_dev_mae_bp": 13.875481605529785,
+        "initial_train_mae_bp": 27.10530662536621,
+        "selected_update": 0
+      }
+    }
+  },
+  "chronology": {
+    "boundary": "2018-01-01",
+    "cross_shared_bar_endpoints": 0,
+    "dev_boundary_excluded_documents": 0,
+    "dev_dates": 55,
+    "dev_documents": 57,
+    "dev_ids_sha256": "3b255e197f1c2fd32d684358debc67f8237ccbadbed0689ec47528099cb24254",
+    "fit_dates": 110,
+    "fit_documents": 114,
+    "fit_ids_sha256": "25a5296dbe20a436e219fc3ffa1f4eae0a1ed06bc2cf1ee9c0831135fdfa9b39",
+    "fit_purged_documents": 0
+  },
+  "limits": [
+    "Inherited price checkpoint; previously exposed development period.",
+    "Checkpoints are evaluated every25 updates; no claim about unmeasured intermediate steps.",
+    "A zero-update selection cannot establish absence of useful text information."
+  ],
+  "market_test_opened": false,
+  "original_validation_opened": false,
+  "price_states_bitwise_equal": true,
+  "selection_scope": "Earliest minimum among evaluated original-training-period development checkpoints; no final refit.",
+  "verified_equal_controls": [
+    "PriceOnly",
+    "MLP-Metadata",
+    "Attn-Metadata"
+  ]
+}

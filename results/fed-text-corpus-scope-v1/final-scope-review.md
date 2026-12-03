@@ -1,0 +1,25 @@
+# Final bounded scope review
+
+**Recommendation: accept D01 as a completed bounded audit with identified limitations.** The inventory and evidence reconciliation cover all 320 current stored texts, and all 124 previously flagged documents now have candidate-level review or a verified normalized match. One slide/figure excerpt remains explicitly unresolved because the stored PDF extraction cannot establish full graphical content. This uncertainty is an audit finding, not evidence of complete source coverage. F01 source certification is a separate decision and cannot be inferred from D01 completion.
+
+The review covers 171 original-training and 149 previously exposed development texts: 105 statements, 38 minutes, 122 speeches, 43 monetary releases and 12 testimony documents. All 320 stored source and model-text fingerprints and prior evidence joins matched. Whole-document exact and normalized duplicate checks found none. Of 312 texts with recovered builder paragraph boundaries, 2,236 of 9,391 normalized paragraph occurrences recur in another document; eight PDF fallbacks lack recovered boundaries. Recurrence is a descriptive boilerplate measure, not a semantic inventory. The stored text and model text are identical in 148 cases, which does not prove the source extraction contains all public material. The full-chunk and first-2,048-token accounting is described in [the scope summary](summary.md).
+
+All 320 have recorded release and cutoff fields; 273 have the separate release-clock field. The six pre-existing evidence classes and the two before-cutoff archives are preserved in [the reconciliation](evidence-reconciliation.md). A field, later capture, release-line, unmodified-file indication, or current-page match is not automatically proof of exact historical bytes or first availability at the decision time. No new timestamps or universal certification were inferred.
+
+The 124 flagged documents contain 321 candidate records across the two private review parts. The harmonized categories below describe candidate-level judgments, not independent omissions or exhaustive document-level coverage. A document can appear in multiple categories. Some candidates combine content types; categories describe the main judged component. The 90 previously unverified automated-triage records have now received candidate and model-context review. Thirteen additional records were verified by compact normalized string match rather than semantic adjudication; all 13 checks passed. The other 308 carry manual candidate/context review, including direct follow-up on the eight formerly unresolved excerpts. Some fragments combine attribution with truncated prose, so their exact coverage remains qualified in the private record.
+
+| Candidate category | Records | Documents with a record |
+| --- | ---: | ---: |
+| Represented | 13 | 6 |
+| Metadata, header, citation or attribution difference | 191 | 119 |
+| Substantive prose difference | 32 | 4 |
+| Partial or paraphrased representation | 4 | 3 |
+| List, table, chart, slide or other structured text difference | 72 | 17 |
+| Mixed retained and omitted material | 8 | 6 |
+| Unresolved excerpt | 1 | 1 |
+
+The prose findings include embedded directives, an annual strategy appendix, and other passages; some related content appears elsewhere and some material may have been separately published earlier. They do not establish market novelty or prediction value. Three lists with eight items and two tables were checked against current official HTML and stored PDF extraction; the opt-in extractor passed seven synthetic tests and recovered those five saved-page structures. This is a targeted repair, not a replacement for the historical model input. Twenty SEP appendices were separately restored in a patch and compared; original inputs and completed results remain unchanged. These sets overlap the candidate review and should not be summed as independent losses. Figures and table relationships, source extraction completeness, and release-time availability remain qualified as described in [the structure supplement](source-structure-supplement.md) and the SEP evidence.
+
+The direct follow-up inspected all eight previously unresolved excerpts. The balance-sheet statement is absent verbatim, but closely related policy appears in the model discussion; the December 2020 correction is retained while the directive list is absent from its model block. One speech slide excerpt remains unresolved because extracted text cannot establish complete chart or image content. Two opening fragments mixed with attribution remain qualified because the available match does not establish full prose coverage. No additional review was treated as proof of historical bytes or availability. The scope is an audit of the available stored corpus and evidence, with these explicit unknowns; F01 must separately decide whether its candidate and cohort have sufficient source and timing evidence.
+
+The [aggregate](final-scope-review.json) records the counts and private ledger hash. Private candidate excerpts and the full combined ledger remain local. No return labels were accessed for this review.

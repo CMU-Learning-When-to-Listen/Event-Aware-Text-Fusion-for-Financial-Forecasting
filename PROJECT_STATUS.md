@@ -1,12 +1,125 @@
+# December2 final research closeout
+
+The [eight-date conditional forward check](results/fed-spx-conditional-forward-2026-v1/summary.md) completed with frozen predictions before outcomes and no fitting. LocalPrice9.421733bp versus Persistence9.235015bp does not reproduce its earlier development point advantage. Frozen no-price text-plus-metadata9.101306bp versus metadata9.674087bp is an interesting but unresolved secondary contrast (5-date interval crosses zero;10-date block ineligible). No candidate was selected from these scores.
+
+The [final320-text scope review](results/fed-text-corpus-scope-v1/final-scope-review.md) and [joint-policy diagnostic](results/fed-joint-policy-sensitivity-v1/summary.md) are complete bounded tasks. Ledger:30 DONE,2 PARTIAL(F01/F02 strict confirmation),1 conditionally inapplicable(F03 trading). This is not33/33 or research-goal success. No project GPU task remains queued/running. The [bilingual Word meeting/presentation guides](report/final/meeting-brief/README.md) include530-word narration, polished figures, a full-history audit, an evidence-based contribution discussion, novice explanations and18 project links/folder roles; all18Chinese and19English rendered pages checked. Both essential DOCX exports were redownloaded and hash-verified in Drive (1.91MB total). No purchasing is authorized.
+
+Final cloud delivery is verified: W&B evaluation34values/7files; [essential Drive export](docs/updates/2026-12-02-final-essential-drive-backup.md)1,068,229bytes/41files, full downloaded SHA and manifest match. No raw/cache/weights duplicated.
+
+## Earlier status and history
+
+# December2: finished volatility package, restored-text experiment in preparation
+
+## December 2: completed model and text-source restoration
+
+The [SEP restoration comparison](results/fed-sep-text-restoration-v1/summary.md) is complete. Its fixed native text run completed200 passes/800 updates, reducing fit MAE27.129→2.320bp but increasing final selection MAE13.652→15.241bp; selection retains pass0. The fixed full refit and142-document frozen score reproduce the prior Local/Metadata/body-only Text exactly (18.118385bp). All original vectors and nonsemantic inputs were independently reconstructed and compared; this is reused development, not independent confirmation. Two new W&B runs and12 artifacts are [cloud verified](docs/updates/2026-12-02-sep-wandb-cloud-verification.md).
+
+The larger [volatility-aware design](results/volatility-semantic-innovation-v1/summary.md) has already completed all training and scoring. Its2.20% descriptive gain over Persistence is unresolved by both date-block intervals; no text or learned interval-score gain is accepted. The [320-document evidence reconciliation](results/fed-text-corpus-scope-v1/evidence-reconciliation.md) preserves original evidence strengths and identifies unresolved scope differences. Ledger remains28 bounded DONE/3 PARTIAL/2 conditional unexecuted. New-period data access and valid semantic counterfactuals remain active work; GPU capacity is available, not the limiting prerequisite.
+
+
+All9 v1 training runs, frozen142-document development predictions and independent numeric checks completed. LocalPrice MAE18.1184bp versus Persistence18.5251 is a nominal2.20% gain, with both paired intervals crossing zero. Text and Metadata selected zero corrections; local interval gains versus Global do not beat the untrained local-scale reference. This is a bounded negative model-selection result, not proof that all text lacks information. W&B histories and49 artifact files are cloud-verified; new essential Drive delivery is pending.
+
+The source audit found SEP appendix coverage gaps in20 quarterly minutes (16 training,4 later). The controlled [restoration](experiments/fed-sep-text-restoration-v1/README.md) preserves price/metadata references, original vectors and recipe. A05's bounded exposure audit is complete; current ledger28 DONE/3 PARTIAL/2 unexecuted. Historical availability and independent confirmation remain uncleared.
+
+# December1 resumed: substantial controlled model package
+
+The user resumed work through the original33 tasks. Price normalization and
+explicit semantic-innovation source is being prepared under a fixed protocol;
+no new training result is claimed. Existing paragraph experiments are complete
+and did not establish a useful text gain. Current priorities are the new
+controlled package and closure of the original remaining acceptance gates, not
+formatting or another depth sweep. The bounded-work ledger is27 DONE/4 PARTIAL/2
+unexecuted; supplier-clock and historical-version caveats remain explicit.
+
+# December1 safe pause after completed paragraph batch
+
+All three H200 paragraph training arms and the fixed policy-paragraph inference
+completed with verified outputs. No project GPU jobs remain running or queued.
+E05 PhaseA is verified but full semantic-counterfactual acceptance remains partial.
+Current ledger:23 DONE/8 PARTIAL/2 unexecuted. Latest12 W&B records and59
+artifact entries are cloud-verified. The report source and editable v6 deck are
+updated; the earlier PDF export remains stale. Continue the original acceptance
+gates on resumption without repeating depth sweeps or completed diagnostics.
+
+# December1: paragraph and content diagnostics completed; joint training prepared
+
+The [literal paragraph readers](results/fed-paragraph-reader-train-v1/summary.md)
+and [full-refit content interventions](results/event-distribution-full-content-controls-v1/summary.md)
+completed bounded negative comparisons. Corrected no-price Text+Metadata also
+trails Metadata on reused development. E01 and E04 are done within their stated
+scope; current acceptance is23 DONE/8 PARTIAL/2 unexecuted, not scientific success.
+D02 now includes a completed post-result single-pass First2048 comparison on
+the same170-document paragraph cohort; all text representations trail PriceMetadata. The next [three-arm paragraph event experiment](experiments/event-distribution-paragraph-train-v1/README.md)
+completed all three H200 fits and the fixed synthetic functional gate. Primary
+TextStd32-versus-Metadata gain is−0.028369bp with both5/10-date intervals
+crossing zero on the same56 selection documents; no reliable text benefit.
+
+# December1: full-price-period refit completed
+
+The [same-architecture frozen-tail control](results/event-distribution-frozen-tail-v1/summary.md) completed with no resolved difference on the reused57-document selection set; E03 is done within its bounded acceptance.
+
+The [full-period event-distribution refit](results/event-distribution-full-refit-v1/summary.md)
+completed both price foundations on205,201 permitted original-training windows,
+four171-event refits and a frozen149-document reused-development comparison.
+Joint Price/Metadata/Text 20/30-minute MAE is18.295773/20.358044/20.191992bp;
+Text versus Metadata gains+0.166052bp and both5/10-date intervals cross zero.
+Neither price foundation has a resolved advantage over Persistence or either
+training median. No reliable incremental text benefit is established; these
+repeated-development results are not independent confirmation.
+
+The [stored text corpus audit](results/fed-text-corpus-scope-v1/summary.md)
+checks all320 stored documents and their existing evidence, but historical
+source bytes and actual availability remain uncertified. D01 remains PARTIAL;
+the earlier ledger was20 DONE/10 PARTIAL/3 unexecuted. All16 current W&B runs and36
+artifact entries are [cloud-verified](docs/updates/2026-12-01-event-wandb-cloud-verification.md),
+including1,176 history rows. The241,320-byte essential Drive backup excludes raw
+data, weights, caches and duplicate document exports; metadata readback passed.
+
+# Earlier December1: complete frozen event evaluation, no forecasting gain
+
+The [integrated distribution-aware event-token design](results/event-distribution-fusion-v1/summary.md)
+completed two60-epoch foundations, four200-pass selections, all four171-event-module
+refits and one frozen149-document development score. For the primary joint
+foundation, Price/Metadata/Text MAE is18.4931/19.3843/19.6428bp; primary text gain
+−0.2585bp has5/10-date intervals spanning zero. This batch did not improve the
+forecasting target and is not independent confirmation. Fixed-weight target-free content sensitivity completed with exact replay.
+The [full-price-period final refit](experiments/event-distribution-full-refit-v1/README.md)
+is planned to close the remaining all-price training coverage requirement;
+current results retain early price foundations.
+
+Corrected Qwen [full/prefix training-fold](results/fed-qwen-truncation-train-v1/summary.md)
+and [149-document framing](results/fed-qwen-development-framing-v1/summary.md)
+comparisons are complete without a reliable text gain. Current ledger is
+19 DONE/11 PARTIAL/3 unexecuted; source/version and confirmation gaps remain.
+New10-run W&B logs are protected offline while upload access is repaired; the
+previous10-run cloud sync was verified. Older dated statuses below are historical.
+
+# December1: integrated event experiment in execution
+
+The [paired corrected-embedding comparison](results/fed-qwen-development-framing-v1/summary.md)
+completed on149 previously exposed validation documents. Default-framed Delta
+is effectively tied with PriceMetadata; its paired interval crosses zero.
+Encoding correction alone has not established a text-content advantage.
+
+The [distribution-aware event-token experiment](experiments/event-distribution-fusion-v1/README.md)
+now has two completed60-epoch/4260-update dense foundations, with CUDA
+save/reload and input/checkpoint verification. Four matched event adaptations
+are the next stage. This is a declared architecture package; no positive result
+or independent confirmation is claimed. Current33-task acceptance ledger is
+18 DONE/11 PARTIAL/4 unexecuted, as detailed in [the plan](docs/NEXT_PHASE_PLAN.md).
+The older dated entries below are historical.
+
+# November30 fixed price comparison completed
+
+The [seven-recipe comparison](results/calendar-optimization-colab-v1/summary.md) completed and was recovered from private W&B. The select-chosen MAE recipe scored10.433961bp on exposed development, versus10.439788 for TrainMedian; the small0.0558% difference does not establish useful predictive gain. Training curves and checkpoints are retained. B04 is complete within scope; B05/B06 remain partial for outlier/convergence questions. Current ledger14 DONE/15 PARTIAL/4 unexecuted. Corrected text encoding and independent confirmation remain pending.
+
 # November29 Colab option and development report
 
-An additional Colab execution route is being assessed. The dedicated
-[hardware notebook](notebooks/colab_research_preflight.ipynb) pins the actual
-width128/depth4 backbone, verifies its source and reports the single-GPU/native
-BF16 requirement. It is CPU-checked only; no Colab allocation, credit balance,
-GPU benchmark or model training has been verified. Existing coursework sessions
-are preserved. The [execution note](docs/COLAB_RESEARCH_PREFLIGHT.md) distinguishes
-this probe from a complete campaign and lists unresolved non-GPU work.
+The [hardware notebook](notebooks/colab_research_preflight.ipynb) verified a
+single L4 GPU and native BF16 support for the pinned width128/depth4 backbone
+preflight. Market training remains pending the W&B connection and native cache
+checks; no new forecasting result is claimed. The [execution note](docs/COLAB_RESEARCH_PREFLIGHT.md)
+distinguishes this preflight from a complete campaign.
 
 A [three-page development PDF](output/pdf/gs-fuse-research-reset-draft.pdf) now
 renders the canonical narrative with22 pinned evidence links and explicit

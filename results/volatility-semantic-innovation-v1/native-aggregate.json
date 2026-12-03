@@ -1,0 +1,98 @@
+{
+  "event": {
+    "metadata": {
+      "dev_at_200_bp": 28.150707244873047,
+      "epochs": 200,
+      "events_seen": 22800,
+      "fit_at_200_bp": 13.200711250305176,
+      "fit_at_zero_bp": 27.129032135009766,
+      "selected_dev_mae_bp": 13.6519703963341,
+      "selected_epoch": 0,
+      "source_selected_replay_max_delta_bp": 0.0,
+      "updates": 800
+    },
+    "text": {
+      "dev_at_200_bp": 16.90680503845215,
+      "epochs": 200,
+      "events_seen": 22800,
+      "fit_at_200_bp": 2.5680131912231445,
+      "fit_at_zero_bp": 27.129032135009766,
+      "selected_dev_mae_bp": 13.6519703963341,
+      "selected_epoch": 0,
+      "source_selected_replay_max_delta_bp": 0.0,
+      "updates": 800
+    }
+  },
+  "mirror_files_verified": 51,
+  "price": {
+    "global": {
+      "epochs": 60,
+      "examples_seen": 8654640,
+      "final_fit_mae_bp": 11.323124674874826,
+      "final_select_mae_bp": 6.716991912516172,
+      "initial_fit_mae_bp": 12.597308124835555,
+      "initial_select_mae_bp": 6.638033885059863,
+      "selected_epoch": 12,
+      "selected_select_mae_bp": 6.612912269555007,
+      "source_replay": {
+        "median_mae_bp": 6.612912269555007,
+        "median_mae_bp_by_horizon": [
+          3.6385791071999596,
+          5.197447449177231,
+          6.391862387323198,
+          7.334017004285455,
+          8.169497215038557,
+          8.946070454305643
+        ],
+        "outer_pinball_bp": 1.9345658745485992,
+        "outer_pinball_bp_by_horizon": [
+          1.098429282634233,
+          1.5464217961876658,
+          1.8666296644801303,
+          2.1355625548024477,
+          2.3735795590768487,
+          2.5867723901102693
+        ]
+      },
+      "updates": 4260
+    },
+    "local": {
+      "epochs": 60,
+      "examples_seen": 8654640,
+      "final_fit_mae_bp": 11.50526257190767,
+      "final_select_mae_bp": 6.681885058302108,
+      "initial_fit_mae_bp": 12.597308124835555,
+      "initial_select_mae_bp": 6.638033885059863,
+      "selected_epoch": 9,
+      "selected_select_mae_bp": 6.6107244161096865,
+      "source_replay": {
+        "median_mae_bp": 6.6107244161096865,
+        "median_mae_bp_by_horizon": [
+          3.6369241539553485,
+          5.195092944968077,
+          6.387622163183661,
+          7.331067689595702,
+          8.168989760142612,
+          8.944649784812716
+        ],
+        "outer_pinball_bp": 1.5952145843140786,
+        "outer_pinball_bp_by_horizon": [
+          0.8854396571049576,
+          1.2584509203015277,
+          1.5331679082824643,
+          1.7658740281347405,
+          1.9698955346160234,
+          2.158459457444758
+        ]
+      },
+      "updates": 4260
+    }
+  },
+  "scope": "Native train and selection only; no later development or test inputs. GPU replay values are reported by source jobs, not independently rerun.",
+  "synthetic": {
+    "best_normalized_mae": 0.0,
+    "control_floor": 1.0,
+    "gate_pass": true,
+    "updates": 800
+  }
+}

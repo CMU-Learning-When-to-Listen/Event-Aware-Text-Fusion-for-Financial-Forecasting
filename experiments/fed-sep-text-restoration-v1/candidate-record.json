@@ -1,0 +1,27 @@
+{
+  "id": "fed-sep-text-restoration-v1",
+  "kind": "Experiment",
+  "title": "Restore omitted economic-projection appendix text",
+  "owner": "Nicole",
+  "status": "planned",
+  "question": "Does adding publisher-linked SEP text omitted from the existing minutes body improve the same frozen-reference return predictor?",
+  "configuration": "Append audited SEP prose and table-text blocks to16 original-training documents; keep170 events, all nonsemantic inputs, Qwen revision, initial parameters and200-pass recipe fixed. Four later additions remain separate until the new candidate is frozen.",
+  "finding": "A source audit found20 quarterly minutes with SEP appendix text largely absent from the curated model body. Published-linked current HTML has high agreement with stored PDF text. The paired training comparison has not yet run.",
+  "limitations": "Current HTML/PDF textual agreement is not independent historical availability certification. Table-text membership does not certify cell coordinates; figures are not transcribed. All development is previously exposed. No promised gain or full-source completeness claim.",
+  "related": [
+    "volatility-semantic-innovation-v1",
+    "fed-text-corpus-scope-v1"
+  ],
+  "evidence": [
+    {
+      "label": "Fixed source-restoration protocol",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-sep-text-restoration-v1/README.md"
+    },
+    {
+      "label": "Source audit and fingerprints",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-sep-text-restoration-v1/source-audit.json"
+    }
+  ],
+  "figure": null,
+  "updated_at": "2026-12-02T05:23:27.496925+00:00"
+}

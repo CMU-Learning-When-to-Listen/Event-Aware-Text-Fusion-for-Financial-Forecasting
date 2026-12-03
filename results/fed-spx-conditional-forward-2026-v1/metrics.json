@@ -1,0 +1,452 @@
+{
+  "confirmation_positive_eligible": false,
+  "dates": 8,
+  "events": 8,
+  "functional_reduction": "Metadata/Text/removed/past copied from verified zero-head LocalPrice, not separate text executions",
+  "interpretation": "Conditional forward check, not independent confirmation or evidence of trading profitability.",
+  "metrics": {
+    "EventWeightedMedian": {
+      "mae_20_30_bp": 9.341008220053146,
+      "mae_20_30_bp_by_event_type": {
+        "minutes": 4.914419609553188,
+        "statements": 13.767596830553103
+      },
+      "mae_all6_bp": 7.76123854868564,
+      "mae_by_horizon_bp": {
+        "10": 6.050140486097554,
+        "15": 9.49945483744836,
+        "20": 8.230461143230151,
+        "25": 6.195777298631812,
+        "30": 10.45155529687614,
+        "5": 6.140042229829816
+      }
+    },
+    "FullPriceMedian": {
+      "mae_20_30_bp": 9.414066353147238,
+      "mae_20_30_bp_by_event_type": {
+        "minutes": 4.9635779442203525,
+        "statements": 13.864554762074123
+      },
+      "mae_all6_bp": 7.783101793747495,
+      "mae_by_horizon_bp": {
+        "10": 6.117780712159901,
+        "15": 9.364102015107381,
+        "20": 8.521334937793206,
+        "25": 6.187740703135068,
+        "30": 10.30679776850127,
+        "5": 6.200854625788144
+      }
+    },
+    "GlobalInitial": {
+      "mae_20_30_bp": 9.235014713309122,
+      "mae_20_30_bp_by_event_type": {
+        "minutes": 4.720114123466029,
+        "statements": 13.749915303152212
+      },
+      "mae_all6_bp": 7.646965824226186,
+      "mae_by_horizon_bp": {
+        "10": 6.05980185511374,
+        "15": 9.274116772677502,
+        "20": 8.177416561027481,
+        "25": 5.902558079234725,
+        "30": 10.292612865590762,
+        "5": 6.175288811712903
+      }
+    },
+    "GlobalPrice": {
+      "mae_20_30_bp": 9.038276078003033,
+      "mae_20_30_bp_by_event_type": {
+        "minutes": 4.940334411495287,
+        "statements": 13.136217744510779
+      },
+      "mae_all6_bp": 7.420816304872017,
+      "mae_by_horizon_bp": {
+        "10": 5.69828126299047,
+        "15": 9.00858676944276,
+        "20": 7.752349524615141,
+        "25": 5.78419033175855,
+        "30": 10.324202631390925,
+        "5": 5.957287309034257
+      }
+    },
+    "LocalInitial": {
+      "mae_20_30_bp": 9.235014713309122,
+      "mae_20_30_bp_by_event_type": {
+        "minutes": 4.720114123466029,
+        "statements": 13.749915303152212
+      },
+      "mae_all6_bp": 7.646965824226186,
+      "mae_by_horizon_bp": {
+        "10": 6.05980185511374,
+        "15": 9.274116772677502,
+        "20": 8.177416561027481,
+        "25": 5.902558079234725,
+        "30": 10.292612865590762,
+        "5": 6.175288811712903
+      }
+    },
+    "LocalPrice": {
+      "mae_20_30_bp": 9.42173316044302,
+      "mae_20_30_bp_by_event_type": {
+        "minutes": 5.215457164140954,
+        "statements": 13.628009156745085
+      },
+      "mae_all6_bp": 7.807686728858518,
+      "mae_by_horizon_bp": {
+        "10": 6.025584880587134,
+        "15": 9.318249504489799,
+        "20": 8.625574866165831,
+        "25": 6.453091265879041,
+        "30": 10.21789145472021,
+        "5": 6.205728401309097
+      }
+    },
+    "Metadata": {
+      "mae_20_30_bp": 9.42173316044302,
+      "mae_20_30_bp_by_event_type": {
+        "minutes": 5.215457164140954,
+        "statements": 13.628009156745085
+      },
+      "mae_all6_bp": 7.807686728858518,
+      "mae_by_horizon_bp": {
+        "10": 6.025584880587134,
+        "15": 9.318249504489799,
+        "20": 8.625574866165831,
+        "25": 6.453091265879041,
+        "30": 10.21789145472021,
+        "5": 6.205728401309097
+      }
+    },
+    "NoPriceMetadata": {
+      "mae_20_30_bp": 9.674087399820245,
+      "mae_20_30_bp_by_event_type": {
+        "minutes": 5.303951328557965,
+        "statements": 14.044223471082521
+      },
+      "mae_all6_bp": null,
+      "mae_by_horizon_bp": {
+        "20": 8.945704583085138,
+        "30": 10.40247021655535
+      }
+    },
+    "Persistence": {
+      "mae_20_30_bp": 9.235014713309122,
+      "mae_20_30_bp_by_event_type": {
+        "minutes": 4.720114123466029,
+        "statements": 13.749915303152212
+      },
+      "mae_all6_bp": 7.646965824226186,
+      "mae_by_horizon_bp": {
+        "10": 6.05980185511374,
+        "15": 9.274116772677502,
+        "20": 8.177416561027481,
+        "25": 5.902558079234725,
+        "30": 10.292612865590762,
+        "5": 6.175288811712903
+      }
+    },
+    "Text": {
+      "mae_20_30_bp": 9.42173316044302,
+      "mae_20_30_bp_by_event_type": {
+        "minutes": 5.215457164140954,
+        "statements": 13.628009156745085
+      },
+      "mae_all6_bp": 7.807686728858518,
+      "mae_by_horizon_bp": {
+        "10": 6.025584880587134,
+        "15": 9.318249504489799,
+        "20": 8.625574866165831,
+        "25": 6.453091265879041,
+        "30": 10.21789145472021,
+        "5": 6.205728401309097
+      }
+    },
+    "TextOnly": {
+      "mae_20_30_bp": 9.101305745926462,
+      "mae_20_30_bp_by_event_type": {
+        "minutes": 4.436327897871067,
+        "statements": 13.766283593981859
+      },
+      "mae_all6_bp": null,
+      "mae_by_horizon_bp": {
+        "20": 8.176737534739525,
+        "30": 10.025873957113399
+      }
+    },
+    "TextPastOnly": {
+      "mae_20_30_bp": 9.42173316044302,
+      "mae_20_30_bp_by_event_type": {
+        "minutes": 5.215457164140954,
+        "statements": 13.628009156745085
+      },
+      "mae_all6_bp": 7.807686728858518,
+      "mae_by_horizon_bp": {
+        "10": 6.025584880587134,
+        "15": 9.318249504489799,
+        "20": 8.625574866165831,
+        "25": 6.453091265879041,
+        "30": 10.21789145472021,
+        "5": 6.205728401309097
+      }
+    },
+    "TextRemoved": {
+      "mae_20_30_bp": 9.42173316044302,
+      "mae_20_30_bp_by_event_type": {
+        "minutes": 5.215457164140954,
+        "statements": 13.628009156745085
+      },
+      "mae_all6_bp": 7.807686728858518,
+      "mae_by_horizon_bp": {
+        "10": 6.025584880587134,
+        "15": 9.318249504489799,
+        "20": 8.625574866165831,
+        "25": 6.453091265879041,
+        "30": 10.21789145472021,
+        "5": 6.205728401309097
+      }
+    }
+  },
+  "paired_gain": {
+    "LocalPrice_vs_EventWeightedMedian": {
+      "block_dates": 5,
+      "ci95_bp": [
+        -0.2775912998413951,
+        0.11614141906164754
+      ],
+      "exploratory_only": true,
+      "first_four_dates_gain_bp": 0.04401933726159668,
+      "gain_bp": -0.08072494038987377,
+      "gain_bp_by_event_type": {
+        "minutes": -0.30103755458776527,
+        "statements": 0.13958767380801773
+      },
+      "last_four_dates_gain_bp": -0.20546921804134421,
+      "leave_one_date_out_gain_bp": [
+        -0.05593222157984368,
+        -0.07256672017894188,
+        -0.005664660778666532,
+        -0.2600186033943118,
+        -0.031578784858779664,
+        -0.08904951948909177,
+        -0.10383117194341006,
+        -0.02715784089594475
+      ],
+      "leave_one_date_out_gain_range_bp": [
+        -0.2600186033943118,
+        -0.005664660778666532
+      ],
+      "method": "paired circular basic",
+      "resamples": 5000,
+      "seed": 23
+    },
+    "LocalPrice_vs_FullPriceMedian": {
+      "block_dates": 5,
+      "ci95_bp": [
+        -0.13113330027576783,
+        0.11579968568420318
+      ],
+      "exploratory_only": true,
+      "first_four_dates_gain_bp": 0.14097726878261474,
+      "gain_bp": -0.007666807295782327,
+      "gain_bp_by_event_type": {
+        "minutes": -0.2518792199206009,
+        "statements": 0.23654560532903623
+      },
+      "last_four_dates_gain_bp": -0.1563108833741794,
+      "leave_one_date_out_gain_bp": [
+        -0.04149877229970773,
+        -0.0027287386010810743,
+        0.09148737614425335,
+        -0.1628665664713922,
+        0.06557325206414022,
+        0.008102517433827854,
+        -0.006679135020490255,
+        -0.012724391615808803
+      ],
+      "leave_one_date_out_gain_range_bp": [
+        -0.1628665664713922,
+        0.09148737614425335
+      ],
+      "method": "paired circular basic",
+      "resamples": 5000,
+      "seed": 23
+    },
+    "LocalPrice_vs_GlobalPrice": {
+      "block_dates": 5,
+      "ci95_bp": [
+        -0.9706662476528436,
+        0.20375208277287005
+      ],
+      "exploratory_only": true,
+      "first_four_dates_gain_bp": -0.29206283763051033,
+      "gain_bp": -0.3834570824399868,
+      "gain_bp_by_event_type": {
+        "minutes": -0.27512275264566727,
+        "statements": -0.49179141223430634
+      },
+      "last_four_dates_gain_bp": -0.4748513272494632,
+      "leave_one_date_out_gain_bp": [
+        -0.4926928442768005,
+        -0.527675270102737,
+        -0.36918500398400617,
+        -0.19650049414467577,
+        -0.27450335185424535,
+        -0.27884625231030774,
+        -0.45935246095593485,
+        -0.46890098189118695
+      ],
+      "leave_one_date_out_gain_range_bp": [
+        -0.527675270102737,
+        -0.19650049414467577
+      ],
+      "method": "paired circular basic",
+      "resamples": 5000,
+      "seed": 23
+    },
+    "LocalPrice_vs_LocalInitial": {
+      "block_dates": 5,
+      "ci95_bp": [
+        -0.530771965160966,
+        0.15733507089316834
+      ],
+      "exploratory_only": true,
+      "first_four_dates_gain_bp": 0.026337809860706107,
+      "gain_bp": -0.18671844713389885,
+      "gain_bp_by_event_type": {
+        "minutes": -0.4953430406749251,
+        "statements": 0.12190614640712738
+      },
+      "last_four_dates_gain_bp": -0.3997747041285038,
+      "leave_one_date_out_gain_bp": [
+        -0.2622854773487365,
+        -0.2890237058912006,
+        -0.031478547624179294,
+        -0.2858324902398247,
+        -0.05739267170429242,
+        -0.11486340633460466,
+        -0.21936018126351506,
+        -0.23351109666483755
+      ],
+      "leave_one_date_out_gain_range_bp": [
+        -0.2890237058912006,
+        -0.031478547624179294
+      ],
+      "method": "paired circular basic",
+      "resamples": 5000,
+      "seed": 23
+    },
+    "LocalPrice_vs_Persistence": {
+      "block_dates": 5,
+      "ci95_bp": [
+        -0.530771965160966,
+        0.15733507089316834
+      ],
+      "exploratory_only": true,
+      "first_four_dates_gain_bp": 0.026337809860706107,
+      "gain_bp": -0.18671844713389885,
+      "gain_bp_by_event_type": {
+        "minutes": -0.4953430406749251,
+        "statements": 0.12190614640712738
+      },
+      "last_four_dates_gain_bp": -0.3997747041285038,
+      "leave_one_date_out_gain_bp": [
+        -0.2622854773487365,
+        -0.2890237058912006,
+        -0.031478547624179294,
+        -0.2858324902398247,
+        -0.05739267170429242,
+        -0.11486340633460466,
+        -0.21936018126351506,
+        -0.23351109666483755
+      ],
+      "leave_one_date_out_gain_range_bp": [
+        -0.2890237058912006,
+        -0.031478547624179294
+      ],
+      "method": "paired circular basic",
+      "resamples": 5000,
+      "seed": 23
+    },
+    "TextOnly_vs_NoPriceMetadata": {
+      "block_dates": 5,
+      "ci95_bp": [
+        -0.3050060867553288,
+        1.450569394542891
+      ],
+      "exploratory_only": true,
+      "first_four_dates_gain_bp": 0.5090043931367896,
+      "gain_bp": 0.5727816538937811,
+      "gain_bp_by_event_type": {
+        "minutes": 0.867623430686899,
+        "statements": 0.27793987710066315
+      },
+      "last_four_dates_gain_bp": 0.6365589146507725,
+      "leave_one_date_out_gain_bp": [
+        0.6836999167931282,
+        0.8794575509634974,
+        0.28460302558656186,
+        0.47981027123593195,
+        0.38195506765601417,
+        0.40687296191646655,
+        0.7723875902290669,
+        0.6934668467695815
+      ],
+      "leave_one_date_out_gain_range_bp": [
+        0.28460302558656186,
+        0.8794575509634974
+      ],
+      "method": "paired circular basic",
+      "resamples": 5000,
+      "seed": 23
+    },
+    "Text_vs_Metadata": {
+      "block_dates": 5,
+      "ci95_bp": [
+        0.0,
+        0.0
+      ],
+      "exploratory_only": true,
+      "first_four_dates_gain_bp": 0.0,
+      "gain_bp": 0.0,
+      "gain_bp_by_event_type": {
+        "minutes": 0.0,
+        "statements": 0.0
+      },
+      "last_four_dates_gain_bp": 0.0,
+      "leave_one_date_out_gain_bp": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "leave_one_date_out_gain_range_bp": [
+        0.0,
+        0.0
+      ],
+      "method": "paired circular basic",
+      "resamples": 5000,
+      "seed": 23
+    }
+  },
+  "predeclared_positive_rule": {
+    "absolute_gain_bp_at_least": 0.2,
+    "not_evaluable": "ten-date block cannot be computed with eight dates",
+    "relative_gain_at_least": 0.01,
+    "required_both_blocks": [
+      5,
+      10
+    ]
+  },
+  "prediction_receipt_sha256": "2955d05a122e09ea2fa46bb6c3a274cbda56826452e3cf6386cfa81529797d95",
+  "primary_text_equals_metadata": true,
+  "private_scored_sha256": "f03d1aec79c31cd223891d1de0c0e997455d4f7e317fc55d81739d7ad2939292",
+  "schema": "spx-conditional-forward-metrics-v1",
+  "source_assumptions": "archive bar-start interpretation, source accuracy and bar-close availability are assumptions; text bytes not certified at historical release",
+  "status": "complete",
+  "ten_date_block": "ineligible: declared block length 10 >= 8 unique dates; no confirmation-positive conclusion",
+  "text_only_reference": "frozen corrected full-text-plus-metadata no-price Ridge; text bytes assumed historically available, not certified"
+}

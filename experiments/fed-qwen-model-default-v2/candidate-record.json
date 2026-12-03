@@ -1,0 +1,34 @@
+{
+  "id": "fed-qwen-framing-train-h200-v2",
+  "title": "Same-device train-only Qwen framing comparison",
+  "owner": "Nicole",
+  "kind": "Experiment",
+  "status": "completed",
+  "question": "How does model-default framing change representations of the same 171 training documents on one hardware/software stack?",
+  "configuration": "Two sequential frozen Qwen3-Embedding-0.6B encodings; H200, BF16, batch8, 1024 content-token chunks; train only; existing ten-file pinned model snapshot; 3000-second process budget.",
+  "finding": "Both train-only encodings and category probes completed. Framing substantially changes vectors; prefix accuracy rose from77.6% to81.6%, while full-content macro F1 fell from62.99% to59.95%. No market outcomes were evaluated.",
+  "limitations": "Mixed category results do not establish uniformly better semantics or forecasting. 171 original-training texts; fixed historical chronology; source timing/completeness and encoder vintage remain limits. W&B records are offline pending authenticated synchronization.",
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-framing-train-h200-v2/figure.png",
+    "alt": "Matched vector similarity and category accuracy/macro F1 for raw and default Qwen framing; no market returns evaluated."
+  },
+  "evidence": [
+    {
+      "label": "Verified result and limits",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-framing-train-h200-v2/summary.md"
+    },
+    {
+      "label": "Metrics",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-framing-train-h200-v2/metrics.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-framing-train-h200-v2/provenance.json"
+    }
+  ],
+  "related": [
+    "fed-qwen-coverage-v1",
+    "qwen-input-policy-probe-v1"
+  ],
+  "updated_at": "2026-12-01T06:43:31.265936+00:00"
+}

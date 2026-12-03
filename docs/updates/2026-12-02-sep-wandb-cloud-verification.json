@@ -1,0 +1,90 @@
+{
+  "schema": "sep-wandb-cloud-verification-v1",
+  "status": "verified",
+  "project_url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset",
+  "project_access": "private; authorized membership required",
+  "runs_verified": 2,
+  "history_rows_verified": 201,
+  "numeric_values_compared": 643,
+  "history_comparison": "Unique step and row counts were matched, and non-system numeric values were compared at rtol 1e-6 and atol 1e-8. Non-numeric values and system timing fields were not exhaustively compared.",
+  "artifact_files_download_verified": 12,
+  "file_sha256_semantics": "Each recorded SHA-256 is the original staging-file hash, verified against the transferred source manifest and the downloaded cloud artifact entry.",
+  "limits": "Delivery evidence does not establish forecast improvement. The full-text source contained zero offline history rows; its original learning curve is included in the verified artifact.",
+  "runs": [
+    {
+      "run_id": "sepfxt01",
+      "state": "finished",
+      "source_history_rows": 0,
+      "cloud_history_rows": 0,
+      "numeric_values_checked": 0,
+      "artifact_name": "fed-sep-text-restoration-v1-full-text:v0",
+      "artifact_digest": "8f1e68536a0810ff0a4927847c198a22",
+      "artifact_origin": "original offline artifact",
+      "files": [
+        {
+          "name": "final.pt",
+          "sha256": "a427d5fe0a4c322bce07de7d9e7391f94d3383d42c71bb4860336b68a7041f2b"
+        },
+        {
+          "name": "identity.json",
+          "sha256": "3cdab8e14e8f744ef1f1d17d401deb40294daef4ad4277766270071bf3efdda9"
+        },
+        {
+          "name": "initial-state.pt",
+          "sha256": "c12e172b0c5b686aee1ecd72ccf7b4b67ee41ab01ac97c81663c1bad4955c01f"
+        },
+        {
+          "name": "learning-curves.json",
+          "sha256": "676e8afcc8696f432f0965c08ae435a43ef793c8fb5b1009706471e07a9d9963"
+        },
+        {
+          "name": "private-fit-predictions.npz",
+          "sha256": "56856552e37eeb7e93f1395670e3a2478ff62130efc3e60cbd4ba2c9b8613284"
+        },
+        {
+          "name": "status.json",
+          "sha256": "f3832429b8669778a9bc92ce20a31a276abec7f9ebdccda00a2bea8880728d33"
+        }
+      ],
+      "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/sepfxt01"
+    },
+    {
+      "run_id": "septext1",
+      "state": "finished",
+      "source_history_rows": 201,
+      "cloud_history_rows": 201,
+      "numeric_values_checked": 643,
+      "artifact_name": "fed-sep-text-restoration-v1-native-text:v0",
+      "artifact_digest": "efee6adf0b248387042109871517536e",
+      "artifact_origin": "original offline artifact",
+      "files": [
+        {
+          "name": "epoch-last.pt",
+          "sha256": "c5f49a287990c705a87d2f6ecfcf79ccedf4ef35124bd52e1ce181fc31f255cf"
+        },
+        {
+          "name": "identity.json",
+          "sha256": "3c3eb73b65fbff11ee8c6f2ee97fb15789590198e6365b997e410c632f284a6c"
+        },
+        {
+          "name": "initial-state.pt",
+          "sha256": "d7bbd379d941310e122a996e3e6699b8f659c1440d5079cf2e75ab77dc5ba85a"
+        },
+        {
+          "name": "learning-curves.json",
+          "sha256": "eab667f5621059536b2696235349b58c83da6cc99e75181caf251f1de9f0e6b8"
+        },
+        {
+          "name": "private-dev-predictions.npz",
+          "sha256": "67a8ba8d5246cde17f2f847daa23fcd17e2ac2780a8bbfcf92e00302d7a9cc1f"
+        },
+        {
+          "name": "status.json",
+          "sha256": "a91e3f9bfcee7e3c3c3890a8e4b5c1e63b414be1c18c47b2d867fb7cc27d2095"
+        }
+      ],
+      "verification": "readback-only after cloud indexing",
+      "url": "https://wandb.ai/nicolely-carnegie-mellon-university/gs-fuse-research-reset/runs/septext1"
+    }
+  ]
+}

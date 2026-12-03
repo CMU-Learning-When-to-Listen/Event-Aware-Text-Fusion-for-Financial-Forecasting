@@ -85,6 +85,10 @@ Before expanding source content, verify its original release/version, availabili
 and novelty; adding older repeated projections is not automatically more useful.
 No source text, frozen model text or embeddings were modified or reencoded.
 
+## Original training-source readiness
+
+A bounded November 30 join uniquely matches all 171 used training rows to the existing evidence ledger, with matching recorded fingerprints. The ledger retains document and evidence URLs and release times for all 171. Those fields are recorded evidence, not a new check of link availability or release-time version identity. The [inventory](original-source-readiness.md) details source types, omitted sections, and remaining checks. D01 remains partial.
+
 ## Verification and next decision
 
 Four boundary tests passed before runtime; a supplementary normalization test

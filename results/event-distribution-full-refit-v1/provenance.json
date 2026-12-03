@@ -1,0 +1,72 @@
+{
+  "analysis_script_sha256": "8252ab2cebfc01ef5349817b80b97cd1a36462b8c7e48537dc4f3ff0c1da9538",
+  "baseline_audit_sha256": "9e9884a11e6d254c99cd98b52c6b4f9fbe4034184f22e6576d7ebd3bcbf4a5f0",
+  "baseline_predictions_sha256": "9a445d98764fcddcfe6980cbfe52f6a16bb5f9974a9216321a5dafcd290741d0",
+  "cache_array_sha256": {
+    "anchors": "f9a93f5f3076be9229250caac6df8cfcba19b4a793b985ddee4287030983d566",
+    "history": "bd109597af67ac5a8d92f693e953f1a850d216e5386f6934663bba6e096070ae",
+    "past_minutes": "6bdcf1e36bf7a7873143f9df4168a2455801a14bb3b602d4dca8c2bb943336b6",
+    "returns": "0427d67b0107d38de343c00840b1b68e84dedd2fad2fbc293d7b123ac0761198",
+    "times": "6f6e0e9b867b7555491155e8f298b16cb40291731f867e2ec68040182d421699"
+  },
+  "cache_manifest_sha256": "e4a7467c073062107af1b18f5222b2768f302eba0c5c139d7f981d907840a4dc",
+  "development_support_guard": {
+    "earliest_conservative_validation_history_bar_end_utc": "2019-05-29T19:40:00.000000000",
+    "fields_read": [
+      "anchor_times",
+      "past_minutes"
+    ],
+    "full_price_training_and_validation_support_disjoint": true,
+    "full_train_latest_support_end_utc": "2019-05-22T18:05:00.000000000",
+    "gap_minutes": 10175.0,
+    "no_validation_target_arrays_read": true,
+    "source_validation_npz_sha256": "60a95ad266c9845971bee1a110b82e66361b509ef3ddd21ec5e5cbaa8bdf270f"
+  },
+  "development_support_guard_sha256": "3453e05fd79982965c102d4086c9e2b6188460c358024ee4c6f6e11347e0e544",
+  "event_checkpoints": {
+    "detached-Metadata": "3807cbc639fcb6c8cca1c41615729a7b2431eac5dcd263d0039334f7c8ba9e5a",
+    "detached-Text": "c7d6a35c79686485fb870ee724892cc5ba0ea577e50df3b66dfd1b73e0bc3e44",
+    "joint-Metadata": "934bb26b472fbfff3b80bea2d46677a90b0f917e2fb1056335aea42ced041e81",
+    "joint-Text": "6532a4857c58644eacdf3acedc795f9a5ada11931c1eb23ceceab64802b97997"
+  },
+  "event_pack_sha256": "ef98da18cc6d70fe240c20fa454fc16b721d07a945f43a065e5fd7606015ef92",
+  "extra_anchor_times_sha256": "1e9b2b25ce852323c5da35718ae0ee87bcd399fcec06e8848601bd5ea181a3dc",
+  "foundation_checkpoints": {
+    "detached": "9df298875d513abaa7bb7b5e80281f47abfa5eff66adb9ea67ba5082f51d139c",
+    "joint": "7c11b18997e248cbbc9edeba3caa7029f3af0020466f65c26125a72d5e16c852"
+  },
+  "freeze_sha256": "36d0e5c7a24404d984caba813565fe5c81713f9646bf72174ef9b0828d65cf39",
+  "frozen_predictions_sha256": "be30fce1ea9e18abdaf718ffb1ae249eb7a5afe4f58d375dc68c7721637c8054",
+  "full_raw_array_note": "The training returns and event pack were independently rehashed locally for constant baselines; remaining large price arrays were not local, and their listed digests were checked by the remote training runs.",
+  "independent_aggregate_and_date_block_recalculation": "passed within 1e-10 bp",
+  "locally_rehashed_training_arrays": [
+    "full-returns.npy",
+    "events.npz"
+  ],
+  "prediction_receipt_sha256": "481b9ace48f221141d89c8feff9d7a73f329cf8d782def19c58421b2c2eb03d1",
+  "private_rows_published": false,
+  "private_scored_predictions_sha256": "79f7e5918774e3b5aafff85a308a67358ef3954282787449fb160ae3a7b510bf",
+  "remaining_raw_arrays_rehashed_by_this_analyzer": false,
+  "score_metrics_sha256": "0d0f5f45a8bb76eadddacd110a98e04aa61dc8c49f2c242e7350f8a42744337a",
+  "source_commit": "3ae791ecd04111178b5229d1cff8f4a17f0ad6a4",
+  "source_input_sha256": {
+    "event_audit": "242eddcd479978dd1ac9dcd490c87930e2d4dd5525f4174695f72a0c7c0af5e8",
+    "event_pack": "b02d173eebce08db22261a6fc7bcc6704d662df345caa88e292baef4ea5abf0b",
+    "event_price_train": "310c742bf6cc2857d8f45fadb5273644362f5854afe8dd6de875c7bc225ad5dd",
+    "native_manifest": "5ff111fd1a6e2cb5b75222d3d7f76a344dbd933f7101b0a50da6330a1efc41f4",
+    "prices": "6a873b1d72d27f9188c6bf12acb756775916be8ed9ff42d9e9dd98028f68de2a"
+  },
+  "source_sha256": {
+    "data/decision_price_endpoints.py": "8952c2d4d6a0ca73a586fb6cd0941c3ba800470de15883cddb1f2714a641da73",
+    "data/dense_price_endpoints.py": "520d89476efcac457cf3c87716e76b67c44b30b55c2218497fbbdea5073a2842",
+    "model/event_distribution_fusion.py": "3b9ef777cdb3312f0e48ada0b6486dda121c1b1f6d2678a9729b864641548af0",
+    "model/prediction_token_transformer.py": "4ca79cfc25c7f09564906fae230b9cd39a182676eef16082aebb918eee95c032",
+    "scripts/prepare_calendar_optimization_inputs.py": "694f8a6f1301205ee82c4fb1444df192c8240a3326e8342b2ac7fa2fa98dc4ff",
+    "scripts/prepare_event_distribution_full_refit.py": "184fa7372c52c9ca05c401482ba9929607eba0c891c2d9a2a15a39813b5c76b6",
+    "scripts/prepare_event_distribution_inputs.py": "f174b4b8bf00bcf6112a15498bf4f7a10a4775697fd62e2de5927c81e6263642",
+    "scripts/run_calendar_optimization.py": "4b198f579073e15213a536c5bfe84f69ada77a1c53776fb396a86b0a27b267f3",
+    "scripts/run_event_distribution_adaptation.py": "c6e13aa687f28af3a1b97a33a03c52c62b522f44a81e2142cbc851979323dfde",
+    "scripts/run_event_distribution_full_refit.py": "e12051f67c1cd908e8447f5eb16aa9f66894a02d19c64de6b52c852fd1628d1d",
+    "scripts/run_event_distribution_training.py": "c031c4ac669b086cbeee669dbd61eabb125f6cf038c6ad9ad6cb476bf5175857"
+  }
+}

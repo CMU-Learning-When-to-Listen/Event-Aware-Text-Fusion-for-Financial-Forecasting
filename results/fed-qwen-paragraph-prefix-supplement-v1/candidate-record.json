@@ -1,0 +1,39 @@
+{
+  "id": "fed-qwen-paragraph-prefix-supplement-v1",
+  "kind": "Experiment",
+  "title": "Same-cohort single-pass First2048 supplement",
+  "owner": "Nicole",
+  "status": "completed",
+  "question": "How does the existing single-pass First2048 reference compare with full-paragraph encoding on the same 170 original-training documents?",
+  "configuration": "One post-result fixed Ridge arm on 170 training documents, three support-purged folds and 128 out-of-fold events; nine fits using alpha 1/100/10000 with original price/metadata/availability and weighted scaling. Original four-arm outputs unchanged.",
+  "finding": "Single-pass First2048 selected alpha 10000 and scored 17.3127 bp versus full paragraph 16.8767 and PriceMetadata 15.5021 bp on the same OOF events. Nine certificates and independent saved-prediction aggregation passed.",
+  "limitations": "Specified after the original four-arm outcomes; the same exposed folds select and report alpha. Full paragraphs and single-pass prefix differ in coverage, segmentation and pooling; this is not independent confirmation or an isolated causal estimate.",
+  "related": [
+    "fed-qwen-paragraph-comparison-v1",
+    "fed-qwen-paragraph-train-v1",
+    "fed-qwen-truncation-train-v1"
+  ],
+  "evidence": [
+    {
+      "label": "Post-result supplement and limits",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/summary.md"
+    },
+    {
+      "label": "Metrics",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/metrics.json"
+    },
+    {
+      "label": "Independent verification",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/verification.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-qwen-paragraph-prefix-supplement-v1/provenance.json"
+    }
+  ],
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-qwen-paragraph-prefix-supplement-v1/figure.png",
+    "alt": "Five matched selected-alpha training-fold forecasts, including the post-result single-pass prefix supplement."
+  },
+  "updated_at": "2026-12-01T22:23:00.659594+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "campaign_id": "event-distribution-full-content-controls-v1",
+  "status": "completed_repeated_development",
+  "inference_source_commit": "958e6885ff61bf2e151247c85cad7dc173175617",
+  "training_source_commit": "3ae791ecd04111178b5229d1cff8f4a17f0ad6a4",
+  "full_refit_freeze_sha256": "36d0e5c7a24404d984caba813565fe5c81713f9646bf72174ef9b0828d65cf39",
+  "features_sha256": "bc526969ad69cf2f0df011599344e36f7fa3ab380efb5cfe08e07901c553ad49",
+  "mapping_sha256": "a0a402e579314410f06ad2c00f47ae81a75005e5094a7e2569215a332e955b08",
+  "reference_predictions_sha256": "be30fce1ea9e18abdaf718ffb1ae249eb7a5afe4f58d375dc68c7721637c8054",
+  "prediction_receipt_sha256": "c647f0df614d444b579f00afb21efc7bd4105cef475a1bb5837229f23e1b804d",
+  "predictions_sha256": "a581abe97a0ed3cce43b7a7c15cf7de915b2d1267a521a7901cf06d419fbbee0",
+  "development_labels_sha256": "18279c1f4a5ba88ab0849e371abaf39d9482ac7bff08cb299c9fbb1e949205c1",
+  "metrics_sha256": "248a7d152e63b48069496b22bdb35cad8e92f449e9aebcaa8a7f08ae52cb8b03",
+  "semantic_zero_documents": 149,
+  "donor_matched_documents": 142,
+  "donor_unmatched_documents": 7,
+  "prediction_exposure": "No labels opened before all conditions and receipt frozen",
+  "real_median_and_quantile_replay": "exact for joint Text and Metadata",
+  "metadata_arm_condition_invariance": "exact for all three conditions",
+  "prediction_and_scoring_process_exit": 0,
+  "independent_verification": "Local CPU independently recomputed weighted MAEs, paired gains, and seeded 5/10 date-block percentile intervals; input and private mirror hashes verified.",
+  "uncertainty": "2000 seeded circular date-block resamples; exploratory repeated-development estimates, no multiplicity adjustment"
+}

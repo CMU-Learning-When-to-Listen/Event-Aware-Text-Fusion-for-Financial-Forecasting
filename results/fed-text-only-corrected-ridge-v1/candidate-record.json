@@ -1,0 +1,39 @@
+{
+  "id": "fed-text-only-corrected-ridge-v1",
+  "title": "Corrected full text without a price backbone",
+  "owner": "Nicole",
+  "kind": "Experiment",
+  "status": "completed",
+  "question": "Does corrected full Qwen text improve a fixed metadata-only linear forecast without any price inputs?",
+  "configuration": "171 original-training documents, three support-purged folds, Ridge alpha 1/100/10000; two no-price heads frozen before scoring 149 previously exposed development documents.",
+  "finding": "Both select alpha 10000. Metadata MAE 18.3138 bp; text plus metadata 18.9739 bp; paired gain -0.6602 bp with exploratory 5/10-date intervals below zero.",
+  "limitations": "Text arm includes metadata and availability; this linear family does not isolate the price backbone or exclude text information in other models. Previously exposed development, selected hyperparameters, no multiplicity adjustment or independent confirmation.",
+  "figure": {
+    "url": "https://raw.githubusercontent.com/DaezeI/11785-GS-Fuse-Submission-Public/main/results/fed-text-only-corrected-ridge-v1/figure.png",
+    "alt": "No-price metadata and text-plus-metadata MAE with paired 5- and 10-date exploratory intervals."
+  },
+  "evidence": [
+    {
+      "label": "Results and limitations",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/summary.md"
+    },
+    {
+      "label": "Metrics and selection",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/metrics.json"
+    },
+    {
+      "label": "Independent replay",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/verification.json"
+    },
+    {
+      "label": "Provenance",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/results/fed-text-only-corrected-ridge-v1/provenance.json"
+    }
+  ],
+  "related": [
+    "fed-qwen-development-framing-v1",
+    "event-distribution-full-refit-v1",
+    "fed-text-information-v1"
+  ],
+  "updated_at": "2026-12-01T21:39:22.421811+00:00"
+}

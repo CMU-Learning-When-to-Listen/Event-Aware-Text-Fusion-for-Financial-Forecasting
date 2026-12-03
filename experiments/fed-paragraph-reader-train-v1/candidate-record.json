@@ -1,0 +1,28 @@
+{
+  "id": "fed-paragraph-reader-train-v1",
+  "kind": "Experiment",
+  "title": "Literal paragraph readers with selected DEC price states",
+  "owner": "Nicole",
+  "status": "planned",
+  "question": "Can full recovered builder-paragraph MLP or cross-attention readers improve the selected DEC price representation beyond same-structure metadata?",
+  "configuration": "Fixed original five reader arms, original saved initial weights and epoch25 DEC cached states, original114/57 chronology intersected with170 paragraph documents (expected114/56), original FP32 CPU PyTorch2.8.0 recipe and update0 candidate. Formal source/support audit before training.",
+  "finding": "Six synthetic checks and independent source review passed; original initializer and all source pins verified. Formal audit and real-data training have not yet run.",
+  "limitations": "Small repeatedly exposed original-training development subset; modern encoder and source/timing assumptions. Different membership and representation from the older chunk pilot; no causal segmentation or independent text-success claim. No149-event/test evaluation.",
+  "related": [
+    "fed-qwen-paragraph-train-v1",
+    "fed-qwen-paragraph-comparison-v1",
+    "fed-dec-reader-train-v1"
+  ],
+  "evidence": [
+    {
+      "label": "Fixed paragraph reader protocol",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/experiments/fed-paragraph-reader-train-v1/README.md"
+    },
+    {
+      "label": "Audit and guarded execution",
+      "url": "https://github.com/DaezeI/11785-GS-Fuse-Submission-Public/blob/main/scripts/run_fed_paragraph_reader_train.py"
+    }
+  ],
+  "figure": null,
+  "updated_at": "2026-12-01T21:38:37.583682+00:00"
+}
