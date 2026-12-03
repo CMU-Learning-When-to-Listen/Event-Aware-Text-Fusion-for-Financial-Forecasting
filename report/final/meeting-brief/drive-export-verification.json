@@ -21,5 +21,5 @@
     }
   ],
   "no_raw_cache_weights_or_render_uploads": true,
-  "revision_scope": "Historical preserved Drive export before the canonical-repository and agreed-author update. Hashes refer to that earlier export; current local/GitHub Word files are newer. Original commented Google Doc was not edited."
+  "revision_scope": "Historical verification of the original uploaded export. The same shared Drive file was subsequently updated in place with team-agreed names and canonical repository links; see ../shared-document-update-verification.json for the current shared revision. Current local/GitHub generated Word files remain separate from the shared document edited by the team."
 }
