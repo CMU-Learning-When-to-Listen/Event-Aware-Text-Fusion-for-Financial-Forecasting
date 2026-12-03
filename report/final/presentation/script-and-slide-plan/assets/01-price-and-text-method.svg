@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="959.976pt" height="540pt" viewBox="0 0 959.976 540" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-02T19:51:55.312395</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 540
+L 959.976 540
+L 959.976 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 68.177496 264.0384
+L 268.102097 264.0384
+Q 280.917777 264.0384 280.917777 259.3404
+L 280.917777 164.1276
+Q 280.917777 159.4296 268.102097 159.4296
+L 68.177496 159.4296
+Q 55.361816 159.4296 55.361816 164.1276
+L 55.361816 259.3404
+Q 55.361816 264.0384 68.177496 264.0384
+z
+" clip-path="url(#p694cec956b)" style="fill: #f1f5f8; stroke: #e0e6ec; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 362.938126 264.0384
+L 588.494087 264.0384
+Q 601.309767 264.0384 601.309767 259.3404
+L 601.309767 164.1276
+Q 601.309767 159.4296 588.494087 159.4296
+L 362.938126 159.4296
+Q 350.122447 159.4296 350.122447 164.1276
+L 350.122447 259.3404
+Q 350.122447 264.0384 362.938126 264.0384
+z
+" clip-path="url(#p694cec956b)" style="fill: #f1f5f8; stroke: #e0e6ec; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 68.177496 420.6384
+L 268.102097 420.6384
+Q 280.917777 420.6384 280.917777 415.9404
+L 280.917777 320.7276
+Q 280.917777 316.0296 268.102097 316.0296
+L 68.177496 316.0296
+Q 55.361816 316.0296 55.361816 320.7276
+L 55.361816 415.9404
+Q 55.361816 420.6384 68.177496 420.6384
+z
+" clip-path="url(#p694cec956b)" style="fill: #f1f5f8; stroke: #e0e6ec; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 362.938126 420.6384
+L 588.494087 420.6384
+Q 601.309767 420.6384 601.309767 415.9404
+L 601.309767 320.7276
+Q 601.309767 316.0296 588.494087 316.0296
+L 362.938126 316.0296
+Q 350.122447 316.0296 350.122447 320.7276
+L 350.122447 415.9404
+Q 350.122447 420.6384 362.938126 420.6384
+z
+" clip-path="url(#p694cec956b)" style="fill: #f1f5f8; stroke: #e0e6ec; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 281.20808 211.734
+Q 315.521763 211.734 348.046591 211.734
+" clip-path="url(#p694cec956b)" style="fill: none; stroke: #66758b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 341.246591 208.334
+L 348.046591 211.734
+L 341.246591 215.134
+z
+" clip-path="url(#p694cec956b)" style="fill: #66758b; stroke: #66758b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 281.20808 368.334
+Q 315.521763 368.334 348.046591 368.334
+" clip-path="url(#p694cec956b)" style="fill: none; stroke: #66758b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 341.246591 364.934
+L 348.046591 368.334
+L 341.246591 371.734
+z
+" clip-path="url(#p694cec956b)" style="fill: #66758b; stroke: #66758b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 475.716107 266.975262
+Q 475.716107 290.032688 475.716107 311.301259
+" clip-path="url(#p694cec956b)" style="fill: none; stroke: #66758b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 479.116107 304.501259
+L 475.716107 311.301259
+L 472.316107 304.501259
+z
+" clip-path="url(#p694cec956b)" style="fill: #66758b; stroke: #66758b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 700.417689 351.7344
+L 891.798504 351.7344
+Q 904.614184 351.7344 904.614184 347.0364
+L 904.614184 236.1636
+Q 904.614184 231.4656 891.798504 231.4656
+L 700.417689 231.4656
+Q 687.60201 231.4656 687.60201 236.1636
+L 687.60201 347.0364
+Q 687.60201 351.7344 700.417689 351.7344
+z
+" clip-path="url(#p694cec956b)" style="fill: #f1f5f8; stroke: #e0e6ec; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 601.361366 212.686609
+Q 644.457056 236.007632 685.979476 258.477288
+" clip-path="url(#p694cec956b)" style="fill: none; stroke: #66758b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 681.617142 252.250729
+L 685.979476 258.477288
+L 678.380828 258.23122
+z
+" clip-path="url(#p694cec956b)" style="fill: #66758b; stroke: #66758b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 601.383268 367.431763
+Q 644.454809 345.627546 685.930348 324.631278
+" clip-path="url(#p694cec956b)" style="fill: none; stroke: #66758b; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 678.327811 324.66909
+L 685.930348 324.631278
+L 681.399076 330.735995
+z
+" clip-path="url(#p694cec956b)" style="fill: #66758b; stroke: #66758b; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Arial'; text-anchor: start; fill: #17364d" x="82.701932" y="193.4325" transform="rotate(-0 82.701932 193.4325)">RECENT PRICES</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 13px; font-family: 'Arial'; fill: #17364d" transform="translate(82.701932 219.51175)">35 completed</text>
+    <text style="font-size: 13px; font-family: 'Arial'; fill: #17364d" transform="translate(82.701932 236.053234)">five-minute summaries</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Arial'; text-anchor: start; fill: #17364d" x="377.462563" y="193.4325" transform="rotate(-0 377.462563 193.4325)">PRICE NETWORK</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 13px; font-family: 'Arial'; fill: #17364d" transform="translate(377.462563 219.639719)">One shared starting space,</text>
+    <text style="font-size: 13px; font-family: 'Arial'; fill: #17364d" transform="translate(377.462563 236.571203)">copied to six future times</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Arial'; text-anchor: start; fill: #087f8c" x="82.701932" y="350.0325" transform="rotate(-0 82.701932 350.0325)">RELEASE TEXT</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 13px; font-family: 'Arial'; fill: #17364d" transform="translate(82.701932 376.231594)">Current paragraphs</text>
+    <text style="font-size: 13px; font-family: 'Arial'; fill: #17364d" transform="translate(82.701932 392.925422)">Earlier release, if available</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Arial'; text-anchor: start; fill: #087f8c" x="377.462563" y="350.0325" transform="rotate(-0 377.462563 350.0325)">TEXT READER</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 13px; font-family: 'Arial'; fill: #17364d" transform="translate(377.462563 376.073156)">Read the paragraphs</text>
+    <text style="font-size: 13px; font-family: 'Arial'; fill: #17364d" transform="translate(377.462563 393.004641)">Suggest an adjustment</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Arial'; text-anchor: start; fill: #17364d" x="714.942126" y="265.4685" transform="rotate(-0 714.942126 265.4685)">SIX ANSWERS</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 13px; font-family: 'Arial'; fill: #17364d" transform="translate(714.942126 291.509156)">5, 10, 15, 20, 25, 30</text>
+    <text style="font-size: 13px; font-family: 'Arial'; fill: #17364d" transform="translate(714.942126 308.050641)">minutes after the decision</text>
+   </g>
+  </g>
+  <g id="text_11">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Arial'; text-anchor: start; fill: #087f8c" x="52.79868" y="32.4" transform="rotate(-0 52.79868 32.4)">METHOD</text>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 26px; font-family: 'Arial'; text-anchor: start; fill: #17364d" x="52.79868" y="70.2" transform="rotate(-0 52.79868 70.2)">Read prices first. Test whether words improve the answer.</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 13px; font-family: 'Arial'; text-anchor: start; fill: #66758b" x="52.79868" y="99.9" transform="rotate(-0 52.79868 99.9)">The six future spaces contain no future prices.</text>
+  </g>
+  <g id="text_14">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'Arial'; text-anchor: start; fill: #17364d" x="52.79868" y="477.9" transform="rotate(-0 52.79868 477.9)">Compare against: prices alone, known event information, and no price change.</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 10.5px; font-family: 'Arial'; fill: #66758b" transform="translate(52.79868 502.216523)">Simplified diagram of the Fed forecasting design. Main score: average absolute error at +20 and +30 minutes.</text>
+   <text style="font-size: 10.5px; font-family: 'Arial'; fill: #66758b" transform="translate(52.79868 515.7)">Decision = release +5 minutes; completed-price availability is assumed.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p694cec956b">
+   <rect x="52.79868" y="135" width="854.37864" height="313.2"/>
+  </clipPath>
+ </defs>
+</svg>
