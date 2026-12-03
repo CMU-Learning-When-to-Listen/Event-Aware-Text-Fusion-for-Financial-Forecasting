@@ -1,0 +1,152 @@
+{
+  "fit_source": "results/fed-sep-text-restoration-v1/metrics.json",
+  "fit_metric": "mae_20_30_bp",
+  "fit_documents": 114,
+  "selection_documents": 56,
+  "selected_epoch": 0,
+  "fit_curve": [
+    {
+      "epoch": 0,
+      "training_mae": 27.129032135009766,
+      "selection_mae": 13.651971817016602
+    },
+    {
+      "epoch": 10,
+      "training_mae": 20.127635955810547,
+      "selection_mae": 18.07034683227539
+    },
+    {
+      "epoch": 20,
+      "training_mae": 14.007219314575195,
+      "selection_mae": 14.61042594909668
+    },
+    {
+      "epoch": 30,
+      "training_mae": 12.455572128295898,
+      "selection_mae": 17.335376739501953
+    },
+    {
+      "epoch": 40,
+      "training_mae": 10.06859016418457,
+      "selection_mae": 16.018247604370117
+    },
+    {
+      "epoch": 50,
+      "training_mae": 9.459280014038086,
+      "selection_mae": 15.020844459533691
+    },
+    {
+      "epoch": 60,
+      "training_mae": 9.326030731201172,
+      "selection_mae": 14.790653228759766
+    },
+    {
+      "epoch": 70,
+      "training_mae": 9.518136024475098,
+      "selection_mae": 16.042383193969727
+    },
+    {
+      "epoch": 80,
+      "training_mae": 8.326032638549805,
+      "selection_mae": 15.10802173614502
+    },
+    {
+      "epoch": 90,
+      "training_mae": 7.048896789550781,
+      "selection_mae": 15.808541297912598
+    },
+    {
+      "epoch": 100,
+      "training_mae": 6.68907356262207,
+      "selection_mae": 15.165000915527344
+    },
+    {
+      "epoch": 110,
+      "training_mae": 7.216194152832031,
+      "selection_mae": 15.677319526672363
+    },
+    {
+      "epoch": 120,
+      "training_mae": 5.063318252563477,
+      "selection_mae": 15.775440216064453
+    },
+    {
+      "epoch": 130,
+      "training_mae": 4.3591156005859375,
+      "selection_mae": 15.722455024719238
+    },
+    {
+      "epoch": 140,
+      "training_mae": 4.1279425621032715,
+      "selection_mae": 15.55228042602539
+    },
+    {
+      "epoch": 150,
+      "training_mae": 3.3239152431488037,
+      "selection_mae": 15.353700637817383
+    },
+    {
+      "epoch": 160,
+      "training_mae": 2.9772069454193115,
+      "selection_mae": 15.523738861083984
+    },
+    {
+      "epoch": 170,
+      "training_mae": 2.769221305847168,
+      "selection_mae": 15.214351654052734
+    },
+    {
+      "epoch": 180,
+      "training_mae": 2.523979663848877,
+      "selection_mae": 15.214698791503906
+    },
+    {
+      "epoch": 190,
+      "training_mae": 2.3507916927337646,
+      "selection_mae": 15.236656188964844
+    },
+    {
+      "epoch": 200,
+      "training_mae": 2.320281505584717,
+      "selection_mae": 15.240547180175781
+    }
+  ],
+  "daily_source_commit": "f6760f6e3954743627580eaece3643ab81dd2b13",
+  "daily_source": "results/camef-direction-ft-confirm-v1/metrics.json",
+  "daily_metric": "mean standardized squared-error reduction on four aggregate targets",
+  "daily_rows": [
+    {
+      "label": "Dates and numbers hidden",
+      "run_key": "mreal_early",
+      "sessions": 810,
+      "gain_percent": 2.487477824397413,
+      "scaled_interval_percent": [
+        1.648718944937419,
+        3.4719300361600256
+      ],
+      "absolute_gain": 0.023339201524479773,
+      "absolute_interval": [
+        0.015469397690989968,
+        0.03257599886843737
+      ],
+      "baseline_mse": 0.9382677222512988
+    },
+    {
+      "label": "Scrambled training pairings",
+      "run_key": "mshuf_step978",
+      "sessions": 810,
+      "gain_percent": 0.040545301786023634,
+      "scaled_interval_percent": [
+        -0.14467075453272524,
+        0.27141242845500285
+      ],
+      "absolute_gain": 0.00038042347954763913,
+      "absolute_interval": [
+        -0.0013573989933179688,
+        0.0025465752103716916
+      ],
+      "baseline_mse": 0.9382677222512988
+    }
+  ],
+  "daily_interval_note": "Reported 97.5% absolute-gain intervals divided by the observed baseline MSE to display the same units as point gains; exploratory reused-validation intervals, not independent confirmation."
+}
