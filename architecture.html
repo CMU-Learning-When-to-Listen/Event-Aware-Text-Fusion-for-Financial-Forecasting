@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What we changed in GS-Fuse · Learning When to Listen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical figure the team narrates and edits for slides
+   IDEA a pegboard of the GS-Fuse Figure 2 slots with a parts bank below; each architecture is a set of pieces taken from the bank
+   PICTURE coloured slots wired by data flow; swapped pieces fly back to the bank and their replacements fly out into the slot
+   COLOUR white ground; one colour per role, shared by a slot and every piece that fits it; amber ring changed, red ring new, crossed grey removed
+   TYPE Source Serif 4 600 display + Inter
+   LAYOUT picker, counts, the board full width, the bank under it, then notes; panels stack below 1000px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11161a);--ink:light-dark(#141414,#eceff1);--mute:light-dark(#5b646b,#9aa7b0);--rule:light-dark(#d3d8dc,#33404a);--card:light-dark(#ffffff,#1a2229);--chg:light-dark(#e08600,#ffb347);--new:light-dark(#d0101a,#ff6b6b);--wire:light-dark(#3a4248,#b9c3ca);--tl:light-dark(#e8f0fb,#16233a);--pl:light-dark(#e7f4e6,#16291b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,3.2vw,42px)}
+h2{font-size:22px}
+p{margin:0}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1560px;margin:0 auto;display:grid;gap:16px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.lede{color:var(--mute);max-width:74ch}
+.picker{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;align-items:end}
+.ph{display:grid;gap:6px;flex:none}
+.ph>span{font-size:13px;color:var(--mute)}
+.ph div{display:flex;gap:6px}
+.pick{min-height:44px;padding:6px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;text-align:left;max-width:15em;line-height:1.25}
+.pick:hover{border-color:var(--ink)}
+.pick[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.next{flex:none;max-width:20em;border:1.5px dashed var(--mute);padding:6px 12px;font-size:13.5px;line-height:1.35;color:var(--mute)}
+.next b{color:var(--ink)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--chg);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tool{min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.tool[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:inline-flex}
+.sum{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{padding:4px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.pill.c{background:var(--chg);color:#1a1100}.pill.n{background:var(--new);color:#fff}.pill.r{border:2px dashed var(--mute);color:var(--mute)}.pill.s{border:1px solid var(--rule);color:var(--mute);font-weight:500}
+.sum .ref{font-size:14px;color:var(--mute)}
+.figscroll{overflow-x:auto;padding:16px 2px 6px;margin:-16px -2px -6px}
+.fig{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:40px 36px;align-items:stretch;min-width:1180px}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.wires path{fill:none;stroke:var(--wire);stroke-width:2.2}
+.wires path.tr{stroke-dasharray:6 5;stroke-width:1.6;opacity:.75}
+.panel{border:1.5px solid var(--ink);padding:32px 14px 14px;position:relative;display:grid;gap:30px;align-content:start}
+.panel>h3{position:absolute;top:-14px;left:12px;margin:0;background:var(--bg);border:1.5px solid var(--ink);padding:2px 10px;font:600 15px Inter,sans-serif;z-index:3}
+/* one direction only: every step sits to the right of the step that feeds it */
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto;gap:34px 28px;align-items:center;height:100%;position:relative}
+.g4.one{grid-template-rows:auto;height:auto}
+.panel.gd{align-content:center}
+.lanebg{grid-column:1/4;align-self:stretch;margin:-10px}
+.lanebg.t{grid-row:1;background:var(--tl)}.lanebg.p{grid-row:2;background:var(--pl)}
+.lanetag{position:absolute;left:-2px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.panel.train{grid-column:1/-1;gap:10px;padding-top:26px}
+.trow{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.trow .slot{width:15.5em}
+/* a slot is a coloured socket; a piece (chip) of the same colour sits in it */
+.slot{--r:#888;position:relative;z-index:1;border:2px dashed color-mix(in srgb,var(--r) 55%,var(--rule));background:color-mix(in srgb,var(--r) 10%,var(--card));padding:20px 7px 7px;min-height:96px;display:grid;align-content:center}
+.slot>.role{position:absolute;top:3px;left:8px;font-size:11.5px;font-weight:600;color:color-mix(in srgb,var(--r) 75%,var(--ink))}
+.slot.full{border-style:solid}
+.slot.changed{box-shadow:0 0 0 3px var(--chg)}
+.slot.new{box-shadow:0 0 0 3px var(--new)}
+.slot.same .chip{opacity:.62}
+.slot.ref .chip{opacity:1}
+.slot .gone{font-size:14px;color:var(--mute);text-decoration:line-through;padding:4px 6px}
+.slot.over{outline:3px solid var(--r)}
+.chip{--r:#888;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ico . bd" "nm nm nm";gap:5px 6px;align-items:center;background:var(--card);border:1px solid color-mix(in srgb,var(--r) 50%,var(--rule));border-left:6px solid var(--r);padding:6px 7px;font-weight:700;font-size:14px;line-height:1.2;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.chip .ico{grid-area:ico;width:26px;height:26px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center}
+.chip .ico svg{width:16px;height:16px}
+.chip .nm{grid-area:nm;text-wrap:balance}
+.chip .bd{grid-area:bd;display:flex;gap:2px;align-items:center}
+.bank .chip{grid-template-columns:26px minmax(0,1fr);grid-template-areas:"ico nm"}
+.chip .fz{width:18px;height:18px;color:var(--r);background:none;border:0;padding:0;cursor:default}
+.edit .slot .fz{cursor:pointer}
+.chip .x{display:none;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer;padding:0 2px}
+.edit .slot .chip .x{display:block}
+.ghost{position:fixed;z-index:50;pointer-events:none;margin:0}
+.bank{border-top:2px solid var(--ink);padding-top:12px;display:grid;gap:10px}
+.bank h2{font-size:20px}
+.trays{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:12px}
+.tray{display:grid;gap:6px;align-content:start}
+.tray>span{font-size:12.5px;font-weight:600;color:var(--mute)}
+.bank .chip{font-weight:600;font-size:13.5px}
+.bank .chip.use{opacity:.4;border-style:dashed}
+.edit .bank .chip{cursor:grab}
+.info{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+.id{font:13.5px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--mute)}
+.res{border-left:4px solid var(--ink);padding-left:14px;display:grid;gap:6px;align-content:start;align-self:start}
+ul.diff{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+ul.diff li{display:grid;grid-template-columns:7.5em 8.5em minmax(0,1fr);gap:10px;border-top:1px solid var(--rule);padding-top:6px;font-size:15px;align-items:baseline}
+.tg{font-weight:700;font-size:12px;padding:1px 7px;justify-self:start}
+.tg.changed{background:var(--chg);color:#1a1100}.tg.new{background:var(--new);color:#fff}.tg.removed{border:1.5px dashed var(--mute);color:var(--mute)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);align-items:center}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.keys svg{width:16px;height:16px}
+.keys .ln{width:26px;height:0;border-top:2.2px solid var(--wire)}.keys .ln.d{border-top:1.6px dashed var(--wire)}
+.note{font-size:13px;color:var(--mute)}
+.toast{font-size:14px;color:var(--chg)}
+@media(max-width:1000px){.info,.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){ul.diff li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="band">
+ <div class="wrap">
+  <div class="top">
+   <div style="display:grid;gap:8px">
+    <h1>What we changed in GS-Fuse, piece by piece</h1>
+    <p class="lede">Each model is built from pieces plugged into the slots of the original GS-Fuse design. A piece fits only the slot of its colour. Step through the models to see which pieces we swapped, added or removed, and what happened. A snowflake marks a frozen pretrained part; a flame marks a part we trained.</p>
+    <p class="lede"><a href="./">&larr; Back to the story</a></p>
+   </div>
+   <div class="tools">
+    <span class="seg" role="group" aria-label="Compare against"><button class="tool" id="refBase" aria-pressed="false">vs GS-Fuse</button><button class="tool" id="refPrev" aria-pressed="true">vs previous</button></span>
+    <button class="tool" style="display:none" id="edit" aria-pressed="false">Edit</button>
+    <button class="tool" style="display:none" id="copy">Copy JSON</button>
+    <button class="tool" style="display:none" id="reset">Reset</button>
+   </div>
+  </div>
+  <nav class="picker" id="picker" aria-label="Architectures"></nav>
+  <div class="sum" id="sum"></div>
+  <div class="figscroll"><div class="fig" id="fig"></div></div>
+  <div class="keys"><span>${''}</span></div>
+  <section class="bank" id="bankWrap"><h2>Parts bank</h2><div class="trays" id="bank"></div></section>
+  <div class="info" id="info"></div>
+  <p class="note">Results are development evidence unless stated; Fed numbers are mean 20/30-minute return MAE in basis points. Names are deliberately general: a piece only changes when the component does a different job, not when its size changes. Numbers match the final report. <span class="toast" id="toast" role="status"></span></p>
+ </div>
+</main>
+<script>
+{
+const IC={doc:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/>',chart:'<path d="M3 17l5-6 4 3 5-8 4 5"/>',vol:'<path d="M3 12h3l3-7 3 14 3-10 2 3h4"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',llm:'<rect x="4" y="4" width="16" height="4" rx="1"/><rect x="4" y="10" width="16" height="4" rx="1"/><rect x="4" y="16" width="16" height="4" rx="1"/>',emb:'<circle cx="6" cy="7" r="2"/><circle cx="17" cy="6" r="2"/><circle cx="9" cy="17" r="2"/><circle cx="18" cy="16" r="2"/><path d="M8 8l8 7M7 9l2 6"/>',wave:'<path d="M2 12c3-7 5-7 8 0s5 7 8 0 3-3 4-2"/>',cnn:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',tfm:'<circle cx="5" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M5 8l7 8M12 8l-7 8M12 8l7 8M19 8l-7 8"/>',proj:'<path d="M4 4l8 8-8 8M12 12h8"/>',pool:'<path d="M4 5h4M4 12h4M4 19h4M10 5l6 7-6 7M16 12h4"/>',query:'<circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 8v8h12V8"/>',tokens:'<rect x="3" y="8" width="5" height="8"/><rect x="10" y="8" width="5" height="8"/><rect x="17" y="8" width="4" height="8"/>',delta:'<path d="M12 4L3 20h18z"/>',cross:'<path d="M4 6h10l-3-3M20 18H10l3 3M14 6c4 0 6 3 6 6M10 18c-4 0-6-3-6-6"/>',one:'<path d="M3 12h16M14 7l5 5-5 5"/><path d="M3 6v12"/>',qf:'<circle cx="6" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><path d="M8 6l10 6M8 12h10M8 18l10-6"/>',inblk:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 15h8"/>',link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',gate:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16M8 9l4 3 4-3"/>',route:'<path d="M3 12h6M9 12l6-6h6M9 12l6 6h6"/>',switch:'<rect x="3" y="8" width="18" height="8" rx="4"/><circle cx="8" cy="12" r="2.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',concat:'<rect x="3" y="6" width="7" height="12"/><rect x="14" y="6" width="7" height="12"/>',stack:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',lin:'<path d="M3 20L21 4"/><circle cx="6" cy="14" r="1.6"/><circle cx="11" cy="13" r="1.6"/><circle cx="16" cy="6" r="1.6"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',band:'<path d="M3 16c4-8 14-8 18 0"/><path d="M3 20c4-8 14-8 18 0" opacity=".5"/><path d="M3 12c4-8 14-8 18 0" opacity=".5"/>',sigma:'<path d="M18 5H6l6 7-6 7h12"/>'};
+const svg=(p,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const SNOW='<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/>',FIRE='<path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z"/>';
+/* roles: one colour each, shared by slots and pieces */
+const ROLE={in:['Inputs','#3f6fb0'],enc:['Encoders','#6b3fd4'],proj:['Projection','#b8960a'],pool:['Pooling','#8a7a2e'],read:['Cross-modal reading','#e65100'],align:['Alignment','#8d6e63'],gate:['Gate','#c62828'],fuse:['Fusion','#455a64'],dec:['Decoder','#1565c0'],out:['Output','#00796b'],loss:['Loss','#6d4c41']};
+/* the bank: every piece once. Projection maps vectors into a shared space with learned weights; pooling summarises many token vectors into one without learning. */
+const PC={news:['in','News articles','doc'],fedtext:['in','Fed release text','doc'],newsprice:['in','Price series around news','chart'],bars:['in','S&P 500 5-min bars','chart'],volbars:['in','Volatility-scaled bars','vol'],meta:['in','Release metadata','tag'],
+ llama:['enc','Llama LLM','llm'],qwen:['enc','Qwen text embedder','emb'],moment:['enc','MOMENT time-series model','wave'],cnn:['enc','CNN','cnn'],tfm:['enc','Transformer','tfm'],
+ lproj:['proj','Learned projection','proj'],fq:['proj','Future-step query tokens','query'],evtok:['proj','Event tokens','tokens'],delta:['proj','Change vs last release','delta'],
+ mpool:['pool','Mean pooling','pool'],
+ x2:['read','Two-way cross-attention','cross'],qf:['read','Q-Former queries','qf'],x1:['read','Price queries read text','one'],inblk:['read','Text tokens inside Transformer','inblk'],
+ tok:['align','Token alignment','link'],ctr:['align','Contrastive alignment','link'],
+ granger:['gate','Granger gate','gate'],moe:['gate','Mixture-of-experts router','route'],vswitch:['gate','Validation on/off switch','switch'],
+ gsum:['fuse','Gated sum','plus'],experts:['fuse','Expert mix','route'],add:['fuse','Add text correction','plus'],concat:['fuse','Concatenate','concat'],
+ tdec:['dec','Transformer decoder','stack'],tdecs:['dec','Decoder + last-value shortcut','stack'],lin:['dec','Linear head','lin'],adapter:['dec','Attention adapter','cross'],tail:['dec','Transformer tail','stack'],ridge:['dec','Ridge regression','lin'],
+ ppath:['out','Price path','target'],rpath:['out','Return path','target'],ret:['out','20–30 min returns','target'],quant:['out','Return quantiles','band'],
+ gsl:['loss','Forecast + gate + alignment','sigma'],rl:['loss','Adds direction loss','sigma'],err:['loss','Return error','sigma'],ql:['loss','Quantile loss','sigma']};
+const SL={textIn:['Text input','in'],textEnc:['Text encoder','enc'],textProj:['Projection or pooling','proj'],tsIn:['Price input','in'],tsEnc:['Price encoder','enc'],tsProj:['Price projection','proj'],cross:['Cross-modal reading','read'],tokAlign:['Token alignment','align'],instAlign:['Instance alignment','align'],gate:['Gate','gate'],fusion:['Fusion','fuse'],decoder:['Decoder','dec'],output:['Output','out'],loss:['Training loss','loss']};
+const fits=(slot,pid)=>{const r=SL[slot][1],pr=PC[pid][0];return r===pr||(r==='proj'&&pr==='pool')};
+const ORDER=['textIn','tsIn','textEnc','tsEnc','textProj','tsProj','cross','tokAlign','instAlign','gate','fusion','decoder','output','loss'];
+const q=(p,f='')=>({p,f});
+const G={textIn:q('news'),textEnc:q('llama','frozen'),textProj:q('lproj','trained'),tsIn:q('newsprice'),tsEnc:q('moment','frozen'),tsProj:q('lproj','trained'),cross:q('x2','trained'),tokAlign:q('tok'),instAlign:q('ctr'),gate:q('granger','trained'),fusion:q('gsum'),decoder:q('tdec','trained'),output:q('ppath'),loss:q('gsl')};
+const mk=o=>Object.assign({},G,o);
+const FED={textIn:q('fedtext'),tsIn:q('bars'),cross:null,tokAlign:null,instAlign:null,gate:null,output:q('ret'),loss:q('err')};
+const fed=o=>mk(Object.assign({},FED,o));
+const DEF=[
+ {ph:'1 · Reproduction',n:'GS-Fuse (original)',id:'Llama(frozen)+MOMENT(frozen)~CrossAttn~Gate-Granger',idea:'Text and price embeddings align, read each other, and a learned gate decides how much text to use.',res:'In the published split, 90.7% of test events shared their price windows with a training event.',s:mk({})},
+ {ph:'1 · Reproduction',n:'Q-Former reader',id:'Llama(frozen)+MOMENT(frozen)~QFormer~Gate-Granger',idea:'A fixed set of learned queries reads the text instead of full cross-attention.',res:'After fixing the padding mask, attention on padding fell from 34% to 0%; error barely changed.',s:mk({cross:q('qf','trained')})},
+ {ph:'1 · Reproduction',n:'MoE gate',id:'Llama(frozen)+MOMENT(frozen)~CrossAttn~MoEGate',idea:'A router mixes several experts instead of one gate.',res:'Use varied by event type, but the text weight stayed near one half (0.497 to 0.536).',s:mk({gate:q('moe','trained'),fusion:q('experts')})},
+ {ph:'2 · Clean split',n:'R3 return model',id:'GS-Fuse backbone, R0→R3 return ablation',idea:'Predict returns, add a direction loss, train the gate on the full task, and add a learnable last-value shortcut.',res:'Correct article 80.615 bp, wrong article 80.618 bp, predicting no move 80.487 bp on 2,236 test events. The article made no difference.',s:mk({decoder:q('tdecs','trained'),output:q('rpath'),loss:q('rl')})},
+ {ph:'3 · Fed, frozen features',n:'Llama-8B + CNN, additive',id:'Llama-3.1-8B(frozen)+CNN(frozen)~Pool~Add',idea:'Keep a frozen price-only CNN forecast and let pooled Fed text add a small correction.',res:'With text 20.408 bp versus 20.392 bp for prices alone at 30 minutes; two of three seeds kept the text correction at zero.',s:fed({textEnc:q('llama','frozen'),textProj:q('mpool'),tsEnc:q('cnn','frozen'),tsProj:null,fusion:q('add'),decoder:q('lin','trained')})},
+ {ph:'4 · Price backbone',n:'Shared-query Transformer',id:'none+Transformer128x4~none~none',idea:'Build a stronger price-only model first: one learned query copied to six future steps.',res:'The price-only model that the later text readers build on.',s:fed({textIn:null,textEnc:null,textProj:null,tsEnc:q('tfm','trained'),tsProj:q('fq','trained'),fusion:null,decoder:q('lin','trained')})},
+ {ph:'5 · Text readers',n:'Joint cross-attention reader',id:'Qwen3-Embedding-0.6B(frozen)+Transformer128x4(frozen)~CrossAttn~QueryResidual',idea:'Freeze the price Transformer; its future-step queries read the release text and add a correction.',res:'Fitting error fell, but the later selection documents chose zero updates, so text stayed off.',s:fed({textEnc:q('qwen','frozen'),textProj:q('lproj','trained'),tsEnc:q('tfm','frozen'),tsProj:q('fq'),cross:q('x1','trained'),gate:q('vswitch'),fusion:q('add'),decoder:q('adapter','trained')})},
+ {ph:'5 · Text readers',n:'No-price text + metadata Ridge',id:'Qwen3-Embedding-0.6B(frozen) full-text + metadata Ridge',idea:'Drop prices entirely: does text plus release metadata predict returns on its own?',res:'On eight 2026 dates: 9.101 bp versus 9.674 bp for metadata alone, interval crosses zero. On the 149 development releases, metadata alone was 0.66 bp better.',s:fed({textEnc:q('qwen','frozen'),textProj:q('mpool'),tsIn:q('meta'),tsEnc:null,tsProj:null,fusion:q('concat'),decoder:q('ridge','trained')})},
+ {ph:'6 · Event models',n:'Event-token tail',id:'Qwen3-Embedding-0.6B(frozen)+DistributionTransformer128x4(frozen)~EventTokenTail2~BoundedResidualQuantiles',idea:'Turn text into event tokens that enter the Transformer itself, and forecast a range of returns.',res:'Text beat metadata by 0.166 bp (interval crosses zero) but was 1.896 bp worse than prices alone.',s:fed({textEnc:q('qwen','frozen'),textProj:q('evtok','trained'),tsEnc:q('tfm','frozen'),tsProj:q('fq'),cross:q('inblk','trained'),gate:q('vswitch'),fusion:q('add'),decoder:q('tail','trained'),output:q('quant'),loss:q('ql')})},
+ {ph:'6 · Event models',n:'Volatility-aware innovation',id:'Qwen3-Embedding-0.6B(frozen)+VolatilityScaleTransformer128x4(frozen)~CurrentPriorInnovation~ExactNullResidual',idea:'Scale prices by recent volatility, and feed only what changed since the previous release.',res:'Fitting error fell from 27.13 to 2.57 bp while selection error rose from 13.65 to 16.91 bp, so text stayed off. In development the price model had 2.2% lower error than predicting no change, but that gain did not carry to 2026.',s:fed({textEnc:q('qwen','frozen'),textProj:q('delta','trained'),tsIn:q('volbars'),tsEnc:q('tfm','frozen'),tsProj:q('fq'),gate:q('vswitch'),fusion:q('add'),decoder:q('tail','trained'),output:q('quant'),loss:q('ql')})}
+];
+const KEY='gsfuse-arch-public-v1';
+let A,edit=false,mode='prev',cur=0;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length===DEF.length)A=s}catch(e){}
+if(!A)A=JSON.parse(JSON.stringify(DEF));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ref=()=>mode==='base'||cur===0?A[0]:A[cur-1];
+const pid=(a,k)=>a.s[k]&&a.s[k].p||null;
+const state=k=>{const a=pid(A[cur],k),b=pid(ref(),k);if(!a&&!b)return'absent';if(!a)return'removed';if(!b)return'new';return a===b?'same':'changed'};
+const chip=(id,f,inSlot)=>{const [r,name,ic]=PC[id],col=ROLE[r][1];const badge=f==='frozen'?SNOW:f==='trained'?FIRE:'';return `<div class="chip" data-pid="${id}" style="--r:${col}"><span class="ico">${svg(IC[ic])}</span><span class="nm">${esc(name)}</span>${inSlot?`<span class="bd">${badge?`<button class="fz" data-act="fz" title="${f}" aria-label="${f}; toggle frozen or trained">${svg(badge,1.8)}</button>`:edit?`<button class="fz" data-act="fz" title="no weights" aria-label="set frozen or trained">${svg('<circle cx="12" cy="12" r="3"/>',1.8)}</button>`:''}<button class="x" data-act="x" aria-label="Clear this slot">×</button></span>`:''}</div>`};
+const slot=(k,pos='')=>{const st=state(k),a=A[cur].s[k],b=ref().s[k],col=ROLE[SL[k][1]][1];const isRef=cur===0;
+ const body=a?chip(a.p,a.f,true):st==='removed'?`<span class="gone">${esc(PC[b.p][1])}</span>`:'';
+ return `<div class="slot ${st}${a?' full':''}${isRef?' ref':''}" data-k="${k}" style="--r:${col};${pos}"><span class="role">${SL[k][0]}</span>${body}</div>`};
+const hasAlign=s=>!!(s.tokAlign||s.instAlign);
+/* data flow: chain each lane, merge at cross-modal reading or fusion */
+const edges=s=>{const has=k=>!!s[k],E=[],add=(a,b,t)=>{if(a&&b&&has(a)&&has(b))E.push([a,b,t])};
+ const lane=ks=>{const pr=ks.filter(has);for(let i=1;i<pr.length;i++)add(pr[i-1],pr[i]);return pr[pr.length-1]};
+ const tEnd=lane(['textIn','textEnc','textProj']),pEnd=lane(['tsIn','tsEnc','tsProj']);
+ const merge=has('fusion')?'fusion':has('decoder')?'decoder':'output';let pre=[tEnd,pEnd].filter(Boolean);
+ if(has('cross')){pre.forEach(e=>add(e,'cross'));pre=['cross']}
+ if(has('gate')){pre.forEach(e=>add(e,'gate'));pre=['gate']}
+ pre.forEach(e=>add(e,merge));
+ const ch=['fusion','decoder','output'].filter(has);for(let i=1;i<ch.length;i++)add(ch[i-1],ch[i]);
+ return E};
+const wire=(f,delay)=>{const W=f.clientWidth,H=f.clientHeight;const pos=k=>{const el=f.querySelector(`.slot[data-k="${k}"]`);if(!el)return null;let x=0,y=0,n=el;while(n&&n!==f){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}};
+ const out=edges(A[cur].s).map(([a,b])=>{const s=pos(a),t=pos(b);if(!s||!t)return'';
+  const x1=s.x+s.w,y1=s.y+s.h/2,x2=t.x-2,y2=t.y+t.h/2,m=Math.max(14,(x2-x1)*.45);
+  return `<path d="M${x1} ${y1}C${x1+m} ${y1} ${x2-m} ${y2} ${x2} ${y2}" marker-end="url(#ah)"/>`}).join('');
+ let sv=f.querySelector('.wires');if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','wires');f.appendChild(sv)}
+ sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--wire)" stroke="none"/></marker></defs>${out}`;
+ if(delay&&!reduce)sv.querySelectorAll('path').forEach((el,i)=>el.animate([{opacity:0},{opacity:1}],{duration:350,delay:delay+i*20,fill:'backwards'}))};
+const bankHTML=()=>{const used=new Set(Object.values(A[cur].s).filter(Boolean).map(x=>x.p));return Object.keys(ROLE).map(r=>{const ids=Object.keys(PC).filter(id=>PC[id][0]===r);return `<div class="tray"><span>${ROLE[r][0]}</span>${ids.map(id=>chip(id,'',false).replace('class="chip"',`class="chip${used.has(id)?' use':''}" draggable="${edit}"`)).join('')}</div>`}).join('')};
+const render=(prev)=>{
+ const f=document.getElementById('fig'),bank=document.getElementById('bank');
+ const old={};if(prev)f.querySelectorAll('.slot').forEach(el=>{const c=el.querySelector('.chip');if(c)old[el.dataset.k]={p:c.dataset.pid,r:c.getBoundingClientRect(),h:c.outerHTML}});
+ document.body.classList.toggle('edit',edit);
+ const s=A[cur].s,al=hasAlign(s);
+ const at=(c,r)=>`grid-column:${c};grid-row:${r}`;
+ f.innerHTML=`<section class="panel"><h3>Feature extraction</h3><div class="g4">
+  <div class="lanebg t"></div><div class="lanebg p"></div>
+  ${slot('textIn',at(1,1))}${slot('textEnc',at(2,1))}${slot('textProj',at(3,1))}
+  ${slot('tsIn',at(1,2))}${slot('tsEnc',at(2,2))}${slot('tsProj',at(3,2))}
+  ${slot('cross',at(4,'1/3'))}</div></section>
+  <section class="panel gd"><h3>Gate and decoder</h3><div class="g4 one">${slot('gate')}${slot('fusion')}${slot('decoder')}${slot('output')}</div></section>
+  <section class="panel train"><h3>${al?'Training signals: alignment and loss':'Training loss'}</h3><p class="note">Used only while fitting the trained pieces; not a step in the forecast path.</p><div class="trow">${al?slot('tokAlign')+slot('instAlign'):''}${slot('loss')}</div></section>`;
+ bank.innerHTML=bankHTML();
+ let t=0;
+ if(prev&&!reduce){const bk=id=>{const el=bank.querySelector(`.chip[data-pid="${id}"]`);return el&&el.getBoundingClientRect()};
+  ORDER.forEach(k=>{const o=old[k],n=s[k]&&s[k].p;if(o&&o.p===n)return;
+   if(o){const tb=bk(o.p);const g=document.createElement('div');g.innerHTML=o.h;const ge=g.firstChild;ge.classList.add('ghost');Object.assign(ge.style,{left:o.r.left+'px',top:o.r.top+'px',width:o.r.width+'px'});document.body.appendChild(ge);
+    const dx=tb?tb.left-o.r.left:0,dy=tb?tb.top-o.r.top:60;ge.animate([{transform:'none',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.9)`,opacity:.15}],{duration:650,delay:t,easing:'cubic-bezier(.5,0,.3,1)',fill:'both'}).onfinish=()=>ge.remove()}
+   if(n){const el=f.querySelector(`.slot[data-k="${k}"] .chip`),fb=bk(n);if(el&&fb){const r=el.getBoundingClientRect();el.animate([{transform:`translate(${fb.left-r.left}px,${fb.top-r.top}px)`,opacity:.3},{transform:'none',opacity:1}],{duration:700,delay:t+260,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})}}
+   t+=110})}
+ requestAnimationFrame(()=>wire(f,prev?t+500:0));
+ const a=A[cur],r=ref(),ks=Object.keys(SL),cnt={changed:0,new:0,removed:0,same:0};ks.forEach(k=>{const x=state(k);if(x in cnt)cnt[x]++});
+ document.getElementById('sum').innerHTML=cur===0?'<span class="pill s">Reference design</span>':`<span class="pill c">${cnt.changed} swapped</span><span class="pill n">${cnt.new} added</span><span class="pill r">${cnt.removed} removed</span><span class="pill s">${cnt.same} kept</span><span class="ref">compared with ${esc(r.n)}</span>`;
+ const rows=ks.filter(k=>['changed','new','removed'].includes(state(k))).map(k=>{const x=state(k),nm=o=>esc(PC[o.p][1]);const v=x==='removed'?`<s>${nm(r.s[k])}</s>`:x==='new'?`<b>${nm(a.s[k])}</b>`:`${nm(r.s[k])} → <b>${nm(a.s[k])}</b>`;return `<li><span class="tg ${x}">${x==='changed'?'SWAPPED':x==='new'?'ADDED':'REMOVED'}</span><span>${SL[k][0]}</span><span>${v}</span></li>`}).join('');
+ document.getElementById('info').innerHTML=`<div style="display:grid;gap:10px"><h2>${esc(a.n)}</h2><p>${esc(a.idea)}</p>${cur===0?'':rows?`<ul class="diff">${rows}</ul>`:''}</div>
+  <div class="res"><p class="note">Phase ${esc(a.ph)}</p><p>${esc(a.res)}</p></div>`;
+ document.querySelectorAll('.pick').forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));
+};
+const go=i=>{const n=Math.max(0,Math.min(A.length-1,i));if(n===cur)return;cur=n;render(true)};
+const phases=[...new Set(A.map(a=>a.ph))];
+document.getElementById('picker').innerHTML=phases.map(ph=>`<div class="ph"><span>Phase ${esc(ph)}</span><div>${A.map((a,i)=>a.ph===ph?`<button class="pick" data-i="${i}">${esc(a.n)}</button>`:'').join('')}</div></div>`).join('')+`<div class="next"><b>Next step:</b> more releases with verified publication times. A separate exploratory study on 8,462 CAMEF event summaries found a small next-day gain (4.2%) that still needs an independent test.</div>`;
+document.querySelector('.keys').innerHTML=`<span>${svg(SNOW,1.8)} frozen</span><span>${svg(FIRE,1.8)} trained</span><span><b class="ln"></b>data flow, left to right</span><span><b style="width:22px;height:12px;box-shadow:0 0 0 3px var(--chg)"></b>swapped</span><span><b style="width:22px;height:12px;box-shadow:0 0 0 3px var(--new)"></b>added</span><span><s>crossed out</s> removed</span>`;
+document.getElementById('picker').addEventListener('click',e=>{const b=e.target.closest('.pick');if(b)go(+b.dataset.i)});
+const fig=document.getElementById('fig'),bankEl=document.getElementById('bank');
+fig.addEventListener('click',e=>{if(!edit)return;const b=e.target.closest('[data-act]');if(!b)return;const k=b.closest('.slot').dataset.k,x=A[cur].s[k];
+ if(b.dataset.act==='x')A[cur].s[k]=null;else if(x)x.f=x.f==='frozen'?'trained':x.f==='trained'?'':'frozen';save();render()});
+bankEl.addEventListener('dragstart',e=>{const c=e.target.closest('.chip');if(!c||!edit)return;e.dataTransfer.setData('text/plain',c.dataset.pid);e.dataTransfer.effectAllowed='copy'});
+fig.addEventListener('dragover',e=>{const sl=e.target.closest('.slot');if(!sl||!edit)return;e.preventDefault();fig.querySelectorAll('.over').forEach(o=>o.classList.remove('over'));sl.classList.add('over')});
+fig.addEventListener('dragleave',e=>{const sl=e.target.closest('.slot');if(sl)sl.classList.remove('over')});
+fig.addEventListener('drop',e=>{const sl=e.target.closest('.slot');if(!sl||!edit)return;e.preventDefault();sl.classList.remove('over');const id=e.dataTransfer.getData('text/plain'),k=sl.dataset.k;if(!PC[id])return;if(!fits(k,id)){toast(`${PC[id][1]} does not fit the ${SL[k][0]} slot`);return}
+ const old=A[cur].s[k];A[cur].s[k]={p:id,f:old?old.f:''};save();render(true)});
+const ro=new ResizeObserver(()=>wire(fig,0));ro.observe(fig);
+const setMode=m=>{mode=m;document.getElementById('refBase').setAttribute('aria-pressed',m==='base');document.getElementById('refPrev').setAttribute('aria-pressed',m==='prev');render()};
+document.getElementById('refBase').onclick=()=>setMode('base');
+document.getElementById('refPrev').onclick=()=>setMode('prev');
+document.getElementById('edit').onclick=e=>{edit=!edit;e.currentTarget.setAttribute('aria-pressed',edit);render()};
+const toast=t=>{const el=document.getElementById('toast');el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>el.textContent='',2800)};
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(A,null,1));toast('Copied all architectures as JSON')}catch(e){toast('Copy was blocked by the browser')}};
+document.getElementById('reset').onclick=()=>{A=JSON.parse(JSON.stringify(DEF));try{localStorage.removeItem(KEY)}catch(e){}render();toast('Restored the original architectures')};
+addEventListener('keydown',e=>{if(e.target.isContentEditable||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>wire(fig,0));
+render();
+}
+</script>
+</body>
+</html>
