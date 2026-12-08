@@ -2,6 +2,9 @@
 
 Code and results for our CMU 11-785 (Fall 2026) final project.
 
+**Project page:** <https://cmu-learning-when-to-listen.github.io/Event-Aware-Text-Fusion-for-Financial-Forecasting/>
+(a plain-language summary of the results and an interactive view of the ten model designs).
+
 **Authors:** Yuening Lyu (Nicole), Adaeze Ilodianya, Ziyun Chen (Jessica), Zhaohan Liu (Joye)
 
 We ask whether reading a Federal Reserve announcement improves an S&P 500
