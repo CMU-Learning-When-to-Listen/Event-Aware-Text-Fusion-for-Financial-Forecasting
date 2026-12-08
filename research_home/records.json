@@ -2,7 +2,7 @@
   "title": "GS-Fuse Research Home",
   "stage": "研究实验与展示讨论稿已核验；严格确认缺口明确保留",
   "overview": "30项限定验收完成，F01/F02严格确认仍部分完成，F03交易分支不适用。新八日检查已独立复算；局部价格优势未复现，独立无价格文本参考只有未确认的正点估计。已完成全项目历史核查、14页Word讨论稿、530词讲稿及三张展示图，并经多轮内容和逐页检查。没有GPU作业待跑；未购买任何东西。 W&B新评估34个数值及7个文件已云端读回；最终必要备份仅1.07MB，41个文件已整包下载和逐项校验，未备份缓存或权重。",
-  "updated_at": "2026-12-02T07:41:05+00:00",
+  "updated_at": "2026-12-08T00:03:49+00:00",
   "source_url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/research_home/records.json",
   "links": [
     {
@@ -143,6 +143,10 @@
         {
           "label": "W&B delivery verified",
           "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/docs/updates/2026-12-02-sep-wandb-cloud-verification.md"
+        },
+        {
+          "label": "Recovered aggregate training histories",
+          "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/tree/main/results/fed-sep-text-restoration-v1/training-curves"
         }
       ],
       "figure": {
@@ -180,7 +184,7 @@
           "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/volatility-semantic-innovation-v1/provenance.json"
         },
         {
-          "label": "Actual training trajectories",
+          "label": "Native training endpoint summary",
           "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/results/volatility-semantic-innovation-v1/native-aggregate.json"
         },
         {
@@ -190,6 +194,10 @@
         {
           "label": "Fixed protocol",
           "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/experiments/volatility-semantic-innovation-v1/README.md"
+        },
+        {
+          "label": "Recovered aggregate training histories",
+          "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/tree/main/results/volatility-semantic-innovation-v1/training-curves"
         }
       ],
       "figure": {
@@ -695,6 +703,10 @@
         {
           "label": "Cloud verification",
           "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/blob/main/docs/updates/2026-12-01-event-wandb-cloud-verification.md"
+        },
+        {
+          "label": "Recovered aggregate training histories",
+          "url": "https://github.com/CMU-Learning-When-to-Listen/Event-Aware-Text-Fusion-for-Financial-Forecasting/tree/main/results/event-distribution-fusion-v1/training-curves"
         }
       ],
       "figure": {

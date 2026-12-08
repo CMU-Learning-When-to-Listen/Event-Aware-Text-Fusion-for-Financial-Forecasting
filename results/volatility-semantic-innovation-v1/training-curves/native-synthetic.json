@@ -1,0 +1,167 @@
+[
+  {
+    "control_normalized_mae": 1.0,
+    "step": 0,
+    "text_normalized_mae": 1.0
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 25,
+    "text_normalized_mae": 0.1234130784869194
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 50,
+    "text_normalized_mae": 0.107666015625
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 75,
+    "text_normalized_mae": 0.0386962853372097
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 100,
+    "text_normalized_mae": 0.0732421875
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 125,
+    "text_normalized_mae": 0.0247802734375
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 150,
+    "text_normalized_mae": 0.0294189415872097
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 175,
+    "text_normalized_mae": 0.072998046875
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 200,
+    "text_normalized_mae": 0.048095703125
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 225,
+    "text_normalized_mae": 0.0396728478372097
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 250,
+    "text_normalized_mae": 0.0332641564309597
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 275,
+    "text_normalized_mae": 0.011901859194040298
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 300,
+    "text_normalized_mae": 0.01953125186264515
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 325,
+    "text_normalized_mae": 0.03961181640625
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 350,
+    "text_normalized_mae": 0.02124023251235485
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 375,
+    "text_normalized_mae": 0.011901854537427425
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 400,
+    "text_normalized_mae": 0.03729248046875
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 425,
+    "text_normalized_mae": 0.00946044921875
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 450,
+    "text_normalized_mae": 0.001953125
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 475,
+    "text_normalized_mae": 0.007812495343387127
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 500,
+    "text_normalized_mae": 0.0018310542218387127
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 525,
+    "text_normalized_mae": 0.005676266737282276
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 550,
+    "text_normalized_mae": 0.003295897040516138
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 575,
+    "text_normalized_mae": 0.0015869146445766091
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 600,
+    "text_normalized_mae": 0.0032958984375
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 625,
+    "text_normalized_mae": 0.0004882800567429513
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 650,
+    "text_normalized_mae": 0.0
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 675,
+    "text_normalized_mae": 0.003906247206032276
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 700,
+    "text_normalized_mae": 0.0
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 725,
+    "text_normalized_mae": 0.0
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 750,
+    "text_normalized_mae": 0.0
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 775,
+    "text_normalized_mae": 0.0
+  },
+  {
+    "control_normalized_mae": 1.0,
+    "step": 800,
+    "text_normalized_mae": 0.0
+  }
+]

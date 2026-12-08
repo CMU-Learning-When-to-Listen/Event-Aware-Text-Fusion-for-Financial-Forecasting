@@ -4,6 +4,8 @@ Open the [GS-Fuse Research Home](https://gs-fuse-research.twiggydonkey4.chatgpt.
 
 ## Latest research decision
 
+The [December 7 first-pass report archive](../report/final/first-pass-2026-12-07/README.md) preserves the full draft, rubric and reader review, all six figure sources, reusable graph style, and 15 recovered aggregate training histories. These are documentation and recovery updates to existing experiments. Scientific conclusions and the final candidate are unchanged.
+
 The [new recording script and exact eight-slide plan](../report/final/presentation/script-and-slide-plan/README.md) integrates the earlier team work, Fed mainline and Joye/Zhaohan's reported exploratory daily result at pinned branch commit `f6760f6`. It contains663 plain-language words, a5:10 rehearsal target with cuts for the five-minute submission limit, three new display figures and a copy-ready slide-chat handoff. The Fed curve label is corrected to20/30-minute MAE. This is a new Word copy; the original shared Google Doc is unchanged. No new research training or strict-confirmation acceptance is claimed.
 
 The [frozen eight-date conditional check](../results/fed-spx-conditional-forward-2026-v1/summary.md) completed and was independently rederived. Local price9.421733bp versus Persistence9.235015bp does not reproduce the earlier positive point contrast. Separate no-price full-text-plus-metadata9.101306bp versus metadata9.674087bp is a favorable secondary point estimate whose exploratory interval crosses zero. Source assumptions and eight dates do not clear strict confirmation. No model was selected from these outcomes.

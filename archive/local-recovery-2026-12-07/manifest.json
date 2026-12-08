@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-07",
+  "status": "Historical snapshots only; no correctness or runtime claim.",
+  "files": [
+    {
+      "source_checkout": "11785-GS-Fuse",
+      "source_relative_path": "docs/NICOLE_THURSDAY_UPDATE.md",
+      "archived_path": "archive/local-recovery-2026-12-07/11785-GS-Fuse/docs/NICOLE_THURSDAY_UPDATE.md",
+      "sha256": "6de0ca76e9b36b0cb5aee986823c350cae779e53ebaddf145db21025f4d0c15d",
+      "purpose": "Historical recovery snapshot; superseded by active source and current research records."
+    },
+    {
+      "source_checkout": "11785-GS-Fuse",
+      "source_relative_path": "model/gs_fuse.py",
+      "archived_path": "archive/local-recovery-2026-12-07/11785-GS-Fuse/model/gs_fuse.py",
+      "sha256": "f80dcf297bb090919540fcaa1c30ef6501019f0fdb16a18d46587c905a9074df",
+      "purpose": "Historical recovery snapshot; superseded by active source and current research records."
+    },
+    {
+      "source_checkout": "11785-GS-Fuse",
+      "source_relative_path": "model/text_encoders.py",
+      "archived_path": "archive/local-recovery-2026-12-07/11785-GS-Fuse/model/text_encoders.py",
+      "sha256": "b8655e5abf03b049e239ed2e4165c2fa3d0a638e3429a32e88f3c341fc25517b",
+      "purpose": "Historical recovery snapshot; superseded by active source and current research records.",
+      "source_sha256": "c9b1145a8037f5f6c684f079509081da66b9115fac14899ec60634178db423a5",
+      "normalization": "Trailing whitespace stripped; original source hash retained."
+    },
+    {
+      "source_checkout": "11785-GS-Fuse-Alignment-Nov17",
+      "source_relative_path": "docs/updates/2026-11-17-experiment-alignment.md",
+      "archived_path": "archive/local-recovery-2026-12-07/11785-GS-Fuse-Alignment-Nov17/docs/updates/2026-11-17-experiment-alignment.md",
+      "sha256": "201bdaf8f1310d1eb26508c203db6eafccc0ebb996816c688d69ed73a284ce81",
+      "purpose": "Historical recovery snapshot; superseded by active source and current research records."
+    },
+    {
+      "source_checkout": "11785-GS-Fuse-Alignment-Nov17",
+      "source_relative_path": "model/gs_fuse.py",
+      "archived_path": "archive/local-recovery-2026-12-07/11785-GS-Fuse-Alignment-Nov17/model/gs_fuse.py",
+      "sha256": "e131257a406b7ee77df3a2476d931fcff8f7b66f9ad0b464440a4bec49b8d110",
+      "purpose": "Historical recovery snapshot; superseded by active source and current research records."
+    }
+  ]
+}

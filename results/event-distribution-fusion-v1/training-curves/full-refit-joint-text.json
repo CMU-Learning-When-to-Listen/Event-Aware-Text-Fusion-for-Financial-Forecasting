@@ -1,0 +1,222 @@
+[
+  {
+    "clipped_fraction": 0.6666666666666666,
+    "epoch": 1,
+    "event_batch_objective_mean": 1.1807739933331807,
+    "examples_seen": 171,
+    "new_lr": 0.0003,
+    "replay_batch_objective_mean": 0.6584684451421102,
+    "replay_seen": 12288,
+    "tail_lr": 3e-05,
+    "updates": 6
+  },
+  {
+    "clipped_fraction": 0.8333333333333334,
+    "epoch": 2,
+    "event_batch_objective_mean": 1.1623068551222484,
+    "examples_seen": 342,
+    "new_lr": 0.0006,
+    "replay_batch_objective_mean": 0.636144091685613,
+    "replay_seen": 24576,
+    "tail_lr": 6e-05,
+    "updates": 12
+  },
+  {
+    "clipped_fraction": 0.6666666666666666,
+    "epoch": 3,
+    "event_batch_objective_mean": 1.209852506717046,
+    "examples_seen": 513,
+    "new_lr": 0.0009000000000000001,
+    "replay_batch_objective_mean": 0.6650745868682861,
+    "replay_seen": 36864,
+    "tail_lr": 9e-05,
+    "updates": 18
+  },
+  {
+    "clipped_fraction": 0.8333333333333334,
+    "epoch": 4,
+    "event_batch_objective_mean": 1.104890247186025,
+    "examples_seen": 684,
+    "new_lr": 0.000999971931008293,
+    "replay_batch_objective_mean": 0.645691712697347,
+    "replay_seen": 49152,
+    "tail_lr": 9.999719310082928e-05,
+    "updates": 24
+  },
+  {
+    "clipped_fraction": 0.8333333333333334,
+    "epoch": 5,
+    "event_batch_objective_mean": 1.1547962526480358,
+    "examples_seen": 855,
+    "new_lr": 0.0009998245775061092,
+    "replay_batch_objective_mean": 0.6497089167435964,
+    "replay_seen": 61440,
+    "tail_lr": 9.998245775061091e-05,
+    "updates": 30
+  },
+  {
+    "clipped_fraction": 0.8333333333333334,
+    "epoch": 6,
+    "event_batch_objective_mean": 1.1644336183865864,
+    "examples_seen": 1026,
+    "new_lr": 0.0009995509597959217,
+    "replay_batch_objective_mean": 0.6471636394659678,
+    "replay_seen": 73728,
+    "tail_lr": 9.995509597959217e-05,
+    "updates": 36
+  },
+  {
+    "clipped_fraction": 0.6666666666666666,
+    "epoch": 7,
+    "event_batch_objective_mean": 1.1244597534338634,
+    "examples_seen": 1197,
+    "new_lr": 0.0009991511476966626,
+    "replay_batch_objective_mean": 0.6516357262929281,
+    "replay_seen": 86016,
+    "tail_lr": 9.991511476966627e-05,
+    "updates": 42
+  },
+  {
+    "clipped_fraction": 0.8333333333333334,
+    "epoch": 8,
+    "event_batch_objective_mean": 1.2396535476048787,
+    "examples_seen": 1368,
+    "new_lr": 0.0009986252432282404,
+    "replay_batch_objective_mean": 0.6576876839001974,
+    "replay_seen": 98304,
+    "tail_lr": 9.986252432282405e-05,
+    "updates": 48
+  },
+  {
+    "clipped_fraction": 0.8333333333333334,
+    "epoch": 9,
+    "event_batch_objective_mean": 1.130206823348999,
+    "examples_seen": 1539,
+    "new_lr": 0.0009979733805855074,
+    "replay_batch_objective_mean": 0.6473071078459421,
+    "replay_seen": 110592,
+    "tail_lr": 9.979733805855075e-05,
+    "updates": 54
+  },
+  {
+    "clipped_fraction": 0.5,
+    "epoch": 10,
+    "event_batch_objective_mean": 1.106758862733841,
+    "examples_seen": 1710,
+    "new_lr": 0.0009971957261040178,
+    "replay_batch_objective_mean": 0.6433339913686117,
+    "replay_seen": 122880,
+    "tail_lr": 9.971957261040179e-05,
+    "updates": 60
+  },
+  {
+    "clipped_fraction": 1.0,
+    "epoch": 11,
+    "event_batch_objective_mean": 1.1123996873696644,
+    "examples_seen": 1881,
+    "new_lr": 0.0009962924782175836,
+    "replay_batch_objective_mean": 0.6480939090251923,
+    "replay_seen": 135168,
+    "tail_lr": 9.962924782175836e-05,
+    "updates": 66
+  },
+  {
+    "clipped_fraction": 0.5,
+    "epoch": 12,
+    "event_batch_objective_mean": 1.0825908084710438,
+    "examples_seen": 2052,
+    "new_lr": 0.0009952638674076406,
+    "replay_batch_objective_mean": 0.6506236592928568,
+    "replay_seen": 147456,
+    "tail_lr": 9.952638674076407e-05,
+    "updates": 72
+  },
+  {
+    "clipped_fraction": 1.0,
+    "epoch": 13,
+    "event_batch_objective_mean": 1.0969149271647136,
+    "examples_seen": 2223,
+    "new_lr": 0.0009941101561444358,
+    "replay_batch_objective_mean": 0.650999128818512,
+    "replay_seen": 159744,
+    "tail_lr": 9.941101561444359e-05,
+    "updates": 78
+  },
+  {
+    "clipped_fraction": 0.8333333333333334,
+    "epoch": 14,
+    "event_batch_objective_mean": 1.1079375743865967,
+    "examples_seen": 2394,
+    "new_lr": 0.0009928316388200544,
+    "replay_batch_objective_mean": 0.6629868745803833,
+    "replay_seen": 172032,
+    "tail_lr": 9.928316388200544e-05,
+    "updates": 84
+  },
+  {
+    "clipped_fraction": 0.8333333333333334,
+    "epoch": 15,
+    "event_batch_objective_mean": 1.2662805020809174,
+    "examples_seen": 2565,
+    "new_lr": 0.000991428641673298,
+    "replay_batch_objective_mean": 0.6409136950969696,
+    "replay_seen": 184320,
+    "tail_lr": 9.91428641673298e-05,
+    "updates": 90
+  },
+  {
+    "clipped_fraction": 0.8333333333333334,
+    "epoch": 16,
+    "event_batch_objective_mean": 1.224342296520869,
+    "examples_seen": 2736,
+    "new_lr": 0.0009899015227064398,
+    "replay_batch_objective_mean": 0.6453465521335602,
+    "replay_seen": 196608,
+    "tail_lr": 9.899015227064398e-05,
+    "updates": 96
+  },
+  {
+    "clipped_fraction": 1.0,
+    "epoch": 17,
+    "event_batch_objective_mean": 1.1463403503100078,
+    "examples_seen": 2907,
+    "new_lr": 0.0009882506715938727,
+    "replay_batch_objective_mean": 0.6488365232944489,
+    "replay_seen": 208896,
+    "tail_lr": 9.882506715938728e-05,
+    "updates": 102
+  },
+  {
+    "clipped_fraction": 0.8333333333333334,
+    "epoch": 18,
+    "event_batch_objective_mean": 1.0674456159273784,
+    "examples_seen": 3078,
+    "new_lr": 0.000986476509582677,
+    "replay_batch_objective_mean": 0.6545248329639435,
+    "replay_seen": 221184,
+    "tail_lr": 9.86476509582677e-05,
+    "updates": 108
+  },
+  {
+    "clipped_fraction": 0.8333333333333334,
+    "epoch": 19,
+    "event_batch_objective_mean": 1.247450013955434,
+    "examples_seen": 3249,
+    "new_lr": 0.0009845794893851292,
+    "replay_batch_objective_mean": 0.6470754543940226,
+    "replay_seen": 233472,
+    "tail_lr": 9.845794893851293e-05,
+    "updates": 114
+  },
+  {
+    "clipped_fraction": 0.6666666666666666,
+    "epoch": 20,
+    "event_batch_objective_mean": 1.0715496341387432,
+    "examples_seen": 3420,
+    "new_lr": 0.0009825600950631853,
+    "replay_batch_objective_mean": 0.6499555806318918,
+    "replay_seen": 245760,
+    "tail_lr": 9.825600950631855e-05,
+    "updates": 120
+  }
+]

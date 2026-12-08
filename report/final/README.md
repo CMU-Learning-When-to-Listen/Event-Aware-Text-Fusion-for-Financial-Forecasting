@@ -1,5 +1,7 @@
 # Final paper and presentation source
 
+**December 7 first-pass report:** the [full manuscript and six-figure archive](first-pass-2026-12-07/README.md) includes the current Google Docs prose, rubric tracker, reader review, SVG/PNG/PDF figures, data, plotting code and reusable graph-style skill. Figure 4 now uses all 21 recorded checkpoints. This is a first pass requiring author review and course-template formatting; the older scaffold below remains historical.
+
 **Current video preparation:** use the [whole-project Word meeting brief](meeting-brief/gs-fuse-presentation-discussion.docx), [530-word narration](meeting-brief/narration.md), and [three high-resolution figures](meeting-brief/figures). The user-confirmed video limit is5minutes, due December4,2026 at18:00EST. The older9/10-slide drafts below are historical working material, not the confirmed five-minute narrative. The Word brief includes a separate final-report requirement map; the8–10-page template-compliant report and actual recording have not been submitted.
 
 Git is the versioned writing source. The midterm under report/overleaf is preserved.

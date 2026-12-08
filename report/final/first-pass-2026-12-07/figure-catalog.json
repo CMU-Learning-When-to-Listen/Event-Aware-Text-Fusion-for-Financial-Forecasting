@@ -1,0 +1,64 @@
+[
+  {
+    "id": "01-information-clock",
+    "title": "What is known at 2:05 p.m.",
+    "caption": "A 2:00 p.m. release example for the final REL5 task. The decision uses completed bars through 2:05 p.m.; the first reaction bar is therefore available. Six cumulative Close returns are predicted from +5 to +30 minutes after the decision. The primary score averages +20 and +30 minutes (2:25 and 2:35 p.m. here). This is a schematic, not observed market data. Bar-start semantics are inferred, and current source text is not certified as the exact release-time version.",
+    "alt": "Two panels show available inputs, a decision five minutes after release, and six future horizons with twenty and thirty minutes highlighted.",
+    "sources": [
+      "data/decision_price_endpoints.py",
+      "experiments/volatility-semantic-innovation-v1/README.md"
+    ]
+  },
+  {
+    "id": "02-staged-architecture",
+    "title": "How the final staged forecaster works",
+    "caption": "Final volatility-aware architecture. Price parameters are trained first and frozen before metadata fitting; the metadata reference is frozen before the semantic reader is fitted. The text increment subtracts a zero-semantics pass with identical context, giving an exact null. Both event stages selected pass zero. Counts were recomputed from the public PyTorch module constructors and exclude frozen Qwen3 encoder weights; 794,627 + 35,331 + 563,842 = 1,393,800 registered forecast parameters. Shapes use B for batch and P for variable paragraph count.",
+    "alt": "Three colored pathways show price, release metadata and text. The selected event corrections are zero.",
+    "sources": [
+      "model/volatility_innovation.py",
+      "model/prediction_token_transformer.py",
+      "scripts/run_semantic_innovation.py"
+    ]
+  },
+  {
+    "id": "03-comparisons",
+    "title": "What the architecture comparisons actually show",
+    "caption": "Each panel is a separate task, population and checkpoint protocol. A: R3 scored on the screened news test split, averaging four OHLC channels and 140 steps; shuffled text changes predictions from the same trained checkpoint. B: ungated pooled versus cross-attention Treasury pilot, with three seeds averaged over 12 repeatedly used validation statements. C: full-refit joint early-fusion comparison on 149 exposed Fed development documents, using 20/30-minute Close-return MAE. No-change wins descriptively in A and B; in C text is worse than price alone. Bars start at zero; paired uncertainty belongs in the evidence table, not invented per-model error bars.",
+    "alt": "Three independent panels compare screened-news R3, the Treasury pilot and early-fusion Fed results. Absolute values are not comparable across panels.",
+    "sources": [
+      "results/adaeze-screened-r3-h200-v2/metrics.json",
+      "results/compact-treasury-crossattention-v1/summary.md",
+      "results/event-distribution-full-refit-v1/summary.md"
+    ]
+  },
+  {
+    "id": "04-fit-and-selection",
+    "title": "Fitting the earlier events did not improve later selection",
+    "caption": "The native text head ran 200 passes (800 updates) on 114 fitting documents. Fitting and selection MAE are recorded at 21 checkpoints, every ten passes including pass zero. Selection uses 56 later original-training documents. Lines join actual recorded values, with no smoothing. Fitting MAE fell from 27.1290 to 2.5680 bp; selection MAE changed from 13.6520 to 16.9068 bp. The earliest minimum selection error was at pass zero. Initial cohort errors differ; the curves alone do not distinguish memorization, sample size, drift or residual mismatch. The aggregate CSV was recovered from the hash-verified native source mirror.",
+    "alt": "Fitting error falls across 200 training passes while the 21 recorded selection checkpoints remain above the initial zero-correction score. A diamond identifies selected pass zero.",
+    "sources": [
+      "source-evidence/native-text-learning-curve.csv",
+      "source-evidence/native-text-learning-curve-provenance.json",
+      "results/volatility-semantic-innovation-v1/native-aggregate.json"
+    ]
+  },
+  {
+    "id": "05-price-transfer",
+    "title": "The development price advantage did not recur on eight new dates",
+    "caption": "Paired no-change-minus-LocalPrice MAE, positive favoring LocalPrice. On 142 exposed development documents (132 release instants, 119 dates), the gain is 0.406747 bp with a 5-date 95% percentile interval [-0.047836, 1.020101]. On eight frozen 2026 dates it is -0.186718 bp, with exploratory 5-date BASIC interval [-0.530772, 0.157335]. Different resampling procedures are retained from their source protocols; no interval is pooled. The forward LocalPrice contrast is negative in every leave-one-date-out average. Eight dates and conditional source availability do not constitute certified independent confirmation. Text and metadata predictions equal LocalPrice because their selected corrections are zero.",
+    "alt": "Two panels show the small positive development estimate and negative eight-date estimate, each with an interval spanning zero.",
+    "sources": [
+      "results/volatility-semantic-innovation-v1/metrics.json",
+      "results/fed-spx-conditional-forward-2026-v1/metrics.json"
+    ]
+  },
+  {
+    "id": "06-regularization",
+    "title": "Simpler text representations and stronger regularization were tested",
+    "caption": "Four Ridge representation packages evaluated at alpha 1, 100 and 10,000 on the same 128 out-of-fold original-training documents from the 170-document paragraph cohort. All arms selected the strongest tested penalty using the displayed folds. At that setting, full paragraphs score 16.8767 bp, continuous full text 17.1661 bp, and price plus metadata 15.5021 bp. These are selection-biased development results; they do not establish that increasing regularization indefinitely would help. Representation changes alter segmentation as well as semantic coverage and cannot isolate capacity alone. Table values are plotted at their archived precision.",
+    "alt": "All four Ridge arms improve with the tested stronger penalty, but all text arms remain above the price-and-metadata reference.",
+    "sources": [
+      "results/fed-qwen-paragraph-comparison-v1/summary.md"
+    ]
+  }
+]

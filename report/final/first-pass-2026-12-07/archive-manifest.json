@@ -1,0 +1,301 @@
+{
+  "date": "2026-12-07",
+  "evidence_source_commit": "e898d5f1a63ec9cee98415e57e3eaabc084a73c9",
+  "files": [
+    {
+      "path": "archive/local-recovery-2026-12-07/11785-GS-Fuse/docs/NICOLE_THURSDAY_UPDATE.md",
+      "bytes": 6337,
+      "sha256": "6de0ca76e9b36b0cb5aee986823c350cae779e53ebaddf145db21025f4d0c15d"
+    },
+    {
+      "path": "archive/local-recovery-2026-12-07/11785-GS-Fuse/model/gs_fuse.py",
+      "bytes": 151256,
+      "sha256": "f80dcf297bb090919540fcaa1c30ef6501019f0fdb16a18d46587c905a9074df"
+    },
+    {
+      "path": "archive/local-recovery-2026-12-07/11785-GS-Fuse/model/text_encoders.py",
+      "bytes": 9560,
+      "sha256": "b8655e5abf03b049e239ed2e4165c2fa3d0a638e3429a32e88f3c341fc25517b"
+    },
+    {
+      "path": "archive/local-recovery-2026-12-07/11785-GS-Fuse-Alignment-Nov17/docs/updates/2026-11-17-experiment-alignment.md",
+      "bytes": 5790,
+      "sha256": "201bdaf8f1310d1eb26508c203db6eafccc0ebb996816c688d69ed73a284ce81"
+    },
+    {
+      "path": "archive/local-recovery-2026-12-07/11785-GS-Fuse-Alignment-Nov17/model/gs_fuse.py",
+      "bytes": 168131,
+      "sha256": "e131257a406b7ee77df3a2476d931fcff8f7b66f9ad0b464440a4bec49b8d110"
+    },
+    {
+      "path": "archive/local-recovery-2026-12-07/README.md",
+      "bytes": 1452,
+      "sha256": "69d480e0719011543982e0ee9e14ebbc90e9abe9a0e2dfa01e5c68216bb1ba94"
+    },
+    {
+      "path": "archive/local-recovery-2026-12-07/manifest.json",
+      "bytes": 2398,
+      "sha256": "3c700a7fc1f4448548e9e48d270bb03e946597dec7f51a8dc6a908335cc20257"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/Full-Paper-First-Pass-with-Rubric.pdf",
+      "bytes": 417548,
+      "sha256": "52585597a6f42a2f6cf18a6b0fe9461366e8913b1104ea1395584a010822a4bf"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/README.md",
+      "bytes": 3233,
+      "sha256": "097107d3dbb3dc177c576ba53660da760926658790b4ed14f0dc6637f63499c3"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/build_figures.py",
+      "bytes": 17500,
+      "sha256": "32257a83de2ebb50ac351495616c197cf30810d05542ef1bc309b557694617d0"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/editorial-review.md",
+      "bytes": 15441,
+      "sha256": "c1aa3e2843cbf204d68ef1f1e4ebca47e4d8640d53261e30bc4255d407a804a8"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figure-catalog.json",
+      "bytes": 6276,
+      "sha256": "95c6cd4cb9c933372a5c1c90fc4ea6711a83b86ae6aa6ea6789bcfa7901e3763"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figure-contact-sheet.png",
+      "bytes": 464583,
+      "sha256": "2d91e1b24a7bd802d79af898d8bd6defbb1d44c5ab4cfc445e6f901f5dec5647"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figure-data.csv",
+      "bytes": 7421,
+      "sha256": "8f7efa0cc453f141feea71a2532987f3b95010e59ffc54f207ae2ebfb58b58d5"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/01-information-clock.pdf",
+      "bytes": 24193,
+      "sha256": "eaa77a7da44ef96ef34f56448ac95081c9bd526226701b9e2e9f3c9e13bcd35a"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/01-information-clock.png",
+      "bytes": 173530,
+      "sha256": "e713628d8ec9fca45d8de5eb8312fa97d243df9d84ae944e3c1d1d74cea3a8ad"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/01-information-clock.svg",
+      "bytes": 9169,
+      "sha256": "06f960e7aaa97d478247fe9619a0df0c174ff8eec69882c93fb38ddbc4785879"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/02-staged-architecture.pdf",
+      "bytes": 24453,
+      "sha256": "04f21fabdbfbbb197aec26cc39f3b158b2be465427cf87a386b465b774bfc9c1"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/02-staged-architecture.png",
+      "bytes": 261174,
+      "sha256": "1c98c34a85cbf48224ed8cc2f30f97f192bead9484236b06ef10d70e9b12bb84"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/02-staged-architecture.svg",
+      "bytes": 12005,
+      "sha256": "f4c69370ffb223f6aea776843ec55816daa3a9b590c05069712a34d04e489962"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/03-comparisons.pdf",
+      "bytes": 24647,
+      "sha256": "5edf9fd0f495ce69cd6325c3c3a6cac91680e261099e44470ab6822b0dcb0a10"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/03-comparisons.png",
+      "bytes": 209941,
+      "sha256": "85d6b5b7794935ec5d5f67ec5b95b52298952fff64bf2b2704efc6dbfa3485ab"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/03-comparisons.svg",
+      "bytes": 27986,
+      "sha256": "2cd5ccfd6a73324c0b0cf97451694fe7e29250f2aca54a0b5d92c11f62785edf"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/04-fit-and-selection.pdf",
+      "bytes": 15702,
+      "sha256": "91be587e55095fc7c5250c05ed312b3de3373fa5147d670a1ac81a7a679a7128"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/04-fit-and-selection.png",
+      "bytes": 153661,
+      "sha256": "40d08eba930cff5c55178db9ae45fedc609e0b2aa053634bebac20e68c16b1f0"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/04-fit-and-selection.svg",
+      "bytes": 19092,
+      "sha256": "fe7775382d008075d8aedc773974d5499a4c1ec99a394632838c44708ae78e34"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/05-price-transfer.pdf",
+      "bytes": 25237,
+      "sha256": "a962e9d204c9358c5f76c52138c38ca1415ef5f143490271b94ff233e5372e89"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/05-price-transfer.png",
+      "bytes": 178515,
+      "sha256": "8a676d5afb414c2fd265c03392113d44489a9b83f4f0f43ece48e5ad7df35b86"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/05-price-transfer.svg",
+      "bytes": 20098,
+      "sha256": "44627d976ba5de30bfa6a50a31ea67d09ff47505b12e3e6844bb4992caafc163"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/06-regularization.pdf",
+      "bytes": 16825,
+      "sha256": "e5de034deac52ddafd5505ddcef26fc2deb032e03d6ca2e83ed9b4c618a1eb33"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/06-regularization.png",
+      "bytes": 199425,
+      "sha256": "b27fd178ed982bb11956f7a027115d65c06ff9e5de63a37edc23d4b27066369b"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/figures/06-regularization.svg",
+      "bytes": 22520,
+      "sha256": "12a40016e2b78a4fafdc56233b3fb24b070c525c16da480f3317ecb3aa20b9af"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/manuscript.md",
+      "bytes": 45988,
+      "sha256": "5a51e9c8da257a1b8e207f72a288411e0eb0abc640050d955ef608956cbbc905"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/source-evidence/native-text-learning-curve-provenance.json",
+      "bytes": 1108,
+      "sha256": "845ff6e1663c294742ee3a1a95dcda31860d75b320049ec3aa71a5085cd97bfc"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/source-evidence/native-text-learning-curve.csv",
+      "bytes": 971,
+      "sha256": "af6c960c79fbc86c8b6ac62fe76d3a83067b364231e7856830a7c250adb4ef83"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/source.json",
+      "bytes": 651,
+      "sha256": "d9b265195ed8009965f90158781601db6dd236e4ace5e0ec262b28d547dacab0"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/team23-report-figures/SKILL.md",
+      "bytes": 8030,
+      "sha256": "8a756b214ab2cdb5e7d5f1806bd1d654673d745c8891829be687a51b6f1b4e33"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/team23-report-figures/assets/example-effects.csv",
+      "bytes": 482,
+      "sha256": "51aecf8277dfbcf765a0a65111e0bc8136a3ac9be19920f723d58ca0eee0dca0"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/team23-report-figures/scripts/plot_style.py",
+      "bytes": 2858,
+      "sha256": "33186e00737a72fe9368b8400ad1147091b520057b3c10da4d6599dcf188799b"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/training-curve-index.json",
+      "bytes": 11203,
+      "sha256": "f93e508deb5209effbe1008029f3759e1554899905a688eae89d40767a9b98a9"
+    },
+    {
+      "path": "report/final/first-pass-2026-12-07/verify_archive.py",
+      "bytes": 2015,
+      "sha256": "d9c24e96474969b16c56bb739dfb1b01670f82702341f95911ce1e9e3a03095e"
+    },
+    {
+      "path": "results/event-distribution-fusion-v1/training-curves/README.md",
+      "bytes": 724,
+      "sha256": "14a5f466bb24b1b6da3ef75737fcef22faed820a3fa56deb15b5c2bf9a4e1e6d"
+    },
+    {
+      "path": "results/event-distribution-fusion-v1/training-curves/full-refit-detached-metadata.json",
+      "bytes": 9513,
+      "sha256": "79b372ad0dcfee9c599a1aa434f628345bf185fcd67e42dec669d7b20836cd27"
+    },
+    {
+      "path": "results/event-distribution-fusion-v1/training-curves/full-refit-detached-text.json",
+      "bytes": 12717,
+      "sha256": "208b3e1d82c45acce415aad8175ab2c1dda462e9f9bd196ffd95f1b445610370"
+    },
+    {
+      "path": "results/event-distribution-fusion-v1/training-curves/full-refit-joint-metadata.json",
+      "bytes": 6308,
+      "sha256": "509446f1cd9b107da8103e879da21fd23a783c5c2c00c159e256e54525bc88e4"
+    },
+    {
+      "path": "results/event-distribution-fusion-v1/training-curves/full-refit-joint-text.json",
+      "bytes": 6337,
+      "sha256": "69ae6e220ad99893adc1e9c8be544aee19feb4549f1b15f428cf63098140bb58"
+    },
+    {
+      "path": "results/fed-sep-text-restoration-v1/training-curves/README.md",
+      "bytes": 724,
+      "sha256": "14a5f466bb24b1b6da3ef75737fcef22faed820a3fa56deb15b5c2bf9a4e1e6d"
+    },
+    {
+      "path": "results/fed-sep-text-restoration-v1/training-curves/full-text.json",
+      "bytes": 248,
+      "sha256": "676e8afcc8696f432f0965c08ae435a43ef793c8fb5b1009706471e07a9d9963"
+    },
+    {
+      "path": "results/fed-sep-text-restoration-v1/training-curves/native-text.json",
+      "bytes": 52571,
+      "sha256": "eab667f5621059536b2696235349b58c83da6cc99e75181caf251f1de9f0e6b8"
+    },
+    {
+      "path": "results/volatility-semantic-innovation-v1/training-curves/README.md",
+      "bytes": 724,
+      "sha256": "14a5f466bb24b1b6da3ef75737fcef22faed820a3fa56deb15b5c2bf9a4e1e6d"
+    },
+    {
+      "path": "results/volatility-semantic-innovation-v1/training-curves/full-global.json",
+      "bytes": 10222,
+      "sha256": "528206c2e7997aea16dd4ed8fdf8410de6de44f6d90ce799fe06f42fce747ab9"
+    },
+    {
+      "path": "results/volatility-semantic-innovation-v1/training-curves/full-local.json",
+      "bytes": 7854,
+      "sha256": "114b865c4d6199839e731bbcd1e2f64791a8cd12f68ca9b40e7f493960472f9a"
+    },
+    {
+      "path": "results/volatility-semantic-innovation-v1/training-curves/full-metadata.json",
+      "bytes": 248,
+      "sha256": "676e8afcc8696f432f0965c08ae435a43ef793c8fb5b1009706471e07a9d9963"
+    },
+    {
+      "path": "results/volatility-semantic-innovation-v1/training-curves/full-text.json",
+      "bytes": 248,
+      "sha256": "676e8afcc8696f432f0965c08ae435a43ef793c8fb5b1009706471e07a9d9963"
+    },
+    {
+      "path": "results/volatility-semantic-innovation-v1/training-curves/native-global.json",
+      "bytes": 79741,
+      "sha256": "0679784560f1b66e40cad3c6df3638188530bcd68bdab258c58fa51188f47fa7"
+    },
+    {
+      "path": "results/volatility-semantic-innovation-v1/training-curves/native-local.json",
+      "bytes": 79866,
+      "sha256": "e05c946a7bd819546935132d5bd441e5e457daf12bdcde698bb0b4875f01e10a"
+    },
+    {
+      "path": "results/volatility-semantic-innovation-v1/training-curves/native-metadata.json",
+      "bytes": 52567,
+      "sha256": "49e1f97d55eb412c76cf9aa4a6947a7c39df09521c3fd790232784f21bcaafc5"
+    },
+    {
+      "path": "results/volatility-semantic-innovation-v1/training-curves/native-synthetic.json",
+      "bytes": 3410,
+      "sha256": "56c77ff1e8f1b8b2ca8b01fdf904a4faca0840e7c8bb2deb7c15eb0b1ea9c9e5"
+    },
+    {
+      "path": "results/volatility-semantic-innovation-v1/training-curves/native-text.json",
+      "bytes": 52543,
+      "sha256": "2d87fb81229b6c2c9ec1182f2110a969ba3af67e9591ece19ec611212c9044bb"
+    }
+  ]
+}

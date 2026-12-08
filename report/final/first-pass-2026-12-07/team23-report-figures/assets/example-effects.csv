@@ -1,0 +1,3 @@
+label,gain_bp,ci_low,ci_high,cohort,method,source
+LocalPrice vs Persistence,0.4067470466227332,-0.04783624450596946,1.0201013448714964,142 reused-development documents; 119 dates,2000 percentile resamples; 5-date blocks,results/volatility-semantic-innovation-v1/metrics.json
+LocalPrice vs Persistence,-0.18671844713389885,-0.530771965160966,0.15733507089316834,8 conditional forward dates,5000 BASIC resamples; 5-date blocks,results/fed-spx-conditional-forward-2026-v1/metrics.json

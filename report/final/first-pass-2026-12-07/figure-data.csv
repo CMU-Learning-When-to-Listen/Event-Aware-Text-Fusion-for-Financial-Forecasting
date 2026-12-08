@@ -1,0 +1,67 @@
+figure,series,x,value,ci_low,ci_high,source
+03-comparisons,No change,MAE bp,80.48726445009157,,,results/adaeze-screened-r3-h200-v2/metrics.json
+03-comparisons,R3 matched,MAE bp,80.61504705986441,,,results/adaeze-screened-r3-h200-v2/metrics.json
+03-comparisons,R3 shuffled,MAE bp,80.61803145108772,,,results/adaeze-screened-r3-h200-v2/metrics.json
+03-comparisons,No change,MAE bp,9.95,,,results/compact-treasury-crossattention-v1/summary.md
+03-comparisons,Pooled text,MAE bp,11.787,,,results/compact-treasury-crossattention-v1/summary.md
+03-comparisons,Cross-attention,MAE bp,12.2,,,results/compact-treasury-crossattention-v1/summary.md
+03-comparisons,No change,MAE bp,18.319422,,,results/event-distribution-full-refit-v1/summary.md
+03-comparisons,Price,MAE bp,18.295773,,,results/event-distribution-full-refit-v1/summary.md
+03-comparisons,Early + metadata,MAE bp,20.358044,,,results/event-distribution-full-refit-v1/summary.md
+03-comparisons,Early + text,MAE bp,20.191992,,,results/event-distribution-full-refit-v1/summary.md
+04-fit-and-selection,Fitting: 114 documents,0,27.129032135009766,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,10,21.276845932006836,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,20,13.249054908752441,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,30,10.62569808959961,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,40,10.099772453308105,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,50,9.556819915771484,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,60,9.24247932434082,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,70,10.063261032104492,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,80,8.007956504821777,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,90,7.837479591369629,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,100,6.622250556945801,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,110,5.912969589233398,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,120,5.608259201049805,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,130,4.771384239196777,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,140,4.011167049407959,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,150,3.6556100845336914,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,160,3.248176097869873,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,170,2.9583778381347656,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,180,2.792703628540039,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,190,2.6231837272644043,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Fitting: 114 documents,200,2.5680131912231445,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,0,13.651971817016602,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,10,15.640480041503906,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,20,15.96082878112793,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,30,19.022876739501953,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,40,16.674715042114258,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,50,15.747064590454102,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,60,17.15900230407715,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,70,15.482939720153809,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,80,17.0069522857666,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,90,16.50783348083496,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,100,16.314228057861328,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,110,16.3040714263916,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,120,15.948657989501953,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,130,16.46306610107422,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,140,16.70271873474121,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,150,16.805986404418945,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,160,16.626413345336914,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,170,16.873519897460938,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,180,16.89723014831543,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,190,16.866455078125,,,source-evidence/native-text-learning-curve.csv
+04-fit-and-selection,Selection: 56 documents,200,16.90680503845215,,,source-evidence/native-text-learning-curve.csv
+05-price-transfer,LocalPrice vs Persistence,dev,0.4067470466227332,-0.04783624450596946,1.0201013448714964,results/volatility-semantic-innovation-v1/metrics.json
+05-price-transfer,LocalPrice vs Persistence,forward,-0.18671844713389885,-0.530771965160966,0.15733507089316834,results/fed-spx-conditional-forward-2026-v1/metrics.json
+06-regularization,Price + metadata,1,37.2182,,,results/fed-qwen-paragraph-comparison-v1/summary.md
+06-regularization,Price + metadata,100,19.552,,,results/fed-qwen-paragraph-comparison-v1/summary.md
+06-regularization,Price + metadata,10000,15.5021,,,results/fed-qwen-paragraph-comparison-v1/summary.md
+06-regularization,Continuous full text,1,48.7238,,,results/fed-qwen-paragraph-comparison-v1/summary.md
+06-regularization,Continuous full text,100,32.1571,,,results/fed-qwen-paragraph-comparison-v1/summary.md
+06-regularization,Continuous full text,10000,17.1661,,,results/fed-qwen-paragraph-comparison-v1/summary.md
+06-regularization,Full paragraphs,1,56.6877,,,results/fed-qwen-paragraph-comparison-v1/summary.md
+06-regularization,Full paragraphs,100,31.4226,,,results/fed-qwen-paragraph-comparison-v1/summary.md
+06-regularization,Full paragraphs,10000,16.8767,,,results/fed-qwen-paragraph-comparison-v1/summary.md
+06-regularization,Paragraph prefix,1,59.6779,,,results/fed-qwen-paragraph-comparison-v1/summary.md
+06-regularization,Paragraph prefix,100,29.7204,,,results/fed-qwen-paragraph-comparison-v1/summary.md
+06-regularization,Paragraph prefix,10000,17.0368,,,results/fed-qwen-paragraph-comparison-v1/summary.md
