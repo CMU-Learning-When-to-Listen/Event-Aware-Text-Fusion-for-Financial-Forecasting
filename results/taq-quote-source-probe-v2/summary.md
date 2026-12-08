@@ -1,9 +1,0 @@
-# Five-minute TAQ quote source audit
-
-The snapshot supports a conditional Arca-only quote-state diagnostic, not proof of what a live observer saw, an NBBO reconstruction, or a training-ready source. It contains 388,257 rows across 16 participant codes. All are CTA source C, regular condition R, and blank cancel; this narrow sample does not establish flag behavior elsewhere. All 69,529 Arca updates meet the deliberately conservative two-sided rule. At the requested start the state is unknown for 3.781376 ms; thereafter the diagnostic retains a valid state to the interval end.
-
-No timestamps or sequence numbers decrease in input order; 34,918 adjacent rows share a timestamp, and no sequence number repeats. Every timestamp is a multiple of 256 ns; this is evidence of quantization, not proof of original clock precision or its cause. Globally 3,600 quotes are crossed, 6,790 locked, and nonpositive bid/ask counts are 10,902/10,390. Quote prices and individual events remain private.
-
-The sample has 14 returned fields, not the 17 requested: BIDEX, ASKEX and NASDBBO_IND were not returned. Do not infer why. National BBO indicator U describes appendage-dependent NBBO updates; this extract lacks the appendage fields, so it cannot certify NBBO. The initial state, full-session message and administrative coverage, condition and cancellation edge cases, clock/export conversion, and any retrospective correction policy remain unverified. A later source acquisition should obtain adequate prior state and relevant messages and test these assumptions. Quote cancellation is distinct from trade correction.
-
-See [audit documentation](../../docs/TAQ_QUOTE_SOURCE_AUDIT.md) for rules, official sources, and reproduction. This development probe is neither training nor final testing and does not establish text benefit.

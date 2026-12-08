@@ -1,7 +1,0 @@
-# Training-only lexical return reference
-
-The frozen private protocol for `fed-lexical-reference-v1` defines TrainMedian, `none+PriceFeatures~none~Ridge` and a joint TF-IDF/price/metadata Ridge reference on the original three expanding, physically purged training folds of `FED-PX6TX-ALL-CAL-REL5-EMB-v1`. Each fold fits its vocabulary solely on fit-side `model_text`; TF-IDF uses word unigrams/bigrams, `min_df=2`, at most 2,000 features and scikit-learn's default `(?u)\b\w\w+\b` token pattern. This pattern cannot preserve negative signs and decimal numbers as complete numerical values. The reference is not a numerical-understanding model.
-
-The output and input source hashes must match the frozen private protocol before actual fitting. The script checks the exact fold audit and all original PriceMetadata and TrainMedian training-fold MAEs (absolute tolerance 1e-9 bp), and refuses to overwrite output. Pooled training out-of-fold MAE chooses the fixed alpha grid; this is development selection rather than independent generalization. Ridge fits squared error while selection scores MAE. This comparison cannot causally isolate Qwen or prove text has no value.
-
-The original training JSONL was restored and verified before the frozen run. The controlled fit completed, fold and PriceMetadata parity passed, and the aggregate result pack is in `results/fed-lexical-reference-v1/`. No new validation or test score was calculated.
