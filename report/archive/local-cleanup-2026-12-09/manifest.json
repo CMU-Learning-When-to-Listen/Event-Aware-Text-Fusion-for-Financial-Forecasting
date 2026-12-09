@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-09",
+  "purpose": "Preserve historical presentation PDF drafts before deleting their generated local page previews. These are historical drafts, not the final submitted presentation.",
+  "files": [
+    {
+      "path": "presentation-drafts/render-delivery/gs-fuse-presentation-discussion.pdf",
+      "sha256": "fbfd5eb210214b72f079f79e3ff50d3e1d2b02ddda09ab0bf9e277062b633822",
+      "bytes": 1206244
+    },
+    {
+      "path": "presentation-drafts/render-en-v2/gs-fuse-presentation-discussion-en.pdf",
+      "sha256": "772875c395c9baf9cc90761c4761c62322067cb9f4a40cc3b13cca5f65cb7d06",
+      "bytes": 1019995
+    },
+    {
+      "path": "presentation-drafts/render-en-v2-final/gs-fuse-presentation-discussion-en.pdf",
+      "sha256": "122d8c113b73b06e9ae9d236405d674056155b6af438cc5f9884d56828c23e04",
+      "bytes": 1017105
+    },
+    {
+      "path": "presentation-drafts/render-en-v3-final/gs-fuse-presentation-discussion-en.pdf",
+      "sha256": "7d47d89fb570e558ed3665345c144bac8906c181fbdfdf65465e55b7d2dd7ff8",
+      "bytes": 995476
+    },
+    {
+      "path": "presentation-drafts/render-final/gs-fuse-presentation-discussion.pdf",
+      "sha256": "86a2fe07f6924faae0d3be2ab230becd81369c5c16c7719647949537ecb5c6ab",
+      "bytes": 1209007
+    },
+    {
+      "path": "presentation-drafts/render-font-check/gs-fuse-presentation-discussion.pdf",
+      "sha256": "1326dbba7fdc062f9f9bc78fc1ad272113781365e65b17cad405c3c384c107b9",
+      "bytes": 808592
+    },
+    {
+      "path": "presentation-drafts/render-font-config/gs-fuse-presentation-discussion.pdf",
+      "sha256": "6a726d9806af01034a30b75243c624776c95633cc5748c3b13039d0c9c184958",
+      "bytes": 1192316
+    },
+    {
+      "path": "presentation-drafts/render-recording-plan-delivery/gs-fuse-recording-script-and-slide-plan.pdf",
+      "sha256": "1e9eae24863d9b5c06e512f41cf282bfda1c7337225ba3cd1624039a206b054b",
+      "bytes": 848258
+    },
+    {
+      "path": "presentation-drafts/render-recording-plan-final/gs-fuse-recording-script-and-slide-plan.pdf",
+      "sha256": "0817366ede6ab34c05d42102326fb86db1d1dc28a28c345dfc5ef8262c0ab75c",
+      "bytes": 848598
+    },
+    {
+      "path": "presentation-drafts/render-recording-plan-reviewed/gs-fuse-recording-script-and-slide-plan.pdf",
+      "sha256": "a23d9efb5ac893aaf95eb7c504ed69602e9d03c2d7e02f4702af199a1bc7ef3c",
+      "bytes": 848435
+    },
+    {
+      "path": "presentation-drafts/render-recording-plan-v1/gs-fuse-recording-script-and-slide-plan.pdf",
+      "sha256": "6428b29820140057793bcb8cb27716afed7ea44d5fde60f97029d110baa8c84a",
+      "bytes": 859980
+    },
+    {
+      "path": "presentation-drafts/render-recording-plan-v2/gs-fuse-recording-script-and-slide-plan.pdf",
+      "sha256": "f58c398f93de2a33d4312591fa8c3adadfc9cb4c1b7c997fa5224eb1724d4182",
+      "bytes": 848677
+    },
+    {
+      "path": "presentation-drafts/render-v1/gs-fuse-presentation-discussion.pdf",
+      "sha256": "d789232d353d09b8539add310cd5c102fc456ac05b8e8800ffeae1dfda34c5a7",
+      "bytes": 808592
+    },
+    {
+      "path": "presentation-drafts/render-v2/gs-fuse-presentation-discussion.pdf",
+      "sha256": "e4c4240e6ceef79192eae1573b0509dad2397459e0c27d5accb8b504e6c347ad",
+      "bytes": 1196404
+    },
+    {
+      "path": "presentation-drafts/render-v3/gs-fuse-presentation-discussion.pdf",
+      "sha256": "bae01918fb724fe772434440e782e32f9d85e699d1ff28501b8f21a9eabe2902",
+      "bytes": 1192591
+    },
+    {
+      "path": "presentation-drafts/render-verified/gs-fuse-presentation-discussion.pdf",
+      "sha256": "4334e0efd136b2095ff7d978f241d04f07e7f710e1ddffd401956a17bd01f0e5",
+      "bytes": 1209445
+    },
+    {
+      "path": "presentation-drafts/render-zh-v2/gs-fuse-presentation-discussion.pdf",
+      "sha256": "bc3a3ab75a16db5b94bb349b7cb6bf4ced748e1e74181a519cdf5106fe7fa422",
+      "bytes": 1319535
+    },
+    {
+      "path": "presentation-drafts/render-zh-v2-final/gs-fuse-presentation-discussion.pdf",
+      "sha256": "1844a421f4ee4bb97c094ab26db45d8c1dcf18acc40f857b259205729748e3ec",
+      "bytes": 1319703
+    }
+  ]
+}
